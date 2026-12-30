@@ -69,6 +69,8 @@ struct disk_mark {
     uint64_t bytes, shared;
 };
 
+struct ram_run { size_t offset, size; };
+
 struct bb_drive {
     uint8_t *data;
     int fd;            // unlinked working file, -1 for MAP_PRIVATE
@@ -116,6 +118,13 @@ struct machine {
     // Optional RAM read-ahead. Sampling has no role in dirty tracking.
     uint16_t *activity;
     int ram_readahead;
+    // Restored RAM that later commands may still have to map page by page.
+    int warm;
+    size_t warmed;
+    struct ram_run *blank; // free pages that the template left out
+    unsigned blanks;
+    // Keep free pages in the next report. The mailbox has a current map.
+    int report_only, free_known;
     unsigned predicted, ahead, misses;
     uint64_t scans, readahead_kib, readahead_us;
     uint64_t setup_us, hint_us, saved_bytes;
@@ -201,6 +210,7 @@ int bb_reset_mail(struct machine *m);
 int bb_scan(struct machine *m, const struct ram_span *s);
 uint8_t *bb_aligned_ram(size_t bytes, int fd);
 int bb_map_ram(struct machine *m, int large);
+const uint64_t *bb_free_map(const struct machine *m);
 int bb_tracking(struct machine *m, int enabled);
 int bb_channel(int *seed);
 int bb_rpc_open(void);

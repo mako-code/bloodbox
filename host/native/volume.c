@@ -260,7 +260,13 @@ static int write_changes(size_t pages, const uint64_t *map, const uint8_t *sourc
 
 static int copy_drive(struct machine *m, struct bb_drive *d, int destination, off_t offset) {
     size_t bytes = d->size;
-    if (d->fd >= 0) return copy_disk(d->fd, 0, destination, offset, bytes);
+    if (d->fd >= 0) {
+        int cloned = copy_disk(d->fd, 0, destination, offset, bytes);
+        // A reflink write-protects every page of the live mapping. Tell the
+        // compact guest's block driver to request writable ranges again.
+        if (cloned == 1 && !m->system && m->box) BB_GATE(m->box)->volume_hints = 0;
+        return cloned;
+    }
     uint64_t *map = bb_private_pages(d->data, bytes);
     if (!map) return -1;
     int rc = d->origin >= 0 ? copy_disk(d->origin, d->origin_offset, destination, offset, bytes)

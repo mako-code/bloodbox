@@ -45,6 +45,22 @@ The table above predates [cached startup](checkpoints.md#cached-startup). A run 
 
 Cloud Hypervisor remained about 3% faster in the Alpine coding loop and acknowledged a save sooner when it did not sync. Firecracker used less idle memory with Ubuntu. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
+### First command in a fork
+
+A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Since v0.1.1, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with the v0.1.1 build and the new one alternating. Each had 4 to 16 forks. Treat them as development measurements.
+
+| First command in a fork | v0.1.1 | New | Warm parent |
+| --- | ---: | ---: | ---: |
+| `echo` | 10.8 | 11.9 | 1.2 |
+| Python loop | 114 | 124 | 92 |
+| GCC, one small file | 560 | 258 | 62 |
+| Node, one short script | 994 | 344 | 54 |
+| `go build`, small program | 1,595 | 1,155 | 121 |
+| Read 32 MiB from the data disk | 685 | 172 | 7 |
+| Write 32 MiB to the data disk | 1,463 | 330 | 11 |
+
+After a savepoint, the same 32 MiB write to a file-backed disk took 252 ms instead of 1,025 ms. Anonymous memory per fork rose from 8.5 to 19 MiB for GCC, from 20 to 29 MiB for Node and from 19 to 42 MiB for Go. Commands that finish within 15 ms do not pay for the bulk step. A bare-metal host has cheaper faults and should gain less.
+
 [Developer tasks](../bench/results/developer.md) matched the executable digest across runtimes and verified actual output. The direct-access Bloodbox profile delivered the first Python, Node and GCC results in 143, 311 and 314 ms respectively. The ordinary profile often ran faster after startup. Cloud Hypervisor led the warm Node task, and Firecracker led warm GCC and used less memory for that workload. The GCC direct-access first-task p95 was 1,191 ms, so the median understates slow launches.
 
 [Node](../bench/history/development/js-channel-node.json) and [Bun](../bench/history/development/js-channel-bun.json) also ran a separate four-round transport experiment. In Node, opt-in shared memory with 128 µs of client polling and 64 µs of guest polling gave a 6 µs median ping and 15 µs median read. A ping checks the channel, whereas a fresh shell has to run another process. Ping p95 rose from 260 to 299 µs versus pipes. The default uses pipes. See the [reproduction commands](testing.md).
@@ -72,6 +88,4 @@ Both builds passed the Blood tests, lint, C syntax checks and TypeScript checks.
 
 Use vetted images with a trusted operator. The VMM has no independent security audit. Keep tenants separated at host level and read the [trust boundaries](design.md#trust-boundaries). RAM, disk and live connections in a checkpoint may contain secrets. Guest rollback cannot undo an effect on an external system.
 
-Before publishing performance claims, rerun the [matrix](../bench/README.md) on the final binaries, add independent bare-metal hosts and rerun the [developer workloads](../bench/results/developer.md). Prioritize warm process creation, GCC tail latency and full file-backed disk rewrites. The [mount experiment](../bench/history/development/exec-mounts.json) showed mixed results. The [bulk upload prototype](../bench/history/development/bulk-focused.json) and disk hint experiment remain separate from the integrated runtime.
-
-The [disk experiment](../bench/history/development/volume-hints.json) lets the guest request fresh mappings for hot regions after a disk clone. With the same experimental storage kernel on both sides, four alternating pairs of full 32 MiB rewrites over eight savepoints took a median 8.36 seconds on the prior VMM and 5.40 seconds with the signal enabled. All 480 direct-I/O checks across sizes and workloads passed. This run used one vCPU, one kernel profile and eight levels. Compare it only to its own baseline. The [prototype patch](../bench/history/development/volume-hints.patch) is saved for extended testing.
+Before publishing performance claims, rerun the [matrix](../bench/README.md) on the final binaries, add independent bare-metal hosts and rerun the [developer workloads](../bench/results/developer.md). Prioritize warm process creation and GCC tail latency. The [mount experiment](../bench/history/development/exec-mounts.json) showed mixed results. The [bulk upload prototype](../bench/history/development/bulk-focused.json) remains separate from the integrated runtime. The [disk hint experiment](../bench/history/development/volume-hints.json) was replaced by the version described above.
