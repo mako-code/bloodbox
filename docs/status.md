@@ -47,9 +47,9 @@ Cloud Hypervisor remained about 3% faster in the Alpine coding loop and acknowle
 
 ### First command in a fork
 
-A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Since v0.1.1, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with the v0.1.1 build and the new one alternating. Each had 4 to 16 forks. Treat them as development measurements.
+A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.
 
-| First command in a fork | v0.1.1 | New | Warm parent |
+| First command in a fork | v0.1.1 | v0.1.2 development build | Warm parent |
 | --- | ---: | ---: | ---: |
 | `echo` | 10.8 | 11.9 | 1.2 |
 | Python loop | 114 | 124 | 92 |
@@ -61,7 +61,7 @@ A fork starts without the page mappings of its parent, and each missing page cos
 
 After a savepoint, the same 32 MiB write to a file-backed disk took 252 ms instead of 1,025 ms. Anonymous memory per fork rose from 8.5 to 19 MiB for GCC, from 20 to 29 MiB for Node and from 19 to 42 MiB for Go. Commands that finish within 15 ms do not pay for the bulk step. A bare-metal host has cheaper faults and should gain less.
 
-A later change copies a fork with 96 to 256 MiB of saved data into huge pages when a command runs long. In a separate run of 8 forks per build, the first `go build` took 544 ms instead of 959 ms and the second 115 ms instead of 146 ms. The cost is memory and slower rewinds: such a fork held 221 MiB of anonymous memory instead of 42 MiB, and a rewind took 59 ms instead of 20 ms. The GCC and Node checkpoints are smaller and did not change. In a third run of 4 to 8 forks per build, the first build took 561 ms instead of 1,132 ms with two vCPUs, 593 ms instead of 1,110 ms with four, and 540 ms instead of 1,009 ms with a network. Guests with an extra disk do not use this path.
+v0.1.2 also copies a fork with 96 to 256 MiB of saved data into huge pages when a command runs long. This came after the table above. In a separate run of 8 forks per build, the first `go build` took 544 ms instead of 959 ms and the second 115 ms instead of 146 ms. The cost is memory and slower rewinds: such a fork held 221 MiB of anonymous memory instead of 42 MiB, and a rewind took 59 ms instead of 20 ms. The GCC and Node checkpoints are smaller and did not change. In a third run of 4 to 8 forks per build, the first build took 561 ms instead of 1,132 ms with two vCPUs, 593 ms instead of 1,110 ms with four, and 540 ms instead of 1,009 ms with a network. Guests with an extra disk do not use this path.
 
 Up to four threads then share these copies. In a run of 8 forks per build, a rewind of such a Go fork took 18 ms instead of 52 ms. The first build was between 1% and 15% faster in two runs. A second change matters on a host without free 2 MiB pages, where a launch from saved boot state used to fault in each small page. It now prepares these mappings in bulk. With small pages forced, an Alpine launch including one command took 26 to 28 ms instead of 59 to 73 ms. With free huge pages it took about 22 to 28 ms in both builds. v0.1.1 rewound the same Go fork in 9 ms, because it never copied the memory.
 
