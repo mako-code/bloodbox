@@ -232,6 +232,46 @@ class ForkCopyNetwork(ForkCopy):
     OPTIONS = {"cpus": 2, "allow_hosts": ["example.com"]}
 
 
+class SmallRewind(unittest.TestCase):
+    """A small fork is a copy from the start. It rewinds in place."""
+    # Fill new memory with nonzero bytes, so that a leftover page would show.
+    NEW = "head -c %d /dev/zero | tr '\\000' x >/tmp/new; "
+
+    def check(self, vm, sizes):
+        digest = output(vm, "mkdir /tmp/keep; seq 300000 >/tmp/keep/a; echo b >/tmp/keep/b; " + DIGEST)
+        vm.shell("STATE=kept")
+        with vm.fork() as child:
+            for size in sizes:
+                changed = output(child, self.NEW % size + "seq 9 200009 >/tmp/keep/a; rm /tmp/keep/b; " + DIGEST)
+                self.assertNotEqual(changed, digest)
+                child.shell("STATE=lost")
+                child.rewind()
+                self.assertEqual(child.shell("echo $STATE")["stdout"], "kept\n")
+                self.assertEqual(output(child, DIGEST), digest)
+                self.assertEqual(output(child, "test ! -e /tmp/new && head -c 20000000 /dev/zero >/tmp/z && "
+                                               "tr -d '\\000' </tmp/z | wc -c").strip(), "0")
+            with child.fork() as leaf:
+                self.assertEqual(output(leaf, DIGEST), digest)
+            ticket = child.create_savepoint()
+            output(child, "rm /tmp/keep/a")
+            child.rollback(ticket)
+            self.assertEqual(output(child, DIGEST), digest)
+        self.assertEqual(output(vm, DIGEST), digest)
+
+    def test_repeated_rewinds(self):
+        smp = (2,) if (ROOT/"build/vmlinux-smp").exists() else ()
+        for policy in ("auto", "small"):
+            for cpus in (1, *smp):
+                with self.subTest(policy=policy, cpus=cpus), \
+                        Box("alpine", memory=256, cpus=cpus, page_policy=policy, checkpoints=True) as vm:
+                    self.check(vm, (1000, 20000000, 90000000, 3000000))
+
+    def test_large_requested_copy(self):
+        with Box("alpine", memory=1024, restore="copy", checkpoints=True) as vm:
+            output(vm, "head -c 280000000 /dev/urandom >/tmp/large")
+            self.check(vm, (1000, 20000000))
+
+
 class CopyThreads(unittest.TestCase):
     """The copies must not depend on the number of threads that share them."""
 

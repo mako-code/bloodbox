@@ -1259,6 +1259,9 @@ static uint8_t *map_disk(const char *path, uint64_t bytes, struct bb_file_id *id
 // and trained working sets keep file-backed copy-on-write. A short trained
 // list is both faster and smaller than a complete copy.
 #define EAGER_LIMIT (48 * MIB)
+// Without huge pages the copy costs more, and new memory faults in slowly
+// either way. It pays off for a guest that has only run a shell.
+#define SCARCE_EAGER_LIMIT (20 * MIB)
 // A saved boot of the same kernel, image and shape replaces a cold boot.
 // It must end up as an ordinary fresh machine or not be used at all.
 static int pristine;
@@ -1273,18 +1276,24 @@ static int eager_restore(struct machine *m, const char *profile) {
     int forced = opt && !strcmp(opt, "copy");
     if (!forced && ((prefetch && !strcmp(prefetch, "0")) || bb_trained(m, m->side ? "" : profile))) return 0;
     unsigned long needed = 16 + m->size / (128 * MIB);
-    if (!forced && (page_policy < 0 || (!page_policy && huge_frames < needed))) return 0;
+    int scarce = page_policy < 0 || (!page_policy && huge_frames < needed);
+    size_t limit = scarce ? SCARCE_EAGER_LIMIT : EAGER_LIMIT;
     // Decide about a larger copy when a command turns out to take long.
-    int late = !forced && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
-    if (late) m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
-    data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : EAGER_LIMIT, m->extents);
-    if (late && m->extents && data != SIZE_MAX && data > EAGER_LIMIT) {
+    int late = !forced && !scarce && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
+    m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
+    data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : limit, m->extents);
+    if (late && m->extents && data != SIZE_MAX && data > limit) {
         if (data >= LATE_MINIMUM) m->late_us = late_copy(data);
         return 0;
     }
-    free(m->extents);
-    m->extents = NULL;
-    return data != SIZE_MAX && (forced || data <= EAGER_LIMIT);
+    int copy = data != SIZE_MAX && (forced || data <= limit);
+    // The extents allow a rewind in place. A larger copy that the caller asked
+    // for gets a write log on its first rewind instead.
+    if (!copy || data > LATE_LIMIT) {
+        free(m->extents);
+        m->extents = NULL;
+    }
+    return copy;
 }
 
 int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_len,
@@ -1388,6 +1397,13 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         if (pristine) {
             close(m->origin);
             m->origin = -1;
+        } else if (m->extents) {
+            m->owned = 1;
+            // Everything saved is mapped. Without huge pages, a long command
+            // still gains from free pages in bulk.
+            m->warmed = m->size;
+            if (!m->huge && !bb_find_blanks(m))
+                m->warm = m->blanks && m->prefetch && boot_timer_ok && !m->training && !m->tracing;
         }
     } else if (m->base >= 0) {
         if (bb_load(m)) { rc = -4; goto fail; }

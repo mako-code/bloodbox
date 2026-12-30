@@ -65,6 +65,21 @@ v0.1.2 also copies a fork with 96 to 256 MiB of saved data into huge pages when 
 
 Up to four threads then share these copies. In a run of 8 forks per build, a rewind of such a Go fork took 18 ms instead of 52 ms. The first build was between 1% and 15% faster in two runs. A second change matters on a host without free 2 MiB pages, where a launch from saved boot state used to fault in each small page. It now prepares these mappings in bulk. With small pages forced, an Alpine launch including one command took 26 to 28 ms instead of 59 to 73 ms. With free huge pages it took about 22 to 28 ms in both builds. v0.1.1 rewound the same Go fork in 9 ms, because it never copied the memory.
 
+After v0.1.2, small forks also rewind in place. The first rewind used to replace the copy by a mapping of the checkpoint, and the next command had to fault it in again. These are medians in milliseconds from 9 forks per build, with v0.1.2 and the new build alternating on the same host.
+
+| Fork | v0.1.2 | New |
+| --- | ---: | ---: |
+| `echo` after the first rewind | 35.1 | 1.0 |
+| Sort 60,000 lines after the first rewind | 77 | 9.3 |
+| Python script after the first rewind | 549 | 182 |
+| Python script with a 32 MiB heap after the first rewind | 1,175 | 69 |
+| The first rewind itself, Alpine / Python | 5.9 / 6.2 | 2.2 / 3.7 |
+| Later rewinds, Alpine / Python | 0.6 / 3.8 | 1.8 / 3.5 |
+| Fork and first `echo`, small pages forced | 68 | 41 |
+| Fork and first `ls` in Ubuntu, small pages forced | 94 | 64 |
+
+Later rounds take about as long as before. A rewound Alpine fork now keeps 18 MiB of private memory instead of 1 MiB, and `restore="shared"` avoids that. Without huge pages, only checkpoints of up to 20 MiB are copied at the start. Python and larger guests did not gain from it.
+
 [Developer tasks](../bench/results/developer.md) matched the executable digest across runtimes and verified actual output. The direct-access Bloodbox profile delivered the first Python, Node and GCC results in 143, 311 and 314 ms respectively. The ordinary profile often ran faster after startup. Cloud Hypervisor led the warm Node task, and Firecracker led warm GCC and used less memory for that workload. The GCC direct-access first-task p95 was 1,191 ms, so the median understates slow launches.
 
 [Node](../bench/history/development/js-channel-node.json) and [Bun](../bench/history/development/js-channel-bun.json) also ran a separate four-round transport experiment. In Node, opt-in shared memory with 128 µs of client polling and 64 µs of guest polling gave a 6 µs median ping and 15 µs median read. A ping checks the channel, whereas a fresh shell has to run another process. Ping p95 rose from 260 to 299 µs versus pipes. The default uses pipes. See the [reproduction commands](testing.md).
