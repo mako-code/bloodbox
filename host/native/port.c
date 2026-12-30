@@ -80,8 +80,10 @@ static int reply(struct bb_port_io *io, const uint8_t *data, uint32_t n) {
         io->received += take;
         n -= take;
         if (io->received < sizeof *r) return 0;
-        if (r->out_len > b->limit || r->err_len > b->limit) return -1;
     }
+    // Check for every piece. After an invalid header, another vCPU can kick
+    // the queue once more before the whole machine has stopped.
+    if (r->out_len > b->limit || r->err_len > b->limit) return -1;
     uint32_t pos = io->received - sizeof *r;
     uint32_t total = r->out_len + r->err_len;
     if (pos > total || n > total - pos) return -1;
