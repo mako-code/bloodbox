@@ -1283,6 +1283,9 @@ static uint8_t *map_disk(const char *path, uint64_t bytes, struct bb_file_id *id
 // A saved boot of the same kernel, image and shape replaces a cold boot.
 // It must end up as an ordinary fresh machine or not be used at all.
 static int pristine;
+// Increase the recipe when a boot state should contain something else. Launches
+// then replace the states of earlier versions.
+#define BOOT_RECIPE 1
 void bb_pristine(int enabled) { pristine = enabled; }
 
 static int eager_restore(struct machine *m, const char *profile) {
@@ -1388,6 +1391,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         if (m->base >= 0) { rc = -4; goto fail; }
         m->base = bb_open_file(snap);
         if (m->base < 0) { rc = -2; goto fail; }
+        if (pristine && bb_recipe(m->base) != BOOT_RECIPE) { rc = -4; goto fail; }
     }
     if (cycle) {
         if (m->base >= 0) { rc = -8; goto fail; }
@@ -1507,7 +1511,10 @@ int bb_cache_boot(const char *path, int lean) {
     if (used > EAGER_LIMIT / 4096) return lean ? -1 : -3;
     const struct training none = {0};
     (void)unlink(path);
-    return bb_save(m, path, &none, 0, "", 0) < 0 ? -1 : 0;
+    m->recipe = BOOT_RECIPE;
+    int rc = bb_save(m, path, &none, 0, "", 0);
+    m->recipe = 0;
+    return rc < 0 ? -1 : 0;
 }
 
 // Profile an explicitly requested command on a disposable, private restore.

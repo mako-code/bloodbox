@@ -108,7 +108,7 @@ struct machine {
     uint64_t *private_blocks; // one bit per 2 MiB touched by prepare_writes
     int reconcile_private;
     struct cpu_state *extra_cpu;
-    int reseed, prefetch, terminal, engine, training, tracing, huge, refresh_ram, torn;
+    int reseed, prefetch, terminal, engine, training, tracing, recipe, huge, refresh_ram, torn;
     unsigned mark_retry;
     int rolling, manual_dirty;
     int wall_clock, khz;
@@ -202,6 +202,7 @@ int bb_volume_reset(struct machine *m, const struct disk_mark *mark);
 uint64_t *bb_private_pages(uint8_t *base, size_t size);
 int bb_volume_publish(struct machine *m, unsigned index, const char *path);
 int bb_load(struct machine *m);
+int bb_recipe(int fd);
 size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
 int bb_copy_origin(struct machine *m);
 int bb_checkpoint_setup(struct machine *m);
