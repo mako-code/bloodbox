@@ -120,7 +120,10 @@ struct machine {
     int ram_readahead;
     // Restored RAM that later commands may still have to map page by page.
     int warm;
+    uint32_t late_us; // when to replace shared RAM by a copy, 0 for never
     size_t warmed;
+    uint64_t *extents; // saved pages of a checkpoint with late_us
+    int owned; // RAM was replaced by a copy, and origin and extents describe it
     struct ram_run *blank; // free pages that the template left out
     unsigned blanks;
     // Keep free pages in the next report. The mailbox has a current map.
@@ -196,7 +199,7 @@ int bb_volume_reset(struct machine *m, const struct disk_mark *mark);
 uint64_t *bb_private_pages(uint8_t *base, size_t size);
 int bb_volume_publish(struct machine *m, unsigned index, const char *path);
 int bb_load(struct machine *m);
-size_t bb_checkpoint_data(int fd, size_t ram, size_t limit);
+size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
 int bb_copy_origin(struct machine *m);
 int bb_checkpoint_setup(struct machine *m);
 int bb_embedded_volume(struct machine *m);
@@ -210,6 +213,8 @@ int bb_reset_mail(struct machine *m);
 int bb_scan(struct machine *m, const struct ram_span *s);
 uint8_t *bb_aligned_ram(size_t bytes, int fd);
 int bb_map_ram(struct machine *m, int large);
+int bb_own_ram(struct machine *m);
+int bb_restore_owned(struct machine *m);
 const uint64_t *bb_free_map(const struct machine *m);
 int bb_tracking(struct machine *m, int enabled);
 int bb_channel(int *seed);

@@ -80,6 +80,127 @@ class ForkMemory(unittest.TestCase):
                 self.assertEqual(output(vm, DIGEST + "; ! test -e /tmp/bad"), digest)
 
 
+def anonymous_mib(vm):
+    with open(f"/proc/{vm.process.pid}/smaps_rollup") as f:
+        return next(int(line.split()[1]) for line in f if line.startswith("Anonymous:")) / 1024
+
+
+class ForkCopy(unittest.TestCase):
+    """A long command in a large fork moves its shared RAM to a private copy."""
+    # Fragment the RAM: keep every second small file between freed ones.
+    FILL = """set -e
+mkdir -p /tmp/keep
+head -c 90000000 /dev/urandom >/tmp/keep/large
+mkdir /tmp/drop
+i=0; while [ $i -lt 5000 ]; do
+  echo $i >/tmp/keep/$i; echo $i >/tmp/drop/$i; i=$((i+1))
+done
+rm -rf /tmp/drop
+cat /tmp/keep/* | sha256sum"""
+    LONG = "for i in 1 2 3 4; do %s >/dev/null; done; %s" % (DIGEST, DIGEST)
+    EDIT = "head -c 9000000 /dev/urandom >/tmp/keep/%s; rm /tmp/keep/1?; " \
+           "dd if=/dev/urandom of=/tmp/keep/large bs=5000 count=300 seek=%d conv=notrunc 2>/dev/null; " + DIGEST
+
+    def parent(self, **options):
+        vm = Box("alpine", memory=512, checkpoints=True, **options)
+        self.addCleanup(vm.close)
+        return vm, output(vm, self.FILL)
+
+    def switched(self, child):
+        # The checkpoint holds more than 96 MiB. Its host may be out of huge pages.
+        if anonymous_mib(child) < 90:
+            self.skipTest("the host has too few huge pages")
+
+    def test_contents_survive_the_switch(self):
+        vm, digest = self.parent()
+        with vm.fork() as child:
+            self.assertLess(anonymous_mib(child), 60)
+            self.assertEqual(output(child, self.LONG), digest)
+            self.switched(child)
+            for value in range(3):  # every rewind keeps the copy
+                changed = output(child, self.EDIT % (value, 100 + value))
+                self.assertNotEqual(changed, digest)
+                output(child, REUSE % ("a", "a"))
+                self.assertEqual(output(child, DIGEST), changed)
+                child.rewind()
+                self.assertEqual(output(child, "ls /tmp/keep | wc -l").strip(), "5001")
+                self.assertEqual(output(child, self.LONG), digest)
+        self.assertEqual(output(vm, DIGEST), digest)
+
+    def test_savepoints_forks_and_trims_after_the_switch(self):
+        vm, digest = self.parent()
+        with vm.fork() as child:
+            output(child, self.LONG)
+            self.switched(child)
+            first = output(child, self.EDIT % ("a", 7))
+            outer = child.create_savepoint()
+            second = output(child, self.EDIT % ("b", 900))
+            inner = child.create_savepoint()
+            output(child, self.EDIT % ("c", 5000))
+            child.rollback(inner)
+            self.assertEqual(output(child, DIGEST), second)
+            with child.fork() as leaf:
+                self.assertEqual(output(leaf, self.LONG), second)
+                output(leaf, self.EDIT % ("d", 40))
+                leaf.rewind()
+                self.assertEqual(output(leaf, DIGEST), second)
+            child.rollback(outer)
+            self.assertEqual(output(child, DIGEST), first)
+            output(child, REUSE % ("b", "b"))
+            child.trim()
+            self.assertEqual(output(child, DIGEST), first)
+            child.rewind()
+            child.trim()
+            self.assertEqual(output(child, self.LONG), digest)
+
+    def test_switch_after_a_savepoint_and_a_rewind(self):
+        vm, digest = self.parent()
+        with vm.fork() as child:
+            ticket = child.create_savepoint()
+            changed = output(child, self.EDIT % ("a", 70))
+            self.assertEqual(output(child, self.LONG), changed)
+            child.rollback(ticket)
+            self.assertEqual(output(child, self.LONG), digest)
+            child.rewind()
+            self.assertEqual(output(child, self.LONG), digest)
+
+    def test_named_snapshot_after_the_switch(self):
+        vm, _ = self.parent()
+        name = "switch-" + uuid4().hex
+        with vm.fork() as child:
+            output(child, self.LONG)
+            changed = output(child, self.EDIT % ("a", 70))
+            child.snapshot(name)
+            try:
+                with Box("alpine", memory=512, snapshot=name, checkpoints=True) as other:
+                    self.assertEqual(output(other, self.LONG), changed)
+                    output(other, self.EDIT % ("b", 71))
+                    other.rewind()
+                    self.assertEqual(output(other, self.LONG), changed)
+            finally:
+                child.delete(name)
+
+    def test_switch_under_a_background_job(self):
+        vm, digest = self.parent()
+        vm.start_job("i=0; while :; do i=$((i+1)); head -c 3000000 /dev/zero | tr '\\000' y | "
+                     "tr -d y | wc -c | grep -qx 0 || touch /tmp/bad; echo $i >/tmp/turn; done")
+        output(vm, "while ! test -s /tmp/turn; do sleep 0.02; done")
+        for _ in range(3):
+            with vm.fork() as child:
+                self.assertEqual(output(child, self.LONG + "; ! test -e /tmp/bad"), digest)
+                output(child, "a=$(cat /tmp/turn); while test \"$a\" = \"$(cat /tmp/turn)\"; do sleep 0.02; done")
+
+    def test_explicit_policies(self):
+        vm, digest = self.parent(restore="copy")
+        with vm.fork() as child:  # thousands of extents must not disable the copy
+            self.assertGreater(anonymous_mib(child), 90)
+            self.assertEqual(output(child, DIGEST), digest)
+        vm, digest = self.parent(restore="shared")
+        with vm.fork() as child:
+            self.assertEqual(output(child, self.LONG), digest)
+            self.assertLess(anonymous_mib(child), 90)
+
+
 @unittest.skipUnless((ROOT/"build/vmlinux-storage").exists(), "run make storage")
 class ForkDisk(unittest.TestCase):
     WRITE = "head -c 12000000 /dev/zero | tr '\\000' %s | dd of=/data/f bs=256k iflag=fullblock conv=fsync 2>/dev/null"

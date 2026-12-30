@@ -157,6 +157,7 @@ static void destroy(struct machine *m) {
     free(m->activity);
     free(m->dirty);
     free(m->private_blocks);
+    free(m->extents);
     free(m->extra_cpu);
     free(m->system_cmd);
     free(m);
@@ -861,6 +862,16 @@ static void mend_ram(struct machine *m) {
 // are already in host memory. It never reads storage or makes a copy.
 // Even a trivial first command needs about 12 ms on a nested host.
 #define WARM_AFTER_US 15000
+// The copy of a large checkpoint takes about 0.5 ms per MiB. Let a command
+// run for as long first, so that a shorter one never pays for the copy.
+// Mapping a smaller checkpoint in bulk is about as fast and saves memory.
+#define LATE_LIMIT (256 * MIB)
+#define LATE_MINIMUM (96 * MIB)
+static uint32_t late_copy(size_t bytes) {
+    uint32_t us = bytes / MIB * 500;
+    return us > WARM_AFTER_US ? us : WARM_AFTER_US;
+}
+
 static void arm_warm(uint64_t us) {
     struct itimerspec ts = {.it_value = {us / 1000000, us % 1000000 * 1000}};
     warm_clock = timer_settime(boot_timer, 0, &ts, NULL) ? 0 : microseconds();
@@ -869,15 +880,23 @@ static void arm_warm(uint64_t us) {
 static void warm_ram(struct machine *m) {
     uint64_t start = microseconds(), budget = start - warm_clock, spent = 0;
     warm_clock = 0;
+    if (m->late_us) {
+        m->late_us = 0;
+        if (!bb_own_ram(m)) {
+            m->warm = 0;
+            m->readahead_us += microseconds() - start;
+            return;
+        }
+    }
     for (unsigned i = 0; i < m->regions; i++) {
         const struct ram_span *s = &m->region[i];
         size_t past = s->offset + s->size;
         if (s->sparse || m->warmed >= past) continue;
         if (m->warmed < s->offset) m->warmed = s->offset;
         while (m->warmed < past) {
-            if (fired) return;
+            // A regular look at the client also sets this flag.
             spent = microseconds() - start;
-            if (spent >= budget) {
+            if (fired || spent >= budget) {
                 m->readahead_us += spent;
                 arm_warm(spent);
                 return;
@@ -898,9 +917,8 @@ static void warm_ram(struct machine *m) {
     // The guest reuses its scattered free pages first. Give it zeroed ones
     // in bulk instead of one nested fault for each.
     while (m->blanks) {
-        if (fired) return;
         spent = microseconds() - start;
-        if (spent >= budget) {
+        if (fired || spent >= budget) {
             m->readahead_us += spent;
             arm_warm(spent);
             return;
@@ -1236,7 +1254,8 @@ static int pristine;
 void bb_pristine(int enabled) { pristine = enabled; }
 
 static int eager_restore(struct machine *m, const char *profile) {
-    if (pristine) return bb_checkpoint_data(m->base, m->size, EAGER_LIMIT) != SIZE_MAX;
+    size_t data;
+    if (pristine) return bb_checkpoint_data(m->base, m->size, EAGER_LIMIT, NULL) != SIZE_MAX;
     if (m->base < 0 || m->system || m->drive_count || m->tracing || bb_planned()) return 0;
     const char *opt = getenv("BLOODBOX_RESTORE"), *prefetch = getenv("BLOODBOX_PREFETCH");
     if (opt && !strcmp(opt, "shared")) return 0;
@@ -1244,7 +1263,18 @@ static int eager_restore(struct machine *m, const char *profile) {
     if (!forced && ((prefetch && !strcmp(prefetch, "0")) || bb_trained(m, m->side ? "" : profile))) return 0;
     unsigned long needed = 16 + m->size / (128 * MIB);
     if (!forced && (page_policy < 0 || (!page_policy && huge_frames < needed))) return 0;
-    return bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : EAGER_LIMIT) != SIZE_MAX;
+    // Decide about a larger copy when a command turns out to take long. Only
+    // one vCPU without a network can be stopped at any time to do this.
+    int late = !forced && m->count == 1 && !m->side && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
+    if (late) m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
+    data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : EAGER_LIMIT, m->extents);
+    if (late && m->extents && data != SIZE_MAX && data > EAGER_LIMIT) {
+        if (data >= LATE_MINIMUM) m->late_us = late_copy(data);
+        return 0;
+    }
+    free(m->extents);
+    m->extents = NULL;
+    return data != SIZE_MAX && (forced || data <= EAGER_LIMIT);
 }
 
 int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_len,
@@ -1784,7 +1814,7 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
     }
     if (!active->rolling && !active->mark &&
         (process || cell || job || op == EXEC || op == SPAWN || op == EXEC_MANY)) {
-        if (active->warm) arm_warm(WARM_AFTER_US);
+        if (active->warm) arm_warm(active->late_us ? active->late_us : WARM_AFTER_US);
         else if (active->ram_readahead && !active->huge && !active->code_end) arm_sampler(4000);
     }
     long mend_us = active->torn == 2 ? MEND_FIRST_US : MEND_AFTER_US;

@@ -113,12 +113,22 @@ static int map_blanks(struct machine *m) {
         const struct ram_span *s = &m->region[i];
         off_t at = RAM_OFFSET + s->offset, end = at + s->size;
         while (!s->sparse && at < end && m->blanks < MAX_BLANKS) {
-            off_t first = lseek(m->base, at, SEEK_HOLE);
-            if (first < at || first >= end) break;
-            off_t past = lseek(m->base, first, SEEK_DATA);
-            if (past < 0 && errno == ENXIO) past = end;
-            if (past <= first) break;
-            if (past > end) past = end;
+            off_t first, past;
+            if (m->extents) {
+                size_t i = (at - RAM_OFFSET) / 4096, limit = (end - RAM_OFFSET) / 4096;
+                while (i < limit && m->extents[i/64] >> (i%64) & 1) i++;
+                if (i == limit) break;
+                first = RAM_OFFSET + i * 4096;
+                while (i < limit && !(m->extents[i/64] >> (i%64) & 1)) i++;
+                past = RAM_OFFSET + i * 4096;
+            } else {
+                first = lseek(m->base, at, SEEK_HOLE);
+                if (first < at || first >= end) break;
+                past = lseek(m->base, first, SEEK_DATA);
+                if (past < 0 && errno == ENXIO) past = end;
+                if (past <= first) break;
+                if (past > end) past = end;
+            }
             at = past;
             if ((first | past) & 4095) continue;
             size_t offset = first - RAM_OFFSET, size = past - first;
@@ -163,6 +173,140 @@ int bb_map_ram(struct machine *m, int large) {
     if (m->size > LOW_RAM && split(m, LOW_RAM, m->size, large)) return -1;
     if (m->base >= 0 && m->template_base && !m->system && !m->compat) return map_blanks(m);
     return 0;
+}
+
+// Find the pages of the running VM that can differ from zero: the extents
+// of the checkpoint and all private pages. Fail if some of them would have
+// to be read from storage. A template is always in memory. Private pages
+// exist twice during the copy. Stay within the RAM size of the guest, which
+// may be all that a memory limit allows.
+static int used_pages(struct machine *m, const uint64_t *own, uint8_t *map) {
+    size_t pages = m->size / 4096, needed = 0;
+    uint8_t *cached = NULL;
+    int rc = 0;
+    if (!m->template_base && (!(cached = malloc(pages)) || mincore(m->ram, m->size, cached))) rc = -1;
+    for (size_t i = 0; !rc && i < pages; i++) {
+        int mine = own[i/64] >> (i%64) & 1, saved = m->extents[i/64] >> (i%64) & 1;
+        if (saved && !mine && cached && !(cached[i] & 1)) rc = -1;
+        map[i] = mine ? 2 : saved;
+        needed += mine ? 2 : saved;
+    }
+    free(cached);
+    return needed > pages ? -1 : rc;
+}
+
+// A huge page for a few KiB of data wastes most of its memory.
+enum density { EMPTY, THIN, FULL };
+static enum density density(const uint8_t *map, size_t at, size_t n) {
+    size_t used = 0;
+    for (size_t j = 0; j < n / 4096; j++) used += map[at / 4096 + j] != 0;
+    return !used ? EMPTY : used < 128 ? THIN : FULL;
+}
+
+// Replace the file mapping of a running VM by a private copy in huge pages.
+// No vCPU may run. KVM can then use 2 MiB translations, which it cannot do
+// for shared 4 KiB pages or while it logs writes. The VM ends up like one
+// that was copied at the start: a fresh machine with known contents, whose
+// checkpoint serves only a rewind. Nothing has changed after a failure.
+int bb_own_ram(struct machine *m) {
+    uint8_t *copy = bb_aligned_ram(m->size, -1), *map = calloc(1, m->size / 4096);
+    uint64_t *own = bb_private_pages(m->ram, m->size);
+    int rc = -1;
+    if (copy == MAP_FAILED || !map || !own || !m->extents || used_pages(m, own, map)) goto out;
+    // Sparse regions are anonymous already and stay where they are.
+    for (unsigned i = 0; i < m->regions; i++)
+        if (m->region[i].sparse) memset(map + m->region[i].offset / 4096, 0, m->region[i].size / 4096);
+    for (size_t at = 0; at < m->size; at += BLOCK) {
+        size_t n = m->size - at < BLOCK ? m->size - at : BLOCK;
+        if (madvise(copy + at, n, density(map, at, n) == THIN ? MADV_NOHUGEPAGE : MADV_HUGEPAGE)) goto out;
+    }
+    for (size_t i = 0; i < m->size / 4096;) {
+        size_t first = i, off = first * 4096;
+        while (i < m->size / 4096 && map[i] == map[first]) i++;
+        size_t n = (i - first) * 4096;
+        if (map[first] == 2) memcpy(copy + off, m->ram + off, n);
+        else if (map[first] && pread(m->base, copy + off, n, RAM_OFFSET + off) != (ssize_t)n) goto out;
+    }
+    for (unsigned i = 0; i < m->regions; i++) {
+        const struct ram_span *s = &m->region[i];
+        // One mremap call may not cross mappings with different advice.
+        for (size_t at = s->offset, past = s->offset + s->size; !s->sparse && at < past;) {
+            size_t end = at;
+            int thin = -1;
+            while (end < past) {
+                size_t n = past - end < BLOCK ? past - end : BLOCK;
+                int kind = density(map, end, n) == THIN;
+                if (thin >= 0 && kind != thin) break;
+                thin = kind;
+                end += n;
+            }
+            // A failed fixed move can leave a hole in guest memory.
+            if (mremap(copy + at, end - at, end - at, MREMAP_MAYMOVE | MREMAP_FIXED,
+                       m->ram + at) == MAP_FAILED) _exit(125);
+            at = end;
+        }
+    }
+    for (unsigned i = 0; i < m->regions; i++)
+        if (m->region[i].sparse) munmap(copy + m->region[i].offset, m->region[i].size);
+    copy = MAP_FAILED;
+    m->origin = m->base;
+    m->base = -1;
+    m->huge = 1;
+    m->previous[0] = 0;
+    m->blanks = 0;
+    m->owned = 1;
+    m->reconcile_private = 0;
+    free(m->private_blocks);
+    m->private_blocks = NULL;
+    memset(m->dirty, 0, m->size / (4096 * 8));
+    if (bb_tracking(m, 0)) _exit(125);
+    for (size_t at = 0; at < m->size; at += BLOCK) {
+        size_t n = m->size - at < BLOCK ? m->size - at : BLOCK;
+        uint64_t gpa = at < LOW_RAM ? at : at + BB_HIGH_RAM - LOW_RAM;
+        int kind = density(map, at, n);
+        if (kind == FULL) m->readahead_kib += bb_prefetch(m, 0, gpa, n) / 1024;
+        for (size_t j = 0; kind == THIN && j < n / 4096;) {
+            size_t first = j;
+            while (j < n / 4096 && map[at / 4096 + j]) j++;
+            if (j > first) m->readahead_kib += bb_prefetch(m, 0, gpa + first*4096, (j-first)*4096) / 1024;
+            else j++;
+        }
+    }
+    rc = 0;
+out:
+    if (copy != MAP_FAILED) munmap(copy, m->size);
+    free(map);
+    free(own);
+    return rc;
+}
+
+// Undo every change since the checkpoint of such a VM, but keep its huge
+// pages and their translations. Without a write log, copy all saved pages.
+int bb_restore_owned(struct machine *m) {
+    static const uint8_t zero[4096];
+    size_t pages = m->size / 4096;
+    uint8_t *map = malloc(pages);
+    if (!map || bb_present(m, map, pages)) { free(map); return -1; }
+    int rc = 0;
+    for (unsigned i = 0; i < m->regions; i++) {
+        const struct ram_span *s = &m->region[i];
+        if (!s->sparse) continue;
+        if (madvise(m->ram + s->offset, s->size, MADV_DONTNEED)) rc = -1;
+        memset(map + s->offset / 4096, 0, s->size / 4096);
+    }
+    for (size_t i = 0; !rc && i < pages;) {
+        size_t first = i, off = first * 4096;
+        while (i < pages && m->extents[i/64] >> (i%64) & 1) i++;
+        if (i > first) {
+            size_t n = (i - first) * 4096;
+            if (pread(m->origin, m->ram + off, n, RAM_OFFSET + off) != (ssize_t)n) rc = -1;
+            continue;
+        }
+        if (map[i] && memcmp(m->ram + off, zero, 4096)) memset(m->ram + off, 0, 4096);
+        i++;
+    }
+    free(map);
+    return rc;
 }
 
 int bb_tracking(struct machine *m, int enabled) {
