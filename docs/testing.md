@@ -26,6 +26,8 @@ make fuzz FUZZ_CASES=1000000 FUZZ_SEED=7
 
 `make fuzz` needs no KVM. It feeds hostile input to the device emulation, the agent port and the request scanner under AddressSanitizer and UndefinedBehaviorSanitizer. The [harness](../tests/fuzz.c) also has a libFuzzer entry point.
 
+`make asan` and `make ubsan` run the VM tests with a controller whose Blood and C code checks every memory access or looks for undefined behavior. An error ends the VM with a report. They need the Clang runtime libraries, for example `libclang-rt-21-dev` for Clang 21. Leaks are not reported, because the seccomp policy denies the system call behind that check. The guest agent and the guest kernel are not covered.
+
 ```sh
 df -h . /
 free -h
