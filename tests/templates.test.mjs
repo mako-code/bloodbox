@@ -128,6 +128,9 @@ for (const storage of ["file","memory"]) for (const precise of [true,false]) {
     try {
       await vm.write("token","base")
       await vm.checked("shell",{source:"n=42"})
+      // Older host kernels record a plan but cannot apply it.
+      const {prefetch} = await vm.info()
+      const applied = template => prefetch ? template.trainedPages : 0
       source = await vm.template({storage})
       await vm.close()
       assert.equal(source.trainedPages,0)
@@ -147,7 +150,7 @@ for (const storage of ["file","memory"]) for (const precise of [true,false]) {
       retrained = await trained.trained(trial => trial.exec("cat token"),{precise:!precise})
       assert.ok(retrained.trainedPages > 0)
       workers = await trained.sessions({size:2,probe:null})
-      const pages = trained.trainedPages
+      const pages = applied(trained)
       const opening = trained.branch()
       trained.close()
       const child = await opening
@@ -174,7 +177,7 @@ for (const storage of ["file","memory"]) for (const precise of [true,false]) {
       await workers.close()
       const fresh = await retrained.branch()
       try {
-        assert.equal((await fresh.info()).hint_pages,retrained.trainedPages)
+        assert.equal((await fresh.info()).hint_pages,applied(retrained))
         assert.equal(await fresh.read("token"),"base")
       } finally { await fresh.close() }
     } finally {

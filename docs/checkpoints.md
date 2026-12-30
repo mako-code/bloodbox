@@ -311,7 +311,7 @@ Each named checkpoint can be restored independently of earlier checkpoints. The 
 A cold branch can make its first request expensive when it faults in a compiler or large live heap. There are several independent controls.
 
 1. For a known hot command, use `vm.template(warmup="cat status")` or `vm.snapshot(name, warmup="...")`. The command runs in a discarded copy, leaving only a bounded list of page hints. `warmup_op` can also select a running `shell`, `python` or `javascript` cell. More precise tracing is the default. `precise=False` reduces the cost of collecting the plan.
-2. For a multi-call scenario, use `with seed.trained(callback) as ready`. A trusted host callback exercises a disposable branch and returns normally, returns a successful reply or raises on failure. The original seed remains unchanged. This works for whole systems as well. Training requires KVM prefetch and a VM without a private link.
+2. For a multi-call scenario, use `with seed.trained(callback) as ready`. A trusted host callback exercises a disposable branch and returns normally, returns a successful reply or raises on failure. The original seed remains unchanged. This works for whole systems as well. Training requires a VM without a private link. The plan only takes effect on hosts with KVM prefetch.
 3. For an existing restored VM that will scan most of its heap, use `vm.prefetch_memory(max_mib=512, workers=2)`. The VMM visits allocated checkpoint extents in address order. It skips sparse holes, MMIO, disks and CPU records. The budget limits submitted RAM bytes. `prefetched_kib` includes already-present translations. At most the smaller of the requested 1–32 workers and the VM's vCPU count participates. No guest instruction executes. Large scans benefit most. An idle branch can pay unnecessary CPU and mapping costs.
 4. For a recurring clean environment, `./bloodbox tune alpine --warmup 'printf ready'` trains a local operator profile. `--clear` removes it. Compatible small guests can also generate automatic page hints from recent changes. `observe=False` disables automatic observation. `prefetch=False` disables translation hints.
 
@@ -335,7 +335,8 @@ try {
   seed.close()
   branch = await trained.branch()
   assert.equal(await branch.read("status"), "clean\n")
-  assert.equal((await branch.info()).hint_pages, trained.trainedPages)
+  const info = await branch.info()
+  assert.equal(info.hint_pages, info.prefetch ? trained.trainedPages : 0)
 } finally {
   await branch?.close()
   trained?.close()
