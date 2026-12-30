@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
+#include <time.h>
 
 #define MIB (1024u * 1024u)
 #define RAM_OFFSET 262144
@@ -222,6 +223,9 @@ int bb_restore_owned(struct machine *m);
 void bb_fill_halves(struct machine *m);
 int bb_find_blanks(struct machine *m);
 const uint64_t *bb_free_map(const struct machine *m);
+void bb_discard_free(struct machine *m);
+int bb_trim_zeros(void);
+void bb_refresh_ram(struct machine *m);
 int bb_tracking(struct machine *m, int enabled);
 int bb_channel(int *seed);
 int bb_rpc_open(void);
@@ -251,6 +255,29 @@ int bb_cancelled(void);
 int bb_trained(struct machine *m, const char *profile);
 void bb_apply_hints(struct machine *m, const char *profile);
 int bb_build_profile(struct machine *m, const char *path, const struct training *opt);
+// The running session, kvm.c.
+struct machine *bb_active(void);
+int bb_interrupted(void); // the client or the deadline wants the vCPU to stop
+int bb_page_policy(void); // -1 small, 0 automatic, 1 huge
+static inline uint64_t bb_microseconds(void) {
+    struct timespec ts;
+    if (clock_gettime(CLOCK_MONOTONIC, &ts)) return 0;
+    return (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
+}
+// Memory work while the guest runs, warm.c. A checkpoint from LATE_MINIMUM to
+// LATE_LIMIT is copied once a command has run for bb_late_copy() microseconds.
+// Mapping a smaller one in bulk is about as fast and saves memory.
+#define LATE_LIMIT (256 * MIB)
+#define LATE_MINIMUM (96 * MIB)
+uint32_t bb_late_copy(size_t bytes);
+void bb_sampler_init(void);
+int bb_sampler_ready(void);
+int bb_sampler_due(void);
+void bb_sampler_tick(struct machine *m);
+void bb_sampler_begin(struct machine *m, int program, int starts, int quick);
+void bb_sampler_end(struct machine *m);
+void bb_watch_launch(struct machine *m, int program);
+void bb_boot_hints(struct machine *m);
 uint64_t bb_prefetch(struct machine *m, unsigned id, uint64_t gpa, uint64_t size);
 uint64_t bb_parallel_prefetch(struct machine *m, uint64_t gpa, uint64_t size, unsigned limit);
 uint64_t bb_parallel_populate(struct machine *m, uint64_t offset, uint64_t size, unsigned limit);

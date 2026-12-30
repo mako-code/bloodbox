@@ -2,7 +2,6 @@
 #include "machine.h"
 #include <errno.h>
 #include <fcntl.h>
-#include <linux/fs.h>
 #include <sched.h>
 #include <signal.h>
 #include <stdio.h>
@@ -27,41 +26,6 @@ static _Thread_local uint64_t call_limit; // microseconds, 0 if the timer itself
 static int page_policy;
 static unsigned long huge_frames = ~0ul;
 static int wall_clock;
-
-// On fragmented hosts kernel decompression and launching a large program
-// can each cause tens of thousands of nested faults. Sample the regions
-// actually touched. This timer is independent of the KVM_RUN deadline.
-#ifdef MADV_POPULATE_WRITE
-static timer_t boot_timer;
-static int boot_timer_ok;
-static _Thread_local volatile sig_atomic_t boot_tick;
-static int heap_scan;
-static int mending;
-static uint64_t warm_clock; // when the guest last resumed, 0 if not warming
-static struct {
-    uint8_t *map;
-    uint8_t seen[512];
-    unsigned scans, windows, program;
-} boot_scan;
-
-static void boot_alarm(int signo) {
-    (void)signo;
-    boot_tick = 1;
-}
-
-static void init_boot_timer(void) {
-    if (page_policy > 0) return;
-    struct sigaction action = {.sa_handler = boot_alarm, .sa_flags = SA_RESTART};
-    struct sigevent ev = {.sigev_notify = SIGEV_THREAD_ID, .sigev_signo = SIGUSR2};
-    ev._sigev_un._tid = gettid();
-    sigset_t alarms;
-    sigemptyset(&alarms);
-    sigaddset(&alarms, SIGUSR2);
-    boot_timer_ok = !sigaction(SIGUSR2, &action, NULL) &&
-        !sigprocmask(SIG_UNBLOCK, &alarms, NULL) &&
-        !timer_create(CLOCK_MONOTONIC, &ev, &boot_timer);
-}
-#endif
 
 // Transparent huge pages can trigger synchronous compaction on a fragmented
 // host. Inspect only allocator counts before lockdown. Never change host
@@ -105,6 +69,10 @@ static void interrupt(int signo) {
     if (running) running->immediate_exit = 1;
 }
 
+struct machine *bb_active(void) { return active; }
+int bb_interrupted(void) { return fired; }
+int bb_page_policy(void) { return page_policy; }
+
 int bb_init(uint32_t cpus, int docker) {
     if (!cpus || cpus > MAX_CPUS) return -1;
     if (clock_gettime(CLOCK_MONOTONIC, &started)) return -1;
@@ -128,9 +96,7 @@ int bb_init(uint32_t cpus, int docker) {
     if (sigaction(SIGALRM, &action, NULL) || sigprocmask(SIG_UNBLOCK, &alarms, NULL) ||
         timer_create(CLOCK_MONOTONIC, &ev, &deadline))
         return -2;
-#ifdef MADV_POPULATE_WRITE
-    init_boot_timer();
-#endif
+    bb_sampler_init();
     return bb_guard(count, kvm) ? -3 : 0;
 }
 
@@ -212,12 +178,6 @@ uint32_t bb_direct_hint_kib(void) {
 
 uint32_t bb_observed(void) {
     return active ? active->observed : 0;
-}
-
-static uint64_t microseconds(void) {
-    struct timespec ts;
-    if (clock_gettime(CLOCK_MONOTONIC, &ts)) return 0;
-    return (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
 }
 
 uint64_t bb_setup_us(void) { return active ? active->setup_us : 0; }
@@ -322,7 +282,7 @@ static int setup(struct machine *m) {
 #if defined(MADV_POPULATE_WRITE) && defined(PAGEMAP_SCAN)
     const char *readahead = getenv("BLOODBOX_RAM_READAHEAD");
     m->ram_readahead = readahead && !strcmp(readahead, "1") &&
-        m->prefetch && boot_timer_ok && bb_can_scan() && !m->system &&
+        m->prefetch && bb_sampler_ready() && bb_can_scan() && !m->system &&
         !m->training && !m->tracing && m->size >= 96*MIB;
 #endif
     // Accumulate writes in backed slots. If GET_DIRTY_LOG clears the
@@ -356,191 +316,6 @@ static int setup(struct machine *m) {
     m->khz = ioctl(m->cpu[0].fd, KVM_GET_TSC_KHZ, 0);
     struct kvm_device_attr attr = {.group = KVM_VCPU_TSC_CTRL, .attr = KVM_VCPU_TSC_OFFSET};
     if (m->khz <= 0 || ioctl(m->cpu[0].fd, KVM_HAS_DEVICE_ATTR, &attr)) return -1;
-    return 0;
-}
-
-// Batch stage-2 read faults. Hints are optional and preserve CoW. An older
-// KVM, a signal or a partial completion can always fall back to demand paging.
-uint64_t bb_prefetch(struct machine *m, unsigned id, uint64_t gpa, uint64_t size) {
-#ifdef KVM_PRE_FAULT_MEMORY
-    if (!m->prefetch) return 0;
-    struct kvm_pre_fault_memory p = {.gpa = gpa, .size = size};
-    while (p.size) {
-        uint64_t left = p.size;
-        if (ioctl(m->cpu[id].fd, KVM_PRE_FAULT_MEMORY, &p) || p.size >= left)
-            return size - left;
-    }
-    return size;
-#else
-    (void)m; (void)id; (void)gpa; (void)size;
-    return 0;
-#endif
-}
-
-// An opt-in path for write-heavy SMP resumes. A private fault during
-// KVM_RUN can invalidate translations across every running vCPU. Prepare
-// the same bytes here, while all of them are stopped. Keep the existing
-// KVM dirty logs. The copy itself does not change contents. A later
-// free-page report, however, may zero pages from the backing file.
-static int prepare_span(struct machine *m, size_t offset, size_t bytes, unsigned workers) {
-    const size_t block = 2 * MIB;
-    if (!m->private_blocks) {
-        m->private_blocks = calloc((m->size + 64*block-1)/(64*block), sizeof(uint64_t));
-        if (!m->private_blocks) return -4;
-    }
-    bb_flag_pages(m->private_blocks, offset/block, (offset + bytes + block-1)/block);
-    m->reconcile_private = 1;
-    while (bytes) {
-        size_t n = bytes < 128 * MIB ? bytes : 128 * MIB;
-        size_t pad = offset % block;
-        if (pad || n < block) {
-            if (n > block - pad) n = block - pad;
-#ifdef MADV_POPULATE_WRITE
-            if (madvise(m->ram + offset, n, MADV_POPULATE_WRITE))
-#endif
-            {
-                volatile uint8_t *p = m->ram + offset;
-                for (size_t i = 0; i < n; i += 4096) p[i] = p[i];
-            }
-        } else {
-            n &= ~(block-1);
-            uint8_t *copy = bb_aligned_ram(n, -1);
-            if (copy == MAP_FAILED) return -4;
-            madvise(copy, n, page_policy < 0 ? MADV_NOHUGEPAGE : MADV_HUGEPAGE);
-            // Use the live mapping. Re-reading the file here would lose
-            // changes made since restore, including pending Virtio state.
-            bb_parallel_copy(m, copy, offset, n, workers);
-            if (mremap(copy, n, n, MREMAP_MAYMOVE | MREMAP_FIXED, m->ram + offset) == MAP_FAILED) {
-                // A failed fixed move can leave a hole in the destination.
-                munmap(copy, n);
-                bb_stop();
-                return -5;
-            }
-        }
-        offset += n;
-        bytes -= n;
-    }
-    return 0;
-}
-
-struct memory_preparation {
-    uint32_t prefetched_kib, private_kib, skipped_kib;
-};
-
-// Optional head start for a known, large allocation. The requested range
-// counts RAM MiB, skipping the x86 MMIO gap. Never touch a checkpoint,
-// shared kernel text or a running vCPU. No guest data changes.
-int bb_populate_memory(uint32_t first_mib, uint32_t mib, uint32_t workers,
-                       struct memory_preparation *done) {
-    struct machine *m = active;
-    if (!m || m->base >= 0 || m->origin >= 0 || m->code_end || m->mark || !mib || !workers || workers > MAX_CPUS ||
-        (uint64_t)first_mib + mib > m->size / MIB) return -1;
-#ifdef MADV_POPULATE_WRITE
-    if (!m->prefetch || m->tracing) return -2;
-    *done = (struct memory_preparation){0};
-    size_t off = (size_t)first_mib * MIB, end = off + (size_t)mib * MIB;
-    while (off < end) {
-        size_t bytes = end - off;
-        if (bytes > 128 * MIB) bytes = 128 * MIB;
-        if (off < LOW_RAM && off + bytes > LOW_RAM) bytes = LOW_RAM - off;
-        uint64_t done_bytes = bb_parallel_populate(m, off, bytes, workers);
-        if (done_bytes == UINT64_MAX) return -4;
-        done->prefetched_kib += done_bytes / 1024;
-        off += bytes;
-    }
-    return 0;
-#else
-    (void)done;
-    return -2;
-#endif
-}
-
-static int prepare_run(struct machine *m, uint64_t offset, size_t bytes, unsigned workers,
-                       int writable, struct memory_preparation *done) {
-    if (writable) {
-        int rc = prepare_span(m, offset, bytes, workers);
-        if (rc) return rc;
-        done->private_kib += bytes / 1024;
-    }
-    if (offset >= LOW_RAM) offset += BB_HIGH_RAM - LOW_RAM;
-    done->prefetched_kib += bb_parallel_prefetch(m, offset, bytes, workers) / 1024;
-    return 0;
-}
-
-// Bound both private copies and read translations by the requested budget.
-// File offsets stop at the RAM section, before drives and vCPU records.
-int bb_prefetch_memory(uint32_t limit_mib, uint32_t workers, int writable, int resident_only,
-                       struct memory_preparation *done) {
-    struct machine *m = active;
-    // Copied RAM has the same layout. Its checkpoint still names the extents.
-    int file = !m ? -1 : m->base >= 0 ? m->base : m->origin;
-    if (file < 0 || !limit_mib || limit_mib > MAX_MIB ||
-        !workers || workers > MAX_CPUS) return -1;
-    if (!m->prefetch || m->tracing) return -2;
-    size_t left = (size_t)limit_mib * MIB;
-    *done = (struct memory_preparation){0};
-    unsigned walks = 0, runs = 0;
-    for (unsigned i = 0; i < m->regions && left; i++) {
-        const struct ram_span *span = &m->region[i];
-        if (span->sparse) continue;
-        off_t pos = RAM_OFFSET + span->offset, end = pos + span->size;
-        while (pos < end && left && ++walks <= 65536) {
-            off_t data = lseek(file, pos, SEEK_DATA);
-            if (data < 0 && errno == ENXIO) break;
-            if (data >= end) break;
-            if (data < pos) return -3;
-            off_t hole = lseek(file, data, SEEK_HOLE);
-            if (hole <= data) return -3;
-            if (hole > end) hole = end;
-            data &= ~(off_t)4095;
-            pos = (hole + 4095) & ~(off_t)4095;
-            size_t bytes = pos - data;
-            if (bytes > left) bytes = left;
-            uint64_t offset = data - RAM_OFFSET;
-            left -= bytes;
-            // An unlinked template may have already left the page cache.
-            // On slow storage, reading every compiler page can take much
-            // longer than restoring on demand. Check before any faults.
-            // Residency is a point-in-time hint, never a page pin.
-            uint8_t resident[128*MIB / 4096];
-            while (bytes) {
-                size_t n = bytes <= 128*MIB ? bytes : 128*MIB - offset % (2*MIB);
-                int probed = !mincore(m->ram + offset, n, resident);
-                size_t pages = n/4096;
-                if (!resident_only) {
-                    // Parallel readers of distant ranges can defeat
-                    // sequential file readahead. Submit cold ranges in
-                    // order before the workers copy the live view.
-                    if (probed) {
-                        for (size_t j = 0; j < pages; j += 256) {
-                            size_t end = pages-j < 256 ? pages : j+256;
-                            size_t i = j;
-                            while (i < end && (resident[i] & 1)) i++;
-                            if (i < end)
-                                madvise(m->ram + offset + i*4096, (end-i)*4096, MADV_WILLNEED);
-                        }
-                    }
-                    int rc = prepare_run(m, offset, n, workers, writable, done);
-                    if (rc) return rc;
-                } else if (!probed) return -6;
-                else for (size_t j = 0; j < pages;) {
-                    if (!(resident[j] & 1)) {
-                        done->skipped_kib += 4;
-                        j++;
-                        continue;
-                    }
-                    if (++runs > 65536) return 0;
-                    size_t first = j++;
-                    while (j < pages && (resident[j] & 1)) j++;
-                    int rc = prepare_run(m, offset + first*4096, (j-first)*4096,
-                                         workers, writable, done);
-                    if (rc) return rc;
-                }
-                offset += n;
-                bytes -= n;
-            }
-        }
-    }
     return 0;
 }
 
@@ -639,409 +414,6 @@ int bb_share_code(void) {
     return 0;
 }
 
-// Merely unmapping part of a THP may leave the entire 2 MiB folio
-// charged to the host. A cold hint on an edge being discarded lets
-// Linux split a partly retained folio. No guest data depends on it.
-static size_t release_pages(struct machine *m, size_t first, size_t past, size_t *last) {
-    if (past - first < 8) return 0;
-    // Discarding anonymous replacements zeros the bytes instead of
-    // reverting to the backing file. Account for that host write before
-    // madvise, even if the kernel discards only part of the range.
-    if (m->private_blocks) {
-        for (size_t i = first; i < past;) {
-            size_t block = i / 512;
-            size_t end = (block + 1) * 512;
-            if (end > past) end = past;
-            if (m->private_blocks[block/64] & (1ull << (block % 64)))
-                bb_flag_pages(m->dirty, i, end);
-            i = end;
-        }
-    }
-    uint8_t *base = m->ram + first*4096;
-    size_t n = (past - first)*4096;
-#ifdef MADV_COLD
-    if (m->huge) {
-        if (first%512 && first/512 != *last) {
-            madvise(base, 4096, MADV_COLD);
-            *last = first / 512;
-        }
-        if (past%512 && past/512 != *last) {
-            madvise(base + n - 4096, 4096, MADV_COLD);
-            *last = past / 512;
-        }
-    }
-#else
-    (void)last;
-#endif
-    return madvise(base, n, m->seed_ram ? MADV_REMOVE : MADV_DONTNEED) ? 0 : n;
-}
-
-// A conventional guest has no Bloodbox free-list ioctl. In addition to
-// asynchronous Virtio reports, an operator may reclaim runs we can prove
-// contain only zeroes. A discarded file-backed page could expose old disk
-// contents, so scan only anonymous spans. Never execute a vCPU here.
-int bb_trim_zeros(void) {
-    struct machine *m = active;
-    if (!m || !m->compat) return -1;
-    if (m->mark) return -2;
-    bb_end_series(m);
-    uint8_t resident[4096];
-    static const uint8_t zero[4096];
-    size_t released = 0, last = SIZE_MAX;
-    for (unsigned i = 0; i < m->regions; i++) {
-        const struct ram_span *s = &m->region[i];
-        if (m->base >= 0 && !s->sparse) continue;
-        size_t end = (s->offset+s->size)/4096;
-        size_t first = s->offset/4096;
-        for (size_t j = first; j < end;) {
-            size_t n = end-j > sizeof resident ? sizeof resident : end-j;
-            if (mincore(m->ram + j*4096, n*4096, resident)) return -1;
-            for (size_t k = 0; k < n; k++, j++) {
-                if ((resident[k] & 1) && !memcmp(m->ram + j*4096, zero, 4096)) continue;
-                released += release_pages(m, first, j, &last);
-                first = j+1;
-            }
-        }
-        released += release_pages(m, first, end, &last);
-    }
-    return (int)(released / 1024);
-}
-
-// Partial releases also invalidate stage-2 mappings of retained pages.
-// On the next tool call, batch those faults on small, fresh guests.
-// Do not pull discarded or swapped-out pages back in for this hint.
-static void refresh_ram(struct machine *m) {
-    m->refresh_ram = 0;
-    if (!m->prefetch || !m->huge || m->size > 256*MIB || m->base >= 0) return;
-    size_t pages = m->size / 4096;
-    uint8_t map[256*MIB / 4096];
-    if (mincore(m->ram, m->size, map)) return;
-    size_t budget = 4096;
-    for (size_t i = 0; i < pages && budget;) {
-        while (i < pages && !(map[i] & 1)) i++;
-        size_t first = i;
-        while (i < pages && (map[i] & 1)) i++;
-        // Full huge pages never lost their original translations.
-        while (first < i && budget) {
-            size_t past = (first | 511) + 1;
-            if (past > i) past = i;
-            if (past - first < 512) {
-                size_t n = past - first;
-                if (n > budget) n = budget;
-                bb_prefetch(m, 0, first*4096, n*4096);
-                budget -= n;
-            }
-            first = past;
-        }
-    }
-}
-
-// One bit per guest page frame, written by the guest's last free-page report.
-const uint64_t *bb_free_map(const struct machine *m) {
-    return (const void *)((const uint8_t *)m->box + BB_MAIL_SIZE - BB_REPORT_SIZE);
-}
-
-// The vCPU cannot allocate from the buddy lists while stopped at OUT.
-// Only discard bounded ranges in this VM, never follow a guest pointer.
-// Anonymous pages become zero and private snapshot pages revert to base.
-// Neither case promises secure deletion. Linux clears user allocations.
-static void discard_free(struct machine *m) {
-    // The guest may free pages without writing them. Discarding such a
-    // page would be an invisible host write relative to a live savepoint.
-    if (m->mark || m->training) return;
-    bb_end_series(m);
-    // Drop host mappings of compressed input. The guest has its own page
-    // cache, and the original files stay available on the next page fault.
-    // DAX file pages back executable guest mappings directly. Keep those
-    // translations hot. They are shared file pages reclaimable by Linux.
-    if (!m->direct) madvise(m->disk, m->files.image.size, MADV_DONTNEED);
-    if (m->project) madvise(m->project, m->files.project.size, MADV_DONTNEED);
-    // A private template drive holds the only copy of the guest's changes.
-    if (m->drive_count && m->drive[0].fd >= 0)
-        madvise(m->drive[0].data, m->files.volume.size, MADV_DONTNEED);
-    const uint64_t *bits = bb_free_map(m);
-    const size_t pages = m->size / 4096;
-    _Static_assert(((size_t)MAX_MIB + 1024) * MIB / 4096 <= 8 * BB_REPORT_SIZE, "bitmap too small");
-    // On a fresh anonymous mapping, long runs of zeroes are also
-    // discardable without changing a byte. Bound this extra scan to
-    // the kernel's low-memory area irrespective of the VM's RAM size.
-    // File-backed mappings must never reveal an older nonzero page here.
-    static const uint8_t zero[4096];
-    const size_t scan = m->base < 0 ? 24 * MIB / 4096 : 0;
-    size_t start = 0, last = SIZE_MAX;
-    for (size_t i = 0; i <= pages; i++) {
-        size_t pfn = i < LOW_RAM / 4096 ? i : i + (BB_HIGH_RAM - LOW_RAM) / 4096;
-        // The text cache may back even a zero page with different bytes.
-        if (m->code_end && i == m->code_start / 4096) {
-            release_pages(m, start, i, &last);
-            start = m->code_end / 4096;
-            i = start - 1;
-            continue;
-        }
-        if (i < pages && (bits[pfn/64] & (1ull << (pfn%64)))) continue;
-        if (i < scan && !memcmp(m->ram + i * 4096, zero, 4096)) continue;
-        // Avoid excessive invalidations for tiny holes.
-        release_pages(m, start, i, &last);
-        start = i + 1;
-    }
-    m->refresh_ram = 1;
-    m->torn = m->huge;
-}
-
-#ifdef MADV_POPULATE_WRITE
-// Both users are limited to fresh anonymous RAM below the MMIO gap.
-// Skip the first 24 MiB already populated at boot. Never populate a
-// private checkpoint, a shared text mapping or any read-only image.
-static void start_scan(struct machine *m, int program) {
-    if (!boot_timer_ok || m->size > 1024 * MIB || m->base >= 0 || m->mark ||
-        m->code_end || m->system || m->huge || !m->prefetch || m->rolling) return;
-    uint8_t *map = mmap(NULL, m->size / 4096, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (map == MAP_FAILED) return;
-    boot_scan.map = map;
-    boot_scan.program = program;
-    boot_scan.scans = boot_scan.windows = 0;
-    memset(boot_scan.seen, 0, sizeof boot_scan.seen);
-    memset(boot_scan.seen, 1, program ? 12 : 3);
-    boot_tick = 1;
-}
-
-static void end_scan(struct machine *m) {
-    if (!boot_scan.map && !heap_scan && !mending && !warm_clock) return;
-    timer_settime(boot_timer, 0, &(struct itimerspec){0}, NULL);
-    boot_tick = 0;
-    heap_scan = mending = 0;
-    warm_clock = 0;
-    if (!boot_scan.map) return;
-    munmap(boot_scan.map, m->size / 4096);
-    boot_scan.map = NULL;
-}
-
-static void arm_sampler(uint32_t us) {
-    struct itimerspec ts = {.it_value = {0, us*1000}};
-    if (!timer_settime(boot_timer, 0, &ts, NULL)) heap_scan = 1;
-}
-
-// Released free pages leave holes in huge pages. Quick calls never notice,
-// and an idle VM keeps the memory saved. A longer program would fill those
-// holes with one slow nested fault per 4 KiB page. Rebuild the huge pages
-// once it has run for a moment. This changes no guest byte. It costs several
-// milliseconds on a nested host, so a short command should end before it.
-// The first command of a copied VM faults in its own pages and is slow anyway.
-#define MEND_AFTER_US 4500
-#define MEND_FIRST_US 20000
-#define MEND_BLOCKS 16
-static void mend_ram(struct machine *m) {
-#ifdef MADV_COLLAPSE
-    const size_t block = 2 * MIB;
-    uint8_t map[32 * MIB / 4096];
-    unsigned budget = MEND_BLOCKS;
-    m->torn = 0;
-    for (size_t off = 0; off < m->size; off += sizeof map * 4096) {
-        size_t n = m->size - off;
-        if (n > sizeof map * 4096) n = sizeof map * 4096;
-        if (mincore(m->ram + off, n, map)) return;
-        for (size_t at = 0; at + block <= n; at += block) {
-            unsigned present = 0;
-            for (size_t i = 0; i < 512; i++) present += map[at / 4096 + i] & 1;
-            if (!present || present == 512) continue;
-            if (!budget-- || fired) return;
-            uint8_t *p = m->ram + off + at;
-            if (madvise(p, block, MADV_HUGEPAGE) || madvise(p, block, MADV_COLLAPSE)) continue;
-            size_t gpa = off + at;
-            bb_prefetch(m, 0, gpa < LOW_RAM ? gpa : gpa + BB_HIGH_RAM - LOW_RAM, block);
-        }
-    }
-#else
-    m->torn = 0;
-#endif
-}
-
-// A restored guest pays one nested fault for each page of its old memory
-// that it reads again. Map the saved pages in bulk instead, once a command
-// has run for a moment. Spend no more time here than the guest has run, so
-// a short command costs at most twice as much. This maps shared pages that
-// are already in host memory. It never reads storage or makes a copy.
-// Even a trivial first command needs about 12 ms on a nested host.
-#define WARM_AFTER_US 15000
-// The copy of a large checkpoint takes about 0.5 ms per MiB on one thread and
-// half of that or less with all helpers. Let a command run for as long first,
-// so that a shorter one never pays for the copy.
-// Mapping a smaller checkpoint in bulk is about as fast and saves memory.
-#define LATE_LIMIT (256 * MIB)
-#define LATE_MINIMUM (96 * MIB)
-static uint32_t late_copy(size_t bytes) {
-    uint32_t us = bytes / MIB * (bb_all_helpers() ? 250 : 500);
-    return us > WARM_AFTER_US ? us : WARM_AFTER_US;
-}
-
-static void arm_warm(uint64_t us) {
-    struct itimerspec ts = {.it_value = {us / 1000000, us % 1000000 * 1000}};
-    warm_clock = timer_settime(boot_timer, 0, &ts, NULL) ? 0 : microseconds();
-}
-
-static void warm_ram(struct machine *m) {
-    uint64_t start = microseconds(), budget = start - warm_clock, spent = 0;
-    warm_clock = 0;
-    if (m->late_us) {
-        m->late_us = 0;
-        // Neither a vCPU nor the network thread may touch RAM meanwhile. A
-        // vCPU may need the device lock to get to its holding point.
-        int rc = m->count > 1 ? bb_hold_workers() : 0;
-        if (!rc) {
-            if (m->side) pthread_mutex_lock(&bb_device_lock);
-            rc = bb_own_ram(m);
-            if (m->side) pthread_mutex_unlock(&bb_device_lock);
-            if (m->count > 1) bb_release_workers();
-        }
-        if (!rc) {
-            m->warm = 0;
-            m->readahead_us += microseconds() - start;
-            return;
-        }
-    }
-    for (unsigned i = 0; i < m->regions; i++) {
-        const struct ram_span *s = &m->region[i];
-        size_t past = s->offset + s->size;
-        if (s->sparse || m->warmed >= past) continue;
-        if (m->warmed < s->offset) m->warmed = s->offset;
-        while (m->warmed < past) {
-            // A regular look at the client also sets this flag.
-            spent = microseconds() - start;
-            if (fired || spent >= budget) {
-                m->readahead_us += spent;
-                arm_warm(spent);
-                return;
-            }
-            uint8_t resident[512];
-            size_t at = m->warmed, n = past - at < 2*MIB ? past - at : 2*MIB;
-            m->warmed += n;
-            if (mincore(m->ram + at, n, resident)) { m->warm = 0; return; }
-            uint64_t gpa = at < LOW_RAM ? at : at + BB_HIGH_RAM - LOW_RAM;
-            for (size_t j = 0; j < n / 4096;) {
-                size_t first = j;
-                while (j < n / 4096 && (resident[j] & 1)) j++;
-                if (j > first) m->readahead_kib += bb_prefetch(m, 0, gpa + first*4096, (j-first)*4096) / 1024;
-                else j++;
-            }
-        }
-    }
-    // The guest reuses its scattered free pages first. Give it zeroed ones
-    // in bulk instead of one nested fault for each.
-    while (m->blanks) {
-        spent = microseconds() - start;
-        if (fired || spent >= budget) {
-            m->readahead_us += spent;
-            arm_warm(spent);
-            return;
-        }
-        struct ram_run *r = &m->blank[--m->blanks];
-        if (madvise(m->ram + r->offset, r->size, MADV_POPULATE_WRITE)) continue;
-        m->readahead_kib += bb_prefetch(m, 0, r->offset + (r->offset < LOW_RAM ? 0 : BB_HIGH_RAM - LOW_RAM),
-                                   r->size) / 1024;
-    }
-    m->warm = 0;
-    m->readahead_us += microseconds() - start;
-}
-
-static void sample_heap(struct machine *m) {
-    size_t n = (m->size + 2*MIB-1)/(2*MIB);
-    uint64_t start = microseconds();
-    if (!m->activity) m->activity = calloc(n*2, sizeof *m->activity);
-    size_t first = 0, limit = n;
-    if (m->ahead > 1 && m->predicted < n && m->misses < 3) {
-        first = m->predicted;
-        limit = first+1;
-    }
-    if (!m->activity || bb_activity(m, m->activity+n, first, limit)) {
-        m->ram_readahead = 0;
-        return;
-    }
-    m->scans++;
-    // Infer a bulk read or allocation from consecutive new mappings. Never
-    // prepare a private copy of restored data without an explicit request.
-    unsigned prepared = 0;
-    for (size_t i = first; i < limit && !fired; ++i) {
-        unsigned prior = m->activity[i], count = m->activity[i+n];
-        m->activity[i] = count;
-        if (count < prior+8 || count >= 496 || prepared >= 8) continue;
-        size_t off = i*2*MIB;
-        unsigned ahead = m->ahead && m->predicted == i ?
-            (m->ahead >= 4 ? 8 : m->ahead * 2) : 1;
-        if (ahead > 8-prepared) ahead = 8-prepared;
-        size_t bytes = (size_t)ahead * 2*MIB;
-        if (bytes > m->size-off) bytes = m->size-off;
-        if (off < LOW_RAM && off+bytes > LOW_RAM) bytes = LOW_RAM-off;
-        if (m->base < 0) {
-            if (madvise(m->ram+off, bytes, MADV_POPULATE_WRITE)) continue;
-        } else {
-            uint8_t resident[4096];
-            if (mincore(m->ram+off, bytes, resident)) continue;
-            // Only bit zero of each mincore byte specifies residency.
-            size_t pages = 0;
-            while (pages < bytes / 4096 && (resident[pages] & 1)) pages++;
-            bytes = pages * 4096;
-            if (bytes < 1024*1024) continue;
-        }
-        uint64_t gpa = off < LOW_RAM ? off : off + BB_HIGH_RAM - LOW_RAM;
-        m->readahead_kib += bb_prefetch(m, 0, gpa, bytes)/1024;
-        unsigned covered = (bytes+2*MIB-1)/(2*MIB);
-        m->predicted = i+covered;
-        m->ahead = covered;
-        prepared += covered;
-        while (covered > 1) {
-            m->activity[++i] = 512;
-            --covered;
-        }
-    }
-    uint64_t elapsed = microseconds()-start;
-    m->readahead_us += elapsed;
-    if (prepared) m->misses = 0;
-    else if (m->misses < 64) m->misses++;
-    unsigned delay = prepared ? 2500 : m->misses < 4 ? 4000 :
-        m->misses < 8 ? 9000 : m->misses < 16 ? 16000 : 40000;
-    // Back off after a costly scan of a large or fragmented address space.
-    if (!fired && elapsed < 100000) {
-        if (!prepared && delay < elapsed*3) delay = elapsed*3;
-        arm_sampler(delay);
-    }
-}
-
-// Only vCPU 0 runs this, between KVM_RUN calls. No memory operations in
-// the handler. A one-shot timer avoids interrupting our own batch. Limit
-// both extra CPU work and peak allocation, even on a very slow boot.
-static void sample_boot(struct machine *m) {
-    boot_tick = 0;
-    if (mending) { mending = 0; mend_ram(m); return; }
-    if (warm_clock) { warm_ram(m); return; }
-    if (!boot_scan.map && heap_scan) { sample_heap(m); return; }
-    if (!boot_scan.map) return;
-    uint64_t start = microseconds();
-    if (mincore(m->ram, m->size, boot_scan.map)) return;
-    const size_t window = boot_scan.program ? 2 * MIB : 8 * MIB;
-    const unsigned budget = boot_scan.program ? 64 : 28;
-    for (size_t off = 0; off < m->size && !fired && boot_scan.windows < budget; off += window) {
-        if (boot_scan.seen[off / window]) continue;
-        size_t bytes = m->size - off < window ? m->size - off : window;
-        size_t j = 0;
-        while (j < bytes / 4096 && !(boot_scan.map[off / 4096 + j] & 1)) j++;
-        if (j == bytes / 4096) continue;
-        boot_scan.seen[off / window] = 1;
-        boot_scan.windows++;
-        if (!madvise(m->ram + off, bytes, MADV_POPULATE_WRITE)) {
-            uint64_t prepared = bb_prefetch(m, 0, off, bytes);
-            if (boot_scan.program) m->launch_hint_kib += prepared / 1024;
-        }
-    }
-    if (boot_scan.program) m->launch_hint_us += microseconds() - start;
-    else m->hint_us += microseconds() - start;
-    if (++boot_scan.scans < 256 && boot_scan.windows < budget && !fired) {
-        struct itimerspec ts = {.it_value = {0, boot_scan.program ? 6000000 : 12000000}};
-        timer_settime(boot_timer, 0, &ts, NULL);
-    }
-}
-#endif
-
 // Most calls finish before the first tick and pay nothing for it.
 #define TICK_US 250000
 static int arm_call(uint64_t now) {
@@ -1053,7 +425,7 @@ static int arm_call(uint64_t now) {
 
 static int expired(struct machine *m) {
     if (!call_limit) return 1;
-    uint64_t now = microseconds();
+    uint64_t now = bb_microseconds();
     if (now >= call_limit || bb_attend(m)) return 1;
     m->cpu[0].run->immediate_exit = 0;
     fired = 0;
@@ -1077,9 +449,7 @@ int bb_run(struct machine *m, unsigned id) {
     struct kvm_run *r = v->run;
     for (;;) {
         if (!id && fired && expired(m)) { fired = 1; return -2; }
-#ifdef MADV_POPULATE_WRITE
-        if (!id && boot_tick) sample_boot(m);
-#endif
+        if (!id && bb_sampler_due()) bb_sampler_tick(m);
         if (id) bb_hold_point();
         if (m->count > 1 && bb_stopping()) return 0;
         int n = ioctl(v->fd, KVM_RUN, 0);
@@ -1149,12 +519,10 @@ int bb_run(struct machine *m, unsigned id) {
         } else if (!m->compat && len == 4 && (r->io.port == BB_ROOT_HINT || r->io.port == BB_PROJECT_HINT ||
                                r->io.port == BB_VOLUME_HINT)) {
             disk_hint(m, id, r->io.port, buf);
-#ifdef MADV_POPULATE_WRITE
             // A short command need not allocate a bitmap or arm a timer.
             // Root read hints are 64 KiB windows and may repeat.
             if (!id && r->io.port == BB_ROOT_HINT && m->launch_hints && !--m->launch_hints)
-                start_scan(m, 1);
-#endif
+                bb_watch_launch(m, 1);
         } else if (!m->compat && r->io.port == BB_PORT && len == 1) {
             if (id) return -1;
             if (*buf == 2) return 1;
@@ -1171,13 +539,13 @@ int bb_run(struct machine *m, unsigned id) {
 static int enter(struct machine *m, uint32_t ms) {
     int draining = m->system && !m->hvc && m->uart.transmit == BB_TX_DRAINING;
     if (draining) ms = 1;
-    if (m->refresh_ram) refresh_ram(m);
+    if (m->refresh_ram) bb_refresh_ram(m);
     if (bb_clock_resume(m)) return -1;
     struct kvm_run *r = m->cpu[0].run;
     fired = r->immediate_exit = 0;
     if (m->compat && bb_mmio_resume(m)) return -1;
     running = r;
-    uint64_t now = microseconds();
+    uint64_t now = bb_microseconds();
     call_limit = now + (uint64_t)ms * 1000;
     if (arm_call(now)) { running = NULL; call_limit = 0; return -1; }
     if (m->side) bb_net_run(m);
@@ -1198,7 +566,7 @@ static int enter(struct machine *m, uint32_t ms) {
     }
     if (rc == 1) {
         if (m->report_only) { m->free_known = 1; return 0; }
-        discard_free(m);
+        bb_discard_free(m);
         bb_sample_ram(m);
         return 0;
     }
@@ -1206,45 +574,6 @@ static int enter(struct machine *m, uint32_t ms) {
 }
 
 #include "burst.h"
-
-// Prepare translations for fresh RAM only. On the compact and Ubuntu
-// x86-64 kernels, struct page occupies 64 bytes per 4 KiB frame. Its
-// allocation near the top of RAM grows to 1 GiB on a 64 GiB guest. Let
-// KVM batch those faults on fragmented hosts. A different layout is safe
-// since these are hints. Never submit addresses in the 3-4 GiB MMIO gap.
-static void boot_hints(struct machine *m) {
-#ifdef MADV_POPULATE_WRITE
-    if (m->huge || !m->prefetch) return;
-    uint64_t start = microseconds();
-    size_t top = m->size < LOW_RAM ? m->size : LOW_RAM;
-    size_t end = m->size;
-    size_t bytes = end < 512 * MIB ? 4 * MIB :
-        ((end / 64 + 2 * MIB - 1) & ~(2ull * MIB - 1)) + 8 * MIB;
-    size_t low = end - bytes;
-    size_t high = low < LOW_RAM ? LOW_RAM : low;
-    if (end > LOW_RAM) {
-        // Linux reserves a 64 MiB DMA bounce buffer below the 4 GiB
-        // boundary and more metadata at the top of large guests. If the
-        // high bank is tiny the metadata can also occupy low memory.
-        // These are translation hints, independent of kernel correctness.
-        size_t tail = bytes + ((end/640 + 2*MIB-1) & ~(2ull*MIB-1));
-        high = end - LOW_RAM > tail ? end - tail : LOW_RAM;
-        low = LOW_RAM - 64 * MIB;
-        if (high == LOW_RAM) low -= tail;
-        size_t head = high - LOW_RAM < 16 * MIB ? high - LOW_RAM : 16 * MIB;
-        if (head) bb_parallel_populate(m, LOW_RAM, head, 4);
-    }
-    if (low > top - 4 * MIB) low = top - 4 * MIB;
-    bb_parallel_populate(m, 0, 24 * MIB, 4);
-    bb_parallel_populate(m, low, top - low, 4);
-    if (end > high) bb_parallel_populate(m, high, end - high, 4);
-    m->hint_us = microseconds() - start;
-    if (m->compat) start_scan(m, 0);
-    else if (boot_timer_ok && m->size <= 1024 * MIB) m->first_program = 1;
-#else
-    (void)m;
-#endif
-}
 
 int64_t bb_disk_size(const char *path) {
     int fd = bb_open_file(path);
@@ -1304,7 +633,7 @@ static int eager_restore(struct machine *m, const char *profile) {
     m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
     data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : limit, m->extents);
     if (late && m->extents && data != SIZE_MAX && data > limit) {
-        if (data >= LATE_MINIMUM) m->late_us = late_copy(data);
+        if (data >= LATE_MINIMUM) m->late_us = bb_late_copy(data);
         return 0;
     }
     int copy = data != SIZE_MAX && (forced || data <= limit);
@@ -1321,7 +650,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
              const char *project, uint64_t project_len, const char *volume,
              const char *extra, const char *cmdline, const char *profile, const char *kernel,
              int system, int direct, int cycle, int hvc, int port) {
-    uint64_t begin = microseconds();
+    uint64_t begin = bb_microseconds();
     if (mib < 32 || mib > MAX_MIB || strlen(cmdline) >= BB_CMDLINE_SIZE) return -1;
     if (direct && (*kernel || system || engine || mib < 64 || disk_len % (2 * MIB))) return -1;
     if (system && (engine || *project || !*volume || mib < 64 || *image || disk_len))
@@ -1412,10 +741,10 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
     }
     if (setup(m)) { rc = -3; goto fail; }
     if (m->origin >= 0) {
-        uint64_t mapped = microseconds();
+        uint64_t mapped = bb_microseconds();
         if (bb_copy_origin(m)) { rc = -4; goto fail; }
         m->setup_us = mapped - begin;
-        m->hint_us = microseconds() - mapped;
+        m->hint_us = bb_microseconds() - mapped;
         if (pristine) {
             close(m->origin);
             m->origin = -1;
@@ -1425,28 +754,26 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
             // still gains from free pages in bulk.
             m->warmed = m->size;
             if (!m->huge && !bb_find_blanks(m))
-                m->warm = m->blanks && m->prefetch && boot_timer_ok && !m->training && !m->tracing;
+                m->warm = m->blanks && m->prefetch && bb_sampler_ready() && !m->training && !m->tracing;
         }
     } else if (m->base >= 0) {
         if (bb_load(m)) { rc = -4; goto fail; }
-        uint64_t loaded = microseconds();
+        uint64_t loaded = bb_microseconds();
         m->setup_us = loaded - begin;
         if (!m->tracing) bb_apply_hints(m, m->side ? "" : profile);
         else if (m->tracing == 2) bb_refine_trace(m);
-        m->hint_us = microseconds() - loaded;
-        m->warm = m->prefetch && boot_timer_ok && !m->system && !m->training && !m->tracing;
+        m->hint_us = bb_microseconds() - loaded;
+        m->warm = m->prefetch && bb_sampler_ready() && !m->system && !m->training && !m->tracing;
     } else {
         if (bb_boot(m, system ? m->system_cmd : cmdline)) { rc = -5; goto fail; }
-        m->setup_us = microseconds() - begin;
-        boot_hints(m);
+        m->setup_us = bb_microseconds() - begin;
+        bb_boot_hints(m);
         // Large guests, and hosts which cannot prepare translations, take
         // seconds to boot when the host is busy.
         uint32_t boot_ms = engine || m->compat || BB_WIDE(m) || count > 16 ||
             m->size > 1024 * MIB || !m->prefetch ? 30000 : 5000;
         int failed = !system && enter(m, boot_ms);
-#ifdef MADV_POPULATE_WRITE
-        end_scan(m);
-#endif
+        bb_sampler_end(m);
         if (failed) { rc = -6; goto fail; }
     }
     if (cycle && bb_volume_adopt(m, active)) { rc = -8; goto fail; }
@@ -1455,9 +782,9 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
     bb_stop();
     active = m;
     if (m->base < 0 && m->compat && !m->system && !m->huge && m->prefetch && m->size <= 1024 * MIB) {
-        uint64_t start = microseconds();
+        uint64_t start = bb_microseconds();
         bb_trim_zeros();
-        m->hint_us += microseconds() - start;
+        m->hint_us += bb_microseconds() - start;
     }
     return 0;
 fail:
@@ -1799,13 +1126,13 @@ _Static_assert(4096 + sizeof(struct mailbox) <= BB_MAIL_SIZE, "service mailbox b
 static int agent_exchange(struct machine *m, struct mailbox *b, uint32_t ms) {
     struct bb_port_io io = {.agent = b, .input = (uint8_t *)b,
         .size = offsetof(struct mailbox, arg) + b->arg_bytes + b->length};
-    uint64_t end = microseconds() + (uint64_t)ms * 1000;
+    uint64_t end = bb_microseconds() + (uint64_t)ms * 1000;
     m->port_io = &io;
     m->console_limit = m->hvc ? BB_UART_OUT : 8192;
     m->console_feed = 0;
     int rc = bb_port_resume(m);
     while (rc >= 0 && !io.done && bb_port_connected()) {
-        uint64_t now = microseconds();
+        uint64_t now = bb_microseconds();
         if (now >= end) { rc = -2; break; }
         // A service cannot stop halfway through a call for its caller to
         // read boot logs. Retain the newest half on overflow and account
@@ -1865,36 +1192,11 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
     }
     if (active->compat) b->result.code = -1;
     active->free_known = 0;
-#ifdef MADV_POPULATE_WRITE
-    // Match the compact guest's first free-page report. It releases
-    // speculative pages before the result is returned to the caller.
-    if (active->first_program && (op == EXEC || op == SPAWN || op == EXEC_MANY || cell)) {
-        active->first_program = 0;
-        active->launch_hints = 32;
-    }
-    if (!active->rolling && !active->mark &&
-        (process || cell || job || op == EXEC || op == SPAWN || op == EXEC_MANY)) {
-        if (active->warm) arm_warm(active->late_us ? active->late_us : WARM_AFTER_US);
-        else if (active->ram_readahead && !active->huge && !active->code_end) arm_sampler(4000);
-    }
-    long mend_us = active->torn == 2 ? MEND_FIRST_US : MEND_AFTER_US;
-    int first = active->torn == 2;
-    if (first) active->torn = 1;
-    if (active->torn && active->prefetch && boot_timer_ok && active->base < 0 &&
-        active->size <= 4096ull * MIB && !active->code_end && !active->rolling && !active->mark &&
-        !quick) {
-        if (!first && active->halves) bb_fill_halves(active);
-        mending = !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, mend_us * 1000}}, NULL);
-    }
-#endif
+    int program = op == EXEC || op == SPAWN || op == EXEC_MANY || cell;
+    bb_sampler_begin(active, program, program || process || job, quick);
     int rc = quick ? burst_call(active) :
              active->system ? agent_exchange(active, b, ms + 1000) : enter(active, ms + 1000);
-#ifdef MADV_POPULATE_WRITE
-    if (!quick) {
-        active->launch_hints = 0;
-        end_scan(active);
-    }
-#endif
+    if (!quick) bb_sampler_end(active);
     // Take one private copy. A racing or faulty guest can change its own
     // mailbox, including during this copy, so validate the copy alone.
     *res = *(const volatile struct result *)&b->result;
