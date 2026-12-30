@@ -49,6 +49,8 @@ usage: bloodbox run [OPTIONS] IMAGE 'COMMAND'
   --cwd PATH         directory below /workspace
   -i, --stdin        pass standard input to the command
   --cold             run the kernel startup again instead of a cached boot
+  --lean             use less memory until Node or Python starts, which then
+                     takes longer
   --no-mitigations   faster system calls without CPU attack mitigations
                      inside the guest, the host keeps its own
   --allow HOST       permit HTTP(S) to this host through a proxy, may be
@@ -65,6 +67,7 @@ EOF
         case $1 in
             -i|--stdin) export BLOODBOX_RUN_STDIN=1; shift; continue ;;
             --cold) export BLOODBOX_BOOT=cold; shift; continue ;;
+            --lean) export BLOODBOX_BOOT=lean; shift; continue ;;
             --no-mitigations) export BLOODBOX_MITIGATIONS=off; shift; continue ;;
             --*=*) flag=${1%%=*}; value=${1#*=}; shift; set -- "$flag" "$value" "$@" ;;
         esac

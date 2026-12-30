@@ -26,7 +26,7 @@ extern service Kvm {
              drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
              system: i32, direct: i32, cycle: i32, hvc: i32, port: i32) -> i32 = "bb_start"
     fn pristine(enabled: i32) = "bb_pristine"
-    fn cache_boot(path: std.ffi.CStr) -> i32 = "bb_cache_boot"
+    fn cache_boot(path: std.ffi.CStr, lean: i32) -> i32 = "bb_cache_boot"
     fn stop() = "bb_stop"
     fn watch_mcp() = "bb_watch_mcp"
     fn begin_call(id: [u8]) = "bb_begin_call"
@@ -120,6 +120,7 @@ struct Session {
     paused: bool = false
     initialized: bool = false
     warm_boot: bool = false
+    lean: bool = false
     mitigations: bool = true
     model_mark: bool = false
     model_tools: Set<str> = Set.new<str>()
@@ -200,18 +201,27 @@ fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
     Kvm.pristine(0)
     if loaded.ok { return loaded }
     let reply = start_from_path(mut vm, "", 0)
-    if reply.ok {
-        let rc = provide { std.mem.Arena } { Kvm.cache_boot(std.ffi.CStr.from_str(path) ?? c"") }
-        if rc == -2 { return start_from_path(mut vm, "", 0) }
-    }
-    reply
+    if !reply.ok { return reply }
+    let rc = save_boot(vm, path, vm.lean)
+    if rc > -2 { return reply }
+    // The interpreter of this image hangs or loads too much. Save the state
+    // without it, or every launch would try again.
+    let again = start_from_path(mut vm, "", 0)
+    if !again.ok || vm.lean { return again }
+    if save_boot(vm, path, true) == -2 { return start_from_path(mut vm, "", 0) }
+    again
+}
+
+fn save_boot(vm: Session, path: str, lean: bool) -> i32 needs { Kvm } {
+    provide { std.mem.Arena } { Kvm.cache_boot(std.ffi.CStr.from_str(path) ?? c"", if lean { 1 } else { 0 }) }
 }
 
 fn boot_path(vm: Session) -> str {
     let project = if vm.project.is_empty() { "" } else { ".${vm.project}" }
     let net = if vm.side > 0 { "+n${vm.side}" } else { "" }
     let open = if vm.mitigations { "" } else { "+open" }
-    "state/.boot.${vm.image}.${vm.memory}.${vm.cpus}${net}${open}${project}"
+    let lean = if vm.lean { "+lean" } else { "" }
+    "state/.boot.${vm.image}.${vm.memory}.${vm.cpus}${net}${open}${lean}${project}"
 }
 
 fn start_machine(mut vm: Session, name: str, cycle: i32) -> Reply needs { Kvm } {
