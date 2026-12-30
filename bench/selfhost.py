@@ -19,7 +19,7 @@ from measure import Box, ROOT, Run, pss, require, timed
 import bloodbox
 
 
-FILES = ("scripts/kernel.sh", "guest/device.c", "guest/direct.h", "host/native/layout.h")
+FILES = ("scripts/kernel.sh", "guest/device.c", "guest/cpuid.c", "guest/direct.h", "host/native/layout.h")
 LOCK = "scripts/debian-builder.lock"
 
 

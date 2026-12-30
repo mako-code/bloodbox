@@ -41,6 +41,13 @@ cp "$root/guest/direct.h" drivers/block/bloodbox_direct.h
 cp "$root/host/native/layout.h" drivers/block/bloodbox_layout.h
 grep -q 'bloodbox.o' drivers/block/Makefile ||
     echo 'obj-y += bloodbox.o' >> drivers/block/Makefile
+cp "$root/guest/cpuid.c" arch/x86/kernel/bloodbox_cpuid.c
+grep -q 'bloodbox_cpuid.o' arch/x86/kernel/Makefile ||
+    echo 'obj-y += bloodbox_cpuid.o' >> arch/x86/kernel/Makefile
+grep -q 'bloodbox_cpuid' arch/x86/kernel/traps.c ||
+    sed -i -e '/^DEFINE_IDTENTRY_ERRORCODE(exc_general_protection)/i bool bloodbox_cpuid(struct pt_regs *regs, long error_code);\n' \
+        -e 's/^\t\tif (fixup_iopl_exception(regs))$/\t\tif (bloodbox_cpuid(regs, error_code))\n\t\t\tgoto exit;\n\n&/' arch/x86/kernel/traps.c
+[[ $(grep -c 'bloodbox_cpuid(' arch/x86/kernel/traps.c) == 2 ]]
 # On UP x86, GCC 15 uses the wrong GS canary for Zstd functions with
 # target("bmi2"). Use the generic decompressor and keep stack protection.
 grep -q 'DYNAMIC_BMI2=0' lib/zstd/Makefile ||

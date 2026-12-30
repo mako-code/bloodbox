@@ -107,7 +107,7 @@ In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPY
 
 Launch and restore end at the first verified shell output. PSS measures the resident memory attributed to the VM processes.
 
-The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 27.8 and 28.2 ms and an idle PSS of 16.4 and 17.4 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
+The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 25.4 and 24.9 ms, coding loops of 5.3 and 7.6 ms and an idle PSS of 16.2 and 17.5 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
 
 [Method and raw data](bench/README.md) · [Python, Node and GCC](bench/results/developer.md) · [M5 Max results](macos/bench/results/README.md) · [Engineering report](docs/status.md)
 
@@ -123,4 +123,4 @@ See [Contributing](CONTRIBUTING.md) to report a bug, propose a change or share a
 
 Bloodbox is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use, modify and share it for the purposes the license permits. Commercial use outside those terms requires separate permission from the rights holders.
 
-The Linux guest driver ([device.c](guest/device.c) and [direct.h](guest/direct.h)) remains under [GPL-2.0-only](LICENSES/GPL-2.0-only.txt). You can use the shared [memory layout header](host/native/layout.h) under either license. Changes in the [experimental patch](bench/history/development/volume-hints.patch) follow the license of each file they modify. Third-party software downloaded during the build retains its own terms.
+The Linux guest driver ([device.c](guest/device.c), [cpuid.c](guest/cpuid.c) and [direct.h](guest/direct.h)) remains under [GPL-2.0-only](LICENSES/GPL-2.0-only.txt). You can use the shared [memory layout header](host/native/layout.h) under either license. Changes in the [experimental patch](bench/history/development/volume-hints.patch) follow the license of each file they modify. Third-party software downloaded during the build retains its own terms.

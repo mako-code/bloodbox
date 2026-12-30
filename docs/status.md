@@ -35,15 +35,16 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Current tree
 
-The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.3 with the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
+The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree, after v0.1.3, with that release and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 27.75 / 28.17 | 0.61 / 1.43 | 5.56 / 13.27 | 0.06 / 0.05 | 28.47 / 30.07 | 48.74 / 48.31 | 16.37 / 17.43 |
-| Cloud Hypervisor | 171.03 / 178.55 | 0.75 / 1.46 | 5.94 / 14.37 | 0.22 / 0.23 | 71.94 / 72.62 | 89.29 / 86.88 | 34.43 / 34.44 |
-| Firecracker | 440.75 / 445.82 | 0.88 / 1.59 | 6.64 / 15.44 | 0.30 / 0.30 | 52.10 / 65.00 | 81.46 / 82.48 | 21.90 / 22.12 |
+| Bloodbox | 25.38 / 24.88 | 0.61 / 0.83 | 5.26 / 7.64 | 0.07 / 0.06 | 28.35 / 30.57 | 41.62 / 45.62 | 16.23 / 17.47 |
+| Bloodbox v0.1.3 | 25.14 / 25.76 | 0.57 / 1.28 | 5.22 / 13.05 | 0.07 / 0.05 | 26.40 / 28.62 | 43.12 / 44.45 | 16.38 / 17.44 |
+| Cloud Hypervisor | 163.64 / 177.01 | 0.67 / 1.38 | 5.68 / 13.62 | 0.20 / 0.22 | 61.92 / 65.17 | 79.57 / 80.33 | 34.12 / 34.12 |
+| Firecracker | 398.34 / 410.83 | 0.82 / 1.54 | 6.04 / 13.50 | 0.27 / 0.29 | 45.11 / 55.26 | 80.22 / 80.94 | 21.90 / 22.12 |
 
-An earlier run on the same day had Cloud Hypervisor about 5% ahead in the Ubuntu coding loop, so treat the two as equal there. It acknowledged a save in about 16 ms when it did not sync, while Bloodbox always syncs. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. A VM from saved boot state keeps blocks that are 25 to 50% full in small pages until its second command. This saves about 6 MiB with Ubuntu and 2.5 MiB with Alpine. In exchange, the first coding loop with Ubuntu takes 6 to 8 ms longer, once per VM. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
+The Ubuntu gain comes from [answering `CPUID` in the guest](design.md#memory-and-devices). The other two runtimes booted the guest kernel of v0.1.3 without this change. In Alpine the lead over Cloud Hypervisor is small and v0.1.3 was as fast. Cloud Hypervisor acknowledged a save in about 16 ms when it did not sync, while Bloodbox always syncs. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. A VM from saved boot state keeps blocks that are 25 to 50% full in small pages until its second command. This saves about 6 MiB with Ubuntu and 2.5 MiB with Alpine. In exchange, the first coding loop with Ubuntu takes 6 to 8 ms longer, once per VM. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
 ### First command in a fork
 
