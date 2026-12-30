@@ -3,6 +3,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <linux/fs.h>
+#include <sched.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1059,9 +1060,30 @@ static int expired(struct machine *m) {
     return arm_call(now) != 0;
 }
 
+// Some nested Intel hosts refuse to enter a vCPU for a while with VM
+// instruction error 7, an invalid control field, and then accept the same
+// vCPU unchanged. The refused entry has not run any guest code and KVM keeps
+// its pending events, so repeating it is safe. A vCPU that never enters fails.
+#define ENTRY_CONTROLS 7
+#define ENTRY_LIMIT_US 5000000
+#define ENTRY_GAP_US 1000000 // entered in between, but only signals ended it
+struct refusals { uint64_t first, last; };
+
+static int refused(const struct kvm_run *r, struct refusals *f) {
+    if (r->exit_reason != KVM_EXIT_FAIL_ENTRY ||
+        r->fail_entry.hardware_entry_failure_reason != ENTRY_CONTROLS) return 0;
+    uint64_t now = microseconds();
+    if (!f->first || now - f->last > ENTRY_GAP_US) f->first = now;
+    f->last = now;
+    if (now - f->first > ENTRY_LIMIT_US) return 0;
+    sched_yield();
+    return 1;
+}
+
 int bb_run(struct machine *m, unsigned id) {
     struct bb_vcpu *v = &m->cpu[id];
     struct kvm_run *r = v->run;
+    struct refusals entry = {0};
     for (;;) {
         if (!id && fired && expired(m)) { fired = 1; return -2; }
 #ifdef MADV_POPULATE_WRITE
@@ -1076,6 +1098,8 @@ int bb_run(struct machine *m, unsigned id) {
             if (debug) perror("KVM_RUN");
             return -1;
         }
+        if (refused(r, &entry)) continue;
+        if (r->exit_reason != KVM_EXIT_FAIL_ENTRY) entry.first = 0;
         if (m->system && (r->exit_reason == KVM_EXIT_SHUTDOWN ||
                           r->exit_reason == KVM_EXIT_SYSTEM_EVENT)) {
             enum bb_halt_reason reason = BB_HALT_UNKNOWN;
@@ -1101,7 +1125,10 @@ int bb_run(struct machine *m, unsigned id) {
             continue;
         }
         if (r->exit_reason != KVM_EXIT_IO) {
-            if (debug) fprintf(stderr, "vCPU %u KVM exit %u\n", id, r->exit_reason);
+            if (debug && r->exit_reason == KVM_EXIT_FAIL_ENTRY)
+                fprintf(stderr, "vCPU %u cannot enter the guest, hardware reason 0x%llx\n", id,
+                        (unsigned long long)r->fail_entry.hardware_entry_failure_reason);
+            else if (debug) fprintf(stderr, "vCPU %u KVM exit %u\n", id, r->exit_reason);
             return -1;
         }
         size_t len = (size_t)r->io.size * r->io.count;
@@ -1489,6 +1516,8 @@ int bb_cache_boot(const char *path) {
 // Profile an explicitly requested command on a disposable, private restore.
 // The original VM remains stopped, with its registers, page tables, pending
 // timers, entropy and memory untouched. All workers are idle at both swaps.
+// Returns -5 for a refused or failed command, -6 for a timeout and -7 if the
+// disposable VM itself stopped.
 int bb_train(struct machine *source, int fd, const struct training *opt) {
     if (source != active || source->system || source->side || source->terminal || !opt->timeout || opt->timeout > 120000 ||
         opt->length > 65535 || memchr(opt->command, 0, opt->length) ||
@@ -1531,7 +1560,7 @@ int bb_train(struct machine *source, int fd, const struct training *opt) {
                      shell ? NULL : opt->command, shell ? 0 : opt->length,
                      opt->timeout, 64, 0, &res, bytes, sizeof bytes);
     // bb_call may already have destroyed a failed trial VM.
-    int status = (rc || res.code) ? -5 : bb_record_hints(trial, fd);
+    int status = rc == -4 ? -6 : rc == -5 ? -7 : rc || res.code ? -5 : bb_record_hints(trial, fd);
     bb_stop();
     active = source;
     return status;

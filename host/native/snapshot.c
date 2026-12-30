@@ -1522,7 +1522,7 @@ int bb_save(struct machine *m, const char *path, const struct training *opt, int
     if (close(fd) || !ok || renameat2(AT_FDCWD, tmp, AT_FDCWD, path, RENAME_NOREPLACE)) {
         int exists = ok && errno == EEXIST;
         unlink(tmp);
-        return exists ? -3 : rc == -5 ? -5 : -2;
+        return exists ? -3 : rc <= -5 ? rc : -2;
     }
     if (opt->durable) {
         int dir = open("state", O_DIRECTORY | O_RDONLY | O_CLOEXEC);

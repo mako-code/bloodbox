@@ -329,6 +329,14 @@ fn save_volume(mut vm: Session, name: str, index: u64) -> Reply needs { Kvm } {
     Reply { ok: true, reflink: rc == 1 }
 }
 
+fn warmup_problem(rc: i32) -> str {
+    match rc {
+        -6 => "warmup timed out on a disposable branch",
+        -7 => "warmup failed because its disposable VM stopped unexpectedly",
+        _ => "warmup failed on a disposable branch"
+    }
+}
+
 fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
     let ms = if req.timeout_ms <= 120000 { req.timeout_ms.to_u32() } else { 0 }
     let op: u32 = match req.warmup_op { "exec" => 1, "python" => 18, "javascript" => 19, "shell" => 27, _ => 0 }
@@ -341,14 +349,14 @@ fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
         let rc = provide { std.mem.Arena } {
             Kvm.tune(std.ffi.CStr.from_str(profile_path(vm)) ?? c"", req.warmup, ms)
         }
-        if rc == -5 { return problem("warmup failed on a disposable branch") }
+        if rc <= -5 { return problem(warmup_problem(rc)) }
         if rc <= 0 { return problem("cannot create restore profile") }
         return Reply { ok: true, hint_pages: .Some(rc.to_u32()) }
     }
     if req.op == "template" {
         // Consume the controller descriptor on both success and failure.
         let rc = Kvm.checkpoint(c"", req.warmup, ms, 0, op, precise, 0, c"", 0)
-        if rc == -5 { return problem("warmup failed on a disposable branch") }
+        if rc <= -5 { return problem(warmup_problem(rc)) }
         if rc != 0 { return problem("cannot export memory template to controller") }
         return Reply { ok: true }
     }
@@ -379,7 +387,7 @@ fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
         let code = Kvm.checkpoint(path, req.warmup, ms, if req.durable { 1 } else { 0 }, op, precise,
             if req.incremental { 1 } else { 0 }, std.ffi.CStr.from_str(published) ?? c"",
             if req.track_changes { 1 } else { 0 })
-        if code == -5 { return problem("warmup failed on a disposable branch") }
+        if code <= -5 { return problem(warmup_problem(code)) }
         if code == -3 { return problem("snapshot exists, choose another name") }
         if code < 0 { return problem("could not save CPU state or RAM") }
         let written = Kvm.saved_bytes()
