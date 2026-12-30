@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 declare -A digests=(
-  [python]=2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e # 3.13-alpine
+  [python-plain]=2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e # 3.13-alpine
   [node]=deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f   # 24-alpine
   [golang]=4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe # 1.26-alpine
   [gcc]=3a120d6c620cdd4d7d7a1e431383f78b33ceba3750b181343309219504f12bab    # 15
@@ -19,11 +19,14 @@ missing=0
 if [[ ${1:-} == --missing ]]; then missing=1; shift; fi
 if ! (( $# )); then set -- python node golang gcc debian rust java ruby; fi
 for name; do
+    if (( missing )) && [[ -s build/$name.sqfs ]]; then continue; fi
     case "$name" in
-        python|node|golang|gcc|debian|rust|ruby|postgres|nginx|redis) repo=$name ;;
+        # The guest compiles its standard library. This needs a built Bloodbox.
+        python) make build/python.sqfs; continue ;;
+        python-plain) repo=python ;;
+        node|golang|gcc|debian|rust|ruby|postgres|nginx|redis) repo=$name ;;
         java) repo=eclipse-temurin ;;
         *) echo "unknown dev image" >&2; exit 2 ;;
     esac
-    if (( missing )) && [[ -s build/$name.sqfs ]]; then continue; fi
     scripts/oci.sh "$name" "docker.io/library/$repo@sha256:${digests[$name]}"
 done

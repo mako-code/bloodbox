@@ -43,6 +43,8 @@ for p in Path(sys._stdlib_dir).rglob("*.pyc"):
     sources.append(source)
 src = Path(json.__file__)
 assert src in sources
+missing = [p for p in Path(sys._stdlib_dir).rglob("*.py") if "site-packages" not in p.parts and p not in sources]
+assert not missing, missing[:5]
 # Test an edit with both length and timestamp preserved. A timestamp-only
 # cache would still try to execute the old package initialization here.
 copy = Path("replica.py")
@@ -57,12 +59,12 @@ print("checked")
 """
 
 
-@unittest.skipUnless((BUILD / "python-ready.sqfs").is_file(), "make python-ready")
+@unittest.skipUnless((BUILD / "python-plain.sqfs").is_file(), "make dev-images")
 class PreparedPython(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("BLOODBOX_TEST_LARGE") == "1", "make verify")
     def test_source_preserved(self):
-        source = manifest("python.sqfs")
-        ready = manifest("python-ready.sqfs")
+        source = manifest("python-plain.sqfs")
+        ready = manifest("python.sqfs")
         for name, metadata in source.items():
             self.assertEqual(ready.pop(name), metadata, name)
         self.assertTrue(ready)
@@ -72,7 +74,7 @@ class PreparedPython(unittest.TestCase):
             self.assertEqual(metadata[2:4], (0, 0))
 
     def test_checked_hash_and_branches(self):
-        images = ["python-ready"]
+        images = ["python"]
         if (BUILD / "python-ready-dax.erofs").is_file() and (BUILD / "vmlinux-direct").is_file():
             images.append("python-ready-dax")
         for image in images:

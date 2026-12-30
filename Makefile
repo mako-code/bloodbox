@@ -22,10 +22,14 @@ setup: all
 dev-images: build/python.sqfs | build
 	scripts/dev-images.sh --missing
 .PHONY: python-ready python-ready-direct python-start
-build/python.sqfs: | build
-	scripts/dev-images.sh --missing python
-build/python-ready.sqfs: scripts/python-ready.py build/python.sqfs build/bloodbox build/libbbchannel.so build/vmlinux build/initrd | state
+# The official image, and the same one with its standard library compiled.
+build/python-plain.sqfs: | build
+	scripts/dev-images.sh --missing python-plain
+build/python.sqfs: scripts/python-ready.py build/python-plain.sqfs | build/bloodbox build/libbbchannel.so build/vmlinux build/initrd state
 	python3 -I scripts/python-ready.py
+# An earlier name.
+build/python-ready.sqfs: build/python.sqfs
+	cp --reflink=auto $< $@
 python-ready: build/python-ready.sqfs
 python-ready-direct: python-ready build/vmlinux-direct build/python-ready-dax.erofs
 python-start: python-ready-direct build/python-dax.erofs
