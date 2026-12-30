@@ -79,7 +79,9 @@ class RollingSnapshots(unittest.TestCase):
         self.assertEqual(f["snapshot_method"], "full")
         self.assertFalse(f["reflink"])
         self.assertEqual(payload(delta), payload(full))
-        self.assertLessEqual(d["ram_written_bytes"], f["ram_written_bytes"])
+        if d["reflink"]:
+            # Two full saves can differ by the zero pages the host holds.
+            self.assertLessEqual(d["ram_written_bytes"], f["ram_written_bytes"])
         self.assertGreater(f["ram_written_bytes"], 0)
         self.assertEqual(d["reflink"], d["snapshot_method"] != "full")
         # A third save without executing any guest code should not write
