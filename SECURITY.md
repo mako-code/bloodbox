@@ -22,9 +22,11 @@ See the [Linux trust boundaries](docs/design.md#trust-boundaries) and [macOS iso
 - Name as few hosts as possible when a guest needs the [network](docs/network.md). A guest can send data to every host on the list, and a rollback cannot take it back.
 - `mitigations="off"` weakens isolation inside one guest. Leave it alone when code in the VM must not read the memory of the guest kernel or of other guest processes.
 
-## Fixed after 0.1.0
+## Fixed in 0.1.1
 
-A full-system guest with the agent port and two or more vCPUs could write past the end of a host buffer. The VMM checked the length in an invalid reply only once and accepted further fragments before the VM stopped. Every fragment is now checked. Update a 0.1.0 build that runs such guests with untrusted code. The new fuzz test covers this path.
+A full-system guest with the agent port and two or more vCPUs could write past the end of a host buffer. The VMM checked the length in an invalid reply only once and accepted further fragments before the VM stopped. Every fragment is now checked. Update from 0.1.0 if you run such guests with untrusted code. The new fuzz test covers this path.
+
+After a rewind, a guest could keep using cached address translations from before it. Programs in that guest could crash, or read and write the wrong guest memory. This affected rewinds, trials, savepoint rollbacks and reused session workers. We saw it on AMD hosts under Hyper-V. Other hosts can lack the flush too. Restoring a VM now always clears these translations. Guest memory stays separate from the host and from other VMs.
 
 ## Reporting a concern
 
