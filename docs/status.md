@@ -35,15 +35,15 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Current tree
 
-The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree with the two closest VM runtimes on the same host, in four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local build directory, so treat this as a development measurement.
+The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree, after v0.1.2, with the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 22.37 / 22.52 | 0.63 / 1.35 | 5.22 / 12.49 | 0.07 / 0.06 | 29.58 / 31.41 | 50.53 / 50.15 | 20.80 / 23.71 |
-| Cloud Hypervisor | 156.75 / 166.72 | 0.60 / 1.41 | 5.07 / 13.07 | 0.19 / 0.21 | 60.46 / 63.90 | 89.44 / 104.17 | 34.49 / 34.50 |
-| Firecracker | 385.20 / 389.69 | 0.80 / 1.55 | 6.14 / 13.63 | 0.27 / 0.27 | 44.56 / 53.01 | 85.42 / 87.31 | 21.90 / 22.12 |
+| Bloodbox | 24.82 / 25.87 | 0.56 / 1.41 | 5.15 / 14.21 | 0.05 / 0.06 | 26.46 / 28.05 | 45.77 / 46.78 | 19.68 / 26.28 |
+| Cloud Hypervisor | 168.48 / 177.34 | 0.71 / 1.39 | 5.95 / 13.47 | 0.23 / 0.22 | 62.77 / 66.79 | 94.04 / 86.68 | 35.26 / 35.26 |
+| Firecracker | 405.49 / 425.92 | 0.85 / 1.58 | 6.20 / 14.55 | 0.26 / 0.33 | 46.76 / 55.84 | 88.08 / 86.38 | 22.43 / 22.65 |
 
-Cloud Hypervisor remained about 3% faster in the Alpine coding loop and acknowledged a save sooner when it did not sync. Firecracker used less idle memory with Ubuntu. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
+Cloud Hypervisor was about 5% faster in the Ubuntu coding loop. It acknowledged a save in about 16 ms when it did not sync, while Bloodbox always syncs. Firecracker used less idle memory with Ubuntu. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
 ### First command in a fork
 

@@ -107,7 +107,7 @@ In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPY
 
 Launch and restore end at the first verified shell output. PSS measures the resident memory attributed to the VM processes.
 
-The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 22.4 and 22.5 ms and an idle PSS of 20.8 and 23.7 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
+The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 24.8 and 25.9 ms and an idle PSS of 19.7 and 26.3 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
 
 [Method and raw data](bench/README.md) · [Python, Node and GCC](bench/results/developer.md) · [M5 Max results](macos/bench/results/README.md) · [Engineering report](docs/status.md)
 
