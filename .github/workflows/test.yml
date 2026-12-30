@@ -11,7 +11,7 @@ concurrency:
 env:
   PACKAGES: >-
     build-essential clang curl ca-certificates xz-utils bc bison flex libelf-dev
-    libssl-dev libseccomp-dev musl-tools cpio squashfs-tools python3
+    libssl-dev libseccomp-dev musl-tools cpio squashfs-tools python3 skopeo umoci
 jobs:
   # Needs no virtualization. Finishes in a few minutes.
   static:
@@ -42,7 +42,8 @@ jobs:
         run: |
           test -e /dev/kvm
           sudo setfacl -m "u:$USER:rw" /dev/kvm || sudo chmod 666 /dev/kvm
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: guests
         with:
           path: |
             build/vmlinux*
@@ -53,5 +54,13 @@ jobs:
           mkdir -m 700 -p build state && chmod 700 build state
           touch -c build/vmlinux* build/*.sqfs
       - run: make smp link python-ready
+      # Save before the tests, so a failed test does not cost a kernel build.
+      - uses: actions/cache/save@v4
+        if: steps.guests.outputs.cache-hit != 'true'
+        with:
+          path: |
+            build/vmlinux*
+            build/*.sqfs
+          key: ${{ steps.guests.outputs.cache-primary-key }}
       - run: ./bloodbox doctor alpine
       - run: python3 -m unittest discover -s tests
