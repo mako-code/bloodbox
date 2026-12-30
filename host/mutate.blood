@@ -1,0 +1,103 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct Mutation {
+    kind: str
+    path: str
+    to: str = ""
+    data: Option<str> = .None
+    base64: bool = false
+    parents: bool = false
+    mode: Option<u64> = .None
+}
+
+fn mutation_path(path: str) -> bool {
+    if !valid_path(path) || has_nul(path) { return false }
+    let depth: u64 = 0
+    for part in path.split("/") {
+        depth = depth + 1
+        if part.len() > 255 || depth > 64 { return false }
+    }
+    true
+}
+
+// Validate every action before exposing any of them to the guest. The
+// non-atomic path can still stop partway through on a filesystem error.
+fn pack_changes(req: Request, mut packed: std.bytes.Bytes) -> str {
+    if req.actions.is_empty() || req.actions.len() > 128 { return "provide 1-128 actions" }
+    for change in req.actions {
+        let kind: u32 = match change.kind {
+            "write" => 1, "mkdir" => if change.parents { 3 } else { 2 },
+            "remove" => 4, "move" => 5, _ => { return "unknown workspace action" }
+        }
+        if !mutation_path(change.path) ||
+           (kind == 5 && !mutation_path(change.to)) || (kind != 5 && !change.to.is_empty()) {
+            return "invalid workspace path or destination"
+        }
+        if change.parents && kind != 3 { return "parents applies to mkdir" }
+        let mode = match change.mode {
+            .Some(value) => {
+                if kind != 1 || value > 511 { return "use mode 0-511 with write" }
+                value.to_u32()
+            },
+            .None => 512
+        }
+        let payload = if kind == 1 {
+            let raw = change.data ?? return "write requires data"
+            if change.base64 {
+                std.enc.base64_decode_vec(raw, .Standard) ?? return "invalid base64 data"
+            } else { std.bytes.of_str(raw) }
+        } else {
+            if change.base64 || (match change.data { .Some(_) => true, .None => false }) {
+                return "data applies to write"
+            }
+            Vec.new<u8>()
+        }
+        packed.push_u32_le(kind)
+        packed.push_u32_le(mode)
+        packed.push_u32_le(payload.len().to_u32())
+        packed.push_str(change.path)
+        packed.push_byte(0)
+        packed.push_bytes(payload)
+        if kind == 5 {
+            packed.push_str(change.to)
+            packed.push_byte(0)
+        }
+        if packed.len() > 262144 { return "actions exceed 262144 bytes including paths and headers" }
+    }
+    ""
+}
+
+fn apply_files(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 {
+        return problem("apply requires a running VM with no active terminal")
+    }
+    if invalid_check(req) || (!req.atomic && (req.dry_run || !req.check.is_empty())) {
+        return problem("invalid check or budget, check and dry_run require atomic mode")
+    }
+    let packed = std.bytes.Bytes.new()
+    let err = pack_changes(req, mut packed)
+    if !err.is_empty() { return problem(err) }
+    if req.atomic && Kvm.memory_checkpoint(4) != 0 {
+        return problem("could not create workspace rollback point")
+    }
+    let done = Completion {}
+    let count = req.actions.len()
+    let rc = Kvm.call(37, "", packed, req.timeout_ms.to_u32(), 256, count, mut done, mut buffer)
+    if rc == -3 {
+        return finish_patch(mut vm, req, mut buffer, problem("host entropy unavailable"), 0, count, req.atomic)
+    }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if done.out_len != 4 || done.code > 1 || (done.flags != 0 && done.flags != 4) {
+        return invalid_guest_reply(mut vm)
+    }
+    let completed = std.bytes.load_u32_le(buffer, 0)
+    let ok = done.code == 0
+    if completed.to_u64() > count || ok != (completed.to_u64() == count) ||
+       (ok && (done.err_len != 0 || done.flags != 0)) {
+        return invalid_guest_reply(mut vm)
+    }
+    let result = Reply { ok: ok, code: done.code, timed_out: done.flags == 4,
+        stderr_bytes: done.err_len, stderr: encode_output(buffer[4..4 + done.err_len.to_u64()], req.base64) }
+    finish_patch(mut vm, req, mut buffer, move result, completed, count, req.atomic)
+}

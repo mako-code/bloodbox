@@ -1,0 +1,903 @@
+{
+  "started_utc": "2026-12-29T23:44:17.712296+00:00",
+  "description": "Compare up-front physical RAM allocation on a fresh sparse Linux VM.\n\nEach timing follows a warm-up shell command which returns unused pages.\nTest a fresh VM per sample and verify that the call preserved workspace\nand process state. CPU times include every vCPU thread and the caller.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 4,
+        "seedable": true,
+        "version": "bloodbox"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 333370.138,
+          "p95": 704138.457,
+          "maximum": 704138.457
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 984006.488,
+          "p95": 1037628.002,
+          "maximum": 1037628.002
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 222919.6615,
+          "p95": 241126.6,
+          "maximum": 241126.6
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 30869.0,
+          "p95": 32569,
+          "maximum": 32569
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525691.5,
+          "p95": 525701,
+          "maximum": 525701
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 34483.0,
+          "p95": 36890,
+          "maximum": 36890
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "populate_us": 433923.448,
+          "cpu_us": 853937.75,
+          "trim_us": 232529.104,
+          "idle_kib": 31605,
+          "allocated_kib": 525701,
+          "trimmed_kib": 36081
+        },
+        {
+          "pair": 1,
+          "position": 3,
+          "populate_us": 704138.457,
+          "cpu_us": 828096.87,
+          "trim_us": 194624.721,
+          "idle_kib": 32425,
+          "allocated_kib": 525658,
+          "trimmed_kib": 36801
+        },
+        {
+          "pair": 2,
+          "position": 1,
+          "populate_us": 358695.698,
+          "cpu_us": 982034.88,
+          "trim_us": 214117.031,
+          "idle_kib": 28797,
+          "allocated_kib": 525677,
+          "trimmed_kib": 31969
+        },
+        {
+          "pair": 3,
+          "position": 3,
+          "populate_us": 306664.026,
+          "cpu_us": 1035948.89,
+          "trim_us": 241126.6,
+          "idle_kib": 29992,
+          "allocated_kib": 525685,
+          "trimmed_kib": 32885
+        },
+        {
+          "pair": 4,
+          "position": 1,
+          "populate_us": 276470.01,
+          "cpu_us": 1037628.002,
+          "trim_us": 222522.521,
+          "idle_kib": 30133,
+          "allocated_kib": 525701,
+          "trimmed_kib": 32570
+        },
+        {
+          "pair": 5,
+          "position": 3,
+          "populate_us": 308044.578,
+          "cpu_us": 985978.096,
+          "trim_us": 223316.802,
+          "idle_kib": 32569,
+          "allocated_kib": 525698,
+          "trimmed_kib": 36890
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 4,
+        "seedable": true,
+        "version": "serial"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 903876.6665,
+          "p95": 1287973.219,
+          "maximum": 1287973.219
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 846688.0275000001,
+          "p95": 1283203.139,
+          "maximum": 1283203.139
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 223070.396,
+          "p95": 293853.559,
+          "maximum": 293853.559
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 32369.5,
+          "p95": 32514,
+          "maximum": 32514
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525677.5,
+          "p95": 525693,
+          "maximum": 525693
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 36039.5,
+          "p95": 37272,
+          "maximum": 37272
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "populate_us": 946257.581,
+          "cpu_us": 841712.651,
+          "trim_us": 293853.559,
+          "idle_kib": 32381,
+          "allocated_kib": 525693,
+          "trimmed_kib": 36765
+        },
+        {
+          "pair": 1,
+          "position": 2,
+          "populate_us": 1062911.197,
+          "cpu_us": 847677.179,
+          "trim_us": 215830.601,
+          "idle_kib": 32358,
+          "allocated_kib": 525670,
+          "trimmed_kib": 36434
+        },
+        {
+          "pair": 2,
+          "position": 0,
+          "populate_us": 1287973.219,
+          "cpu_us": 1283203.139,
+          "trim_us": 212689.016,
+          "idle_kib": 32514,
+          "allocated_kib": 525685,
+          "trimmed_kib": 35645
+        },
+        {
+          "pair": 3,
+          "position": 2,
+          "populate_us": 737347.016,
+          "cpu_us": 785923.632,
+          "trim_us": 225190.857,
+          "idle_kib": 29092,
+          "allocated_kib": 525660,
+          "trimmed_kib": 32583
+        },
+        {
+          "pair": 4,
+          "position": 0,
+          "populate_us": 743119.094,
+          "cpu_us": 845698.876,
+          "trim_us": 244015.949,
+          "idle_kib": 30419,
+          "allocated_kib": 525691,
+          "trimmed_kib": 33863
+        },
+        {
+          "pair": 5,
+          "position": 2,
+          "populate_us": 861495.752,
+          "cpu_us": 918911.53,
+          "trim_us": 220949.935,
+          "idle_kib": 32484,
+          "allocated_kib": 525656,
+          "trimmed_kib": 37272
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 8,
+        "seedable": true,
+        "version": "bloodbox"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 296309.447,
+          "p95": 400879.922,
+          "maximum": 400879.922
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1021112.6145,
+          "p95": 1478420.797,
+          "maximum": 1478420.797
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 225213.892,
+          "p95": 268696.233,
+          "maximum": 268696.233
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 30342.0,
+          "p95": 32621,
+          "maximum": 32621
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525695.0,
+          "p95": 525698,
+          "maximum": 525698
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 32972.0,
+          "p95": 37412,
+          "maximum": 37412
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 2,
+          "populate_us": 346245.088,
+          "cpu_us": 805702.97,
+          "trim_us": 226642.122,
+          "idle_kib": 32621,
+          "allocated_kib": 525697,
+          "trimmed_kib": 37412
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "populate_us": 400879.922,
+          "cpu_us": 894966.08,
+          "trim_us": 261434.748,
+          "idle_kib": 30418,
+          "allocated_kib": 525698,
+          "trimmed_kib": 33039
+        },
+        {
+          "pair": 2,
+          "position": 2,
+          "populate_us": 381484.976,
+          "cpu_us": 971967.619,
+          "trim_us": 223785.662,
+          "idle_kib": 30266,
+          "allocated_kib": 525693,
+          "trimmed_kib": 32741
+        },
+        {
+          "pair": 3,
+          "position": 0,
+          "populate_us": 246373.806,
+          "cpu_us": 1070257.61,
+          "trim_us": 268696.233,
+          "idle_kib": 30925,
+          "allocated_kib": 525660,
+          "trimmed_kib": 34485
+        },
+        {
+          "pair": 4,
+          "position": 2,
+          "populate_us": 203847.414,
+          "cpu_us": 1478420.797,
+          "trim_us": 207822.199,
+          "idle_kib": 29540,
+          "allocated_kib": 525660,
+          "trimmed_kib": 32628
+        },
+        {
+          "pair": 5,
+          "position": 0,
+          "populate_us": 186050.405,
+          "cpu_us": 1250693.534,
+          "trim_us": 203301.021,
+          "idle_kib": 30113,
+          "allocated_kib": 525697,
+          "trimmed_kib": 32905
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 8,
+        "seedable": true,
+        "version": "serial"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 725604.8375,
+          "p95": 1074626.11,
+          "maximum": 1074626.11
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 845092.356,
+          "p95": 910294.356,
+          "maximum": 910294.356
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 234617.293,
+          "p95": 311544.694,
+          "maximum": 311544.694
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 30258.5,
+          "p95": 32397,
+          "maximum": 32397
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525688.5,
+          "p95": 525698,
+          "maximum": 525698
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 33840.5,
+          "p95": 36812,
+          "maximum": 36812
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 3,
+          "populate_us": 1074626.11,
+          "cpu_us": 910294.356,
+          "trim_us": 311544.694,
+          "idle_kib": 32397,
+          "allocated_kib": 525692,
+          "trimmed_kib": 36812
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "populate_us": 748238.047,
+          "cpu_us": 869396.353,
+          "trim_us": 231685.033,
+          "idle_kib": 30387,
+          "allocated_kib": 525695,
+          "trimmed_kib": 33659
+        },
+        {
+          "pair": 2,
+          "position": 3,
+          "populate_us": 792955.642,
+          "cpu_us": 888642.953,
+          "trim_us": 271276.096,
+          "idle_kib": 29729,
+          "allocated_kib": 525666,
+          "trimmed_kib": 32650
+        },
+        {
+          "pair": 3,
+          "position": 1,
+          "populate_us": 702971.628,
+          "cpu_us": 805100.368,
+          "trim_us": 237549.553,
+          "idle_kib": 30130,
+          "allocated_kib": 525698,
+          "trimmed_kib": 34022
+        },
+        {
+          "pair": 4,
+          "position": 3,
+          "populate_us": 658419.257,
+          "cpu_us": 809385.97,
+          "trim_us": 193834.821,
+          "idle_kib": 29985,
+          "allocated_kib": 525685,
+          "trimmed_kib": 32853
+        },
+        {
+          "pair": 5,
+          "position": 1,
+          "populate_us": 655999.379,
+          "cpu_us": 820788.359,
+          "trim_us": 175368.698,
+          "idle_kib": 31112,
+          "allocated_kib": 525660,
+          "trimmed_kib": 34940
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 4,
+        "seedable": false,
+        "version": "bloodbox"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 166729.941,
+          "p95": 220906.944,
+          "maximum": 220906.944
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 581496.28,
+          "p95": 730799.987,
+          "maximum": 730799.987
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 107117.707,
+          "p95": 127071.036,
+          "maximum": 127071.036
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 31870.5,
+          "p95": 32682,
+          "maximum": 32682
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525674.5,
+          "p95": 525688,
+          "maximum": 525688
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 35066.5,
+          "p95": 36724,
+          "maximum": 36724
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "populate_us": 151601.086,
+          "cpu_us": 537398.88,
+          "trim_us": 110438.247,
+          "idle_kib": 30344,
+          "allocated_kib": 525660,
+          "trimmed_kib": 34332
+        },
+        {
+          "pair": 1,
+          "position": 3,
+          "populate_us": 170534.293,
+          "cpu_us": 583480.84,
+          "trim_us": 103797.167,
+          "idle_kib": 32620,
+          "allocated_kib": 525676,
+          "trimmed_kib": 36724
+        },
+        {
+          "pair": 2,
+          "position": 1,
+          "populate_us": 162925.589,
+          "cpu_us": 579511.72,
+          "trim_us": 96904.831,
+          "idle_kib": 31241,
+          "allocated_kib": 525673,
+          "trimmed_kib": 34365
+        },
+        {
+          "pair": 3,
+          "position": 3,
+          "populate_us": 220906.944,
+          "cpu_us": 730799.987,
+          "trim_us": 125935.478,
+          "idle_kib": 32500,
+          "allocated_kib": 525688,
+          "trimmed_kib": 35768
+        },
+        {
+          "pair": 4,
+          "position": 1,
+          "populate_us": 177376.256,
+          "cpu_us": 625914.93,
+          "trim_us": 102632.149,
+          "idle_kib": 32682,
+          "allocated_kib": 525657,
+          "trimmed_kib": 36012
+        },
+        {
+          "pair": 5,
+          "position": 3,
+          "populate_us": 157859.856,
+          "cpu_us": 579008.693,
+          "trim_us": 127071.036,
+          "idle_kib": 30074,
+          "allocated_kib": 525686,
+          "trimmed_kib": 33594
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 4,
+        "seedable": false,
+        "version": "serial"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 473829.29150000005,
+          "p95": 855200.231,
+          "maximum": 855200.231
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 616090.4185,
+          "p95": 968089.37,
+          "maximum": 968089.37
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 111442.9305,
+          "p95": 122167.659,
+          "maximum": 122167.659
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 30634.5,
+          "p95": 32449,
+          "maximum": 32449
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525693.0,
+          "p95": 525701,
+          "maximum": 525701
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 33832.5,
+          "p95": 36996,
+          "maximum": 36996
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "populate_us": 447740.56,
+          "cpu_us": 533698.441,
+          "trim_us": 116968.304,
+          "idle_kib": 32449,
+          "allocated_kib": 525692,
+          "trimmed_kib": 36996
+        },
+        {
+          "pair": 1,
+          "position": 2,
+          "populate_us": 493791.487,
+          "cpu_us": 628807.527,
+          "trim_us": 96046.45,
+          "idle_kib": 29200,
+          "allocated_kib": 525701,
+          "trimmed_kib": 32329
+        },
+        {
+          "pair": 2,
+          "position": 0,
+          "populate_us": 424467.71,
+          "cpu_us": 566559.594,
+          "trim_us": 106695.826,
+          "idle_kib": 31263,
+          "allocated_kib": 525679,
+          "trimmed_kib": 34679
+        },
+        {
+          "pair": 3,
+          "position": 2,
+          "populate_us": 855200.231,
+          "cpu_us": 968089.37,
+          "trim_us": 116190.035,
+          "idle_kib": 30006,
+          "allocated_kib": 525694,
+          "trimmed_kib": 32986
+        },
+        {
+          "pair": 4,
+          "position": 0,
+          "populate_us": 453867.096,
+          "cpu_us": 603373.31,
+          "trim_us": 91789.027,
+          "idle_kib": 29618,
+          "allocated_kib": 525691,
+          "trimmed_kib": 32791
+        },
+        {
+          "pair": 5,
+          "position": 2,
+          "populate_us": 588011.054,
+          "cpu_us": 730710.29,
+          "trim_us": 122167.659,
+          "idle_kib": 32444,
+          "allocated_kib": 525696,
+          "trimmed_kib": 36864
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 8,
+        "seedable": false,
+        "version": "bloodbox"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 119028.823,
+          "p95": 157846.857,
+          "maximum": 157846.857
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 606892.5235,
+          "p95": 690761.29,
+          "maximum": 690761.29
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 123553.24100000001,
+          "p95": 247045.653,
+          "maximum": 247045.653
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 30758.0,
+          "p95": 32448,
+          "maximum": 32448
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525697.0,
+          "p95": 525700,
+          "maximum": 525700
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 34524.0,
+          "p95": 36847,
+          "maximum": 36847
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 2,
+          "populate_us": 130334.805,
+          "cpu_us": 587590.62,
+          "trim_us": 128385.888,
+          "idle_kib": 30119,
+          "allocated_kib": 525647,
+          "trimmed_kib": 33159
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "populate_us": 157846.857,
+          "cpu_us": 608236.037,
+          "trim_us": 247045.653,
+          "idle_kib": 32448,
+          "allocated_kib": 525695,
+          "trimmed_kib": 36847
+        },
+        {
+          "pair": 2,
+          "position": 2,
+          "populate_us": 90454.446,
+          "cpu_us": 605549.01,
+          "trim_us": 118112.231,
+          "idle_kib": 28993,
+          "allocated_kib": 525700,
+          "trimmed_kib": 31988
+        },
+        {
+          "pair": 3,
+          "position": 0,
+          "populate_us": 127030.065,
+          "cpu_us": 629128.166,
+          "trim_us": 89837.63,
+          "idle_kib": 29163,
+          "allocated_kib": 525699,
+          "trimmed_kib": 32819
+        },
+        {
+          "pair": 4,
+          "position": 2,
+          "populate_us": 111027.581,
+          "cpu_us": 690761.29,
+          "trim_us": 132973.019,
+          "idle_kib": 31397,
+          "allocated_kib": 525665,
+          "trimmed_kib": 35889
+        },
+        {
+          "pair": 5,
+          "position": 0,
+          "populate_us": 90232.37,
+          "cpu_us": 602596.311,
+          "trim_us": 118720.594,
+          "idle_kib": 32271,
+          "allocated_kib": 525699,
+          "trimmed_kib": 36815
+        }
+      ]
+    },
+    {
+      "name": "populate",
+      "options": {
+        "cpus": 8,
+        "memory_mib": 512,
+        "workers": 8,
+        "seedable": false,
+        "version": "serial"
+      },
+      "summary": {
+        "populate_us": {
+          "count": 6,
+          "median": 510857.6875,
+          "p95": 859914.933,
+          "maximum": 859914.933
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 681560.824,
+          "p95": 1050964.882,
+          "maximum": 1050964.882
+        },
+        "trim_us": {
+          "count": 6,
+          "median": 113172.32699999999,
+          "p95": 132131.51,
+          "maximum": 132131.51
+        },
+        "idle_kib": {
+          "count": 6,
+          "median": 29605.5,
+          "p95": 32350,
+          "maximum": 32350
+        },
+        "allocated_kib": {
+          "count": 6,
+          "median": 525676.5,
+          "p95": 525696,
+          "maximum": 525696
+        },
+        "trimmed_kib": {
+          "count": 6,
+          "median": 32838.0,
+          "p95": 36805,
+          "maximum": 36805
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 3,
+          "populate_us": 536488.443,
+          "cpu_us": 687641.7,
+          "trim_us": 132131.51,
+          "idle_kib": 29053,
+          "allocated_kib": 525676,
+          "trimmed_kib": 32208
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "populate_us": 548555.795,
+          "cpu_us": 729820.17,
+          "trim_us": 114881.453,
+          "idle_kib": 30781,
+          "allocated_kib": 525696,
+          "trimmed_kib": 34460
+        },
+        {
+          "pair": 2,
+          "position": 3,
+          "populate_us": 430782.411,
+          "cpu_us": 611487.158,
+          "trim_us": 100183.97,
+          "idle_kib": 32350,
+          "allocated_kib": 525677,
+          "trimmed_kib": 36805
+        },
+        {
+          "pair": 3,
+          "position": 1,
+          "populate_us": 859914.933,
+          "cpu_us": 1050964.882,
+          "trim_us": 92597.997,
+          "idle_kib": 29083,
+          "allocated_kib": 525660,
+          "trimmed_kib": 32299
+        },
+        {
+          "pair": 4,
+          "position": 3,
+          "populate_us": 473329.764,
+          "cpu_us": 651439.545,
+          "trim_us": 113247.814,
+          "idle_kib": 30128,
+          "allocated_kib": 525665,
+          "trimmed_kib": 33377
+        },
+        {
+          "pair": 5,
+          "position": 1,
+          "populate_us": 485226.932,
+          "cpu_us": 675479.948,
+          "trim_us": 113096.84,
+          "idle_kib": 29014,
+          "allocated_kib": 525686,
+          "trimmed_kib": 31734
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/populate.py": "9c7e558e9bcfe5548015dec12079ebba7a90335e158c70cdb4e72d395394da7b",
+    "../bloodbox.py": "5e13d4f2e6943b838ff0d6991a118468ae0af0670d9ab9ec187f661c2b9aaa45",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "45cf810e0b5ab4c87845f76fb885d10db833299d767127374adb880be5551e1d",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "serial": "0d66af597fcdb48066ddb5f4816eb9c085e85db4596818684c168b67b7271685",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e"
+  },
+  "finished_utc": "2026-12-29T23:45:28.207628+00:00"
+}

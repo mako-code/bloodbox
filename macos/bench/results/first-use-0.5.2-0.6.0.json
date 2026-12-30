@@ -1,0 +1,82 @@
+{
+ "alpine": {
+  "old": {
+   "n": 40,
+   "ms_p50": 10.9,
+   "ms_p95": 12.0,
+   "vm_exits": 329.0,
+   "footprint_mib": 18.6
+  },
+  "new": {
+   "n": 40,
+   "ms_p50": 10.8,
+   "ms_p95": 12.0,
+   "vm_exits": 329.0,
+   "footprint_mib": 18.6
+  }
+ },
+ "ubuntu": {
+  "old": {
+   "n": 40,
+   "ms_p50": 10.6,
+   "ms_p95": 11.4,
+   "vm_exits": 356.0,
+   "footprint_mib": 19.8
+  },
+  "new": {
+   "n": 40,
+   "ms_p50": 10.6,
+   "ms_p95": 11.5,
+   "vm_exits": 356.0,
+   "footprint_mib": 19.9
+  }
+ },
+ "python": {
+  "old": {
+   "n": 40,
+   "ms_p50": 20.0,
+   "ms_p95": 22.3,
+   "vm_exits": 455.0,
+   "footprint_mib": 35.2
+  },
+  "new": {
+   "n": 40,
+   "ms_p50": 20.0,
+   "ms_p95": 22.1,
+   "vm_exits": 455.0,
+   "footprint_mib": 35.3
+  }
+ },
+ "node": {
+  "old": {
+   "n": 40,
+   "ms_p50": 36.4,
+   "ms_p95": 40.5,
+   "vm_exits": 764.0,
+   "footprint_mib": 130.2
+  },
+  "new": {
+   "n": 40,
+   "ms_p50": 36.5,
+   "ms_p95": 40.7,
+   "vm_exits": 764.0,
+   "footprint_mib": 130.2
+  }
+ },
+ "gcc": {
+  "old": {
+   "n": 40,
+   "ms_p50": 39.9,
+   "ms_p95": 42.9,
+   "vm_exits": 1055.0,
+   "footprint_mib": 111.2
+  },
+  "new": {
+   "n": 40,
+   "ms_p50": 39.8,
+   "ms_p95": 44.8,
+   "vm_exits": 1055.0,
+   "footprint_mib": 111.1
+  }
+ }
+}

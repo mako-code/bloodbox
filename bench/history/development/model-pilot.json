@@ -1,0 +1,1549 @@
+{
+  "started_utc": "2026-12-29T19:28:52.095301+00:00",
+  "description": "Verify MCP catalog selection, request bytes and end-to-end file and process calls.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "mcp-read-eight",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 2007.848,
+          "p95": 4969.428,
+          "maximum": 9974.28
+        }
+      },
+      "samples": [
+        {
+          "total_us": 2436.718,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2139.352,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1574.077,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 1590.918,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1739.173,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1594.609,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2107.661,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1908.035,
+          "calls": 8,
+          "request_bytes": 830,
+          "reply_bytes": 1638
+        },
+        {
+          "total_us": 2167.222,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2266.495,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 1729.62,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1734.162,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1832.054,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1793.833,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 3512.724,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2972.741,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 4969.428,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 9974.28,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1645
+        },
+        {
+          "total_us": 1832.164,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2236.705,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1679.59,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1844.385,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2913.51,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 3122.875,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-many",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 386.5,
+          "p95": 513.512,
+          "maximum": 1101.947
+        }
+      },
+      "samples": [
+        {
+          "total_us": 1101.947,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 370.029,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 392.841,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 334.848,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 416.25,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 301.997,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 513.512,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 344.399,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 403.88,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 355.899,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 372.958,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 398.12,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 453.442,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 326.408,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 446.331,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 351.139,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 385.649,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 436.95,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 386.111,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 386.889,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 364.169,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 398.9,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 402.02,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 384.429,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        }
+      ]
+    },
+    {
+      "name": "mcp-exec",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 794.7895,
+          "p95": 1113.467,
+          "maximum": 1146.537
+        }
+      },
+      "samples": [
+        {
+          "total_us": 838.55,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 1146.537,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 745.888,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 706.577,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 780.299,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 692.257,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 728.489,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 792.289,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 797.29,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 767.379,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 856.5,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 824.739,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 647.775,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 800.678,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 755.178,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1113.467,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 802.188,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 981.823,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 852.51,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 824.63,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 783.429,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 734.677,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 755.788,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1022.723,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        }
+      ]
+    },
+    {
+      "name": "mcp-atomic-five",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 6876.0545,
+          "p95": 13771.74,
+          "maximum": 38349.411
+        }
+      },
+      "samples": [
+        {
+          "total_us": 7095.101,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6891.477,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6677.63,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6601.538,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6974.509,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6531.917,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6299.0,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6267.031,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5835.239,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 38349.411,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7032.788,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6661.05,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6268.261,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6529.498,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6369.343,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 13771.74,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7287.484,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7466.931,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7065.909,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6884.675,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6756.813,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7691.606,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6867.434,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 8175.547,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "all"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 90920.306,
+          "p95": 98261.483,
+          "maximum": 98261.483
+        },
+        "list_us": {
+          "count": 3,
+          "median": 606.076,
+          "p95": 642.674,
+          "maximum": 642.674
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 98261.483,
+          "list_us": 606.076,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 89319.119,
+          "list_us": 491.921,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 90920.306,
+          "list_us": 642.674,
+          "tools": 37,
+          "reply_bytes": 18215
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "edit"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 95466.366,
+          "p95": 109252.165,
+          "maximum": 109252.165
+        },
+        "list_us": {
+          "count": 3,
+          "median": 208.334,
+          "p95": 262.236,
+          "maximum": 262.236
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 92909.183,
+          "list_us": 262.236,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 95466.366,
+          "list_us": 179.214,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 109252.165,
+          "list_us": 208.334,
+          "tools": 8,
+          "reply_bytes": 5461
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "inspect"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 92305.2,
+          "p95": 218540.854,
+          "maximum": 218540.854
+        },
+        "list_us": {
+          "count": 3,
+          "median": 174.994,
+          "p95": 294.407,
+          "maximum": 294.407
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 218540.854,
+          "list_us": 294.407,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 89946.312,
+          "list_us": 174.994,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 92305.2,
+          "list_us": 170.714,
+          "tools": 4,
+          "reply_bytes": 2564
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-eight",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 2114.4955,
+          "p95": 3233.267,
+          "maximum": 3735.09
+        }
+      },
+      "samples": [
+        {
+          "total_us": 2704.345,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2631.183,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1781.342,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2564.862,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 3233.267,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1634
+        },
+        {
+          "total_us": 3735.09,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1634
+        },
+        {
+          "total_us": 1808.003,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 1899.766,
+          "calls": 8,
+          "request_bytes": 830,
+          "reply_bytes": 1638
+        },
+        {
+          "total_us": 2067.181,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2130.242,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1560.016,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1601.119,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2116.011,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2034.489,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 3049.583,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 2225.614,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1934.456,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1928.276,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2112.98,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 3173.756,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 2255.644,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2948.64,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2026.489,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2020.679,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-many",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 426.036,
+          "p95": 1063.866,
+          "maximum": 1745.532
+        }
+      },
+      "samples": [
+        {
+          "total_us": 928.822,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 362.609,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 442.082,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 1745.532,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 745.298,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 1063.866,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 409.99,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 358.919,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 446.8,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 306.157,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 451.962,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 281.457,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 337.098,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 332.688,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 442.94,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 352.689,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 471.212,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 295.337,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 514.352,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 454.06,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 472.252,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 386.9,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 381.959,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 301.137,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        }
+      ]
+    },
+    {
+      "name": "mcp-exec",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 1705.4855,
+          "p95": 2245.034,
+          "maximum": 2362.447
+        }
+      },
+      "samples": [
+        {
+          "total_us": 1696.732,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1868.885,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1696.861,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1921.837,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1674.83,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 2362.447,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1558.817,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1688.232,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1882.424,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1458.715,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1564.917,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1524.557,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1445.244,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1676.25,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1989.358,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1972.056,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1870.556,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1501.535,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1980.938,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1875.845,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1714.11,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2245.034,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1895.315,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1687.631,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        }
+      ]
+    },
+    {
+      "name": "mcp-atomic-five",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 24,
+          "median": 12260.1155,
+          "p95": 15322.298,
+          "maximum": 23529.165
+        }
+      },
+      "samples": [
+        {
+          "total_us": 12579.294,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12264.315,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 11849.115,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 13007.904,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12512.061,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12802.997,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12255.916,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 23529.165,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13001.602,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11714.492,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11301.652,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11305.802,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11540.247,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11683.34,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11752.614,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13486.615,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13024.372,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11569.638,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12276.626,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11632.89,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12007.338,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 15322.298,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13411.991,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11840.814,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "all"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 94489.422,
+          "p95": 106071.28,
+          "maximum": 106071.28
+        },
+        "list_us": {
+          "count": 3,
+          "median": 658.266,
+          "p95": 1328.222,
+          "maximum": 1328.222
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 106071.28,
+          "list_us": 1328.222,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 84528.242,
+          "list_us": 530.692,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 94489.422,
+          "list_us": 658.266,
+          "tools": 37,
+          "reply_bytes": 18215
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "edit"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 93574.02,
+          "p95": 94634.135,
+          "maximum": 94634.135
+        },
+        "list_us": {
+          "count": 3,
+          "median": 267.886,
+          "p95": 354.349,
+          "maximum": 354.349
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 89420.051,
+          "list_us": 354.349,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 93574.02,
+          "list_us": 267.886,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 94634.135,
+          "list_us": 263.637,
+          "tools": 8,
+          "reply_bytes": 5461
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "inspect"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 3,
+          "median": 85671.29,
+          "p95": 101458.9,
+          "maximum": 101458.9
+        },
+        "list_us": {
+          "count": 3,
+          "median": 204.425,
+          "p95": 233.455,
+          "maximum": 233.455
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 84133.452,
+          "list_us": 199.823,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 101458.9,
+          "list_us": 233.455,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 85671.29,
+          "list_us": 204.425,
+          "tools": 4,
+          "reply_bytes": 2564
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/model_tools.py": "bf0bbb919e5969f2aa036723ba450a8c461a1a1d0bcb8ea6cb21a0ea737ccf7f",
+    "../bloodbox": "eb9c22f0028f190a11589d5e5d6279486d4fcd504a9741b6062686d5033742d6",
+    "../host/mcp.blood": "1aed7ec12a22659df2354dfc91cbb95f1846bf86f9bcd299b81cbfc5246f6c8c",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "f7e954e9cae1846804517191472a7bc47dc1b9f46bb41828b224f72aecb09824",
+    "initrd": "351da9e73188872ee956a377f783a25c07f2809cf72b027d9e0e623f9bcb6848",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028"
+  },
+  "finished_utc": "2026-12-29T19:28:55.552281+00:00"
+}

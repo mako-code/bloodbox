@@ -1,0 +1,90 @@
+namespace bloodbox
+
+// Private SDK framing for groups of simple text calls. Decode the whole
+// request into the public types before dispatch, just as on the pipe.
+fn compact_steps(mut vm: Session, frame: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if frame.len() < 12 || frame.len() > 131072 { return problem("invalid steps frame size") }
+    let count = frame[1].to_u64()
+    let flags = frame[3]
+    let commands = (flags & 8) != 0
+    let reusable = (flags & 16) != 0
+    let capture = match frame[2] {
+        0 => "head", 1 => "tail", 2 => "head_tail",
+        _ => { return problem("unsupported capture") }
+    }
+    if count < 1 || count > 128 || flags > 31 || (reusable && (commands || (flags & 3) != 3)) {
+        return problem("invalid steps header")
+    }
+    let steps = Vec.with_capacity<ToolStep>(if commands { 0 } else { count })
+    let group = Vec.with_capacity<CommandSpec>(if commands { count } else { 0 })
+    let at: u64 = 12
+    for i in 0..count {
+        if at + 20 > frame.len() { return problem("incomplete step") }
+        let kind = std.bytes.load_u32_le(frame, at)
+        let start = at + 20
+        let mid = start + std.bytes.load_u32_le(frame, at + 4).to_u64()
+        let end = mid + std.bytes.load_u32_le(frame, at + 8).to_u64()
+        let offset = std.bytes.load_u64_le(frame, at + 12)
+        if end > frame.len() || (mid != end && kind != 1 && kind != 3) ||
+           (offset != 0 && kind != 2) || (kind == 4 && start != mid) || (commands && kind != 1) {
+            return problem("invalid step fields")
+        }
+        let arg = std.text.from_utf8_slice(frame[start..mid]) ?? return problem("expected UTF-8 argument")
+        let body = std.text.from_utf8_slice(frame[mid..end]) ?? return problem("expected UTF-8 input")
+        if commands {
+            group.push(CommandSpec { cmd: move arg, stdin: move body })
+        } else {
+            let step = match kind {
+                1 => ToolStep { op: "exec", cmd: move arg, stdin: move body },
+                2 => ToolStep { op: "read", path: move arg, offset: offset },
+                3 => ToolStep { op: "write", path: move arg, data: .Some(move body) },
+                4 => ToolStep { op: "cell_close" },
+                5 => ToolStep { op: "shell", source: move arg },
+                6 => ToolStep { op: "python", source: move arg },
+                7 => ToolStep { op: "javascript", source: move arg },
+                8 => ToolStep { op: "shell", source: move arg, forked: true },
+                9 => ToolStep { op: "python", source: move arg, forked: true },
+                _ => { return problem("unsupported compact step") }
+            }
+            steps.push(move step)
+        }
+        at = end
+    }
+    if at != frame.len() { return problem("unexpected bytes after steps") }
+    let req = Request { op: if reusable { "trial" } else if commands { "exec_many" } else { "run_steps" },
+        language: if reusable { "steps" } else { "exec" }, to_mark: reusable,
+        steps: move steps, commands: move group, capture: move capture,
+        atomic: (flags & 1) != 0, dry_run: (flags & 2) != 0, stop_on_error: (flags & 4) != 0,
+        timeout_ms: std.bytes.load_u32_le(frame, 4).to_u64(),
+        limit: std.bytes.load_u32_le(frame, 8).to_u64() }
+    dispatch(mut vm, req, mut buffer)
+}
+
+// Rich results stay JSON. Tag 5 carries a confirmed worker rewind.
+// Older clients never request this extension and still see tag 4 or JSON.
+fn send_steps(response: Reply, worker: bool) -> i32 needs { Kvm } {
+    if !response.ok || (response.rolled_back ?? !worker) != worker || response.results.is_empty() {
+        return Kvm.send(std.json.encode(response))
+    }
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_le(if worker { 5 } else { 4 })
+    bytes.push_u32_le(response.stream_limit ?? 0)
+    bytes.push_u64_le(response.elapsed_us)
+    if worker {
+        let rewind = response.rewind_us ?? return Kvm.send(std.json.encode(response))
+        bytes.push_u64_le(rewind)
+    }
+    for step in response.results {
+        if !step.ok || step.timed_out || step.stdout_truncated || step.stderr_truncated ||
+           step.stdout_bytes.to_u64() != step.stdout.len() || step.stderr_bytes.to_u64() != step.stderr.len() {
+            return Kvm.send(std.json.encode(response))
+        }
+        bytes.push_u32_le(match step.running { .None => 0, .Some(v) => if v { 2 } else { 1 } })
+        bytes.push_u32_le(step.stdout_bytes)
+        bytes.push_u32_le(step.stderr_bytes)
+        bytes.push_u64_le(step.elapsed_us)
+        bytes.push_str(step.stdout)
+        bytes.push_str(step.stderr)
+    }
+    Kvm.send(bytes)
+}

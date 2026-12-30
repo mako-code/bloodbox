@@ -1,0 +1,1986 @@
+{
+  "started_utc": "2026-12-29T23:43:09.633395+00:00",
+  "description": "Time independent copies and in-place RAM sealing on live Linux VMs.\n\nEach measurement starts with a new boot. Include any cost shifted onto\nboot, loading the heap and resuming both timelines. Verify all bytes after\nthe source writes, after the child writes and after rewind. PSS covers\nresident mappings of the VMM process only. Count allocated file blocks\nseparately. The two values can overlap and should never be added.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "fast",
+        "memory_mib": 512,
+        "heap_mib": 128,
+        "storage": "sealed",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "d5b953a77255fda200d891ede0896e289d8495999806e79e1d05217de1528d96",
+          "B": "72b57d0b1845b178736008c7cd2e50a5145397b2b0d97e6a1329b45216c2aa16",
+          "C": "3dc27a58dc0087f34b5e84dc44678f755c70a044d524e29806c507742fb2ba29"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 300720.333,
+          "p95": 327013.335,
+          "maximum": 327013.335
+        },
+        "load_us": {
+          "count": 2,
+          "median": 1093806.6645,
+          "p95": 1120434.28,
+          "maximum": 1120434.28
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 40387.972,
+          "p95": 45039.584,
+          "maximum": 45039.584
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 35784.6,
+          "p95": 36384.59,
+          "maximum": 36384.59
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 462464.374,
+          "p95": 483114.641,
+          "maximum": 483114.641
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 22008.234,
+          "p95": 22958.183,
+          "maximum": 22958.183
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 432384.03500000003,
+          "p95": 445003.113,
+          "maximum": 445003.113
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 454413.15599999996,
+          "p95": 466082.392,
+          "maximum": 466082.392
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 207458.77500000002,
+          "p95": 225817.162,
+          "maximum": 225817.162
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 2911.6255,
+          "p95": 3782.912,
+          "maximum": 3782.912
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 1434914.9695000001,
+          "p95": 1483183.975,
+          "maximum": 1483183.975
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 957265.502,
+          "p95": 994236.617,
+          "maximum": 994236.617
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 2351792.4995000004,
+          "p95": 2367742.0020000003,
+          "maximum": 2367742.0020000003
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 202828.0,
+          "p95": 202828,
+          "maximum": 202828
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 202240.5,
+          "p95": 203271,
+          "maximum": 203271
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "boot_us": 274427.331,
+          "load_us": 1067179.049,
+          "capture_us": 45039.584,
+          "capture_cpu_us": 36384.59,
+          "readahead": {
+            "loaded": {
+              "kib": 161792,
+              "us": 407804,
+              "scans": 84
+            },
+            "resumed": {
+              "kib": 337920,
+              "us": 650829,
+              "scans": 149
+            },
+            "branch": {
+              "kib": 182272,
+              "us": 222710,
+              "scans": 68
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 483114.641,
+          "child_open_us": 21058.285,
+          "child_scan_us": 445003.113,
+          "child_through_scan_us": 466082.392,
+          "child_write_scan_us": 225817.162,
+          "child_rewind_us": 3782.912,
+          "summed_boot_to_capture_us": 1386645.9640000002,
+          "summed_capture_to_both_us": 994236.617,
+          "summed_boot_to_both_us": 2335842.9970000004,
+          "before": {
+            "pss_kib": 217002,
+            "anonymous_kib": 324,
+            "rss_kib": 218928
+          },
+          "after": {
+            "pss_kib": 14335,
+            "anonymous_kib": 408,
+            "rss_kib": 16260
+          },
+          "template_blocks_kib": 202828,
+          "both_pss_kib": 203271,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "boot_us": 327013.335,
+          "load_us": 1120434.28,
+          "capture_us": 35736.36,
+          "capture_cpu_us": 35184.61,
+          "readahead": {
+            "loaded": {
+              "kib": 161792,
+              "us": 437195,
+              "scans": 98
+            },
+            "resumed": {
+              "kib": 352256,
+              "us": 675002,
+              "scans": 167
+            },
+            "branch": {
+              "kib": 169984,
+              "us": 203052,
+              "scans": 68
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 441814.107,
+          "child_open_us": 22958.183,
+          "child_scan_us": 419764.957,
+          "child_through_scan_us": 442743.92,
+          "child_write_scan_us": 189100.388,
+          "child_rewind_us": 2040.339,
+          "summed_boot_to_capture_us": 1483183.975,
+          "summed_capture_to_both_us": 920294.387,
+          "summed_boot_to_both_us": 2367742.0020000003,
+          "before": {
+            "pss_kib": 216976,
+            "anonymous_kib": 332,
+            "rss_kib": 218896
+          },
+          "after": {
+            "pss_kib": 14312,
+            "anonymous_kib": 420,
+            "rss_kib": 16232
+          },
+          "template_blocks_kib": 202828,
+          "both_pss_kib": 201210,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "fast",
+        "memory_mib": 512,
+        "heap_mib": 128,
+        "storage": "memory",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "d5b953a77255fda200d891ede0896e289d8495999806e79e1d05217de1528d96",
+          "B": "72b57d0b1845b178736008c7cd2e50a5145397b2b0d97e6a1329b45216c2aa16",
+          "C": "3dc27a58dc0087f34b5e84dc44678f755c70a044d524e29806c507742fb2ba29"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 206785.3735,
+          "p95": 232471.492,
+          "maximum": 232471.492
+        },
+        "load_us": {
+          "count": 2,
+          "median": 464550.3195,
+          "p95": 471381.769,
+          "maximum": 471381.769
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 140564.706,
+          "p95": 150252.593,
+          "maximum": 150252.593
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 139655.58849999998,
+          "p95": 148582.167,
+          "maximum": 148582.167
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 103168.9765,
+          "p95": 106429.07,
+          "maximum": 106429.07
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 24492.374,
+          "p95": 26882.417,
+          "maximum": 26882.417
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 496532.219,
+          "p95": 520395.447,
+          "maximum": 520395.447
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 521048.80350000004,
+          "p95": 542523.209,
+          "maximum": 542523.209
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 183518.0135,
+          "p95": 193768.041,
+          "maximum": 193768.041
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 1777.502,
+          "p95": 1970.267,
+          "maximum": 1970.267
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 811900.399,
+          "p95": 854105.8539999999,
+          "maximum": 854105.8539999999
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 764782.486,
+          "p95": 773308.9110000001,
+          "maximum": 773308.9110000001
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 1436118.179,
+          "p95": 1460109.322,
+          "maximum": 1460109.322
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 175334.0,
+          "p95": 175504,
+          "maximum": 175504
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 362543.5,
+          "p95": 363110,
+          "maximum": 363110
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "boot_us": 181099.255,
+          "load_us": 457718.87,
+          "capture_us": 130876.819,
+          "capture_cpu_us": 130729.01,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 160756,
+              "us": 308537,
+              "scans": 67
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 99908.883,
+          "child_open_us": 22102.331,
+          "child_scan_us": 520395.447,
+          "child_through_scan_us": 542523.209,
+          "child_write_scan_us": 193768.041,
+          "child_rewind_us": 1970.267,
+          "summed_boot_to_capture_us": 769694.944,
+          "summed_capture_to_both_us": 773308.9110000001,
+          "summed_boot_to_both_us": 1412127.036,
+          "before": {
+            "pss_kib": 196527,
+            "anonymous_kib": 182604,
+            "rss_kib": 198448
+          },
+          "after": {
+            "pss_kib": 196615,
+            "anonymous_kib": 182692,
+            "rss_kib": 198536
+          },
+          "template_blocks_kib": 175164,
+          "both_pss_kib": 361977,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "boot_us": 232471.492,
+          "load_us": 471381.769,
+          "capture_us": 150252.593,
+          "capture_cpu_us": 148582.167,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 162544,
+              "us": 223216,
+              "scans": 71
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 106429.07,
+          "child_open_us": 26882.417,
+          "child_scan_us": 472668.991,
+          "child_through_scan_us": 499574.398,
+          "child_write_scan_us": 173267.986,
+          "child_rewind_us": 1584.737,
+          "summed_boot_to_capture_us": 854105.8539999999,
+          "summed_capture_to_both_us": 756256.061,
+          "summed_boot_to_both_us": 1460109.322,
+          "before": {
+            "pss_kib": 194478,
+            "anonymous_kib": 180552,
+            "rss_kib": 196404
+          },
+          "after": {
+            "pss_kib": 194570,
+            "anonymous_kib": 180644,
+            "rss_kib": 196496
+          },
+          "template_blocks_kib": 175504,
+          "both_pss_kib": 363110,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "ubuntu",
+        "memory_mib": 512,
+        "heap_mib": 128,
+        "storage": "sealed",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "d5b953a77255fda200d891ede0896e289d8495999806e79e1d05217de1528d96",
+          "B": "72b57d0b1845b178736008c7cd2e50a5145397b2b0d97e6a1329b45216c2aa16",
+          "C": "3dc27a58dc0087f34b5e84dc44678f755c70a044d524e29806c507742fb2ba29"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 2850443.1525,
+          "p95": 3122999.868,
+          "maximum": 3122999.868
+        },
+        "load_us": {
+          "count": 2,
+          "median": 1906583.405,
+          "p95": 1995186.601,
+          "maximum": 1995186.601
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 45316.5595,
+          "p95": 45769.76,
+          "maximum": 45769.76
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 42349.7215,
+          "p95": 42868.117,
+          "maximum": 42868.117
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 1153015.0335,
+          "p95": 1244870.722,
+          "maximum": 1244870.722
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 47220.717000000004,
+          "p95": 73986.951,
+          "maximum": 73986.951
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 1238353.5665,
+          "p95": 1450154.852,
+          "maximum": 1450154.852
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 1285597.048,
+          "p95": 1524164.682,
+          "maximum": 1524164.682
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 262596.081,
+          "p95": 335255.174,
+          "maximum": 335255.174
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 2444.7889999999998,
+          "p95": 2545.882,
+          "maximum": 2545.882
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 4802343.117,
+          "p95": 5163956.228999999,
+          "maximum": 5163956.228999999
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 2483928.641,
+          "p95": 2813898.7630000003,
+          "maximum": 2813898.7630000003
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 7240955.1985,
+          "p95": 7272144.987999999,
+          "maximum": 7272144.987999999
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 242490.0,
+          "p95": 244056,
+          "maximum": 244056
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 230541.5,
+          "p95": 230742,
+          "maximum": 230742
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "boot_us": 2577886.437,
+          "load_us": 1817980.209,
+          "capture_us": 44863.359,
+          "capture_cpu_us": 41831.326,
+          "readahead": {
+            "loaded": {
+              "kib": 212992,
+              "us": 678252,
+              "scans": 222
+            },
+            "resumed": {
+              "kib": 492492,
+              "us": 1239738,
+              "scans": 422
+            },
+            "branch": {
+              "kib": 261248,
+              "us": 488195,
+              "scans": 206
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 1244870.722,
+          "child_open_us": 73986.951,
+          "child_scan_us": 1450154.852,
+          "child_through_scan_us": 1524164.682,
+          "child_write_scan_us": 335255.174,
+          "child_rewind_us": 2343.696,
+          "summed_boot_to_capture_us": 4440730.005,
+          "summed_capture_to_both_us": 2813898.7630000003,
+          "summed_boot_to_both_us": 7209765.409,
+          "before": {
+            "pss_kib": 254987,
+            "anonymous_kib": 340,
+            "rss_kib": 256968
+          },
+          "after": {
+            "pss_kib": 14399,
+            "anonymous_kib": 504,
+            "rss_kib": 16380
+          },
+          "template_blocks_kib": 240924,
+          "both_pss_kib": 230742,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "boot_us": 3122999.868,
+          "load_us": 1995186.601,
+          "capture_us": 45769.76,
+          "capture_cpu_us": 42868.117,
+          "readahead": {
+            "loaded": {
+              "kib": 229376,
+              "us": 786679,
+              "scans": 228
+            },
+            "resumed": {
+              "kib": 483904,
+              "us": 1261618,
+              "scans": 399
+            },
+            "branch": {
+              "kib": 255488,
+              "us": 509125,
+              "scans": 163
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 1061159.345,
+          "child_open_us": 20454.483,
+          "child_scan_us": 1026552.281,
+          "child_through_scan_us": 1047029.414,
+          "child_write_scan_us": 189936.988,
+          "child_rewind_us": 2545.882,
+          "summed_boot_to_capture_us": 5163956.228999999,
+          "summed_capture_to_both_us": 2153958.519,
+          "summed_boot_to_both_us": 7272144.987999999,
+          "before": {
+            "pss_kib": 258131,
+            "anonymous_kib": 340,
+            "rss_kib": 260112
+          },
+          "after": {
+            "pss_kib": 14407,
+            "anonymous_kib": 500,
+            "rss_kib": 16388
+          },
+          "template_blocks_kib": 244056,
+          "both_pss_kib": 230341,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "ubuntu",
+        "memory_mib": 512,
+        "heap_mib": 128,
+        "storage": "memory",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "d5b953a77255fda200d891ede0896e289d8495999806e79e1d05217de1528d96",
+          "B": "72b57d0b1845b178736008c7cd2e50a5145397b2b0d97e6a1329b45216c2aa16",
+          "C": "3dc27a58dc0087f34b5e84dc44678f755c70a044d524e29806c507742fb2ba29"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 1057229.0705,
+          "p95": 1103226.006,
+          "maximum": 1103226.006
+        },
+        "load_us": {
+          "count": 2,
+          "median": 749580.889,
+          "p95": 754763.844,
+          "maximum": 754763.844
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 276689.725,
+          "p95": 351634.688,
+          "maximum": 351634.688
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 271758.5045,
+          "p95": 342461.712,
+          "maximum": 342461.712
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 117920.16649999999,
+          "p95": 127403.475,
+          "maximum": 127403.475
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 30855.457000000002,
+          "p95": 33631.839,
+          "maximum": 33631.839
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 1273087.7425000002,
+          "p95": 1361258.983,
+          "maximum": 1361258.983
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 1303968.385,
+          "p95": 1389362.509,
+          "maximum": 1389362.509
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 204074.52850000001,
+          "p95": 204946.33,
+          "maximum": 204946.33
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 2812.5015000000003,
+          "p95": 3231.606,
+          "maximum": 3231.606
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 2083499.6845,
+          "p95": 2199258.628,
+          "maximum": 2199258.628
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 1698578.2765000002,
+          "p95": 1868400.6720000003,
+          "maximum": 1868400.6720000003
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 3505388.236,
+          "p95": 3716024.612,
+          "maximum": 3716024.612
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 263994.0,
+          "p95": 264548,
+          "maximum": 264548
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 514810.5,
+          "p95": 519656,
+          "maximum": 519656
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "boot_us": 1103226.006,
+          "load_us": 744397.934,
+          "capture_us": 351634.688,
+          "capture_cpu_us": 342461.712,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 264992,
+              "us": 608169,
+              "scans": 210
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 127403.475,
+          "child_open_us": 28079.075,
+          "child_scan_us": 1361258.983,
+          "child_through_scan_us": 1389362.509,
+          "child_write_scan_us": 203202.727,
+          "child_rewind_us": 3231.606,
+          "summed_boot_to_capture_us": 2199258.628,
+          "summed_capture_to_both_us": 1868400.6720000003,
+          "summed_boot_to_both_us": 3716024.612,
+          "before": {
+            "pss_kib": 307125,
+            "anonymous_kib": 293200,
+            "rss_kib": 309100
+          },
+          "after": {
+            "pss_kib": 307297,
+            "anonymous_kib": 293372,
+            "rss_kib": 309272
+          },
+          "template_blocks_kib": 264548,
+          "both_pss_kib": 509965,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "boot_us": 1011232.135,
+          "load_us": 754763.844,
+          "capture_us": 201744.762,
+          "capture_cpu_us": 201055.297,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 283576,
+              "us": 515628,
+              "scans": 199
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 108436.858,
+          "child_open_us": 33631.839,
+          "child_scan_us": 1184916.502,
+          "child_through_scan_us": 1218574.261,
+          "child_write_scan_us": 204946.33,
+          "child_rewind_us": 2393.397,
+          "summed_boot_to_capture_us": 1967740.741,
+          "summed_capture_to_both_us": 1528755.881,
+          "summed_boot_to_both_us": 3294751.86,
+          "before": {
+            "pss_kib": 305069,
+            "anonymous_kib": 291156,
+            "rss_kib": 307044
+          },
+          "after": {
+            "pss_kib": 305241,
+            "anonymous_kib": 291328,
+            "rss_kib": 307216
+          },
+          "template_blocks_kib": 263440,
+          "both_pss_kib": 519656,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "fast",
+        "memory_mib": 2048,
+        "heap_mib": 1024,
+        "storage": "sealed",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "e1b57404c0829603e577dd8c0480db19667880094a4e13ac3c219e5b0c5a59ad",
+          "B": "f2b74f0f3ea32cd6b9aa318169314c4f4e3787dd7aa83767af5c59c4213cbd97",
+          "C": "9abb55dc50726a2ea67032bc8e0b5e447320484e78cbbf63938f1e422427d590"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 442869.238,
+          "p95": 479386.201,
+          "maximum": 479386.201
+        },
+        "load_us": {
+          "count": 2,
+          "median": 7608402.2015,
+          "p95": 9050426.432,
+          "maximum": 9050426.432
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 201061.7905,
+          "p95": 213930.625,
+          "maximum": 213930.625
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 196454.919,
+          "p95": 210965.369,
+          "maximum": 210965.369
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 6089418.846,
+          "p95": 7710286.268,
+          "maximum": 7710286.268
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 66958.2765,
+          "p95": 70095.077,
+          "maximum": 70095.077
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 5025186.3565,
+          "p95": 6051544.019,
+          "maximum": 6051544.019
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 5092275.65,
+          "p95": 6115601.85,
+          "maximum": 6115601.85
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 2197429.6149999998,
+          "p95": 2490362.141,
+          "maximum": 2490362.141
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 13159.807,
+          "p95": 18304.251,
+          "maximum": 18304.251
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 8252333.23,
+          "p95": 9743743.258,
+          "maximum": 9743743.258
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 11382756.2865,
+          "p95": 14039818.743,
+          "maximum": 14039818.743
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 19434027.726000004,
+          "p95": 23569631.376000002,
+          "maximum": 23569631.376000002
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 1136716.0,
+          "p95": 1136716,
+          "maximum": 1136716
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 1128837.5,
+          "p95": 1131937,
+          "maximum": 1131937
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "boot_us": 406352.275,
+          "load_us": 6166377.971,
+          "capture_us": 188192.956,
+          "capture_cpu_us": 181944.469,
+          "readahead": {
+            "loaded": {
+              "kib": 1073152,
+              "us": 2995579,
+              "scans": 405
+            },
+            "resumed": {
+              "kib": 2166784,
+              "us": 5281406,
+              "scans": 809
+            },
+            "branch": {
+              "kib": 1097728,
+              "us": 2387353,
+              "scans": 403
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 4468551.424,
+          "child_open_us": 70095.077,
+          "child_scan_us": 3998828.694,
+          "child_through_scan_us": 4068949.45,
+          "child_write_scan_us": 1904497.089,
+          "child_rewind_us": 8015.363,
+          "summed_boot_to_capture_us": 6760923.2020000005,
+          "summed_capture_to_both_us": 8725693.83,
+          "summed_boot_to_both_us": 15298424.076000001,
+          "before": {
+            "pss_kib": 1150853,
+            "anonymous_kib": 300,
+            "rss_kib": 1152776
+          },
+          "after": {
+            "pss_kib": 14361,
+            "anonymous_kib": 448,
+            "rss_kib": 16284
+          },
+          "template_blocks_kib": 1136716,
+          "both_pss_kib": 1125738,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "boot_us": 479386.201,
+          "load_us": 9050426.432,
+          "capture_us": 213930.625,
+          "capture_cpu_us": 210965.369,
+          "readahead": {
+            "loaded": {
+              "kib": 1075200,
+              "us": 3955621,
+              "scans": 478
+            },
+            "resumed": {
+              "kib": 2164736,
+              "us": 8138076,
+              "scans": 924
+            },
+            "branch": {
+              "kib": 1089536,
+              "us": 3972090,
+              "scans": 444
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 7710286.268,
+          "child_open_us": 63821.476,
+          "child_scan_us": 6051544.019,
+          "child_through_scan_us": 6115601.85,
+          "child_write_scan_us": 2490362.141,
+          "child_rewind_us": 18304.251,
+          "summed_boot_to_capture_us": 9743743.258,
+          "summed_capture_to_both_us": 14039818.743,
+          "summed_boot_to_both_us": 23569631.376000002,
+          "before": {
+            "pss_kib": 1150856,
+            "anonymous_kib": 300,
+            "rss_kib": 1152764
+          },
+          "after": {
+            "pss_kib": 14364,
+            "anonymous_kib": 448,
+            "rss_kib": 16272
+          },
+          "template_blocks_kib": 1136716,
+          "both_pss_kib": 1131937,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "fast",
+        "memory_mib": 2048,
+        "heap_mib": 1024,
+        "storage": "memory",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "e1b57404c0829603e577dd8c0480db19667880094a4e13ac3c219e5b0c5a59ad",
+          "B": "f2b74f0f3ea32cd6b9aa318169314c4f4e3787dd7aa83767af5c59c4213cbd97",
+          "C": "9abb55dc50726a2ea67032bc8e0b5e447320484e78cbbf63938f1e422427d590"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 215694.088,
+          "p95": 218109.236,
+          "maximum": 218109.236
+        },
+        "load_us": {
+          "count": 2,
+          "median": 3718578.159,
+          "p95": 4342407.4,
+          "maximum": 4342407.4
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 1171094.5425,
+          "p95": 1385152.376,
+          "maximum": 1385152.376
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 1170973.704,
+          "p95": 1384940.04,
+          "maximum": 1384940.04
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 953820.337,
+          "p95": 1099507.696,
+          "maximum": 1099507.696
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 50657.5585,
+          "p95": 51035.477,
+          "maximum": 51035.477
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 4625441.306,
+          "p95": 4739686.424,
+          "maximum": 4739686.424
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 4676125.3355,
+          "p95": 4789992.424,
+          "maximum": 4789992.424
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 1888224.6025,
+          "p95": 1951625.032,
+          "maximum": 1951625.032
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 10585.769,
+          "p95": 11137.888,
+          "maximum": 11137.888
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 5105366.7895,
+          "p95": 5945669.012,
+          "maximum": 5945669.012
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 6801040.215,
+          "p95": 7046918.319,
+          "maximum": 7046918.319
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 10735312.462000001,
+          "p95": 11607434.955000002,
+          "maximum": 11607434.955000002
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 1122378.0,
+          "p95": 1122584,
+          "maximum": 1122584
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 2235031.5,
+          "p95": 2235347,
+          "maximum": 2235347
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "boot_us": 213278.94,
+          "load_us": 3094748.918,
+          "capture_us": 957036.709,
+          "capture_cpu_us": 957007.368,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 1081040,
+              "us": 2334102,
+              "scans": 485
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 808132.978,
+          "child_open_us": 50279.64,
+          "child_scan_us": 4739686.424,
+          "child_through_scan_us": 4789992.424,
+          "child_write_scan_us": 1951625.032,
+          "child_rewind_us": 11137.888,
+          "summed_boot_to_capture_us": 4265064.567,
+          "summed_capture_to_both_us": 6555162.111,
+          "summed_boot_to_both_us": 9863189.969,
+          "before": {
+            "pss_kib": 1146757,
+            "anonymous_kib": 1132844,
+            "rss_kib": 1148676
+          },
+          "after": {
+            "pss_kib": 1146849,
+            "anonymous_kib": 1132936,
+            "rss_kib": 1148768
+          },
+          "template_blocks_kib": 1122584,
+          "both_pss_kib": 2235347,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "boot_us": 218109.236,
+          "load_us": 4342407.4,
+          "capture_us": 1385152.376,
+          "capture_cpu_us": 1384940.04,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 1081040,
+              "us": 2161536,
+              "scans": 488
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 1099507.696,
+          "child_open_us": 51035.477,
+          "child_scan_us": 4511196.188,
+          "child_through_scan_us": 4562258.247,
+          "child_write_scan_us": 1824824.173,
+          "child_rewind_us": 10033.65,
+          "summed_boot_to_capture_us": 5945669.012,
+          "summed_capture_to_both_us": 7046918.319,
+          "summed_boot_to_both_us": 11607434.955000002,
+          "before": {
+            "pss_kib": 1146745,
+            "anonymous_kib": 1132848,
+            "rss_kib": 1148668
+          },
+          "after": {
+            "pss_kib": 1146841,
+            "anonymous_kib": 1132940,
+            "rss_kib": 1148760
+          },
+          "template_blocks_kib": 1122172,
+          "both_pss_kib": 2234716,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "ubuntu",
+        "memory_mib": 2048,
+        "heap_mib": 1024,
+        "storage": "sealed",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "e1b57404c0829603e577dd8c0480db19667880094a4e13ac3c219e5b0c5a59ad",
+          "B": "f2b74f0f3ea32cd6b9aa318169314c4f4e3787dd7aa83767af5c59c4213cbd97",
+          "C": "9abb55dc50726a2ea67032bc8e0b5e447320484e78cbbf63938f1e422427d590"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 4393684.807,
+          "p95": 4532841.18,
+          "maximum": 4532841.18
+        },
+        "load_us": {
+          "count": 2,
+          "median": 11217349.374,
+          "p95": 13193179.12,
+          "maximum": 13193179.12
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 219617.31300000002,
+          "p95": 243652.35,
+          "maximum": 243652.35
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 217308.364,
+          "p95": 239427.715,
+          "maximum": 239427.715
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 7754279.956,
+          "p95": 9176630.198,
+          "maximum": 9176630.198
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 53681.975999999995,
+          "p95": 55231.418,
+          "maximum": 55231.418
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 8424410.9285,
+          "p95": 9869545.254,
+          "maximum": 9869545.254
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 8478121.181499999,
+          "p95": 9921705.979,
+          "maximum": 9921705.979
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 2149173.2885,
+          "p95": 2261983.048,
+          "maximum": 2261983.048
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 16931.552499999998,
+          "p95": 24995.601,
+          "maximum": 24995.601
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 15830651.493999999,
+          "p95": 17969672.65,
+          "maximum": 17969672.65
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 16452018.4505,
+          "p95": 19341988.527000003,
+          "maximum": 19341988.527000003
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 32063052.6315,
+          "p95": 37068008.827,
+          "maximum": 37068008.827
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 1229618.0,
+          "p95": 1235308,
+          "maximum": 1235308
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 1210295.5,
+          "p95": 1224315,
+          "maximum": 1224315
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 0,
+          "boot_us": 4254528.434,
+          "load_us": 9241519.628,
+          "capture_us": 195582.276,
+          "capture_cpu_us": 195189.013,
+          "readahead": {
+            "loaded": {
+              "kib": 1159168,
+              "us": 4257379,
+              "scans": 640
+            },
+            "resumed": {
+              "kib": 2397068,
+              "us": 7781581,
+              "scans": 1223
+            },
+            "branch": {
+              "kib": 1232896,
+              "us": 4144991,
+              "scans": 620
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 6331929.714,
+          "child_open_us": 55231.418,
+          "child_scan_us": 6979276.603,
+          "child_through_scan_us": 7034536.384,
+          "child_write_scan_us": 2036363.529,
+          "child_rewind_us": 8867.504,
+          "summed_boot_to_capture_us": 13691630.338000001,
+          "summed_capture_to_both_us": 13562048.373999998,
+          "summed_boot_to_both_us": 27058096.436,
+          "before": {
+            "pss_kib": 1237995,
+            "anonymous_kib": 312,
+            "rss_kib": 1239984
+          },
+          "after": {
+            "pss_kib": 14463,
+            "anonymous_kib": 536,
+            "rss_kib": 16452
+          },
+          "template_blocks_kib": 1223928,
+          "both_pss_kib": 1196276,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 1,
+          "boot_us": 4532841.18,
+          "load_us": 13193179.12,
+          "capture_us": 243652.35,
+          "capture_cpu_us": 239427.715,
+          "readahead": {
+            "loaded": {
+              "kib": 1230848,
+              "us": 5506340,
+              "scans": 796
+            },
+            "resumed": {
+              "kib": 2520256,
+              "us": 10330448,
+              "scans": 1515
+            },
+            "branch": {
+              "kib": 1298048,
+              "us": 5046352,
+              "scans": 793
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 9176630.198,
+          "child_open_us": 52132.534,
+          "child_scan_us": 9869545.254,
+          "child_through_scan_us": 9921705.979,
+          "child_write_scan_us": 2261983.048,
+          "child_rewind_us": 24995.601,
+          "summed_boot_to_capture_us": 17969672.65,
+          "summed_capture_to_both_us": 19341988.527000003,
+          "summed_boot_to_both_us": 37068008.827,
+          "before": {
+            "pss_kib": 1249372,
+            "anonymous_kib": 312,
+            "rss_kib": 1251368
+          },
+          "after": {
+            "pss_kib": 14460,
+            "anonymous_kib": 536,
+            "rss_kib": 16456
+          },
+          "template_blocks_kib": 1235308,
+          "both_pss_kib": 1224315,
+          "page_mode": null
+        }
+      ]
+    },
+    {
+      "name": "live-heap",
+      "options": {
+        "cpus": 4,
+        "kernel": "ubuntu",
+        "memory_mib": 2048,
+        "heap_mib": 1024,
+        "storage": "memory",
+        "preparation": "adaptive",
+        "workers": 4,
+        "digests": {
+          "A": "e1b57404c0829603e577dd8c0480db19667880094a4e13ac3c219e5b0c5a59ad",
+          "B": "f2b74f0f3ea32cd6b9aa318169314c4f4e3787dd7aa83767af5c59c4213cbd97",
+          "C": "9abb55dc50726a2ea67032bc8e0b5e447320484e78cbbf63938f1e422427d590"
+        }
+      },
+      "summary": {
+        "boot_us": {
+          "count": 2,
+          "median": 1245479.3229999999,
+          "p95": 1286445.793,
+          "maximum": 1286445.793
+        },
+        "load_us": {
+          "count": 2,
+          "median": 5843854.028,
+          "p95": 8225990.651,
+          "maximum": 8225990.651
+        },
+        "capture_us": {
+          "count": 2,
+          "median": 1347634.435,
+          "p95": 1531484.868,
+          "maximum": 1531484.868
+        },
+        "capture_cpu_us": {
+          "count": 2,
+          "median": 1276607.3329999999,
+          "p95": 1513564.13,
+          "maximum": 1513564.13
+        },
+        "populate_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "populated_pss_kib": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "trim_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "child_prefetch_us": {
+          "count": 2,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "source_write_scan_us": {
+          "count": 2,
+          "median": 868157.7915,
+          "p95": 875257.522,
+          "maximum": 875257.522
+        },
+        "child_open_us": {
+          "count": 2,
+          "median": 56517.9685,
+          "p95": 63558.748,
+          "maximum": 63558.748
+        },
+        "child_scan_us": {
+          "count": 2,
+          "median": 4812900.3295,
+          "p95": 5480720.528,
+          "maximum": 5480720.528
+        },
+        "child_through_scan_us": {
+          "count": 2,
+          "median": 4869445.166,
+          "p95": 5544305.119,
+          "maximum": 5544305.119
+        },
+        "child_write_scan_us": {
+          "count": 2,
+          "median": 1853733.9585,
+          "p95": 2161280.605,
+          "maximum": 2161280.605
+        },
+        "child_rewind_us": {
+          "count": 2,
+          "median": 6962.067,
+          "p95": 6968.757,
+          "maximum": 6968.757
+        },
+        "summed_boot_to_capture_us": {
+          "count": 2,
+          "median": 8436967.786,
+          "p95": 10676220.446,
+          "maximum": 10676220.446
+        },
+        "summed_capture_to_both_us": {
+          "count": 2,
+          "median": 7085237.3925,
+          "p95": 7583346.643,
+          "maximum": 7583346.643
+        },
+        "summed_boot_to_both_us": {
+          "count": 2,
+          "median": 14174570.7435,
+          "p95": 17095783.087,
+          "maximum": 17095783.087
+        },
+        "template_blocks_kib": {
+          "count": 2,
+          "median": 1193688.0,
+          "p95": 1193700,
+          "maximum": 1193700
+        },
+        "both_pss_kib": {
+          "count": 2,
+          "median": 2377411.0,
+          "p95": 2384964,
+          "maximum": 2384964
+        }
+      },
+      "samples": [
+        {
+          "pair": 0,
+          "position": 1,
+          "boot_us": 1286445.793,
+          "load_us": 8225990.651,
+          "capture_us": 1163784.002,
+          "capture_cpu_us": 1039650.536,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 1167688,
+              "us": 3515121,
+              "scans": 475
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 875257.522,
+          "child_open_us": 63558.748,
+          "child_scan_us": 5480720.528,
+          "child_through_scan_us": 5544305.119,
+          "child_write_scan_us": 2161280.605,
+          "child_rewind_us": 6968.757,
+          "summed_boot_to_capture_us": 10676220.446,
+          "summed_capture_to_both_us": 7583346.643,
+          "summed_boot_to_both_us": 17095783.087,
+          "before": {
+            "pss_kib": 1229909,
+            "anonymous_kib": 1215988,
+            "rss_kib": 1231892
+          },
+          "after": {
+            "pss_kib": 1230077,
+            "anonymous_kib": 1216156,
+            "rss_kib": 1232060
+          },
+          "template_blocks_kib": 1193676,
+          "both_pss_kib": 2384964,
+          "page_mode": null
+        },
+        {
+          "pair": 1,
+          "position": 0,
+          "boot_us": 1204512.853,
+          "load_us": 3461717.405,
+          "capture_us": 1531484.868,
+          "capture_cpu_us": 1513564.13,
+          "readahead": {
+            "loaded": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "resumed": {
+              "kib": 0,
+              "us": 0,
+              "scans": 0
+            },
+            "branch": {
+              "kib": 1136696,
+              "us": 2497251,
+              "scans": 418
+            }
+          },
+          "populate_us": 0,
+          "populated_pss_kib": 0,
+          "trim_us": 0,
+          "source_prefetch_us": 0,
+          "child_prefetch_us": 0,
+          "source_write_scan_us": 861058.061,
+          "child_open_us": 49477.189,
+          "child_scan_us": 4145080.131,
+          "child_through_scan_us": 4194585.213,
+          "child_write_scan_us": 1546187.312,
+          "child_rewind_us": 6955.377,
+          "summed_boot_to_capture_us": 6197715.125999999,
+          "summed_capture_to_both_us": 6587128.142000001,
+          "summed_boot_to_both_us": 11253358.399999999,
+          "before": {
+            "pss_kib": 1229982,
+            "anonymous_kib": 1216060,
+            "rss_kib": 1231972
+          },
+          "after": {
+            "pss_kib": 1230150,
+            "anonymous_kib": 1216228,
+            "rss_kib": 1232140
+          },
+          "template_blocks_kib": 1193700,
+          "both_pss_kib": 2369858,
+          "page_mode": null
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/capacity.py": "5eb30099e3669657cb574f25efc65a92ca1f5b85bd07a247f28dd225c9bae02f",
+    "../bench/seed_ram.py": "456e261c40f0713b4f1d67bc1bcc6ea15ad49bfed6a8eff070ff8cac3f956a70",
+    "../bench/working_set.py": "c5a207dcef18f18d7527b6ab6a3f82e65538ec00c76e7a8bd8e2a44f0b45b8af",
+    "../bloodbox.py": "5e13d4f2e6943b838ff0d6991a118468ae0af0670d9ab9ec187f661c2b9aaa45",
+    "bloodbox": "0d66af597fcdb48066ddb5f4816eb9c085e85db4596818684c168b67b7271685",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "kernels/ubuntu/initrd": "c3b3394ada3124caa308188f1dfafed6e0a02a9d72eda739bd4656f2d365b240",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "python.sqfs": "086ce2df778e291ef99fc4a2812580bbe285f0566c59e2beebce78e2f3fd09f8",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e"
+  },
+  "finished_utc": "2026-12-29T23:49:12.930576+00:00"
+}

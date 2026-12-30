@@ -1,0 +1,206 @@
+{
+ "date": "2026-12-30",
+ "bloodbox": "bloodbox 0.14.0 macos/arm64",
+ "load_average": 2.7,
+ "prepared snapshot, 1 vCPU, 1 GiB, ms": {
+  "process start to `docker version` done": {
+   "n": 10,
+   "p50": 21.25,
+   "p95": 22.19
+  },
+  "first docker run --rm alpine true": {
+   "n": 1,
+   "p50": 70.33,
+   "p95": 70.33
+  },
+  "docker run --rm alpine true": {
+   "n": 40,
+   "p50": 41.87,
+   "p95": 49.96
+  },
+  "the same with --network none": {
+   "n": 40,
+   "p50": 34.17,
+   "p95": 40.07
+  },
+  "8 at once": {
+   "n": 10,
+   "p50": 282.8,
+   "p95": 302.05
+  },
+  "exec of true, no container": {
+   "n": 100,
+   "p50": 0.12,
+   "p95": 0.16
+  },
+  "VMM CPU per docker run, ms": 35.2,
+  "docker exec true": {
+   "n": 40,
+   "p50": 13.61,
+   "p95": 17.07
+  },
+  "docker build, 2 steps, nothing cached": {
+   "n": 15,
+   "p50": 85.22,
+   "p95": 98.42
+  },
+  "the same, all cached": {
+   "n": 15,
+   "p50": 49.14,
+   "p95": 55.21
+  },
+  "savepoint, docker exec, rollback": {
+   "n": 20,
+   "p50": 59.37,
+   "p95": 82.56
+  },
+  "savepoint, docker run, rollback": {
+   "n": 20,
+   "p50": 130.5,
+   "p95": 138.04
+  },
+  "savepoint and release": {
+   "n": 40,
+   "p50": 0.3,
+   "p95": 0.31
+  },
+  "template": {
+   "n": 8,
+   "p50": 38.47,
+   "p95": 38.82
+  },
+  "branch of it, up to a docker exec in the running container": {
+   "n": 10,
+   "p50": 60.27,
+   "p95": 77.49
+  },
+  "idle CPU, percent of a core": 0.5
+ },
+ "cold boot, 4 vCPUs, 2 GiB, ms": {
+  "process start to `docker version` done": {
+   "n": 10,
+   "p50": 185.33,
+   "p95": 219.56
+  },
+  "first docker run --rm alpine true": {
+   "n": 1,
+   "p50": 248.06,
+   "p95": 248.06
+  },
+  "docker run --rm alpine true": {
+   "n": 40,
+   "p50": 59.2,
+   "p95": 77.67
+  },
+  "the same with --network none": {
+   "n": 40,
+   "p50": 35.82,
+   "p95": 37.96
+  },
+  "8 at once": {
+   "n": 10,
+   "p50": 264.14,
+   "p95": 283.41
+  },
+  "exec of true, no container": {
+   "n": 100,
+   "p50": 0.16,
+   "p95": 0.19
+  },
+  "VMM CPU per docker run, ms": 56.3,
+  "docker exec true": {
+   "n": 40,
+   "p50": 14.63,
+   "p95": 15.63
+  },
+  "docker build, 2 steps, nothing cached": {
+   "n": 15,
+   "p50": 97.41,
+   "p95": 135.25
+  },
+  "the same, all cached": {
+   "n": 15,
+   "p50": 53.05,
+   "p95": 55.64
+  },
+  "savepoint, docker exec, rollback": {
+   "n": 20,
+   "p50": 88.72,
+   "p95": 95.54
+  },
+  "savepoint, docker run, rollback": {
+   "n": 20,
+   "p50": 165.83,
+   "p95": 170.55
+  },
+  "savepoint and release": {
+   "n": 40,
+   "p50": 0.52,
+   "p95": 0.58
+  },
+  "template": {
+   "n": 8,
+   "p50": 39.87,
+   "p95": 47.4
+  },
+  "branch of it, up to a docker exec in the running container": {
+   "n": 10,
+   "p50": 54.57,
+   "p95": 78.81
+  },
+  "idle CPU, percent of a core": 1.37
+ },
+ "the same work, 4 vCPUs, 2 GiB, median ms": {
+  "C project, 33 files, make -j4": {
+   "docker exec": 3216.16,
+   "directly": 3236.03
+  },
+  "python: JSON, sort, hash": {
+   "directly": 130.14,
+   "docker exec": 149.73
+  },
+  "python: 6000 small files, volume": {
+   "docker exec": 281.9,
+   "directly": 259.93
+  },
+  "python: 6000 small files, layer of the container": {
+   "directly": 259.01,
+   "docker exec": 299.03
+  },
+  "python: 256 MiB written and synced, layer of the container": {
+   "docker exec": 88.59,
+   "directly": 79.35
+  },
+  "sh -c true": {
+   "docker exec": 16.46,
+   "directly": 0.34
+  }
+ },
+ "docker build of the C project in two stages": {
+  "n": 5,
+  "p50": 3388.97,
+  "p95": 3496.1
+ },
+ "MiB charged per VM": {
+  "alpine from its snapshot, for comparison": {
+   "after its command": 7.7,
+   "idle for 6 s": 9.3
+  },
+  "engine from the snapshot": {
+   "after its command": 28.9,
+   "idle for 6 s": 40.0
+  },
+  "engine, cold boot": {
+   "after its command": 267.5,
+   "idle for 6 s": 268.0
+  },
+  "engine from the snapshot, 5 containers": {
+   "after its command": 137.8,
+   "idle for 6 s": 139.6
+  },
+  "branch of a VM with 5 containers": {
+   "after its command": 39.8,
+   "idle for 6 s": 51.4
+  }
+ }
+}

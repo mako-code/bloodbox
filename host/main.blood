@@ -1,0 +1,734 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct Request {
+    op: str = ""
+    cmd: str = ""
+    source: str = ""
+    forked: bool = false
+    language: str = "exec"
+    to_mark: bool = false
+    ticket: u64 = 0
+    share_kernel: bool = false
+    argv: Vec<str> = []
+    commands: Vec<CommandSpec> = []
+    steps: Vec<ToolStep> = []
+    stop_on_error: bool = true
+    cwd: str = ""
+    env: Map<str, str> = Map.new<str, str>()
+    stdin: str = ""
+    stdin_base64: bool = false
+    until_base64: str = ""
+    more_input: bool = false
+    capture: str = "head"
+    path: str = ""
+    paths: Vec<str> = []
+    glob: str = "*"
+    query: str = ""
+    exclude: str = ""
+    hidden: bool = false
+    ignore_case: bool = false
+    max_results: u64 = 100
+    depth: u64 = 32
+    data: str = ""
+    old: str = ""
+    edits: Vec<Change> = []
+    actions: Vec<Mutation> = []
+    atomic: bool = true
+    check: str = ""
+    dry_run: bool = false
+    base64: bool = false
+    name: str = ""
+    warmup: str = ""
+    warmup_op: str = "exec"
+    precise: bool = true
+    durable: bool = true
+    incremental: bool = true
+    track_changes: bool = false
+    publish: str = ""
+    target_mib: Option<u64> = .None
+    max_mib: Option<u64> = .None
+    offset_mib: u64 = 0
+    resident_only: Option<bool> = .None
+    workers: u64 = 2
+    timeout_ms: u64 = 10000
+    wait_ms: u64 = 25
+    slot: u64 = 0
+    drive: u64 = 0
+    port: u64 = 0
+    connection: u64 = 0
+    process: u64 = 0
+    action: str = ""
+    shutdown: bool = false
+    force: bool = false
+    readline: bool = false
+    receive: bool = true
+    rows: u64 = 0
+    cols: u64 = 0
+    limit: u64 = 16384
+    max_bytes: u64 = 67108864
+    offset: u64 = 0
+}
+
+@derive(std.Json)
+struct Reply {
+    ok: bool
+    code: i32 = 0
+    stdout: str = ""
+    stderr: str = ""
+    timed_out: bool = false
+    stdout_bytes: u32 = 0
+    stderr_bytes: u32 = 0
+    stdout_truncated: bool = false
+    stderr_truncated: bool = false
+    @std.Json(omit_empty) stdout_total_bytes: Option<u64> = .None
+    @std.Json(omit_empty) stderr_total_bytes: Option<u64> = .None
+    @std.Json(omit_empty) stdout_split: Option<u32> = .None
+    @std.Json(omit_empty) stderr_split: Option<u32> = .None
+    @std.Json(omit_empty) error: str = ""
+    @std.Json(omit_empty) files: Vec<FileRead> = []
+    @std.Json(omit_empty) results: Vec<CommandResult> = []
+    @std.Json(omit_empty) stream_limit: Option<u32> = .None
+    @std.Json(omit_empty) rolled_back: Option<bool> = .None
+    @std.Json(omit_empty) scan: Option<Scan> = .None
+    @std.Json(omit_empty) patch: Option<PatchResult> = .None
+    @std.Json(omit_empty) jobs: Option<Vec<Service>> = .None
+    @std.Json(omit_empty) paused: Option<bool> = .None
+    @std.Json(omit_empty) running: Option<bool> = .None
+    @std.Json(omit_empty) connections: Option<Vec<ConnectionInfo>> = .None
+    @std.Json(omit_empty) processes: Option<Vec<ProcessInfo>> = .None
+    @std.Json(omit_empty) slot: Option<u32> = .None
+    @std.Json(omit_empty) stdin_closed: Option<bool> = .None
+    @std.Json(omit_empty) stdout_eof: Option<bool> = .None
+    @std.Json(omit_empty) stderr_eof: Option<bool> = .None
+    @std.Json(omit_empty) output_pending: Option<bool> = .None
+    @std.Json(omit_empty) read_eof: Option<bool> = .None
+    @std.Json(omit_empty) write_closed: Option<bool> = .None
+    @std.Json(omit_empty) input_bytes: Option<u32> = .None
+    @std.Json(omit_empty) connected: Option<bool> = .None
+    @std.Json(omit_empty) console_full: Option<bool> = .None
+    @std.Json(omit_empty) size_bytes: Option<u64> = .None
+    @std.Json(omit_empty) durable: Option<bool> = .None
+    @std.Json(omit_empty) shared_kernel_kib: Option<u32> = .None
+    @std.Json(omit_empty) discarded_zero_kib: Option<u32> = .None
+    @std.Json(omit_empty) prefetched_kib: Option<u32> = .None
+    @std.Json(omit_empty) private_kib: Option<u32> = .None
+    @std.Json(omit_empty) populated_kib: Option<u32> = .None
+    @std.Json(omit_empty) skipped_kib: Option<u32> = .None
+    @std.Json(omit_empty) rewind_us: Option<u64> = .None
+    @std.Json(omit_empty) ticket: Option<u32> = .None
+    @std.Json(omit_empty) savepoint_depth: Option<u32> = .None
+    @std.Json(omit_empty) hint_pages: Option<u32> = .None
+    @std.Json(omit_empty) ram_written_bytes: Option<u64> = .None
+    @std.Json(omit_empty) snapshot_method: str = ""
+    @std.Json(omit_empty) tracking: Option<bool> = .None
+    @std.Json(omit_empty) balloon: Option<BalloonInfo> = .None
+    reflink: bool = false
+    elapsed_us: u64 = 0
+}
+
+fn problem(msg: str) -> Reply { Reply { ok: false, code: 1, error: msg.clone() } }
+
+fn valid_path(path: str) -> bool {
+    if path.is_empty() || path.len() > 4095 { return false }
+    for part in path.split("/") {
+        if part.is_empty() || part == ".." || part == "." || part == ".bloodbox-write" { return false }
+    }
+    true
+}
+
+fn tool(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    tool_data(mut vm, req, mut buffer, false, "")
+}
+
+fn tool_data(mut vm: Session, req: Request, mut buffer: Vec<u8>, raw: bool, body: [u8]) -> Reply needs { Kvm } {
+    let kind: u32 = match req.op {
+        "exec" => 1, "read" => 2, "write" => 3, "ping" => 4, "trim" => 5, "read_many" => 7,
+        "term_open" => 8, "term_io" => 9, "term_close" => 10, "find" => 16, "search" => 17,
+        "python" => 18, "javascript" => 19, "cell_close" => 20,
+        "job_start" => 21, "job_poll" => 22, "job_stop" => 23,
+        "wait_port" => 24, "tcp" => 25, "advance" => 26, "shell" => 27,
+        "changes" => 28, "original" => 29, "readlink" => 30, "original_link" => 31,
+        "job_pause" => 32, "job_resume" => 33, "jobs" => 34, "quiesce" => 35, "thaw" => 36,
+        _ => { return problem("unknown operation") }
+    }
+    if !vm.running { return problem("VM is stopped, restore a snapshot or boot") }
+    if vm.paused { return problem("VM is paused, resume before calling tools") }
+    if req.limit == 0 || req.limit > 262144 || req.data.len() > 349528 ||
+       req.timeout_ms < 1 || req.timeout_ms > 120000 || req.offset > 0x7fffffffffffffff {
+        return problem("invalid budget, limit and data max 262144 bytes, timeout_ms 1-120000")
+    }
+    let job = (kind >= 21 && kind <= 23) || kind == 32 || kind == 33
+    if job && (req.slot < 1 || req.slot > 8 || req.wait_ms > 120000) {
+        return problem("use a service slot 1-8 and wait_ms 0-120000")
+    }
+    let cell = kind == 18 || kind == 19 || kind == 27
+    let tty = kind >= 8 && kind <= 10
+    let capture: u64 = match req.capture {
+        "head" => 0, "tail" => 1, "head_tail" => 2,
+        _ => { return problem("capture must be head, tail or head_tail") }
+    }
+    if kind != 1 && !cell && capture != 0 { return problem("capture applies to exec and interpreter calls") }
+    if tty && (req.wait_ms > 120000 || req.cols > 65535 || req.rows > 65535 ||
+               (req.cols == 0) != (req.rows == 0)) {
+        return problem("use wait_ms 0-120000 and specify both rows and cols")
+    }
+    if (kind == 1 || kind == 8 || kind == 21) && req.cmd.is_empty() == req.argv.is_empty() {
+        return problem("provide exactly one of cmd or argv")
+    }
+    if kind != 9 && kind != 10 && Kvm.terminal() != 0 { return problem("terminal active, use term_io or term_close") }
+    if kind == 16 || kind == 17 || kind == 28 { return walk(mut vm, req, mut buffer) }
+    if kind == 34 { return list_jobs(mut vm, req, mut buffer) }
+    if kind == 7 { return read_many(mut vm, req, mut buffer) }
+    if (kind == 2 || kind == 3 || (kind >= 29 && kind <= 31)) && !valid_path(req.path) {
+        return problem("use a relative file path beneath /workspace")
+    }
+    let done = Completion {}
+    let rc = if kind == 24 || kind == 25 {
+        if req.port < 1 || req.port > 65535 { return problem("use a guest TCP port 1-65535") }
+        let decoded = if req.stdin_base64 {
+            std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 stdin")
+        } else { std.bytes.of_str(req.stdin) }
+        let bytes = if raw { body } else { decoded[0..decoded.len()] }
+        if bytes.len() > 262144 { return problem("TCP request exceeds 262144 bytes") }
+        Kvm.call(kind, "", bytes, req.timeout_ms.to_u32(), req.limit.to_u32(),
+            req.port, mut done, mut buffer)
+    } else if cell {
+        if req.source.is_empty() || req.source.len() > 262144 {
+            return problem("provide 1-262144 bytes of source")
+        }
+        let packed = std.bytes.Bytes.new()
+        let err = pack_exec(interpreter(kind), mut packed)
+        if !err.is_empty() { return problem(err) }
+        Kvm.call(kind, packed, req.source, req.timeout_ms.to_u32(), req.limit.to_u32(),
+            if req.forked { capture + 4 } else { capture }, mut done, mut buffer)
+    } else if kind == 1 || tty || job {
+        let packed = std.bytes.Bytes.new()
+        if kind == 8 || kind == 21 || (kind == 1 && (!req.argv.is_empty() || !req.env.is_empty() || !req.cwd.is_empty())) {
+            let err = pack_exec(req, mut packed)
+            if !err.is_empty() { return problem(err) }
+        }
+        let decoded = if req.stdin_base64 {
+            std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 stdin")
+        } else { std.bytes.of_str(req.stdin) }
+        let input = if raw { body } else { decoded[0..decoded.len()] }
+        if input.len() > 262144 { return problem("stdin exceeds 262144 bytes") }
+        if job {
+            let wait = if kind == 22 { req.wait_ms } else { req.timeout_ms }
+            Kvm.call(kind, packed, input, wait.to_u32(), req.limit.to_u32(), req.slot, mut done, mut buffer)
+        } else if tty {
+            Kvm.call(kind, packed, input, req.wait_ms.to_u32(), req.limit.to_u32(),
+                req.rows * 65536 + req.cols, mut done, mut buffer)
+        } else if packed.len() == 0 {
+            Kvm.call(kind, req.cmd, input, req.timeout_ms.to_u32(), req.limit.to_u32(),
+                capture, mut done, mut buffer)
+        } else {
+            Kvm.call(6, packed, input, req.timeout_ms.to_u32(), req.limit.to_u32(),
+                capture, mut done, mut buffer)
+        }
+    } else if raw && kind == 3 {
+        Kvm.call(kind, req.path, body, req.timeout_ms.to_u32(), req.limit.to_u32(),
+            req.offset, mut done, mut buffer)
+    } else if req.base64 && kind == 3 {
+        let bytes = std.enc.base64_decode_vec(req.data, .Standard) ?? return problem("invalid base64 data")
+        if bytes.len() > 262144 { return problem("write exceeds 262144 bytes") }
+        Kvm.call(kind, req.path, bytes, req.timeout_ms.to_u32(), req.limit.to_u32(),
+            req.offset, mut done, mut buffer)
+    } else {
+        if req.data.len() > 262144 { return problem("write exceeds 262144 bytes") }
+        Kvm.call(kind, req.path, req.data, req.timeout_ms.to_u32(), req.limit.to_u32(),
+            req.offset, mut done, mut buffer)
+    }
+    if rc != 0 {
+        if rc == -2 { return problem("argument contains NUL or exceeds 65535 bytes") }
+        if rc == -3 { return problem("host entropy unavailable") }
+        if rc == -6 { return problem("unmark before trimming memory") }
+        if rc == -7 { return problem("terminal active, use term_io or term_close") }
+        if rc == -8 { return problem("no active terminal") }
+        return guest_failure(mut vm, rc)
+    }
+    if kind == 5 && req.share_kernel && done.code == 0 {
+        let share = Kvm.share_code()
+        if share == -3 {
+            vm.running = false
+            return problem("kernel sharing failed, VM stopped")
+        }
+        if share == -1 { return problem("kernel sharing requires a fresh compact single-vCPU guest without a link or volume") }
+        if share != 0 { return problem("missing or incompatible kernel text, run make density") }
+        return Reply { ok: true, shared_kernel_kib: .Some(Kvm.shared_code()) }
+    }
+    let n = done.out_len.to_u64()
+    let end = n + done.err_len.to_u64()
+    let out_short = (kind == 1 || cell || job) && (done.flags & 1) != 0
+    let err_short = (kind == 1 || cell || job) && (done.flags & 2) != 0
+    let split = (req.limit / 2).to_u32()
+    Reply {
+        ok: done.code == 0 || (kind == 23 && done.code == 137), code: done.code
+        stdout_bytes: done.out_len, stderr_bytes: done.err_len
+        stdout: if raw { "" } else { encode_output(buffer[0..n], req.base64) }
+        stderr: if raw { "" } else { encode_output(buffer[n..end], req.base64) }
+        stdout_truncated: (done.flags & 1) != 0
+        stderr_truncated: (done.flags & 2) != 0
+        stdout_total_bytes: if out_short { .Some(done.out_total) } else { .None }
+        stderr_total_bytes: if err_short { .Some(done.err_total) } else { .None }
+        stdout_split: if out_short && capture == 2 { .Some(split) } else { .None }
+        stderr_split: if err_short && capture == 2 { .Some(split) } else { .None }
+        timed_out: (done.flags & 4) != 0
+        paused: if job { .Some((done.flags & 16) != 0) } else { .None }
+        running: if tty || cell || job || kind == 20 { .Some((done.flags & 8) != 0) } else { .None }
+        input_bytes: if tty { .Some(done.accepted) } else { .None }
+    }
+}
+
+fn encode_output(bytes: [u8], binary: bool) -> str {
+    if binary { std.enc.base64_str(bytes, .Standard) } else { std.text.from_utf8_lossy(bytes) }
+}
+
+// Controller calls are serialized. A resident guest service may still
+// write concurrently during the write call. Stop writers before editing.
+fn edit(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if req.old.is_empty() || req.base64 { return problem("edit requires nonempty old text") }
+    let read = Request { op: "read", path: req.path.clone(), limit: 262144 }
+    let before = tool(mut vm, read, mut buffer)
+    if !before.ok { return before }
+    if before.stdout_truncated { return problem("file too large for a single edit") }
+    let size = before.stdout_bytes.to_u64()
+    let text = std.text.from_utf8_slice(buffer[0..size]) ?? return problem("edit requires UTF-8")
+    let at = text.find(req.old) ?? return problem("old text not found, read the current file")
+    let from = at + 1
+    while from < size && !text.is_char_boundary(from) { from = from + 1 }
+    let next = text.find_from(req.old, from) ?? size
+    if next < size { return problem("ambiguous edit, include more context") }
+    let updated = text.replace(req.old, req.data)
+    if updated.len() > 262144 { return problem("edited file exceeds 262144 bytes") }
+    let write = Request { op: "write", path: req.path.clone(), data: move updated }
+    tool(mut vm, write, mut buffer)
+}
+
+fn dispatch(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if req.forked && req.op != "shell" && req.op != "python" {
+        return problem("forked applies to shell and python cells")
+    }
+    if req.op == "metrics" { return metrics() }
+    match req.op {
+        "seal_template" => {
+            if !vm.running || vm.paused || vm.system || vm.side > 0 || !vm.volume.is_empty() ||
+                !req.warmup.is_empty() || Kvm.seedable() == 0 {
+                return problem("seal_template requires a running seedable VM without a warmup")
+            }
+            let rc = Kvm.seal_template()
+            if rc == -2 {
+                vm.running = false
+                vm.paused = false
+                return Reply { ok: false, code: 1, running: .Some(false),
+                               error: "memory remap or sealing failed, VM stopped" }
+            }
+            if rc != 0 { return problem("cannot seal this VM, finish any mark or savepoint first") }
+            return Reply { ok: true, snapshot_method: "sealed", ram_written_bytes: .Some(Kvm.saved_bytes()) }
+        },
+        "savepoint" | "rollback" | "release" => return savepoint(mut vm, req.op, req.ticket),
+        "boot" | "stop" | "park" | "restore" | "pause" | "resume" | "power_cycle" => {
+            if Kvm.savepoint_depth() > 0 { return problem("finish the active savepoint first") }
+        },
+        _ => {}
+    }
+    if req.op == "populate_memory" {
+        if !vm.running || vm.paused { return problem("resume the VM before preparing RAM") }
+        let budget = req.max_mib ?? 0
+        if budget < 1 || budget > 65536 || req.offset_mib > 65535 || req.workers < 1 || req.workers > 32 {
+            return problem("provide a RAM range in MiB and 1-32 workers")
+        }
+        let done = MemoryPreparation {}
+        let rc = Kvm.populate_memory(req.offset_mib.to_u32(), budget.to_u32(), req.workers.to_u32(), mut done)
+        if rc == -2 { return problem("KVM prefetch is unavailable, disabled or tracing") }
+        if rc == -4 { return problem("could not populate all requested RAM") }
+        if rc != 0 { return problem("choose a range inside fresh RAM without a mark or shared kernel") }
+        return Reply { ok: true, prefetched_kib: .Some(done.prefetched_kib),
+                       populated_kib: .Some(budget.to_u32() * 1024) }
+    }
+    if req.op == "prefetch_memory" || req.op == "prepare_writes" {
+        if !vm.running || vm.paused { return problem("resume the VM before prefetching memory") }
+        let writable = req.op == "prepare_writes"
+        let cached = req.resident_only ?? writable
+        let fallback: u64 = if writable { 0 } else { 65536 }
+        let budget = req.max_mib ?? fallback
+        if budget < 1 || budget > 65536 { return problem("max_mib must be 1-65536") }
+        if req.workers < 1 || req.workers > 32 { return problem("workers must be 1-32") }
+        let done = MemoryPreparation {}
+        let rc = Kvm.prefetch_memory(budget.to_u32(), req.workers.to_u32(),
+                                     if writable { 1 } else { 0 }, if cached { 1 } else { 0 }, mut done)
+        if rc == -1 { return problem("memory prefetch requires a restored VM or a template branch") }
+        if rc == -2 { return problem("KVM prefetch is unavailable, disabled or tracing") }
+        if rc == -4 { return problem("cannot allocate private memory") }
+        if rc == -6 { return problem("cannot query RAM residency") }
+        if rc == -5 {
+            vm.running = false
+            return problem("could not replace private memory, VM stopped")
+        }
+        if rc != 0 { return problem("cannot read checkpoint extents") }
+        let copied: Option<u32> = if writable { .Some(done.private_kib) } else { .None }
+        return Reply { ok: true, prefetched_kib: .Some(done.prefetched_kib), private_kib: copied,
+                       skipped_kib: .Some(done.skipped_kib) }
+    }
+    if req.op == "balloon" { return balloon(vm, req.target_mib) }
+    if req.op == "trim" && (vm.system || !vm.kernel.is_empty()) {
+        if !vm.running || vm.paused { return problem("resume the guest before trimming memory") }
+        if req.share_kernel { return problem("kernel sharing requires a compact agent guest") }
+        let kib = Kvm.trim_zeros()
+        if kib == -2 { return problem("unmark before trimming memory") }
+        if kib < 0 { return problem("cannot scan anonymous RAM") }
+        return Reply { ok: true, discarded_zero_kib: .Some(kib.to_u32()) }
+    }
+    if req.op == "trace_finish" {
+        // Always consume the matching descriptor, even after failure.
+        let count = Kvm.trace_finish()
+        if count <= 0 { return problem("no access trace for this template branch") }
+        return Reply { ok: true, hint_pages: .Some(count.to_u32()) }
+    }
+    if vm.system {
+        match req.op {
+            "console" => return console(mut vm, req, mut buffer),
+            "port_io" => return port_io(mut vm, req, mut buffer, false, ""),
+            "put" | "get" => return transfer(mut vm, req, mut buffer),
+            "power_cycle" => return power_cycle(mut vm, req.force),
+            "info" => return system_info(vm),
+            "snapshot" | "park" | "restore" | "delete" | "template" | "stage" |
+            "save_volume" | "mark" | "rewind" | "unmark" | "boot" | "stop" | "resume" | "pause" => {},
+            _ => {
+                if Kvm.port_mode() != 2 { return problem("system guest has a serial console and no tool agent") }
+                if Kvm.port_connected() == 0 { return problem("system tool agent is not connected") }
+                if req.op == "changes" || req.op == "original" || req.op == "original_link" {
+                    return problem("a system disk has no original workspace overlay")
+                }
+            }
+        }
+    }
+    match req.op {
+        "snapshot" | "stage" | "park" | "restore" | "delete" | "template" | "tune" => checkpoint(mut vm, req),
+        "save_volume" => save_volume(mut vm, req.name, req.drive),
+        "mark" | "rewind" | "unmark" => memory_checkpoint(mut vm, req.op),
+        "edit" => edit(mut vm, req, mut buffer),
+        "exec_many" | "run_steps" => exec_many(mut vm, req, mut buffer),
+        "trial" => trial(mut vm, req, mut buffer),
+        "patch" => patch(mut vm, req, mut buffer),
+        "apply" => apply_files(mut vm, req, mut buffer),
+        "connect" | "stream" | "disconnect" | "connections" => stream_call(mut vm, req, mut buffer, false, ""),
+        "process_start" | "process_io" | "process_signal" | "process_close" | "processes" =>
+            process_call(mut vm, req, mut buffer, false, ""),
+        "put" | "get" => transfer(mut vm, req, mut buffer),
+        "info" => {
+            let state = if !vm.running { "stopped" } else if vm.paused { "paused" }
+                else if Kvm.terminal() != 0 { "terminal" } else { "ready" }
+            let policy = match Kvm.pages() { 1 => "small", 2 => "huge", 3 => "cow", _ => "none" }
+            Reply { ok: true, stdout: std.json.encode(Info {
+                seedable: Kvm.seedable() != 0,
+                savepoint_depth: Kvm.savepoint_depth(),
+                savepoint_memory_bytes: Kvm.savepoint_bytes(0), savepoint_disk_bytes: Kvm.savepoint_bytes(1),
+                savepoint_shared_bytes: Kvm.savepoint_bytes(2),
+                savepoint_disk_shared_bytes: Kvm.savepoint_bytes(3),
+                balloon: balloon_info(vm),
+                clock: if Kvm.wall_clock() != 0 { "wall" } else { "active" }, suspended_us: Kvm.suspended_us(),
+                network: Kvm.linked() != 0, link_side: vm.side,
+                rx_packets: Kvm.received(), tx_packets: Kvm.transmitted(), dropped_packets: Kvm.dropped(),
+                image: vm.image.clone(), project: vm.project.clone(), memory_mib: vm.memory,
+                vcpus: vm.cpus, docker: vm.docker, direct: vm.direct, kernel: vm.kernel.clone(),
+                state: move state, hint_pages: Kvm.hinted(),
+                direct_hint_kib: Kvm.direct_hint_kib(),
+                launch_hint_us: Kvm.launch_hint_us(), launch_hint_kib: Kvm.launch_hint_kib(),
+                ram_readahead: Kvm.ram_readahead() != 0, readahead_us: Kvm.readahead_us(),
+                readahead_kib: Kvm.readahead_kib(), readahead_scans: Kvm.readahead_scans(),
+                observed_pages: Kvm.observed(), shared_kernel_kib: Kvm.shared_code(),
+                volume: vm.volume.clone(), tuned: Kvm.tuned() != 0, page_policy: move policy,
+                prefetch: Kvm.prefetch() != 0, sparse_mib: Kvm.sparse_mib(), private_disk: Kvm.private_disk() != 0,
+                setup_us: Kvm.setup_us(), hint_us: Kvm.hint_us(), burst_us: Kvm.burst_us()
+            }) }
+        },
+        "boot" => {
+            if vm.running { return problem("stop before booting a new VM") }
+            boot(mut vm, "")
+        },
+        "pause" | "resume" => {
+            if !vm.running { return problem("no running VM") }
+            vm.paused = req.op == "pause"
+            Reply { ok: true }
+        },
+        "stop" => {
+            Kvm.stop()
+            vm.running = false
+            vm.paused = false
+            Reply { ok: true }
+        },
+        _ => tool(mut vm, req, mut buffer)
+    }
+}
+
+fn handle(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let text = std.text.from_utf8_slice(line) ?? return problem("expected UTF-8")
+    let req = std.json.decode<Request>(text) ?? return problem("invalid request JSON")
+    let short = line.len() <= 16384 && (req.op == "read" || req.op == "write" || req.op == "ping")
+    if Kvm.burst(if short { 1 } else { 0 }) != 0 {
+        Kvm.stop()
+        vm.running = false
+        return problem("could not quiesce file handoff worker, VM stopped")
+    }
+    let start = std.perf.now_ns()
+    let response = dispatch(mut vm, req, mut buffer)
+    response.elapsed_us = (std.perf.now_ns() - start) / 1000
+    response
+}
+
+// The trusted local client can use the same validated request handler via
+// a shared memory buffer. The public stdio and MCP protocols stay portable.
+fn shared_serve(mut vm: Session, mut buffer: Vec<u8>) needs { Kvm } {
+    let chunk = Vec.filled<u8>(4096, 0)
+    let line = std.bytes.Bytes.new()
+    loop {
+        line.clear()
+        loop {
+            let n = Kvm.receive(mut chunk)
+            if n == 0 { return }
+            let size = if n < 0 { -n } else { n }
+            if size > 4096 || line.len() + size.to_u64() > 1048576 { return }
+            line.push_bytes(chunk[0..size.to_u64()])
+            if n > 0 { break }
+        }
+        // The JSON handler makes the same choice after decoding the op.
+        if line.len() > 0 && line.view_of()[0] <= 4 {
+            let short = line.len() >= 24 && line.view_of()[0] == 3 &&
+                        line.view_of()[1] >= 2 && line.view_of()[1] <= 4
+            if Kvm.burst(if short { 1 } else { 0 }) != 0 { return }
+        }
+        if line.len() > 0 && line.view_of()[0] == 4 {
+            let start = std.perf.now_ns()
+            let response = compact_steps(mut vm, line, mut buffer)
+            response.elapsed_us = (std.perf.now_ns() - start) / 1000
+            if send_steps(response, line.len() >= 4 && (line.view_of()[3] & 16) != 0) != 0 { return }
+        } else if line.len() > 0 && line.view_of()[0] == 3 {
+            let start = std.perf.now_ns()
+            let response = compact_call(mut vm, line, mut buffer)
+            response.elapsed_us = (std.perf.now_ns() - start) / 1000
+            if send_compact(response) != 0 { return }
+        } else if line.len() > 0 && line.view_of()[0] == 2 {
+            let start = std.perf.now_ns()
+            let response = binary_call(mut vm, line, mut buffer)
+            response.elapsed_us = (std.perf.now_ns() - start) / 1000
+            let end = response.stdout_bytes.to_u64() + response.stderr_bytes.to_u64()
+            if end > buffer.len() || Kvm.send_raw(std.json.encode(response), buffer[0..end]) != 0 { return }
+        } else {
+            let response = handle(mut vm, line, mut buffer)
+            if Kvm.send(std.json.encode(response)) != 0 { return }
+        }
+    }
+}
+
+fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.sys.Stdio } fails { std.sys.IoError } {
+    if !use_mcp && Kvm.shared() != 0 {
+        shared_serve(mut vm, mut buffer)
+        return
+    }
+    let line = std.bytes.Bytes.new()
+    let incoming = std.bytes.Bytes.new()
+    let oversized = false
+    loop {
+        incoming.clear()
+        if std.sys.Stdio.read_in(mut incoming)? == 0 { break }
+        let d = incoming.view_of()
+        let at: u64 = 0
+        while at < d.len() {
+            let end = d.find_byte(at, d.len(), '\n')
+            if line.len() + end - at > 1048576 { oversized = true }
+            if !oversized { line.push_bytes(d[at..end]) }
+            if end < d.len() {
+                let json = if use_mcp {
+                    if oversized { rpc_error("null", -32600, "Frame exceeds 1 MiB") }
+                    else { mcp(mut vm, line, mut buffer) }
+                } else {
+                    let reply = if oversized { problem("request exceeds 1 MiB") }
+                        else { handle(mut vm, line, mut buffer) }
+                    std.json.encode(reply)
+                }
+                if !json.is_empty() {
+                    json.push("\n")
+                    std.sys.Stdio.write_out(json)?
+                }
+                line.clear()
+                oversized = false
+            }
+            at = end + 1
+        }
+    }
+}
+
+fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    if args.len() == 1 && args[0] == "--version" {
+        std.sys.Stdio.write_out("bloodbox 0.1.0 linux/x86_64\n")?
+        return 0
+    }
+    if args.len() < 2 || (args[0] != "serve" && args[0] != "run" && args[0] != "mcp" && args[0] != "doctor") {
+        std.sys.Stdio.eprintln("usage: bloodbox serve IMAGE [SNAPSHOT] | bloodbox mcp IMAGE [SNAPSHOT] [--tools NAME,...] | bloodbox run IMAGE 'COMMAND' | bloodbox doctor IMAGE")
+        return 2
+    }
+    let image = args[1].clone()
+    if !valid_name(image) { std.sys.Stdio.eprintln("invalid image"); return 2 }
+    let profile = std.sys.Env.var("BLOODBOX_DOCKER") ?? "0"
+    if profile != "0" && profile != "1" {
+        std.sys.Stdio.eprintln("BLOODBOX_DOCKER must be 0 or 1")
+        return 2
+    }
+    let docker = profile == "1"
+    let sparse = std.sys.Env.var("BLOODBOX_SPARSE_RAM") ?? "1"
+    if sparse != "0" && sparse != "1" {
+        std.sys.Stdio.eprintln("BLOODBOX_SPARSE_RAM must be 0 or 1 when set")
+        return 2
+    }
+    let reports = std.sys.Env.var("BLOODBOX_PAGE_REPORTING") ?? "1"
+    if reports != "0" && reports != "1" {
+        std.sys.Stdio.eprintln("BLOODBOX_PAGE_REPORTING must be 0 or 1 when set")
+        return 2
+    }
+    let kernel = std.sys.Env.var("BLOODBOX_KERNEL") ?? ""
+    let fallback = if docker { "1024" } else if !kernel.is_empty() { "512" } else { "64" }
+    let memory = std.num.parse_u64(std.sys.Env.var("BLOODBOX_MEMORY_MIB") ?? fallback) ?? 0
+    if !kernel.is_empty() && (!valid_name(kernel) || docker || memory < 256) {
+        std.sys.Stdio.eprintln("stock kernels require a valid name, at least 256 MiB and the ordinary guest")
+        return 2
+    }
+    if docker && (image != "docker" || memory < 512) {
+        std.sys.Stdio.eprintln("the guest engine requires the docker image and at least 512 MiB")
+        return 2
+    }
+    let cpus = std.num.parse_u64(std.sys.Env.var("BLOODBOX_CPUS") ?? "1") ?? 0
+    if cpus < 1 || cpus > 32 {
+        std.sys.Stdio.eprintln("BLOODBOX_CPUS must be 1-32")
+        return 2
+    }
+    if memory < 32 || memory > 65536 || (cpus > 1 && memory < 64) {
+        std.sys.Stdio.eprintln("BLOODBOX_MEMORY_MIB must be 32-65536, minimum 64 with multiple vCPUs")
+        return 2
+    }
+    let project = std.sys.Env.var("BLOODBOX_WORKSPACE") ?? ""
+    if !project.is_empty() && !valid_name(project) {
+        std.sys.Stdio.eprintln("invalid BLOODBOX_WORKSPACE name")
+        return 2
+    }
+    let volume = std.sys.Env.var("BLOODBOX_VOLUME") ?? ""
+    if !volume.is_empty() && (!valid_name(volume) || memory < 64) {
+        std.sys.Stdio.eprintln("use a valid BLOODBOX_VOLUME name and at least 64 MiB")
+        return 2
+    }
+    let side = std.num.parse_u64(std.sys.Env.var("BLOODBOX_LINK_SIDE") ?? "0") ?? 35
+    if side > 34 || (side != 0 && (docker || memory < 64 || args[0] != "serve")) {
+        std.sys.Stdio.eprintln("private links use serve with address 1-34, at least 64 MiB and no Docker engine")
+        return 2
+    }
+    let system_mode = std.sys.Env.var("BLOODBOX_SYSTEM") ?? "0"
+    let system = system_mode == "1"
+    let drives = std.sys.Env.var("BLOODBOX_DRIVES") ?? ""
+    if !drives.is_empty() {
+        let count = 0u32
+        for disk in drives.split(",") {
+            count += 1
+            if !system || !valid_name(disk) || count > 3 {
+                std.sys.Stdio.eprintln("use up to three comma-separated extra drives on a system guest")
+                return 2
+            }
+        }
+    }
+    let boot_args = std.sys.Env.var("BLOODBOX_BOOT_ARGS") ?? ""
+    let tty = std.sys.Env.var("BLOODBOX_BOOT_CONSOLE") ?? "ttyS0"
+    let port_mode: i32 = match std.sys.Env.var("BLOODBOX_SYSTEM_PORT") ?? "" {
+        "" => 0, "raw" => 1, "agent" => 2, _ => -1
+    }
+    if port_mode < 0 || (port_mode != 0 && !system) {
+        std.sys.Stdio.eprintln("use raw or agent for an optional system port")
+        return 2
+    }
+    if tty != "ttyS0" && (!system || tty != "hvc0") {
+        std.sys.Stdio.eprintln("use ttyS0 or hvc0 for a system console")
+        return 2
+    }
+    let system_mcp = system && args[0] == "mcp" && port_mode == 2
+    let boot_wait = if system_mcp {
+        std.num.parse_u64(std.sys.Env.var("BLOODBOX_BOOT_TIMEOUT_MS") ?? "180000") ?? 0
+    } else { 0u64 }
+    if system_mcp && (boot_wait == 0 || boot_wait > 600000) {
+        std.sys.Stdio.eprintln("use an agent boot timeout of 1-600000 ms")
+        return 2
+    }
+    if (!system && system_mode != "0") || boot_args.len() > 768 ||
+       (system && (docker || image != "system" || !project.is_empty() || volume.is_empty() ||
+                   (args[0] != "serve" && !system_mcp))) {
+        std.sys.Stdio.eprintln("system boot requires a root volume, serve or agent MCP, and up to 768 boot argument bytes")
+        return 2
+    }
+    let vm = Session { image: move image, project: move project, volume: move volume, drives: move drives,
+        system: system, boot_args: move boot_args, hvc: tty == "hvc0", port_mode: port_mode, side: side.to_u32(),
+        agent_wait_ms: boot_wait,
+        kernel: move kernel, memory: memory.to_u32(),
+        cpus: cpus.to_u32(), docker: docker, debug: !(std.sys.Env.var("BLOODBOX_DEBUG") ?? "").is_empty() }
+    let count = args.len()
+    if args[0] == "mcp" {
+        let restricted = count >= 4 && args[count - 2] == "--tools"
+        let selection = if restricted { args[count - 1].clone() } else { "" }
+        if restricted { count -= 2 }
+        if (restricted && selection.is_empty()) || (count > 2 && args[2] == "--tools") ||
+           !configure_tools(mut vm, selection) {
+            std.sys.Stdio.eprintln("use --tools with a comma-separated list of distinct supported tools")
+            return 2
+        }
+    }
+    let name = if (args[0] == "serve" || args[0] == "mcp") && count == 3 { args[2].clone() } else { "" }
+    let cluster = std.sys.Env.var("BLOODBOX_BOOT_CLUSTER") ?? "0"
+    if count > 3 || (!name.is_empty() && !valid_name(name)) ||
+       (cluster != "0" && (cluster != "1" || side == 0 || name.is_empty())) ||
+       (args[0] == "run" && args.len() != 3) {
+        std.sys.Stdio.eprintln("invalid arguments")
+        return 2
+    }
+    let status = Kvm.init(vm.cpus, if vm.docker { 1 } else { 0 })
+    if status != 0 {
+        std.sys.Stdio.eprintln(if status == -3 { "need an unprivileged user, private state/ directory, Landlock and seccomp" }
+            else { "KVM unavailable, check /dev/kvm permissions and virtualization support" })
+        return 1
+    }
+    defer Kvm.stop()
+    // A group restore only selects the initial state. Later operations on
+    // the member continue to use its ordinary per-machine snapshot namespace.
+    let result = if cluster == "1" {
+        start_from_path(mut vm, "state/cluster.${name}/node-${side}.bb", 0)
+    } else { boot(mut vm, name) }
+    if !result.ok { std.sys.Stdio.eprintln(result.error); return 1 }
+    if system_mcp && Kvm.port_mode() != 2 {
+        std.sys.Stdio.eprintln("a system MCP session requires the guest service port")
+        return 1
+    }
+    let buffer = Vec.filled<u8>(524288, 0)
+    if args[0] == "doctor" {
+        let start = std.perf.now_ns()
+        let report = diagnose(mut vm, mut buffer)
+        report.elapsed_us = (std.perf.now_ns() - start) / 1000
+        std.sys.Stdio.write_out(std.json.encode(report))?
+        std.sys.Stdio.write_out("\n")?
+        return if report.ok { 0 } else { 1 }
+    }
+    if args[0] == "serve" || args[0] == "mcp" {
+        serve(mut vm, mut buffer, args[0] == "mcp")?
+        return 0
+    }
+    let reply = tool(mut vm, Request { op: "exec", cmd: args[2].clone() }, mut buffer)
+    std.sys.Stdio.write_out(reply.stdout)?
+    std.sys.Stdio.write_err_bytes(reply.stderr)?
+    if !reply.error.is_empty() { std.sys.Stdio.eprintln(reply.error) }
+    if reply.stdout_truncated || reply.stderr_truncated { std.sys.Stdio.eprintln("[output truncated]") }
+    reply.code.to_u8()
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.Host, Kvm } { run(std.os.args())? }
+}
+
+test "file operations are relative to the workspace" {
+    assert valid_path("src/main.blood")
+    assert !valid_path("/etc/passwd")
+    assert !valid_path("a/../b")
+}

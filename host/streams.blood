@@ -1,0 +1,91 @@
+namespace bloodbox
+
+@derive(Copy, std.Json)
+struct ConnectionInfo {
+    connection: u64
+    port: u32
+    sent: u64
+    received: u64
+    read_eof: bool
+    write_closed: bool
+}
+
+fn list_streams(mut vm: Session, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let done = Completion {}
+    let rc = Kvm.call(41, "", "", 1000, 512, 0, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if done.out_len > 512 || done.out_len % 32 != 0 ||
+       done.code != 0 || done.err_len != 0 || done.flags != 0 {
+        return invalid_guest_reply(mut vm)
+    }
+    let count = done.out_len.to_u64() / 32
+    let entries = Vec.with_capacity<ConnectionInfo>(count)
+    for i in 0..count {
+        let start = i * 32
+        let key = std.bytes.load_u64_le(buffer, start)
+        let port = std.bytes.load_u32_le(buffer, start + 24)
+        let flags = std.bytes.load_u32_le(buffer, start + 28)
+        if key == 0 || key > 281474976710655 || port == 0 || port > 65535 ||
+           (flags & 48) != flags { return invalid_guest_reply(mut vm) }
+        for item in entries {
+            if item.connection == key { return invalid_guest_reply(mut vm) }
+        }
+        entries.push(ConnectionInfo { connection: key, port: port,
+            sent: std.bytes.load_u64_le(buffer, start + 8),
+            received: std.bytes.load_u64_le(buffer, start + 16),
+            read_eof: (flags & 16) != 0, write_closed: (flags & 32) != 0 })
+    }
+    Reply { ok: true, connections: .Some(move entries) }
+}
+
+// Each connection lives wholly inside the guest, including unread bytes.
+// A nonblocking stream can return only a prefix of either direction.
+fn stream_call(mut vm: Session, req: Request, mut buffer: Vec<u8>, raw: bool, body: [u8]) -> Reply needs { Kvm } {
+    if !vm.running && req.op == "disconnect" && req.connection > 0 &&
+       req.connection <= 281474976710655 && req.stdin.is_empty() && !req.shutdown {
+        return Reply { ok: true }
+    }
+    if !vm.running || vm.paused || Kvm.terminal() != 0 {
+        return problem("connections require a running VM with no active terminal")
+    }
+    if req.op == "connections" { return list_streams(mut vm, mut buffer) }
+    if req.connection == 0 || req.connection > 281474976710655 || req.limit == 0 ||
+       req.limit > 262144 || req.timeout_ms < 1 || req.timeout_ms > 120000 || req.wait_ms > 120000 {
+        return problem("use a positive 48-bit connection ID and a valid time and byte budget")
+    }
+    let kind: u32 = if req.op == "connect" { 38 } else if req.op == "stream" { 39 } else { 40 }
+    if kind == 38 && (req.port == 0 || req.port > 65535) { return problem("invalid guest port") }
+    if kind != 39 && (!req.stdin.is_empty() || req.shutdown) { return problem("use stream for data") }
+    let decoded = if req.stdin_base64 {
+        std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 stdin")
+    } else { std.bytes.of_str(req.stdin) }
+    let payload = if raw { body } else { decoded[0..decoded.len()] }
+    if payload.len() > 262144 { return problem("send at most 262144 bytes per stream call") }
+    let mode: u64 = if kind == 38 { req.port } else {
+        (if req.shutdown { 1 } else { 0 }) + (if req.receive { 0 } else { 2 })
+    }
+    let ms = if kind == 39 { req.wait_ms } else { req.timeout_ms }
+    let done = Completion {}
+    let rc = Kvm.call(kind, "", payload, ms.to_u32(), req.limit.to_u32(),
+        req.connection + mode * 281474976710656, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    let active = (done.flags & 8) != 0
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if (done.flags & 1) != 0 ||
+       (done.code == 0 && (active != (kind != 40) || done.err_len != 0 || (done.flags & 6) != 0)) ||
+       (kind != 39 && (done.out_len != 0 || done.accepted != 0)) ||
+       (!req.receive && done.out_len != 0) || (kind != 38 && (done.flags & 4) != 0) {
+        return invalid_guest_reply(mut vm)
+    }
+    let n = done.out_len.to_u64()
+    Reply {
+        ok: done.code == 0, code: done.code, running: .Some(active)
+        stdout_bytes: done.out_len, stdout: if raw { "" } else { encode_output(buffer[0..n], req.base64) }
+        stderr_bytes: done.err_len
+        stderr: if raw { "" } else { encode_output(buffer[n..n + done.err_len.to_u64()], req.base64) }
+        stderr_truncated: (done.flags & 2) != 0, timed_out: (done.flags & 4) != 0
+        input_bytes: .Some(done.accepted), read_eof: .Some((done.flags & 16) != 0)
+        write_closed: .Some((done.flags & 32) != 0)
+    }
+}

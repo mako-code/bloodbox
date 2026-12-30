@@ -1,0 +1,3180 @@
+{
+  "started_utc": "2026-12-30T01:32:10.420208+00:00",
+  "description": "Transfer a file from Alpine to Ubuntu via client bytes or a sealed descriptor.\n\nEach measurement has a fresh client process and two KVM guests. Generate\nrandom bytes in the source guest and verify both guest hashes and the exact\nbyte count. Time from the first download request through the final upload\nresponse. Read client high-water RSS before and after that interval. Peak\ngrowth is a lower bound and excludes kernel file cache and both VMMs.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "sealed",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 15541.315,
+          "p95": 21043.208,
+          "maximum": 21043.208
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 17197.785499999998,
+          "p95": 23740.852,
+          "maximum": 23740.852
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 1283.109,
+          "p95": 1458.47,
+          "maximum": 1458.47
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30476.0,
+          "p95": 30576,
+          "maximum": 30576
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 30548.0,
+          "p95": 30648,
+          "maximum": 30648
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47480.5,
+          "p95": 47542,
+          "maximum": 47542
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 32987.3305,
+          "p95": 44784.06,
+          "maximum": 44784.06
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 7.598118952042828,
+          "p95": 10.811321338936308,
+          "maximum": 10.811321338936308
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 72.0,
+          "p95": 72,
+          "maximum": 72
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "8d070ac236d2f82f5da34efe398ad64cd3a07145c000f8ee5ff13b04a1271278",
+          "bytes": 262144,
+          "download_us": 17688.575,
+          "upload_us": 16967.821,
+          "client_cpu_us": 1421.56,
+          "before_kib": 30424,
+          "peak_kib": 30496,
+          "vmm_pss_kib": 47478,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 34656.396,
+          "mib_per_s": 7.2136756516748015,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "064a514ab98e90caf906d134f2269dd2a0cbb6824c01a52644008890565a54ed",
+          "bytes": 262144,
+          "download_us": 13890.515,
+          "upload_us": 17427.75,
+          "client_cpu_us": 993.539,
+          "before_kib": 30424,
+          "peak_kib": 30496,
+          "vmm_pss_kib": 47453,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 31318.265,
+          "mib_per_s": 7.982562252410854,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "c4e40d00fac3eea5c2e99dcc2c70bc65917f0557c0bbd81ed3248c352ebbcaac",
+          "bytes": 262144,
+          "download_us": 21043.208,
+          "upload_us": 23740.852,
+          "client_cpu_us": 1458.47,
+          "before_kib": 30464,
+          "peak_kib": 30536,
+          "vmm_pss_kib": 47450,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 44784.06,
+          "mib_per_s": 5.582343360561771,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "d0cb25bbd8c3db154d31f3a883bfbcb7ef69abce05aa964027af74eb49007c18",
+          "bytes": 262144,
+          "download_us": 11434.756,
+          "upload_us": 11689.152,
+          "client_cpu_us": 1181.24,
+          "before_kib": 30536,
+          "peak_kib": 30608,
+          "vmm_pss_kib": 47483,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 23123.908,
+          "mib_per_s": 10.811321338936308,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "c6215078a6b44d8d074e0e4ef08b60390925f5be437a93d5d7b17f493a3fa406",
+          "bytes": 262144,
+          "download_us": 17192.115,
+          "upload_us": 20031.604,
+          "client_cpu_us": 1384.978,
+          "before_kib": 30576,
+          "peak_kib": 30648,
+          "vmm_pss_kib": 47542,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 37223.719,
+          "mib_per_s": 6.716147841111739,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "45e72e5096644e8cc4bfa4b89b7eea1ea75b0ff5b1d2f1739568c8f061737d7b",
+          "bytes": 262144,
+          "download_us": 13373.753,
+          "upload_us": 10824.022,
+          "client_cpu_us": 1142.81,
+          "before_kib": 30488,
+          "peak_kib": 30560,
+          "vmm_pss_kib": 47499,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 24197.775,
+          "mib_per_s": 10.331528415319177,
+          "growth_kib": 72
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "bytes",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 15564.681,
+          "p95": 18584.928,
+          "maximum": 18584.928
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 19135.831,
+          "p95": 21237.941,
+          "maximum": 21237.941
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 1846.0805,
+          "p95": 2455.12,
+          "maximum": 2455.12
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30450.0,
+          "p95": 30500,
+          "maximum": 30500
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 30782.0,
+          "p95": 30832,
+          "maximum": 30832
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47489.5,
+          "p95": 47497,
+          "maximum": 47497
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 34111.603,
+          "p95": 36722.055,
+          "maximum": 36722.055
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 7.331539530543018,
+          "p95": 8.913226036631363,
+          "maximum": 8.913226036631363
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 332.0,
+          "p95": 332,
+          "maximum": 332
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "03a4333b638bf059a788827e160803141f0059b81f467aacfa136fdada29bdc0",
+          "bytes": 262144,
+          "download_us": 16783.315,
+          "upload_us": 19938.74,
+          "client_cpu_us": 2143.331,
+          "before_kib": 30376,
+          "peak_kib": 30708,
+          "vmm_pss_kib": 47489,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 36722.055,
+          "mib_per_s": 6.8078978695500565,
+          "growth_kib": 332
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "e092dee1e31accbd6bb5b63d8988f0157d4a6266a55462c9b336b9d124e02c65",
+          "bytes": 262144,
+          "download_us": 13045.243,
+          "upload_us": 20129.086,
+          "client_cpu_us": 1751.261,
+          "before_kib": 30456,
+          "peak_kib": 30788,
+          "vmm_pss_kib": 47481,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 33174.329,
+          "mib_per_s": 7.535947449004922,
+          "growth_kib": 332
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "3e77c747326a16528641f91fee103aabf6ca724b5c20bb0356aa975c9a9a64fd",
+          "bytes": 262144,
+          "download_us": 16427.817,
+          "upload_us": 18332.922,
+          "client_cpu_us": 1940.9,
+          "before_kib": 30408,
+          "peak_kib": 30740,
+          "vmm_pss_kib": 47490,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 34760.739,
+          "mib_per_s": 7.192022010809379,
+          "growth_kib": 332
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "d0009fb3d8fa878ad800dbdcc9c62c9c83080379bacf3f555a98e9f32767bdee",
+          "bytes": 262144,
+          "download_us": 14701.545,
+          "upload_us": 21237.941,
+          "client_cpu_us": 1545.719,
+          "before_kib": 30476,
+          "peak_kib": 30808,
+          "vmm_pss_kib": 47476,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 35939.486,
+          "mib_per_s": 6.95613732483542,
+          "growth_kib": 332
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "c3b53e90912c48c2a9b7b69ed3786afabcb950fb2da50d1afde4d8f1cd11bddc",
+          "bytes": 262144,
+          "download_us": 18584.928,
+          "upload_us": 14877.539,
+          "client_cpu_us": 2455.12,
+          "before_kib": 30500,
+          "peak_kib": 30832,
+          "vmm_pss_kib": 47497,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 33462.467000000004,
+          "mib_per_s": 7.471057050276657,
+          "growth_kib": 332
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "62c07b228e7dad6dbc10e873fe6f8fabadf3916ddb4ec65dfb44cc39411c2955",
+          "bytes": 262144,
+          "download_us": 12267.216,
+          "upload_us": 15780.99,
+          "client_cpu_us": 1731.039,
+          "before_kib": 30444,
+          "peak_kib": 30776,
+          "vmm_pss_kib": 47491,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 28048.206,
+          "mib_per_s": 8.913226036631363,
+          "growth_kib": 332
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "sealed",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 14788.16650390625,
+          "p95": 24096.830993652344,
+          "maximum": 24096.830993652344
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 19135.981994628906,
+          "p95": 24434.380004882812,
+          "maximum": 24434.380004882812
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 4280.5,
+          "p95": 4794,
+          "maximum": 4794
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55742.0,
+          "p95": 55772,
+          "maximum": 55772
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 55794.0,
+          "p95": 55824,
+          "maximum": 55824
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47488.0,
+          "p95": 47500,
+          "maximum": 47500
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 34336.03302001953,
+          "p95": 48531.210998535156,
+          "maximum": 48531.210998535156
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 7.2965844373861755,
+          "p95": 10.324595372339404,
+          "maximum": 10.324595372339404
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 54.0,
+          "p95": 60,
+          "maximum": 60
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "6ebd2aa983eaba066f019e62391f6439b540d774ee62809ea459141ec82d803b",
+          "bytes": 262144,
+          "download_us": 15086.984008789062,
+          "upload_us": 20836.872009277344,
+          "client_cpu_us": 4393,
+          "before_kib": 55764,
+          "peak_kib": 55820,
+          "vmm_pss_kib": 47474,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 35923.856018066406,
+          "mib_per_s": 6.959163845726164,
+          "growth_kib": 56
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "6fd57286fd95403154599cac13fb833d23f77907fff234e60ff242765070dd41",
+          "bytes": 262144,
+          "download_us": 18266.25,
+          "upload_us": 17887.95196533203,
+          "client_cpu_us": 3893,
+          "before_kib": 55772,
+          "peak_kib": 55824,
+          "vmm_pss_kib": 47500,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 36154.20196533203,
+          "mib_per_s": 6.914825564113487,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "0758f0ef79c4ed9530efd3a859d3f4f68a1595926852414fc84bb838517eb8e8",
+          "bytes": 262144,
+          "download_us": 24096.830993652344,
+          "upload_us": 24434.380004882812,
+          "client_cpu_us": 4794,
+          "before_kib": 55772,
+          "peak_kib": 55824,
+          "vmm_pss_kib": 47494,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 48531.210998535156,
+          "mib_per_s": 5.1513241655467015,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "cb485f045d26057db3beba32e45ab1660e4d7fcda1b7ead54068ea4bc7f99d71",
+          "bytes": 262144,
+          "download_us": 14489.348999023438,
+          "upload_us": 14275.184997558594,
+          "client_cpu_us": 4305,
+          "before_kib": 55712,
+          "peak_kib": 55768,
+          "vmm_pss_kib": 47482,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 28764.53399658203,
+          "mib_per_s": 8.691258479268479,
+          "growth_kib": 56
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "81d0ff1213a346e24e05ea307c2ab722d2d7ebe28b973344facc50c3e9022963",
+          "bytes": 262144,
+          "download_us": 13661.650024414062,
+          "upload_us": 10552.373962402344,
+          "client_cpu_us": 4256,
+          "before_kib": 55720,
+          "peak_kib": 55768,
+          "vmm_pss_kib": 47466,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 24214.023986816406,
+          "mib_per_s": 10.324595372339404,
+          "growth_kib": 48
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "bcb6db9939dffd4fe6324572bb5c1fa51aba2a9ca776ae6c5cc0eadcde73316c",
+          "bytes": 262144,
+          "download_us": 12364.197998046875,
+          "upload_us": 20384.01202392578,
+          "client_cpu_us": 4147,
+          "before_kib": 55664,
+          "peak_kib": 55724,
+          "vmm_pss_kib": 47498,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 32748.210021972656,
+          "mib_per_s": 7.634005029046187,
+          "growth_kib": 60
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "bytes",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 16194.479522705078,
+          "p95": 18690.080993652344,
+          "maximum": 18690.080993652344
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 16225.941497802734,
+          "p95": 17924.502990722656,
+          "maximum": 17924.502990722656
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 6516.0,
+          "p95": 7650,
+          "maximum": 7650
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55660.0,
+          "p95": 55744,
+          "maximum": 55744
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 56024.0,
+          "p95": 56088,
+          "maximum": 56088
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47488.5,
+          "p95": 47501,
+          "maximum": 47501
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 32232.702026367188,
+          "p95": 34666.03601074219,
+          "maximum": 34666.03601074219
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 7.756255653861013,
+          "p95": 10.216980045631837,
+          "maximum": 10.216980045631837
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 378.0,
+          "p95": 416,
+          "maximum": 416
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "d836b586ff702144f8a1a126f7f54a951721c6342f841e66ceadb268ee47a742",
+          "bytes": 262144,
+          "download_us": 18598.608032226562,
+          "upload_us": 15721.348999023438,
+          "client_cpu_us": 6606,
+          "before_kib": 55504,
+          "peak_kib": 55920,
+          "vmm_pss_kib": 47488,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 34319.95703125,
+          "mib_per_s": 7.28439140446367,
+          "growth_kib": 416
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "31de0b016b7ee87256ad50619aff3040dc853fa39df2fca38944fcc077432b2a",
+          "bytes": 262144,
+          "download_us": 16741.53302001953,
+          "upload_us": 17924.502990722656,
+          "client_cpu_us": 7519,
+          "before_kib": 55476,
+          "peak_kib": 55880,
+          "vmm_pss_kib": 47501,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 34666.03601074219,
+          "mib_per_s": 7.211669656217137,
+          "growth_kib": 404
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "6aa6d3ecb02785ea721d78f42dff67e67ae9060ac7583fff4ce1923ea0463652",
+          "bytes": 262144,
+          "download_us": 15052.163024902344,
+          "upload_us": 17035.281005859375,
+          "client_cpu_us": 6201,
+          "before_kib": 55720,
+          "peak_kib": 56060,
+          "vmm_pss_kib": 47483,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 32087.44403076172,
+          "mib_per_s": 7.791209538545015,
+          "growth_kib": 340
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "c93cca936fffe93078165b58139e1ce8340fa8aeec4ec2c50da9c554511580e7",
+          "bytes": 262144,
+          "download_us": 18690.080993652344,
+          "upload_us": 12946.973999023438,
+          "client_cpu_us": 6426,
+          "before_kib": 55688,
+          "peak_kib": 56088,
+          "vmm_pss_kib": 47494,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 31637.05499267578,
+          "mib_per_s": 7.902126163698767,
+          "growth_kib": 400
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "bd55df1453ecbb1a031c1f1d52ebe604a8806248ac98c929f23b80f19f2b11c2",
+          "bytes": 262144,
+          "download_us": 15647.426025390625,
+          "upload_us": 16730.53399658203,
+          "client_cpu_us": 7650,
+          "before_kib": 55632,
+          "peak_kib": 55988,
+          "vmm_pss_kib": 47486,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 32377.960021972656,
+          "mib_per_s": 7.7213017691770105,
+          "growth_kib": 356
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "7033c08f9f3c7ac58fea752976991e231b780807b7f93e773533fc3e930fa077",
+          "bytes": 262144,
+          "download_us": 12669.175964355469,
+          "upload_us": 11799.89404296875,
+          "client_cpu_us": 6006,
+          "before_kib": 55744,
+          "peak_kib": 56088,
+          "vmm_pss_kib": 47489,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 24469.07000732422,
+          "mib_per_s": 10.216980045631837,
+          "growth_kib": 344
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "sealed",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 15273.153499999971,
+          "p95": 20561.995999999985,
+          "maximum": 20561.995999999985
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 17473.911500000017,
+          "p95": 23366.112999999983,
+          "maximum": 23366.112999999983
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 3896.5,
+          "p95": 4437,
+          "maximum": 4437
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 26864.0,
+          "p95": 27196,
+          "maximum": 27196
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 27552.0,
+          "p95": 27728,
+          "maximum": 27728
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47477.5,
+          "p95": 47504,
+          "maximum": 47504
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 33228.7515,
+          "p95": 43928.10899999997,
+          "maximum": 43928.10899999997
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 7.5237242825698285,
+          "p95": 10.160725196155846,
+          "maximum": 10.160725196155846
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 504.0,
+          "p95": 836,
+          "maximum": 836
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "cadfd5495d9f56ff96fe2fdc2b40444d54dea6e78f96c31744c7d0e0dc73ffc4",
+          "bytes": 262144,
+          "download_us": 14734.824999999983,
+          "upload_us": 18361.603000000003,
+          "client_cpu_us": 2634,
+          "before_kib": 26816,
+          "peak_kib": 27256,
+          "vmm_pss_kib": 47475,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 33096.427999999985,
+          "mib_per_s": 7.55368524965897,
+          "growth_kib": 440
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "88439b9b487c374fe7d83f6c3823c986bcd52094c1524d7b66585266f9fe1637",
+          "bytes": 262144,
+          "download_us": 20519.826,
+          "upload_us": 17398.22999999998,
+          "client_cpu_us": 4388,
+          "before_kib": 26792,
+          "peak_kib": 27628,
+          "vmm_pss_kib": 47480,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 37918.05599999998,
+          "mib_per_s": 6.593165008248317,
+          "growth_kib": 836
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "c8fd9f8f9cf528992bd229cb85511b21b7dcdc6368a3b3c8dba6b8e5b6a73177",
+          "bytes": 262144,
+          "download_us": 15811.48199999996,
+          "upload_us": 17549.59300000005,
+          "client_cpu_us": 3390,
+          "before_kib": 26836,
+          "peak_kib": 27272,
+          "vmm_pss_kib": 47444,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 33361.07500000001,
+          "mib_per_s": 7.493763315480688,
+          "growth_kib": 436
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "01ba3b41b39ebf2c8164d6ebf7e6a9b5fa9ea2f3bf108c83fe7f1a328aa72a39",
+          "bytes": 262144,
+          "download_us": 12740.687000000005,
+          "upload_us": 13158.84699999998,
+          "client_cpu_us": 4224,
+          "before_kib": 27000,
+          "peak_kib": 27476,
+          "vmm_pss_kib": 47504,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 25899.533999999985,
+          "mib_per_s": 9.652683326271436,
+          "growth_kib": 476
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "a0bd87a8d5d982f04024730e79adf2d47217d4e8aa0d66e082545e7c01e31a7e",
+          "bytes": 262144,
+          "download_us": 12360.07799999998,
+          "upload_us": 12244.465000000026,
+          "client_cpu_us": 4437,
+          "before_kib": 27196,
+          "peak_kib": 27728,
+          "vmm_pss_kib": 47484,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 24604.543000000005,
+          "mib_per_s": 10.160725196155846,
+          "growth_kib": 532
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "520e587f62f4d091aca929347fee0b4bb102a9672170de5c1207cc5e9ea03de4",
+          "bytes": 262144,
+          "download_us": 20561.995999999985,
+          "upload_us": 23366.112999999983,
+          "client_cpu_us": 3569,
+          "before_kib": 26892,
+          "peak_kib": 27696,
+          "vmm_pss_kib": 47464,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 43928.10899999997,
+          "mib_per_s": 5.69111681998422,
+          "growth_kib": 804
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "bytes",
+        "kib": 256,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 13110.066000000006,
+          "p95": 17000.20000000001,
+          "maximum": 17000.20000000001
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 13943.261999999988,
+          "p95": 22191.535999999964,
+          "maximum": 22191.535999999964
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 5266.5,
+          "p95": 7611,
+          "maximum": 7611
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 27008.0,
+          "p95": 27240,
+          "maximum": 27240
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 28136.0,
+          "p95": 28180,
+          "maximum": 28180
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 47484.0,
+          "p95": 47504,
+          "maximum": 47504
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 27051.543499999985,
+          "p95": 39191.735999999975,
+          "maximum": 39191.735999999975
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 9.333274872643779,
+          "p95": 10.937639659986411,
+          "maximum": 10.937639659986411
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 1124.0,
+          "p95": 1288,
+          "maximum": 1288
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "0fb4958671113d9c0b4202dbb8382bd66ec6bacb0574076e8b67058a1c5d9d79",
+          "bytes": 262144,
+          "download_us": 14376.206999999995,
+          "upload_us": 15356.111000000004,
+          "client_cpu_us": 5230,
+          "before_kib": 26892,
+          "peak_kib": 28180,
+          "vmm_pss_kib": 47478,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 29732.318,
+          "mib_per_s": 8.408358877367046,
+          "growth_kib": 1288
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "1c171d809d61185fe8b012931ed95d7e2eb2ebfe8d4bf93b2c9c8aee41e40c8d",
+          "bytes": 262144,
+          "download_us": 11840.356,
+          "upload_us": 12530.412999999971,
+          "client_cpu_us": 5086,
+          "before_kib": 26756,
+          "peak_kib": 28040,
+          "vmm_pss_kib": 47497,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 24370.76899999997,
+          "mib_per_s": 10.258190867920511,
+          "growth_kib": 1284
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "0e43387678a5ea7721f1d8836de1d0e53f5c62a31bd5c3720b6d6a8249963716",
+          "bytes": 262144,
+          "download_us": 16889.476999999984,
+          "upload_us": 15589.29700000002,
+          "client_cpu_us": 7611,
+          "before_kib": 27204,
+          "peak_kib": 28156,
+          "vmm_pss_kib": 47475,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 32478.774000000005,
+          "mib_per_s": 7.697334880928694,
+          "growth_kib": 952
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "bb57e799df4795e33696e81276245b634e6524866994ef304e23c0f2017fdece",
+          "bytes": 262144,
+          "download_us": 11136.627999999997,
+          "upload_us": 12281.946000000025,
+          "client_cpu_us": 5865,
+          "before_kib": 27240,
+          "peak_kib": 28176,
+          "vmm_pss_kib": 47504,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 23418.574000000022,
+          "mib_per_s": 10.675287060604107,
+          "growth_kib": 936
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "e0ea18cca7fc78232e7de8ebe33f5c630e01c2d0d7c1c1658da403ac45958d24",
+          "bytes": 262144,
+          "download_us": 17000.20000000001,
+          "upload_us": 22191.535999999964,
+          "client_cpu_us": 5303,
+          "before_kib": 26840,
+          "peak_kib": 28116,
+          "vmm_pss_kib": 47471,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 39191.735999999975,
+          "mib_per_s": 6.378895795787157,
+          "growth_kib": 1276
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "20a9e283e09c2aad2d6d38959317d0f2fe36f9b0add3d3d5725902da27c4c68a",
+          "bytes": 262144,
+          "download_us": 11843.925000000017,
+          "upload_us": 11012.925999999978,
+          "client_cpu_us": 5169,
+          "before_kib": 27124,
+          "peak_kib": 28096,
+          "vmm_pss_kib": 47490,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 22856.850999999995,
+          "mib_per_s": 10.937639659986411,
+          "growth_kib": 972
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "sealed",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 32355.7555,
+          "p95": 55637.372,
+          "maximum": 55637.372
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 126322.0465,
+          "p95": 182946.113,
+          "maximum": 182946.113
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 2407.4655000000002,
+          "p95": 2820.801,
+          "maximum": 2820.801
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30436.0,
+          "p95": 30564,
+          "maximum": 30564
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 30508.0,
+          "p95": 30636,
+          "maximum": 30636
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54335.5,
+          "p95": 54349,
+          "maximum": 54349
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 158882.18699999998,
+          "p95": 238583.48500000002,
+          "maximum": 238583.48500000002
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 25.176011182126523,
+          "p95": 30.258447231802176,
+          "maximum": 30.258447231802176
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 72.0,
+          "p95": 72,
+          "maximum": 72
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "b792844c4287d30116ce64e1272eb7111553462c2e260292e3de1d5a864804cd",
+          "bytes": 4194304,
+          "download_us": 33947.939,
+          "upload_us": 125286.992,
+          "client_cpu_us": 2463.468,
+          "before_kib": 30504,
+          "peak_kib": 30576,
+          "vmm_pss_kib": 54334,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 159234.93099999998,
+          "mib_per_s": 25.120116389537674,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "82f4364788a18280accdf07d61ab8a5cb1792a8293de48d7c7c9380da8f46c12",
+          "bytes": 4194304,
+          "download_us": 24324.568,
+          "upload_us": 107869.922,
+          "client_cpu_us": 2273.009,
+          "before_kib": 30564,
+          "peak_kib": 30636,
+          "vmm_pss_kib": 54320,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 132194.49,
+          "mib_per_s": 30.258447231802176,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "249a37dafd2f91a2ec2ea25bd32c43cecd1d4c57d6350b95a1dd6d942607da54",
+          "bytes": 4194304,
+          "download_us": 33539.169,
+          "upload_us": 148213.076,
+          "client_cpu_us": 2427.021,
+          "before_kib": 30424,
+          "peak_kib": 30496,
+          "vmm_pss_kib": 54338,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 181752.245,
+          "mib_per_s": 22.007981249420055,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "1b807c53de4f324ec7b69a8bfbce841ee9b75f0c31335e74128c2fa3b29eebe3",
+          "bytes": 4194304,
+          "download_us": 55637.372,
+          "upload_us": 182946.113,
+          "client_cpu_us": 2387.91,
+          "before_kib": 30432,
+          "peak_kib": 30504,
+          "vmm_pss_kib": 54337,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 238583.48500000002,
+          "mib_per_s": 16.76561979971078,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "004fcf865162284b78a8405b0ba2ea5a2fad5698a38d366eb38928f0c862b29f",
+          "bytes": 4194304,
+          "download_us": 24348.897,
+          "upload_us": 109727.107,
+          "client_cpu_us": 2379.59,
+          "before_kib": 30312,
+          "peak_kib": 30384,
+          "vmm_pss_kib": 54317,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 134076.00400000002,
+          "mib_per_s": 29.833824701398466,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "2e1355a87f698c4a2f85bf1809c127166f2591b8ea6da110c4d50c21d5bfa01d",
+          "bytes": 4194304,
+          "download_us": 31172.342,
+          "upload_us": 127357.101,
+          "client_cpu_us": 2820.801,
+          "before_kib": 30440,
+          "peak_kib": 30512,
+          "vmm_pss_kib": 54349,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 158529.443,
+          "mib_per_s": 25.23190597471537,
+          "growth_kib": 72
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "bytes",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 42343.576,
+          "p95": 65891.799,
+          "maximum": 65891.799
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 153313.6885,
+          "p95": 204620.506,
+          "maximum": 204620.506
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 11223.601,
+          "p95": 13119.5,
+          "maximum": 13119.5
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30492.0,
+          "p95": 30536,
+          "maximum": 30536
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 34664.0,
+          "p95": 34708,
+          "maximum": 34708
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54332.5,
+          "p95": 54369,
+          "maximum": 54369
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 194292.447,
+          "p95": 270512.305,
+          "maximum": 270512.305
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 20.59046388027992,
+          "p95": 24.915872646079936,
+          "maximum": 24.915872646079936
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 4172.0,
+          "p95": 4172,
+          "maximum": 4172
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "cf8285ef62ac257cac495fdb2113a223aad88a8cd1dae20e5afdaac088520bdb",
+          "bytes": 4194304,
+          "download_us": 40697.251,
+          "upload_us": 119842.982,
+          "client_cpu_us": 10384.3,
+          "before_kib": 30536,
+          "peak_kib": 34708,
+          "vmm_pss_kib": 54299,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 160540.233,
+          "mib_per_s": 24.915872646079936,
+          "growth_kib": 4172
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "f4bc1d963ffa47e43d837ae23bb9725c246cdf3cbd515bf5dfa91f5a1c9ad470",
+          "bytes": 4194304,
+          "download_us": 37967.616,
+          "upload_us": 158647.277,
+          "client_cpu_us": 11232.29,
+          "before_kib": 30448,
+          "peak_kib": 34620,
+          "vmm_pss_kib": 54318,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 196614.893,
+          "mib_per_s": 20.344338818728243,
+          "growth_kib": 4172
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "775ffd4dbf54d6cf887b1cb4c19d4b976cbb101e56bb12a343fe18020783185d",
+          "bytes": 4194304,
+          "download_us": 43989.901,
+          "upload_us": 147980.1,
+          "client_cpu_us": 11265.13,
+          "before_kib": 30500,
+          "peak_kib": 34672,
+          "vmm_pss_kib": 54369,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 191970.001,
+          "mib_per_s": 20.836588941831597,
+          "growth_kib": 4172
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "2ba85fe2f876cee2f56e3490ec18dcac54c276cf480abf7d84f181e945021a4c",
+          "bytes": 4194304,
+          "download_us": 65891.799,
+          "upload_us": 204620.506,
+          "client_cpu_us": 11214.912,
+          "before_kib": 30516,
+          "peak_kib": 34688,
+          "vmm_pss_kib": 54324,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 270512.305,
+          "mib_per_s": 14.786758036755481,
+          "growth_kib": 4172
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "d35f3cdf7333b16873d9e4fbd7970c8b41a1195f067591c08906990a58276e71",
+          "bytes": 4194304,
+          "download_us": 37238.559,
+          "upload_us": 160094.572,
+          "client_cpu_us": 10185.9,
+          "before_kib": 30440,
+          "peak_kib": 34612,
+          "vmm_pss_kib": 54353,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 197333.131,
+          "mib_per_s": 20.270291054166673,
+          "growth_kib": 4172
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "20185f5f416bff0c98810383f7ff8c181f000917b8c41cc0611c73482921904d",
+          "bytes": 4194304,
+          "download_us": 48346.366,
+          "upload_us": 117873.503,
+          "client_cpu_us": 13119.5,
+          "before_kib": 30484,
+          "peak_kib": 34656,
+          "vmm_pss_kib": 54341,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 166219.869,
+          "mib_per_s": 24.06451180634729,
+          "growth_kib": 4172
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "sealed",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 32992.476501464844,
+          "p95": 39769.7490234375,
+          "maximum": 39769.7490234375
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 99703.34048461914,
+          "p95": 122859.56396484375,
+          "maximum": 122859.56396484375
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 5213.0,
+          "p95": 6312,
+          "maximum": 6312
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55650.0,
+          "p95": 55780,
+          "maximum": 55780
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 55706.0,
+          "p95": 55832,
+          "maximum": 55832
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54345.5,
+          "p95": 54375,
+          "maximum": 54375
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 135200.0565185547,
+          "p95": 162162.74200439453,
+          "maximum": 162162.74200439453
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 29.616797233565816,
+          "p95": 33.08776778148296,
+          "maximum": 33.08776778148296
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 56.0,
+          "p95": 64,
+          "maximum": 64
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "0cc6be841a8fe037b943fd965ac2393d04726f0376948db386fdd16e644086bb",
+          "bytes": 4194304,
+          "download_us": 39769.7490234375,
+          "upload_us": 99805.16796875,
+          "client_cpu_us": 5542,
+          "before_kib": 55704,
+          "peak_kib": 55756,
+          "vmm_pss_kib": 54350,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 139574.9169921875,
+          "mib_per_s": 28.658444412500664,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "43d6b87ea3899a26a950737c1f5d570122720961cd67aac288bdfe9f32eda640",
+          "bytes": 4194304,
+          "download_us": 33196.291015625,
+          "upload_us": 97628.90502929688,
+          "client_cpu_us": 6312,
+          "before_kib": 55780,
+          "peak_kib": 55832,
+          "vmm_pss_kib": 54341,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 130825.19604492188,
+          "mib_per_s": 30.575150054630967,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "c273c8fab068acb2e56c224b404274c0385378dfa36d81d8d25c6c74d5d56eb5",
+          "bytes": 4194304,
+          "download_us": 30003.142944335938,
+          "upload_us": 112633.0580444336,
+          "client_cpu_us": 4985,
+          "before_kib": 55596,
+          "peak_kib": 55656,
+          "vmm_pss_kib": 54356,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 142636.20098876953,
+          "mib_per_s": 28.0433716845483,
+          "growth_kib": 60
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "0eadd88cd554c36400824d98440877d65423a9af3f86b1992a726b7783dfe6e5",
+          "bytes": 4194304,
+          "download_us": 32788.66198730469,
+          "upload_us": 88101.9349975586,
+          "client_cpu_us": 5089,
+          "before_kib": 55708,
+          "peak_kib": 55764,
+          "vmm_pss_kib": 54375,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 120890.59698486328,
+          "mib_per_s": 33.08776778148296,
+          "growth_kib": 56
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "663a5d7366efb2feaa6682fc1fde7b8a5e68dd1707c63fb99cde96c841e94cb2",
+          "bytes": 4194304,
+          "download_us": 39303.17803955078,
+          "upload_us": 122859.56396484375,
+          "client_cpu_us": 4490,
+          "before_kib": 55528,
+          "peak_kib": 55584,
+          "vmm_pss_kib": 54335,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 162162.74200439453,
+          "mib_per_s": 24.666578466535807,
+          "growth_kib": 56
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "674d092cbc20a3c547b51fed97d5e8d3bc7552507ed9653dde2cdc5595380e87",
+          "bytes": 4194304,
+          "download_us": 28983.088989257812,
+          "upload_us": 99601.51300048828,
+          "client_cpu_us": 5337,
+          "before_kib": 55588,
+          "peak_kib": 55652,
+          "vmm_pss_kib": 54337,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 128584.6019897461,
+          "mib_per_s": 31.10792379571994,
+          "growth_kib": 64
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "bytes",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 45097.0530090332,
+          "p95": 50536.698974609375,
+          "maximum": 50536.698974609375
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 128099.06497192383,
+          "p95": 134091.97497558594,
+          "maximum": 134091.97497558594
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 16541.5,
+          "p95": 18503,
+          "maximum": 18503
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55712.0,
+          "p95": 55768,
+          "maximum": 55768
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 59932.0,
+          "p95": 59968,
+          "maximum": 59968
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54332.0,
+          "p95": 54378,
+          "maximum": 54378
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 172911.20196533203,
+          "p95": 184628.6739501953,
+          "maximum": 184628.6739501953
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 23.145395253699625,
+          "p95": 30.060711146329822,
+          "maximum": 30.060711146329822
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 4200.0,
+          "p95": 4256,
+          "maximum": 4256
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "718264bc5e4e9cc45996497cc28805dbae405c1358e9165bfa4a0ecf293e3dac",
+          "bytes": 4194304,
+          "download_us": 44587.48602294922,
+          "upload_us": 105125.4369506836,
+          "client_cpu_us": 18503,
+          "before_kib": 55672,
+          "peak_kib": 59928,
+          "vmm_pss_kib": 54336,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 149712.9229736328,
+          "mib_per_s": 26.71780044468488,
+          "growth_kib": 4256
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "1c79fe6c611adc0d7bdf6d0a5784a8890b119ebe27c5f02b3651a17438bdb119",
+          "bytes": 4194304,
+          "download_us": 50536.698974609375,
+          "upload_us": 134091.97497558594,
+          "client_cpu_us": 18384,
+          "before_kib": 55696,
+          "peak_kib": 59952,
+          "vmm_pss_kib": 54325,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 184628.6739501953,
+          "mib_per_s": 21.66510712782904,
+          "growth_kib": 4256
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "034d61265b4bf5fa2c7c4c33f84c21b2f361e2425cd746ce9e37a4b5d267a23a",
+          "bytes": 4194304,
+          "download_us": 46973.74298095703,
+          "upload_us": 129953.41497802734,
+          "client_cpu_us": 16491,
+          "before_kib": 55728,
+          "peak_kib": 59928,
+          "vmm_pss_kib": 54328,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 176927.15795898438,
+          "mib_per_s": 22.608174155644825,
+          "growth_kib": 4200
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "a6a9fb72a16afead2f565ea5248c9386915badca23ba5ee40e361db63cdd5361",
+          "bytes": 4194304,
+          "download_us": 45606.61999511719,
+          "upload_us": 131263.65698242188,
+          "client_cpu_us": 16592,
+          "before_kib": 55736,
+          "peak_kib": 59936,
+          "vmm_pss_kib": 54337,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 176870.27697753906,
+          "mib_per_s": 22.61544488058875,
+          "growth_kib": 4200
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "367d76b904e5b354fa0f00bbc9346136e61c3f43afe7c43f60bc481313f3e923",
+          "bytes": 4194304,
+          "download_us": 37947.865966796875,
+          "upload_us": 95116.1849975586,
+          "client_cpu_us": 16469,
+          "before_kib": 55768,
+          "peak_kib": 59968,
+          "vmm_pss_kib": 54325,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 133064.05096435547,
+          "mib_per_s": 30.060711146329822,
+          "growth_kib": 4200
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "175f7f54f062708a8a1a113f0efc66ae47119e9be466a34cdc858f7393049922",
+          "bytes": 4194304,
+          "download_us": 42707.41198730469,
+          "upload_us": 126244.71496582031,
+          "client_cpu_us": 15110,
+          "before_kib": 55644,
+          "peak_kib": 59844,
+          "vmm_pss_kib": 54378,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 168952.126953125,
+          "mib_per_s": 23.675345626810497,
+          "growth_kib": 4200
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "sealed",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 37083.734999999986,
+          "p95": 44667.628000000026,
+          "maximum": 44667.628000000026
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 115044.79450000002,
+          "p95": 152619.303,
+          "maximum": 152619.303
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 5839.0,
+          "p95": 10773,
+          "maximum": 10773
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 26792.0,
+          "p95": 26932,
+          "maximum": 26932
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 27614.0,
+          "p95": 27756,
+          "maximum": 27756
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54332.5,
+          "p95": 54354,
+          "maximum": 54354
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 153945.12900000002,
+          "p95": 189197.805,
+          "maximum": 189197.805
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 26.014982364406755,
+          "p95": 31.799696257251277,
+          "maximum": 31.799696257251277
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 818.0,
+          "p95": 832,
+          "maximum": 832
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "9b074046b5215619f26adf16518d28a452a6697f8deb216fd57411749d08e290",
+          "bytes": 4194304,
+          "download_us": 37588.96799999999,
+          "upload_us": 110982.467,
+          "client_cpu_us": 10773,
+          "before_kib": 26788,
+          "peak_kib": 27604,
+          "vmm_pss_kib": 54332,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 1,
+          "total_us": 148571.435,
+          "mib_per_s": 26.923075758136147,
+          "growth_kib": 816
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "ccc2ad8feb71e6d9bfa9c6b9c997d80d1aeab267b14082d6118a5dc44617a90b",
+          "bytes": 4194304,
+          "download_us": 36578.50199999998,
+          "upload_us": 152619.303,
+          "client_cpu_us": 6304,
+          "before_kib": 26772,
+          "peak_kib": 27588,
+          "vmm_pss_kib": 54333,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 0,
+          "total_us": 189197.805,
+          "mib_per_s": 21.141894325888188,
+          "growth_kib": 816
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "4f069870a1478070ede37a5a181775b127eb7224ccb93652f1ef52459846eb3f",
+          "bytes": 4194304,
+          "download_us": 44667.628000000026,
+          "upload_us": 143005.8,
+          "client_cpu_us": 5853,
+          "before_kib": 26752,
+          "peak_kib": 27572,
+          "vmm_pss_kib": 54333,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 1,
+          "total_us": 187673.428,
+          "mib_per_s": 21.31361931535667,
+          "growth_kib": 820
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "9b20a25b4a1e58f7df270de396423933e7acbc512d666c1547e9d00f9b83118a",
+          "bytes": 4194304,
+          "download_us": 40211.701,
+          "upload_us": 119107.12200000003,
+          "client_cpu_us": 5825,
+          "before_kib": 26932,
+          "peak_kib": 27756,
+          "vmm_pss_kib": 54317,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 0,
+          "total_us": 159318.82300000003,
+          "mib_per_s": 25.106888970677364,
+          "growth_kib": 824
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "b8c5509e2405848e33e753916998d6b7fbd2c33aa36aaf7bb2bdaf4ce7e2a854",
+          "bytes": 4194304,
+          "download_us": 31080.578000000038,
+          "upload_us": 107930.304,
+          "client_cpu_us": 5815,
+          "before_kib": 26808,
+          "peak_kib": 27624,
+          "vmm_pss_kib": 54354,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 1,
+          "total_us": 139010.88200000004,
+          "mib_per_s": 28.774725708164336,
+          "growth_kib": 816
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "9e4c884458382ce8f8ae730be613e7d42cd61bad999e8ca5edc02cf77c5fe6bf",
+          "bytes": 4194304,
+          "download_us": 23043.536000000022,
+          "upload_us": 102743.82899999997,
+          "client_cpu_us": 4480,
+          "before_kib": 26796,
+          "peak_kib": 27628,
+          "vmm_pss_kib": 54321,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 0,
+          "total_us": 125787.36499999999,
+          "mib_per_s": 31.799696257251277,
+          "growth_kib": 832
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "bytes",
+        "kib": 4096,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 37040.19850000003,
+          "p95": 55101.57900000003,
+          "maximum": 55101.57900000003
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 110533.3665,
+          "p95": 144895.24599999998,
+          "maximum": 144895.24599999998
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 14789.5,
+          "p95": 15721,
+          "maximum": 15721
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 26760.0,
+          "p95": 26876,
+          "maximum": 26876
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 31910.0,
+          "p95": 32024,
+          "maximum": 32024
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 54340.5,
+          "p95": 54356,
+          "maximum": 54356
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 192.0,
+          "p95": 192,
+          "maximum": 192
+        },
+        "total_us": {
+          "count": 6,
+          "median": 147573.56500000003,
+          "p95": 199996.825,
+          "maximum": 199996.825
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 27.19784569149344,
+          "p95": 39.04546641527633,
+          "maximum": 39.04546641527633
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 5152.0,
+          "p95": 5156,
+          "maximum": 5156
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "74a4d0936ec6f10e7307ea0cdb416dd2b1cbb0306c55f5e1a6d7dc85d145fa5b",
+          "bytes": 4194304,
+          "download_us": 39999.464000000036,
+          "upload_us": 116190.55300000001,
+          "client_cpu_us": 15496,
+          "before_kib": 26716,
+          "peak_kib": 31868,
+          "vmm_pss_kib": 54350,
+          "guest_mib": 192,
+          "round": 0,
+          "position": 0,
+          "total_us": 156190.01700000005,
+          "mib_per_s": 25.609831388903675,
+          "growth_kib": 5152
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "9034121ccb227cdc8b97ba2c797dc882abfdbdc4512cc71676c5b96a4708d835",
+          "bytes": 4194304,
+          "download_us": 34080.93300000002,
+          "upload_us": 104876.18,
+          "client_cpu_us": 14656,
+          "before_kib": 26736,
+          "peak_kib": 31888,
+          "vmm_pss_kib": 54331,
+          "guest_mib": 192,
+          "round": 1,
+          "position": 1,
+          "total_us": 138957.113,
+          "mib_per_s": 28.785859994083207,
+          "growth_kib": 5152
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "33c562da0e5fd517dc0d1d68f490893a62babd27ffb517647b5d80774ea2b7f4",
+          "bytes": 4194304,
+          "download_us": 51566.513000000035,
+          "upload_us": 132863.40599999996,
+          "client_cpu_us": 15721,
+          "before_kib": 26784,
+          "peak_kib": 31932,
+          "vmm_pss_kib": 54356,
+          "guest_mib": 192,
+          "round": 2,
+          "position": 0,
+          "total_us": 184429.919,
+          "mib_per_s": 21.688455006044872,
+          "growth_kib": 5148
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "54e58a4a0ae507a9dcbdd40da4e64413b2c2c4654075f3a3058c6a64e1f1d0cc",
+          "bytes": 4194304,
+          "download_us": 55101.57900000003,
+          "upload_us": 144895.24599999998,
+          "client_cpu_us": 14923,
+          "before_kib": 26836,
+          "peak_kib": 31992,
+          "vmm_pss_kib": 54323,
+          "guest_mib": 192,
+          "round": 3,
+          "position": 1,
+          "total_us": 199996.825,
+          "mib_per_s": 20.000317505040393,
+          "growth_kib": 5156
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "b3412e05bb68755c7d7618910419e1cd1ae21e687363d3d2455f3d0f16a82670",
+          "bytes": 4194304,
+          "download_us": 30702.651000000013,
+          "upload_us": 75616.65399999998,
+          "client_cpu_us": 13030,
+          "before_kib": 26732,
+          "peak_kib": 31884,
+          "vmm_pss_kib": 54326,
+          "guest_mib": 192,
+          "round": 4,
+          "position": 0,
+          "total_us": 106319.305,
+          "mib_per_s": 37.62251831875688,
+          "growth_kib": 5152
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "0d1da996af95574260ec03128317d85181521fbe168c5ec6787d002b98547547",
+          "bytes": 4194304,
+          "download_us": 27449.72200000001,
+          "upload_us": 74994.95000000001,
+          "client_cpu_us": 11921,
+          "before_kib": 26876,
+          "peak_kib": 32024,
+          "vmm_pss_kib": 54356,
+          "guest_mib": 192,
+          "round": 5,
+          "position": 1,
+          "total_us": 102444.67200000002,
+          "mib_per_s": 39.04546641527633,
+          "growth_kib": 5148
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "sealed",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 272844.1215,
+          "p95": 357476.824,
+          "maximum": 357476.824
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 332638.421,
+          "p95": 413017.684,
+          "maximum": 413017.684
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 19064.915,
+          "p95": 22084.77,
+          "maximum": 22084.77
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30426.0,
+          "p95": 30488,
+          "maximum": 30488
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 30498.0,
+          "p95": 30560,
+          "maximum": 30560
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 181780.0,
+          "p95": 181832,
+          "maximum": 181832
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 627171.0505,
+          "p95": 770494.508,
+          "maximum": 770494.508
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 102.1400500254735,
+          "p95": 127.3705951471859,
+          "maximum": 127.3705951471859
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 72.0,
+          "p95": 72,
+          "maximum": 72
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "5ad74d4f89efdf11d7d14e2002ab8ccc7028d888f5a35adb3e1104873e81742f",
+          "bytes": 67108864,
+          "download_us": 327063.749,
+          "upload_us": 319186.412,
+          "client_cpu_us": 19194.47,
+          "before_kib": 30448,
+          "peak_kib": 30520,
+          "vmm_pss_kib": 181766,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 1,
+          "total_us": 646250.1610000001,
+          "mib_per_s": 99.03285733958988,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "c5290f1cd3ea0911beb6749dcfc74b88f94d10eff24779b24570702da2f22f7b",
+          "bytes": 67108864,
+          "download_us": 277806.992,
+          "upload_us": 301017.022,
+          "client_cpu_us": 18802.881,
+          "before_kib": 30404,
+          "peak_kib": 30476,
+          "vmm_pss_kib": 181784,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 0,
+          "total_us": 578824.014,
+          "mib_per_s": 110.5690131232185,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "7f6c8e7f9681936e8f8c4a281bdf6caab05c1bee997c44d97be0e2ce06ef6518",
+          "bytes": 67108864,
+          "download_us": 357476.824,
+          "upload_us": 413017.684,
+          "client_cpu_us": 15153.54,
+          "before_kib": 30352,
+          "peak_kib": 30424,
+          "vmm_pss_kib": 181832,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 1,
+          "total_us": 770494.508,
+          "mib_per_s": 83.06353820240338,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "4ceaf2871762d22602961be9f6a685ca1f045d79189f878e8eab9aeac242291e",
+          "bytes": 67108864,
+          "download_us": 267881.251,
+          "upload_us": 379950.987,
+          "client_cpu_us": 20654.22,
+          "before_kib": 30488,
+          "peak_kib": 30560,
+          "vmm_pss_kib": 181741,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 0,
+          "total_us": 647832.238,
+          "mib_per_s": 98.79100829804645,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "22d57b986ef8e2a147478ea73685a64184192370590fe7b076a4559aee60ddef",
+          "bytes": 67108864,
+          "download_us": 215261.734,
+          "upload_us": 287209.028,
+          "client_cpu_us": 18935.36,
+          "before_kib": 30476,
+          "peak_kib": 30548,
+          "vmm_pss_kib": 181793,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 1,
+          "total_us": 502470.762,
+          "mib_per_s": 127.3705951471859,
+          "growth_kib": 72
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "0e14f92266dc9b5dd50875a147cf92c279f3497e4ccefa5fe1c1c9f086805ece",
+          "bytes": 67108864,
+          "download_us": 262001.51,
+          "upload_us": 346090.43,
+          "client_cpu_us": 22084.77,
+          "before_kib": 30388,
+          "peak_kib": 30460,
+          "vmm_pss_kib": 181776,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 0,
+          "total_us": 608091.94,
+          "mib_per_s": 105.24724271135712,
+          "growth_kib": 72
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "python",
+        "mode": "bytes",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 388755.43850000005,
+          "p95": 515132.649,
+          "maximum": 515132.649
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 370302.852,
+          "p95": 404257.853,
+          "maximum": 404257.853
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 153895.47100000002,
+          "p95": 184541.711,
+          "maximum": 184541.711
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 30450.0,
+          "p95": 30488,
+          "maximum": 30488
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 96062.0,
+          "p95": 96100,
+          "maximum": 96100
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 181777.0,
+          "p95": 181828,
+          "maximum": 181828
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 753519.103,
+          "p95": 877469.029,
+          "maximum": 877469.029
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 85.37595564963871,
+          "p95": 96.70235232778313,
+          "maximum": 96.70235232778313
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 65612.0,
+          "p95": 65612,
+          "maximum": 65612
+        }
+      },
+      "samples": [
+        {
+          "client_version": "3.14.4",
+          "digest": "a9f6019c0a149514a54ebf662f51c2c9a75a301c5696ee2bd45708eb9598f88e",
+          "bytes": 67108864,
+          "download_us": 417298.597,
+          "upload_us": 404257.853,
+          "client_cpu_us": 161059.811,
+          "before_kib": 30468,
+          "peak_kib": 96080,
+          "vmm_pss_kib": 181786,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 0,
+          "total_us": 821556.45,
+          "mib_per_s": 77.90091599913798,
+          "growth_kib": 65612
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "7d0dbafbe1c891f669e646c2115d2f0e40b0d12207e163e0b40852fca6d84211",
+          "bytes": 67108864,
+          "download_us": 515132.649,
+          "upload_us": 362336.38,
+          "client_cpu_us": 184541.711,
+          "before_kib": 30360,
+          "peak_kib": 95972,
+          "vmm_pss_kib": 181828,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 1,
+          "total_us": 877469.029,
+          "mib_per_s": 72.93704721742378,
+          "growth_kib": 65612
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "aeb7621fa9fc9477903481e1d375f6a9e320bb65948e39f6a6541f15385874b7",
+          "bytes": 67108864,
+          "download_us": 409084.189,
+          "upload_us": 398599.906,
+          "client_cpu_us": 155263.412,
+          "before_kib": 30432,
+          "peak_kib": 96044,
+          "vmm_pss_kib": 181742,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 0,
+          "total_us": 807684.095,
+          "mib_per_s": 79.23890094678663,
+          "growth_kib": 65612
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "2ba553d5be02f5d8004cf08d90a4e9b68421f0c9d3ae1ff8764ae33cfec81253",
+          "bytes": 67108864,
+          "download_us": 368426.688,
+          "upload_us": 330927.423,
+          "client_cpu_us": 152527.53,
+          "before_kib": 30416,
+          "peak_kib": 96028,
+          "vmm_pss_kib": 181799,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 1,
+          "total_us": 699354.111,
+          "mib_per_s": 91.5130103524908,
+          "growth_kib": 65612
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "858e7ac678f7c7426a97a1f20971567e0d008721ab084e43e9b556879266428b",
+          "bytes": 67108864,
+          "download_us": 283555.321,
+          "upload_us": 378269.324,
+          "client_cpu_us": 144544.011,
+          "before_kib": 30476,
+          "peak_kib": 96088,
+          "vmm_pss_kib": 181768,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 0,
+          "total_us": 661824.645,
+          "mib_per_s": 96.70235232778313,
+          "growth_kib": 65612
+        },
+        {
+          "client_version": "3.14.4",
+          "digest": "da82f967136ac51b28e8c8994868c85ce1f00cae5b6199a99962b9e8c6f41ab6",
+          "bytes": 67108864,
+          "download_us": 326392.224,
+          "upload_us": 340629.098,
+          "client_cpu_us": 142729.009,
+          "before_kib": 30488,
+          "peak_kib": 96100,
+          "vmm_pss_kib": 181768,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 1,
+          "total_us": 667021.3219999999,
+          "mib_per_s": 95.94895678612205,
+          "growth_kib": 65612
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "sealed",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 293802.61251831055,
+          "p95": 618405.1889648438,
+          "maximum": 618405.1889648438
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 303969.3529968262,
+          "p95": 402054.6989746094,
+          "maximum": 402054.6989746094
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 22997.0,
+          "p95": 24085,
+          "maximum": 24085
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55710.0,
+          "p95": 55728,
+          "maximum": 55728
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 55760.0,
+          "p95": 55788,
+          "maximum": 55788
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 181820.5,
+          "p95": 181853,
+          "maximum": 181853
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 646619.0440063477,
+          "p95": 960604.7529907227,
+          "maximum": 960604.7529907227
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 99.40031217791413,
+          "p95": 135.76952743703967,
+          "maximum": 135.76952743703967
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 52.0,
+          "p95": 68,
+          "maximum": 68
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "9364f028da0471c8b256c2fad87a65796e26f268c8bd1ef37a2035b5f510fad5",
+          "bytes": 67108864,
+          "download_us": 496607.15997314453,
+          "upload_us": 269023.6199951172,
+          "client_cpu_us": 21794,
+          "before_kib": 55716,
+          "peak_kib": 55784,
+          "vmm_pss_kib": 181782,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 1,
+          "total_us": 765630.7799682617,
+          "mib_per_s": 83.59120567573451,
+          "growth_kib": 68
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "64773292836024891183b633930664e583cddc1a1870cdd3aa29f87a475b4cef",
+          "bytes": 67108864,
+          "download_us": 618405.1889648438,
+          "upload_us": 342199.5640258789,
+          "client_cpu_us": 24085,
+          "before_kib": 55712,
+          "peak_kib": 55760,
+          "vmm_pss_kib": 181851,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 0,
+          "total_us": 960604.7529907227,
+          "mib_per_s": 66.62469637043124,
+          "growth_kib": 48
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "db64e629f72450c1455573a907bfa72c1095e2f7b3cb71da9af4e2ae67ca15f6",
+          "bytes": 67108864,
+          "download_us": 300811.71600341797,
+          "upload_us": 303578.16400146484,
+          "client_cpu_us": 23748,
+          "before_kib": 55708,
+          "peak_kib": 55760,
+          "vmm_pss_kib": 181853,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 1,
+          "total_us": 604389.8800048828,
+          "mib_per_s": 105.89191202123197,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "4953c7cad9ac15d5787916b19605d87a1773811988e29cb569d1db717ae9ad8e",
+          "bytes": 67108864,
+          "download_us": 285135.4689941406,
+          "upload_us": 304360.5419921875,
+          "client_cpu_us": 22816,
+          "before_kib": 55568,
+          "peak_kib": 55620,
+          "vmm_pss_kib": 181844,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 0,
+          "total_us": 589496.0109863281,
+          "mib_per_s": 108.5673164995926,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "67be21587207ece59ce0df0bccc756739b4f8af96367a07b7ffe7daa284f4448",
+          "bytes": 67108864,
+          "download_us": 219612.86798095703,
+          "upload_us": 251774.2039794922,
+          "client_cpu_us": 22089,
+          "before_kib": 55676,
+          "peak_kib": 55728,
+          "vmm_pss_kib": 181797,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 1,
+          "total_us": 471387.0719604492,
+          "mib_per_s": 135.76952743703967,
+          "growth_kib": 52
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "da7a8c8e26fd0bbfd02bef85acc27d82e2a402b181c066be5feb5980fd4ff2d5",
+          "bytes": 67108864,
+          "download_us": 286793.5090332031,
+          "upload_us": 402054.6989746094,
+          "client_cpu_us": 23178,
+          "before_kib": 55728,
+          "peak_kib": 55788,
+          "vmm_pss_kib": 181781,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 0,
+          "total_us": 688848.2080078125,
+          "mib_per_s": 92.90871233459629,
+          "growth_kib": 60
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "node",
+        "mode": "bytes",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 436312.7710266113,
+          "p95": 500872.8140258789,
+          "maximum": 500872.8140258789
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 365182.25997924805,
+          "p95": 451151.9639892578,
+          "maximum": 451151.9639892578
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 233417.0,
+          "p95": 242804,
+          "maximum": 242804
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 55708.0,
+          "p95": 55768,
+          "maximum": 55768
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 122090.0,
+          "p95": 122128,
+          "maximum": 122128
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 182477.0,
+          "p95": 188945,
+          "maximum": 188945
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 795162.1979980469,
+          "p95": 877314.0549926758,
+          "maximum": 877314.0549926758
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 80.4884507474457,
+          "p95": 90.6722524123263,
+          "maximum": 90.6722524123263
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 66388.0,
+          "p95": 66424,
+          "maximum": 66424
+        }
+      },
+      "samples": [
+        {
+          "client_version": "24.24.0",
+          "digest": "ec59e4418d0beb680b8c53590365a9039f4edf21feecb78c7cc8e79258ce8d23",
+          "bytes": 67108864,
+          "download_us": 328833.24298095703,
+          "upload_us": 377005.625,
+          "client_cpu_us": 198925,
+          "before_kib": 55764,
+          "peak_kib": 122104,
+          "vmm_pss_kib": 181785,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 0,
+          "total_us": 705838.867980957,
+          "mib_per_s": 90.6722524123263,
+          "growth_kib": 66340
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "d2aa0f68144a646d67fdadec6b9e7d8464a3b4e029383b2230582e6236ac50f0",
+          "bytes": 67108864,
+          "download_us": 409440.34802246094,
+          "upload_us": 451151.9639892578,
+          "client_cpu_us": 216628,
+          "before_kib": 55708,
+          "peak_kib": 122036,
+          "vmm_pss_kib": 183169,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 1,
+          "total_us": 860592.3120117188,
+          "mib_per_s": 74.36738523772509,
+          "growth_kib": 66328
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "2fb3d86073c84c3bf86a8b7566d505385d4be00239e8c23a681e9266fc7d6042",
+          "bytes": 67108864,
+          "download_us": 500872.8140258789,
+          "upload_us": 376441.2409667969,
+          "client_cpu_us": 232621,
+          "before_kib": 55708,
+          "peak_kib": 122128,
+          "vmm_pss_kib": 181784,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 0,
+          "total_us": 877314.0549926758,
+          "mib_per_s": 72.9499312541326,
+          "growth_kib": 66420
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "35a519f68d088c58f20364f7a72c4fc50d9e0201820c64f4ec0972ba37231777",
+          "bytes": 67108864,
+          "download_us": 444922.42303466797,
+          "upload_us": 353923.2789916992,
+          "client_cpu_us": 234213,
+          "before_kib": 55768,
+          "peak_kib": 122128,
+          "vmm_pss_kib": 188921,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 1,
+          "total_us": 798845.7020263672,
+          "mib_per_s": 80.11559658849811,
+          "growth_kib": 66360
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "3ca68055b1fa447fed16ea8047ada487c05ba41270e0c8b0451ac4f5c15350e5",
+          "bytes": 67108864,
+          "download_us": 449468.2030029297,
+          "upload_us": 342010.4909667969,
+          "client_cpu_us": 242804,
+          "before_kib": 55660,
+          "peak_kib": 122076,
+          "vmm_pss_kib": 181758,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 0,
+          "total_us": 791478.6939697266,
+          "mib_per_s": 80.86130490639329,
+          "growth_kib": 66416
+        },
+        {
+          "client_version": "24.24.0",
+          "digest": "d80bd7bf06772f9ebe76b1ddab59dc23b2a1b8f470970f55506cab264f45200a",
+          "bytes": 67108864,
+          "download_us": 427703.1190185547,
+          "upload_us": 340455.93298339844,
+          "client_cpu_us": 234705,
+          "before_kib": 55576,
+          "peak_kib": 122000,
+          "vmm_pss_kib": 188945,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 1,
+          "total_us": 768159.0520019531,
+          "mib_per_s": 83.31607866001855,
+          "growth_kib": 66424
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "sealed",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 281363.67300000007,
+          "p95": 316526.91599999997,
+          "maximum": 316526.91599999997
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 320549.90299999993,
+          "p95": 425130.4369999999,
+          "maximum": 425130.4369999999
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 27377.5,
+          "p95": 35086,
+          "maximum": 35086
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 27496.0,
+          "p95": 27584,
+          "maximum": 27584
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 27858.0,
+          "p95": 27932,
+          "maximum": 27932
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 181771.5,
+          "p95": 181811,
+          "maximum": 181811
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 601913.576,
+          "p95": 741657.3529999999,
+          "maximum": 741657.3529999999
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 106.38241390328633,
+          "p95": 137.57081715758466,
+          "maximum": 137.57081715758466
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 360.0,
+          "p95": 376,
+          "maximum": 376
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "4df4fb93a35ed988ead06c3164c24060f2c9c93e007a2d1e35c52ab4fbad149e",
+          "bytes": 67108864,
+          "download_us": 276678.1340000001,
+          "upload_us": 338903.7659999998,
+          "client_cpu_us": 27175,
+          "before_kib": 27388,
+          "peak_kib": 27752,
+          "vmm_pss_kib": 181811,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 1,
+          "total_us": 615581.8999999999,
+          "mib_per_s": 103.96666958531434,
+          "growth_kib": 364
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "9d8653315deac4abde5f21481eb9f427fa1e5d8b76f5089dfd59e9d5557b2f5f",
+          "bytes": 67108864,
+          "download_us": 316526.91599999997,
+          "upload_us": 425130.4369999999,
+          "client_cpu_us": 27580,
+          "before_kib": 27436,
+          "peak_kib": 27792,
+          "vmm_pss_kib": 181764,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 0,
+          "total_us": 741657.3529999999,
+          "mib_per_s": 86.29321848036746,
+          "growth_kib": 356
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "80e2606ed3eedadb4de2a1533d3e198eff6a1e8dee32120714546c9c8585c1e5",
+          "bytes": 67108864,
+          "download_us": 218036.33000000007,
+          "upload_us": 254357.46600000001,
+          "client_cpu_us": 26757,
+          "before_kib": 27584,
+          "peak_kib": 27912,
+          "vmm_pss_kib": 181789,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 1,
+          "total_us": 472393.7960000001,
+          "mib_per_s": 135.48018738163105,
+          "growth_kib": 328
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "61bceabdffa22f1433781bc04a3e3a3809e32440a682e4e5fbf7c3d8de063c73",
+          "bytes": 67108864,
+          "download_us": 208003.9480000001,
+          "upload_us": 257210.99600000004,
+          "client_cpu_us": 30484,
+          "before_kib": 27556,
+          "peak_kib": 27932,
+          "vmm_pss_kib": 181768,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 0,
+          "total_us": 465214.94400000013,
+          "mib_per_s": 137.57081715758466,
+          "growth_kib": 376
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "7ea13a101e5438dcf9cb5665ee25944fc977e102c41e9011c60605df0cc322a1",
+          "bytes": 67108864,
+          "download_us": 286049.21200000006,
+          "upload_us": 302196.04000000004,
+          "client_cpu_us": 35086,
+          "before_kib": 27552,
+          "peak_kib": 27900,
+          "vmm_pss_kib": 181775,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 1,
+          "total_us": 588245.2520000001,
+          "mib_per_s": 108.79815822125835,
+          "growth_kib": 348
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "c30473794532b4223474fe0a8679c3d0d17b6fc38deb5ac790ddcfe9c975f1a4",
+          "bytes": 67108864,
+          "download_us": 298771.338,
+          "upload_us": 398294.32900000014,
+          "client_cpu_us": 26944,
+          "before_kib": 27440,
+          "peak_kib": 27816,
+          "vmm_pss_kib": 181761,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 0,
+          "total_us": 697065.6670000001,
+          "mib_per_s": 91.81344460047835,
+          "growth_kib": 376
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "options": {
+        "client": "bun",
+        "mode": "bytes",
+        "kib": 65536,
+        "transport": "shared"
+      },
+      "summary": {
+        "download_us": {
+          "count": 6,
+          "median": 379363.8265000001,
+          "p95": 457770.9029999997,
+          "maximum": 457770.9029999997
+        },
+        "upload_us": {
+          "count": 6,
+          "median": 389249.77949999995,
+          "p95": 552183.041,
+          "maximum": 552183.041
+        },
+        "client_cpu_us": {
+          "count": 6,
+          "median": 218767.0,
+          "p95": 235226,
+          "maximum": 235226
+        },
+        "before_kib": {
+          "count": 6,
+          "median": 27514.0,
+          "p95": 27668,
+          "maximum": 27668
+        },
+        "peak_kib": {
+          "count": 6,
+          "median": 94406.0,
+          "p95": 94632,
+          "maximum": 94632
+        },
+        "vmm_pss_kib": {
+          "count": 6,
+          "median": 182781.0,
+          "p95": 188961,
+          "maximum": 188961
+        },
+        "guest_mib": {
+          "count": 6,
+          "median": 320.0,
+          "p95": 320,
+          "maximum": 320
+        },
+        "total_us": {
+          "count": 6,
+          "median": 785615.432,
+          "p95": 1008702.4639999999,
+          "maximum": 1008702.4639999999
+        },
+        "mib_per_s": {
+          "count": 6,
+          "median": 81.53256951280474,
+          "p95": 96.3776156903722,
+          "maximum": 96.3776156903722
+        },
+        "growth_kib": {
+          "count": 6,
+          "median": 66966.0,
+          "p95": 67024,
+          "maximum": 67024
+        }
+      },
+      "samples": [
+        {
+          "client_version": "1.5.0",
+          "digest": "be4111c1dac423a23fb051e88f05c99f3c5c1588d655e2b8f8dbc7f108d613d9",
+          "bytes": 67108864,
+          "download_us": 408623.71900000004,
+          "upload_us": 399642.23,
+          "client_cpu_us": 190332,
+          "before_kib": 27620,
+          "peak_kib": 94084,
+          "vmm_pss_kib": 181778,
+          "guest_mib": 320,
+          "round": 0,
+          "position": 0,
+          "total_us": 808265.949,
+          "mib_per_s": 79.18185849494446,
+          "growth_kib": 66464
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "86979c77895012b5df01f0308d0144539cdb58790909709459901995066e14b4",
+          "bytes": 67108864,
+          "download_us": 368458.8690000002,
+          "upload_us": 552183.041,
+          "client_cpu_us": 222040,
+          "before_kib": 27488,
+          "peak_kib": 94436,
+          "vmm_pss_kib": 188923,
+          "guest_mib": 320,
+          "round": 1,
+          "position": 1,
+          "total_us": 920641.9100000001,
+          "mib_per_s": 69.51671361561195,
+          "growth_kib": 66948
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "03738acf5000095397917ead73111b68fc2e4ba13c55b8d7c41fb9a6b2608825",
+          "bytes": 67108864,
+          "download_us": 374620.06700000004,
+          "upload_us": 338816.69400000013,
+          "client_cpu_us": 184257,
+          "before_kib": 27668,
+          "peak_kib": 94632,
+          "vmm_pss_kib": 181794,
+          "guest_mib": 320,
+          "round": 2,
+          "position": 0,
+          "total_us": 713436.7610000002,
+          "mib_per_s": 89.70661942103091,
+          "growth_kib": 66964
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "cc7af99f7c90de9fc4ca5f3bb84d5f38924dd0b50163d37a4a64ac51554e803e",
+          "bytes": 67108864,
+          "download_us": 330568.4950000001,
+          "upload_us": 333486.115,
+          "client_cpu_us": 216004,
+          "before_kib": 27352,
+          "peak_kib": 94376,
+          "vmm_pss_kib": 188961,
+          "guest_mib": 320,
+          "round": 3,
+          "position": 1,
+          "total_us": 664054.6100000001,
+          "mib_per_s": 96.3776156903722,
+          "growth_kib": 67024
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "d1e3052bb0ca827364ead64a12b8f9635d69fcb04fc8e95c189b1c6891dbc08c",
+          "bytes": 67108864,
+          "download_us": 457770.9029999997,
+          "upload_us": 550931.5610000002,
+          "client_cpu_us": 221530,
+          "before_kib": 27540,
+          "peak_kib": 94524,
+          "vmm_pss_kib": 181712,
+          "guest_mib": 320,
+          "round": 4,
+          "position": 0,
+          "total_us": 1008702.4639999999,
+          "mib_per_s": 63.44784739219196,
+          "growth_kib": 66984
+        },
+        {
+          "client_version": "1.5.0",
+          "digest": "a7ebb3179bc76bb5518bee274bdb9d1a85cbea80730751758a6bd0479d9f4759",
+          "bytes": 67108864,
+          "download_us": 384107.5860000001,
+          "upload_us": 378857.3289999999,
+          "client_cpu_us": 235226,
+          "before_kib": 27392,
+          "peak_kib": 94360,
+          "vmm_pss_kib": 183768,
+          "guest_mib": 320,
+          "round": 5,
+          "position": 1,
+          "total_us": 762964.915,
+          "mib_per_s": 83.88328053066503,
+          "growth_kib": 66968
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/artifacts.mjs": "5a8fe234928bc50acf6d24e63f2f058b7d4642ed2ef4023629ce85fb4d36765b",
+    "../bench/artifacts.py": "37e7f0102820e09e1e8079a90d4a9b86039c6a92a2295bff3197e9c981556446",
+    "../bench/js_measure.mjs": "7348de505f5617777e39342f100f71160ac08c9636b6f567dbfb419ed17798f9",
+    "../bloodbox.py": "8674695a883d0cdb1f375aa37fd84455d541add1bf7d12904aaa2da3fafe43c8",
+    "../sdk/artifacts.mjs": "cee584a505414b6960d7a41c78bdc07fad32aad5d4d29f2dfd15bd4f6626b4b0",
+    "../sdk/bloodbox.mjs": "82f4747842edbdbb38c06253dee9dc9f260d406a349737cf037d67539c269826",
+    "../sdk/rpc.mjs": "14cefadee0bcfcc1afbc13b46a05145eb7827bab660b9eeb400e582df320eea6",
+    "../sdk/sessions.mjs": "5810b5f061614d0d3abdbd609d4be04e5c726e35aab15bbb71a77b7540305b03",
+    "../sdk/templates.mjs": "778d3052f22e2e6ca1a589b29263d6b3b930e18935ac53d989274a869fcfd2ec",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bbtemplates.node": "e37260594d073bc4e326a92a49cbc5a6d3fce61b77b19b53cec12f83bf6ca8d8",
+    "bloodbox": "173acc92a913c3fde7a0c4bc60a4679fd194a31f51c53455b869d006f49c6483",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7"
+  },
+  "finished_utc": "2026-12-30T01:34:26.216692+00:00"
+}

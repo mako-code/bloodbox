@@ -1,0 +1,112 @@
+namespace bloodbox
+
+// These short harnesses run inside the guest, as the same user as exec.
+// Keep code and results off the controller protocol. fd 3 is an in-guest
+// control socket. Only the user's program sees the stdout/stderr pipes.
+fn interpreter(kind: u32) -> Request {
+    if kind == 27 {
+        // The script is an in-guest RAM file. Sourcing it preserves shell
+        // state and never mixes user syntax with the control protocol.
+        let program = r#"while IFS= read -r _bb_next <&3; do
+    command printf + >&3 || exit 125
+    if [ "$_bb_next" = f ]; then
+        ( command . /proc/self/fd/4 ) 3>&-
+    else
+        command . /proc/self/fd/4 3>&-
+    fi
+    command printf '%03d' "$?" >&3 || exit 125
+done"#
+        return Request { argv: ["/bin/sh", "-c", move program] }
+    }
+    if kind == 18 {
+        let program = r#"import os, sys
+os.set_inheritable(3, False)
+scope = sys.modules['__main__'] = type(sys)('__main__')
+def receive(size):
+    body = bytearray()
+    while len(body) < size:
+        part = os.read(3, size - len(body))
+        if not part: raise EOFError
+        body.extend(part)
+    return bytes(body)
+
+def evaluate(source):
+    code = 0
+    try:
+        exec(compile(source, '<cell %d>' % index, 'exec'), scope.__dict__)
+    except SystemExit as exc:
+        code = 0 if exc.code is None else exc.code
+        if not isinstance(code, int):
+            print(code, file=sys.stderr)
+            code = 1
+    except BaseException as exc:
+        import traceback
+        traceback.print_exception(type(exc), exc, exc.__traceback__.tb_next)
+        code = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    return code & 255
+
+def disposable(source):
+    try:
+        if len(os.listdir('/proc/self/task')) != 1:
+            os.write(2, b'forked cells require a single-threaded Python interpreter\n')
+            return 125
+        pid = os.fork()
+    except OSError as exc:
+        print(exc, file=sys.stderr)
+        return 125
+    if not pid:
+        code = 125
+        try:
+            os.close(3)
+            code = evaluate(source)
+        finally:
+            os._exit(code)
+    try:
+        status = os.waitpid(pid, 0)[1]
+    except ChildProcessError:
+        return 125
+    if os.WIFSIGNALED(status):
+        return 128 + os.WTERMSIG(status)
+    return os.WEXITSTATUS(status)
+
+index = 0
+while True:
+    size = int.from_bytes(receive(4), 'little')
+    source = receive(size & 0x7fffffff).decode('utf-8')
+    index += 1
+    code = disposable(source) if size >> 31 else evaluate(source)
+    os.write(3, bytes([code & 255]))
+"#
+        return Request { argv: ["python3", "-B", "-u", "-c", move program] }
+    }
+    let program = r#"(async function () {
+    const fs = require('node:fs'), vm = require('node:vm')
+    globalThis.require = require
+    function receive(size) {
+        const buf = Buffer.allocUnsafe(size)
+        for (let at = 0; at < size;) {
+            const count = fs.readSync(3, buf, at, size - at, null)
+            if (!count) process.exit(0)
+            at += count
+        }
+        return buf
+    }
+    const flush = s => new Promise(resolve => s.write('', resolve))
+    for (let index = 1; ; index++) {
+        const text = receive(receive(4).readUInt32LE(0)).toString('utf8')
+        let code = 0
+        try {
+            await vm.runInThisContext(text, {filename: '<cell ' + index + '>'})
+        } catch (e) {
+            console.error(e)
+            code = 1
+        }
+        await Promise.all([flush(process.stdout), flush(process.stderr)])
+        fs.writeSync(3, Buffer.from([code]))
+    }
+})().catch(err => { console.error(err); process.exit(125) })
+"#
+    Request { argv: ["node", "-e", move program] }
+}

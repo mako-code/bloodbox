@@ -1,0 +1,41 @@
+{
+ "microsandbox": "msb 0.7.11",
+ "bloodbox": "bloodbox 0.3.0 macos/arm64",
+ "date": "2026-12-29",
+ "load_average": 23.1,
+ "msb_cli_noop_ms": {
+  "microsandbox": {"n": 22, "p50": 6.56, "p95": 7.26}
+ },
+ "run_ms": {
+  "microsandbox": {"n": 20, "p50": 310.31, "p95": 375.35},
+  "bloodbox cold": {"n": 20, "p50": 13.7, "p95": 15.29},
+  "bloodbox snapshot": {"n": 20, "p50": 10.37, "p95": 12.72}
+ },
+ "first_result_ms": {
+  "microsandbox": {"n": 20, "p50": 260.07, "p95": 294.54},
+  "bloodbox cold": {"n": 20, "p50": 12.84, "p95": 13.7},
+  "bloodbox snapshot": {"n": 20, "p50": 9.79, "p95": 11.14}
+ },
+ "warm_5_calls_ms": {
+  "microsandbox": {"n": 60, "p50": 111.95, "p95": 250.77},
+  "bloodbox cold": {"n": 60, "p50": 2.42, "p95": 3.4},
+  "bloodbox snapshot": {"n": 60, "p50": 2.32, "p95": 2.82}
+ },
+ "system_mib_per_idle_vm_3_trials": {
+  "microsandbox": [
+   295.4,
+   68.5,
+   54.0
+  ],
+  "bloodbox cold": [
+   64.8,
+   30.3,
+   -1.7
+  ],
+  "bloodbox snapshot": [
+   18.1,
+   12.0,
+   4.2
+  ]
+ }
+}

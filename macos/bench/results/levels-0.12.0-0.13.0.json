@@ -1,0 +1,172 @@
+{
+ "date": "2026-12-30",
+ "old": "bloodbox 0.12.0 macos/arm64",
+ "new": "bloodbox 0.13.0 macos/arm64",
+ "load_average": 9.1,
+ "alpine, 1 vCPU, median ms": {
+  "savepoint": {
+   "old": 0.141,
+   "new": 0.118
+  },
+  "first write after it": {
+   "old": 0.485,
+   "new": 0.709
+  },
+  "then exec": {
+   "old": 0.44,
+   "new": 0.577
+  },
+  "second savepoint": {
+   "old": 0.155,
+   "new": 0.128
+  },
+  "release": {
+   "old": 0.652,
+   "new": 0.042
+  },
+  "rollback": {
+   "old": 1.055,
+   "new": 0.559
+  },
+  "exec after rollback": {
+   "old": 0.554,
+   "new": 0.407
+  },
+  "trial of true": {
+   "old": 1.743,
+   "new": 1.312
+  },
+  "group of true, kept": {
+   "old": 0.797,
+   "new": 0.904
+  },
+  "group of true, undone": {
+   "old": 1.711,
+   "new": 1.299
+  },
+  "16 levels with a write in each, all rolled back": {
+   "old": 18.229,
+   "new": 18.759
+  },
+  "64 MiB of RAM written, no level": {
+   "old": 10.413,
+   "new": 10.142
+  },
+  "the same after a savepoint": {
+   "old": 23.266,
+   "new": 18.06
+  },
+  "rollback of that": {
+   "old": 1.01,
+   "new": 1.627
+  },
+  "64 MiB of disk written after a savepoint": {
+   "old": 50.511,
+   "new": 53.336
+  },
+  "rollback of that disk": {
+   "old": 2.886,
+   "new": 1.683
+  },
+  "CPU, us per savepoint, exec and rollback": {
+   "old": 1725.0,
+   "new": 1375.0
+  }
+ },
+ "ubuntu, 4 vCPU, 1 GiB, median ms": {
+  "savepoint": {
+   "old": 0.33,
+   "new": 0.233
+  },
+  "first write after it": {
+   "old": 0.654,
+   "new": 0.931
+  },
+  "then exec": {
+   "old": 0.855,
+   "new": 0.982
+  },
+  "second savepoint": {
+   "old": 0.301,
+   "new": 0.249
+  },
+  "release": {
+   "old": 1.239,
+   "new": 0.047
+  },
+  "rollback": {
+   "old": 1.619,
+   "new": 0.966
+  },
+  "exec after rollback": {
+   "old": 2.221,
+   "new": 1.583
+  },
+  "trial of true": {
+   "old": 3.061,
+   "new": 2.263
+  },
+  "group of true, kept": {
+   "old": 1.407,
+   "new": 1.519
+  },
+  "group of true, undone": {
+   "old": 2.864,
+   "new": 2.29
+  },
+  "16 levels with a write in each, all rolled back": {
+   "old": 27.359,
+   "new": 26.592
+  },
+  "64 MiB of RAM written, no level": {
+   "old": 13.522,
+   "new": 13.202
+  },
+  "the same after a savepoint": {
+   "old": 27.05,
+   "new": 23.917
+  },
+  "rollback of that": {
+   "old": 1.527,
+   "new": 2.324
+  },
+  "64 MiB of disk written after a savepoint": {
+   "old": 36.286,
+   "new": 37.654
+  },
+  "rollback of that disk": {
+   "old": 3.518,
+   "new": 2.539
+  },
+  "CPU, us per savepoint, exec and rollback": {
+   "old": 3725.0,
+   "new": 2650.0
+  }
+ },
+ "MiB per VM for 16 levels": {
+  "nothing but one command": {
+   "new": 8.5,
+   "reported, RAM": 4.2,
+   "reported, disk": 0.0,
+   "old": 24.5
+  },
+  "4 MiB in RAM, the same in every level": {
+   "old": 102.6,
+   "new": 22.1,
+   "reported, RAM": 11.4,
+   "reported, disk": 0.0
+  },
+  "4 MiB on disk, the same in every level": {
+   "old": 86.9,
+   "new": 25.0,
+   "reported, RAM": 11.4,
+   "reported, disk": 6.7
+  },
+  "4 MiB in RAM, different in every level": {
+   "new": 78.1,
+   "reported, RAM": 69.9,
+   "reported, disk": 0.0,
+   "old": 96.1
+  }
+ }
+}

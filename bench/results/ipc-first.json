@@ -1,0 +1,492 @@
+{
+  "first_failure": {
+    "kernel": null,
+    "host": "7.3.0-23-generic",
+    "started_utc": "2026-12-29T05:57:32.127190+00:00",
+    "seconds": 30,
+    "complete": false,
+    "sha256": {
+      "stress.sqfs": "c3077292a5fc26a795420106b97129b730c015c3a482a3849263b1e293948316",
+      "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+      "bloodbox": "04113a050992af21818a753211e71fc47d9a121917244fbf2565b8cc12e1f732",
+      "libbbchannel.so": "1abadfd838fe43db41bab723bd41337ea37f92aef37d04eb5df27396b282d743",
+      "vmlinux": "8bd9938968620d180121b48c6be18db03ea84dde325d8c20497c1938ab307c2f",
+      "vmlinux-smp": "2a40504140e44d0677d1460d2a04c25f857e7218af7081543cce88f6c63aacb7",
+      "initrd": "43e1a65fc95c189372db1a79d0a08640d78d363339fdfe02f8a8e8aea52e6964",
+      "vmlinux-storage": "dfcf16ac099c65740e2cb8fd861803b2778b4bb4eead172cea1c841467803d21"
+    },
+    "failure": {
+      "stage": "ipc",
+      "cpus": 8,
+      "error": "stress-ng: info:  [8347] setting to a 30 secs run per stressor\nstress-ng: info:  [8347] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [8350] eventfd: using 512B file system space per stressor instance (total 512B of 497.92MB available file system space)\nstress-ng: fail:  [8355] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: metrc: [8347] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [8347]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [8347] sockpair        1967744     30.01      8.73     32.19     65578.58       48082.73\nstress-ng: metrc: [8347] epoll           1800842     30.10     14.92     44.10     59825.62       30514.88\nstress-ng: metrc: [8347] eventfd          419030     30.00      2.83     14.09     13967.12       24758.38\nstress-ng: metrc: [8347] sem            45433868     30.00     27.08     32.84   1514439.24      758277.70\nstress-ng: info:  [8347] skipped: 0\nstress-ng: info:  [8347] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [8347] failed: 0\nstress-ng: info:  [8347] metrics untrustworthy: 0\nstress-ng: info:  [8347] successful run completed in 30.10 secs\n"
+    }
+  },
+  "diagnostic": "Concurrent stress-ng sockpair, epoll, eventfd and sem. One worker each, 8 vCPUs, 1024 MiB. Times and failure logs from the exploratory repeats.",
+  "samples": [
+    {
+      "kernel": null,
+      "attempt": 0,
+      "secs": 3,
+      "elapsed": 3.1812103940173984,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          947956 kB\nMemAvailable:     968596 kB\nSlab:              26480 kB\nKernelStack:        1600 kB\n",
+      "messages": [],
+      "bogo_ops": 201078
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 0,
+      "secs": 3,
+      "elapsed": 3.575255442992784,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          865960 kB\nMemAvailable:     836276 kB\nSlab:              29424 kB\nKernelStack:        2032 kB\n",
+      "messages": [],
+      "bogo_ops": 112687
+    },
+    {
+      "kernel": null,
+      "attempt": 1,
+      "secs": 3,
+      "elapsed": 3.032333278999431,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          945332 kB\nMemAvailable:     971624 kB\nSlab:              33384 kB\nKernelStack:        1616 kB\n",
+      "messages": [],
+      "bogo_ops": 207553
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 1,
+      "secs": 3,
+      "elapsed": 3.0513640280114487,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          868292 kB\nMemAvailable:     838744 kB\nSlab:              31216 kB\nKernelStack:        1984 kB\n",
+      "messages": [
+        "stress-ng: 06:13:41.06 fail:  [143] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+      ],
+      "log": "stress-ng: 06:13:38.05 info:  [138] setting to a 3 secs run per stressor\nstress-ng: 06:13:38.06 info:  [138] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:13:38.06 info:  [141] eventfd: using 512B file system space per stressor instance (total 512B of 477.00MB available file system space)\nstress-ng: 06:13:41.06 fail:  [143] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:13:41.08 metrc: [138] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:13:41.08 metrc: [138]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:13:41.08 metrc: [138] sockpair         117349      3.02      0.65      3.16     38867.75       30763.29\nstress-ng: 06:13:41.08 metrc: [138] epoll             99913      3.00      0.99      4.66     33295.19       17692.15\nstress-ng: 06:13:41.08 metrc: [138] eventfd           30139      3.00      0.25      1.76     10044.70       14965.40\nstress-ng: 06:13:41.08 metrc: [138] sem             3229765      3.00      2.41      3.58   1076513.13      538936.94\nstress-ng: 06:13:41.08 info:  [138] skipped: 0\nstress-ng: 06:13:41.08 info:  [138] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:13:41.08 info:  [138] failed: 0\nstress-ng: 06:13:41.08 info:  [138] metrics untrustworthy: 0\nstress-ng: 06:13:41.08 info:  [138] successful run completed in 3.02 secs\n",
+      "bogo_ops": 117349
+    },
+    {
+      "kernel": null,
+      "attempt": 2,
+      "secs": 3,
+      "elapsed": 3.0263764160044957,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          921724 kB\nMemAvailable:     953044 kB\nSlab:              40268 kB\nKernelStack:        1616 kB\n",
+      "messages": [],
+      "bogo_ops": 208372
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 2,
+      "secs": 3,
+      "elapsed": 3.0433656139939558,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          867056 kB\nMemAvailable:     837728 kB\nSlab:              32192 kB\nKernelStack:        1948 kB\n",
+      "messages": [],
+      "bogo_ops": 112963
+    },
+    {
+      "kernel": null,
+      "attempt": 3,
+      "secs": 3,
+      "elapsed": 3.0244404019904323,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          928908 kB\nMemAvailable:     944228 kB\nSlab:              22128 kB\nKernelStack:        1632 kB\n",
+      "messages": [],
+      "bogo_ops": 208475
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 3,
+      "secs": 3,
+      "elapsed": 3.040208738995716,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          869300 kB\nMemAvailable:     839716 kB\nSlab:              32132 kB\nKernelStack:        1948 kB\n",
+      "messages": [],
+      "bogo_ops": 119034
+    },
+    {
+      "kernel": null,
+      "attempt": 4,
+      "secs": 3,
+      "elapsed": 3.0309629660041537,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          918096 kB\nMemAvailable:     943744 kB\nSlab:              33708 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 209771
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 4,
+      "secs": 3,
+      "elapsed": 3.0422776600171346,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          876776 kB\nMemAvailable:     847168 kB\nSlab:              31880 kB\nKernelStack:        1980 kB\n",
+      "messages": [],
+      "bogo_ops": 122512
+    },
+    {
+      "kernel": null,
+      "attempt": 5,
+      "secs": 3,
+      "elapsed": 3.126440469000954,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          956988 kB\nMemAvailable:     968064 kB\nSlab:              11640 kB\nKernelStack:        1596 kB\n",
+      "messages": [],
+      "bogo_ops": 203558
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 5,
+      "secs": 3,
+      "elapsed": 3.0445237919921055,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          869920 kB\nMemAvailable:     840364 kB\nSlab:              30928 kB\nKernelStack:        1952 kB\n",
+      "messages": [],
+      "bogo_ops": 125594
+    },
+    {
+      "kernel": null,
+      "attempt": 6,
+      "secs": 3,
+      "elapsed": 3.0333915860101115,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          945616 kB\nMemAvailable:     967764 kB\nSlab:              29596 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 202908
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 6,
+      "secs": 3,
+      "elapsed": 3.03811992899864,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          865000 kB\nMemAvailable:     835428 kB\nSlab:              31252 kB\nKernelStack:        2000 kB\n",
+      "messages": [],
+      "bogo_ops": 124101
+    },
+    {
+      "kernel": null,
+      "attempt": 7,
+      "secs": 3,
+      "elapsed": 3.0303203509829473,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          947588 kB\nMemAvailable:     967980 kB\nSlab:              27684 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 212362
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 7,
+      "secs": 3,
+      "elapsed": 3.0403913230111357,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          858616 kB\nMemAvailable:     829076 kB\nSlab:              32048 kB\nKernelStack:        1964 kB\n",
+      "messages": [],
+      "bogo_ops": 118024
+    },
+    {
+      "kernel": null,
+      "attempt": 8,
+      "secs": 3,
+      "elapsed": 3.0255903379875235,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          942584 kB\nMemAvailable:     963104 kB\nSlab:              28620 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 206077
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 8,
+      "secs": 3,
+      "elapsed": 3.129597115999786,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          864916 kB\nMemAvailable:     835464 kB\nSlab:              31188 kB\nKernelStack:        1936 kB\n",
+      "messages": [],
+      "bogo_ops": 107964
+    },
+    {
+      "kernel": null,
+      "attempt": 9,
+      "secs": 3,
+      "elapsed": 3.0292355049750768,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          934560 kB\nMemAvailable:     963464 kB\nSlab:              38796 kB\nKernelStack:        1612 kB\n",
+      "messages": [],
+      "bogo_ops": 182772
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 9,
+      "secs": 3,
+      "elapsed": 3.0414156379993074,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          868916 kB\nMemAvailable:     839544 kB\nSlab:              32332 kB\nKernelStack:        2032 kB\n",
+      "messages": [],
+      "bogo_ops": 123650
+    },
+    {
+      "kernel": null,
+      "attempt": 10,
+      "secs": 3,
+      "elapsed": 3.029669367009774,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          936032 kB\nMemAvailable:     958632 kB\nSlab:              29488 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 206409
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 10,
+      "secs": 3,
+      "elapsed": 3.0428560429718345,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          866996 kB\nMemAvailable:     837556 kB\nSlab:              32780 kB\nKernelStack:        1996 kB\n",
+      "messages": [],
+      "bogo_ops": 118589
+    },
+    {
+      "kernel": null,
+      "attempt": 11,
+      "secs": 3,
+      "elapsed": 3.024713827006053,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          950988 kB\nMemAvailable:     969260 kB\nSlab:              25516 kB\nKernelStack:        1612 kB\n",
+      "messages": [
+        "stress-ng: 06:14:10.42 fail:  [248] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+      ],
+      "log": "stress-ng: 06:14:07.41 info:  [243] setting to a 3 secs run per stressor\nstress-ng: 06:14:07.42 info:  [243] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:14:07.42 info:  [246] eventfd: using 512B file system space per stressor instance (total 512B of 497.92MB available file system space)\nstress-ng: 06:14:10.42 fail:  [248] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:14:10.42 metrc: [243] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:14:10.42 metrc: [243]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:14:10.42 metrc: [243] sockpair         212091      3.01      0.95      3.13     70555.94       51919.78\nstress-ng: 06:14:10.42 metrc: [243] epoll            169876      3.00      1.15      4.57     56599.87       29733.89\nstress-ng: 06:14:10.42 metrc: [243] eventfd           31477      3.00      0.25      1.32     10490.18       20052.97\nstress-ng: 06:14:10.42 metrc: [243] sem             4560000      3.00      2.71      3.28   1519898.78      760822.58\nstress-ng: 06:14:10.42 info:  [243] skipped: 0\nstress-ng: 06:14:10.42 info:  [243] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:14:10.42 info:  [243] failed: 0\nstress-ng: 06:14:10.42 info:  [243] metrics untrustworthy: 0\nstress-ng: 06:14:10.42 info:  [243] successful run completed in 3.01 secs\n",
+      "bogo_ops": 212091
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 11,
+      "secs": 3,
+      "elapsed": 3.039077402005205,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          868688 kB\nMemAvailable:     839400 kB\nSlab:              33096 kB\nKernelStack:        2048 kB\n",
+      "messages": [],
+      "bogo_ops": 129127
+    },
+    {
+      "kernel": null,
+      "attempt": 12,
+      "secs": 3,
+      "elapsed": 3.0275016039959155,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          935000 kB\nMemAvailable:     958816 kB\nSlab:              32100 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 205285
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 12,
+      "secs": 3,
+      "elapsed": 3.0416941739968024,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          863456 kB\nMemAvailable:     834200 kB\nSlab:              33528 kB\nKernelStack:        1996 kB\n",
+      "messages": [],
+      "bogo_ops": 121441
+    },
+    {
+      "kernel": null,
+      "attempt": 13,
+      "secs": 3,
+      "elapsed": 3.032524906011531,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          935540 kB\nMemAvailable:     966232 kB\nSlab:              37724 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 210174
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 13,
+      "secs": 3,
+      "elapsed": 3.037106773990672,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          865056 kB\nMemAvailable:     835880 kB\nSlab:              32940 kB\nKernelStack:        1996 kB\n",
+      "messages": [],
+      "bogo_ops": 122135
+    },
+    {
+      "kernel": null,
+      "attempt": 14,
+      "secs": 3,
+      "elapsed": 3.0264947910036426,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          928996 kB\nMemAvailable:     955992 kB\nSlab:              35720 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 214987
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 14,
+      "secs": 3,
+      "elapsed": 3.0410161080071703,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          865976 kB\nMemAvailable:     836688 kB\nSlab:              32416 kB\nKernelStack:        1996 kB\n",
+      "messages": [],
+      "bogo_ops": 118790
+    },
+    {
+      "kernel": null,
+      "attempt": 15,
+      "secs": 3,
+      "elapsed": 3.0290532110084314,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          932776 kB\nMemAvailable:     958984 kB\nSlab:              35852 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 215134
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 15,
+      "secs": 3,
+      "elapsed": 3.034203353978228,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          864124 kB\nMemAvailable:     834852 kB\nSlab:              33448 kB\nKernelStack:        2012 kB\n",
+      "messages": [
+        "stress-ng: 06:14:23.86 fail:  [340] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+      ],
+      "log": "stress-ng: 06:14:20.85 info:  [335] setting to a 3 secs run per stressor\nstress-ng: 06:14:20.86 info:  [335] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:14:20.86 info:  [338] eventfd: using 512B file system space per stressor instance (total 512B of 477.00MB available file system space)\nstress-ng: 06:14:23.86 fail:  [340] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:14:23.87 metrc: [335] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:14:23.87 metrc: [335]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:14:23.87 metrc: [335] sockpair         126494      3.01      0.60      3.28     42052.16       32647.59\nstress-ng: 06:14:23.87 metrc: [335] epoll            110469      3.00      1.10      4.56     36814.58       19506.48\nstress-ng: 06:14:23.87 metrc: [335] eventfd           29368      3.00      0.23      1.77      9788.66       14628.12\nstress-ng: 06:14:23.87 metrc: [335] sem             3080000      3.00      2.58      3.40   1026449.19      514873.92\nstress-ng: 06:14:23.87 info:  [335] skipped: 0\nstress-ng: 06:14:23.87 info:  [335] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:14:23.87 info:  [335] failed: 0\nstress-ng: 06:14:23.87 info:  [335] metrics untrustworthy: 0\nstress-ng: 06:14:23.87 info:  [335] successful run completed in 3.01 secs\n",
+      "bogo_ops": 126494
+    },
+    {
+      "kernel": null,
+      "attempt": 16,
+      "secs": 3,
+      "elapsed": 3.0261402610049117,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          965268 kB\nMemAvailable:     982924 kB\nSlab:              23972 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 209863
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 16,
+      "secs": 3,
+      "elapsed": 3.0349393530050293,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          868640 kB\nMemAvailable:     839400 kB\nSlab:              32872 kB\nKernelStack:        2012 kB\n",
+      "messages": [],
+      "bogo_ops": 119571
+    },
+    {
+      "kernel": null,
+      "attempt": 17,
+      "secs": 3,
+      "elapsed": 3.027632778015686,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          940728 kB\nMemAvailable:     966256 kB\nSlab:              35788 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 213316
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 17,
+      "secs": 3,
+      "elapsed": 3.0390683709993027,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          867636 kB\nMemAvailable:     838180 kB\nSlab:              32864 kB\nKernelStack:        1964 kB\n",
+      "messages": [
+        "stress-ng: 06:14:29.94 fail:  [368] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+      ],
+      "log": "stress-ng: 06:14:26.93 info:  [363] setting to a 3 secs run per stressor\nstress-ng: 06:14:26.94 info:  [363] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:14:26.94 info:  [366] eventfd: using 512B file system space per stressor instance (total 512B of 477.00MB available file system space)\nstress-ng: 06:14:29.94 fail:  [368] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:14:29.96 metrc: [363] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:14:29.96 metrc: [363]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:14:29.96 metrc: [363] sockpair         123193      3.01      0.62      3.27     40893.16       31646.35\nstress-ng: 06:14:29.96 metrc: [363] epoll            108140      3.00      1.16      4.47     36035.28       19192.97\nstress-ng: 06:14:29.96 metrc: [363] eventfd           27831      3.00      0.23      1.77      9273.70       13891.13\nstress-ng: 06:14:29.96 metrc: [363] sem             3600802      3.00      2.43      3.57   1200114.92      600384.63\nstress-ng: 06:14:29.96 info:  [363] skipped: 0\nstress-ng: 06:14:29.96 info:  [363] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:14:29.96 info:  [363] failed: 0\nstress-ng: 06:14:29.96 info:  [363] metrics untrustworthy: 0\nstress-ng: 06:14:29.96 info:  [363] successful run completed in 3.02 secs\n",
+      "bogo_ops": 123193
+    },
+    {
+      "kernel": null,
+      "attempt": 18,
+      "secs": 3,
+      "elapsed": 3.0293575989780948,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          939296 kB\nMemAvailable:     962324 kB\nSlab:              32552 kB\nKernelStack:        1612 kB\n",
+      "messages": [],
+      "bogo_ops": 210467
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 18,
+      "secs": 3,
+      "elapsed": 3.0437785150134005,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          857940 kB\nMemAvailable:     828484 kB\nSlab:              33256 kB\nKernelStack:        2000 kB\n",
+      "messages": [],
+      "bogo_ops": 121275
+    },
+    {
+      "kernel": null,
+      "attempt": 19,
+      "secs": 3,
+      "elapsed": 3.025970716989832,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          948348 kB\nMemAvailable:     966424 kB\nSlab:              25160 kB\nKernelStack:        1548 kB\n",
+      "messages": [],
+      "bogo_ops": 206524
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 19,
+      "secs": 3,
+      "elapsed": 3.041001698002219,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          864132 kB\nMemAvailable:     834772 kB\nSlab:              32432 kB\nKernelStack:        1964 kB\n",
+      "messages": [],
+      "bogo_ops": 123160
+    },
+    {
+      "kernel": null,
+      "attempt": 20,
+      "secs": 30,
+      "elapsed": 30.17828911799006,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          963320 kB\nMemAvailable:     974412 kB\nSlab:              12020 kB\nKernelStack:        1648 kB\n",
+      "messages": [],
+      "bogo_ops": 2051504
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 20,
+      "secs": 30,
+      "elapsed": 30.049704062985256,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          862984 kB\nMemAvailable:     833724 kB\nSlab:              33696 kB\nKernelStack:        1980 kB\n",
+      "messages": [],
+      "bogo_ops": 1125723
+    },
+    {
+      "kernel": null,
+      "attempt": 21,
+      "secs": 30,
+      "elapsed": 30.03178593199118,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          918764 kB\nMemAvailable:     959048 kB\nSlab:              52412 kB\nKernelStack:        1628 kB\n",
+      "messages": [],
+      "bogo_ops": 2020598
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 21,
+      "secs": 30,
+      "elapsed": 30.042179080977803,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          862136 kB\nMemAvailable:     832744 kB\nSlab:              32816 kB\nKernelStack:        1964 kB\n",
+      "messages": [],
+      "bogo_ops": 1140186
+    },
+    {
+      "kernel": null,
+      "attempt": 22,
+      "secs": 30,
+      "elapsed": 30.030924441001844,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          930904 kB\nMemAvailable:     957136 kB\nSlab:              37684 kB\nKernelStack:        1664 kB\n",
+      "messages": [],
+      "bogo_ops": 2095609
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 22,
+      "secs": 30,
+      "elapsed": 30.03725479298737,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          865540 kB\nMemAvailable:     836276 kB\nSlab:              32864 kB\nKernelStack:        2048 kB\n",
+      "messages": [],
+      "bogo_ops": 1151113
+    },
+    {
+      "kernel": null,
+      "attempt": 23,
+      "secs": 30,
+      "elapsed": 30.03053323100903,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          943236 kB\nMemAvailable:     964024 kB\nSlab:              32064 kB\nKernelStack:        1664 kB\n",
+      "messages": [],
+      "bogo_ops": 2072999
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 23,
+      "secs": 30,
+      "elapsed": 30.039162077999208,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          872608 kB\nMemAvailable:     843408 kB\nSlab:              32932 kB\nKernelStack:        2048 kB\n",
+      "messages": [],
+      "bogo_ops": 1129668
+    },
+    {
+      "kernel": null,
+      "attempt": 24,
+      "secs": 30,
+      "elapsed": 30.038869522017194,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          937880 kB\nMemAvailable:     973320 kB\nSlab:              45356 kB\nKernelStack:        1664 kB\n",
+      "messages": [
+        "stress-ng: 06:17:05.04 fail:  [431] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+      ],
+      "log": "stress-ng: 06:16:35.03 info:  [426] setting to a 30 secs run per stressor\nstress-ng: 06:16:35.03 info:  [426] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:16:35.04 info:  [429] eventfd: using 512B file system space per stressor instance (total 512B of 497.92MB available file system space)\nstress-ng: 06:17:05.04 fail:  [431] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:17:05.05 metrc: [426] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:17:05.05 metrc: [426]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:17:05.05 metrc: [426] sockpair        2060467     30.01      9.00     31.99     68652.62       50267.54\nstress-ng: 06:17:05.05 metrc: [426] epoll           1887232     30.00     15.14     43.79     62905.45       32026.06\nstress-ng: 06:17:05.05 metrc: [426] eventfd          374789     30.00      2.28     13.89     12492.49       23171.42\nstress-ng: 06:17:05.05 metrc: [426] sem            40527410     30.00     27.77     32.07   1350900.11      677292.36\nstress-ng: 06:17:05.05 info:  [426] skipped: 0\nstress-ng: 06:17:05.05 info:  [426] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:17:05.05 info:  [426] failed: 0\nstress-ng: 06:17:05.05 info:  [426] metrics untrustworthy: 0\nstress-ng: 06:17:05.05 info:  [426] successful run completed in 30.02 secs\n",
+      "bogo_ops": 2060467
+    },
+    {
+      "kernel": "ubuntu",
+      "attempt": 24,
+      "secs": 30,
+      "elapsed": 30.043197075021453,
+      "metrics": "oom_kill 0\ncompact_fail 0\nMemFree:          869140 kB\nMemAvailable:     839844 kB\nSlab:              33928 kB\nKernelStack:        2012 kB\n",
+      "messages": [],
+      "bogo_ops": 1189065
+    }
+  ]
+}

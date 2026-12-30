@@ -1,0 +1,5464 @@
+{
+  "started_utc": "2026-12-29T23:46:01.975863+00:00",
+  "description": "First checked result on both sides of the x86 device aperture and on large guests.\n\nRun one VM at a time. An optional reference VMM under build/ uses identical\ninputs in a separate empty directory. Alternate order within each pair.\nWall time includes starting the VMM, preparing translations and executing\nthe first shell command. Memory is process PSS after that first reply.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3072,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 889203.3585000001,
+          "p95": 1404523.943,
+          "maximum": 1404523.943
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 79746.5,
+          "p95": 82491,
+          "maximum": 82491
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 20326.0,
+          "p95": 50882,
+          "maximum": 50882
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 63553.0,
+          "p95": 177400,
+          "maximum": 177400
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3079520.0,
+          "p95": 3079520,
+          "maximum": 3079520
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 905072.0,
+          "p95": 1110423,
+          "maximum": 1110423
+        },
+        "total_us": {
+          "count": 6,
+          "median": 955027.0925,
+          "p95": 1500942.822,
+          "maximum": 1500942.822
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1404523.943,
+          "pss_kib": 79640,
+          "setup_us": 50882,
+          "hint_us": 177400,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 915978,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1386037,
+            "cpu_us": 915978,
+            "vcpu": {
+              "exits": 9905,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 706,
+              "irq_exits": 1055,
+              "irq_injections": 816,
+              "pf_fixed": 1917,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19581,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1917,
+          "total_us": 1500942.822,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 807749.859,
+          "pss_kib": 80756,
+          "setup_us": 23523,
+          "hint_us": 60423,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 785275,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 813628,
+            "cpu_us": 785275,
+            "vcpu": {
+              "exits": 9672,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 695,
+              "irq_exits": 799,
+              "irq_injections": 790,
+              "pf_fixed": 1944,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19854,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1944,
+          "total_us": 875518.48,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 757221.563,
+          "pss_kib": 79853,
+          "setup_us": 14262,
+          "hint_us": 39223,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 768735,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 758733,
+            "cpu_us": 768735,
+            "vcpu": {
+              "exits": 9612,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 682,
+              "irq_exits": 778,
+              "irq_injections": 755,
+              "pf_fixed": 2033,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19647,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2033,
+          "total_us": 830442.844,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 989511.001,
+          "pss_kib": 82491,
+          "setup_us": 18895,
+          "hint_us": 66683,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 1110423,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 992253,
+            "cpu_us": 1110423,
+            "vcpu": {
+              "exits": 10166,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 730,
+              "irq_exits": 1174,
+              "irq_injections": 822,
+              "pf_fixed": 1938,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 20306,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1938,
+          "total_us": 1190710.23,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 798113.168,
+          "pss_kib": 79256,
+          "setup_us": 21039,
+          "hint_us": 42337,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 894166,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 803655,
+            "cpu_us": 894166,
+            "vcpu": {
+              "exits": 10062,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 712,
+              "irq_exits": 1013,
+              "irq_injections": 793,
+              "pf_fixed": 1975,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19502,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1975,
+          "total_us": 859353.971,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 970656.858,
+          "pss_kib": 79447,
+          "setup_us": 19613,
+          "hint_us": 116831,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 969323,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 974755,
+            "cpu_us": 969323,
+            "vcpu": {
+              "exits": 10016,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 716,
+              "irq_exits": 967,
+              "irq_injections": 805,
+              "pf_fixed": 2038,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19549,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2038,
+          "total_us": 1034535.705,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3072,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1205726.537,
+          "p95": 1639888.125,
+          "maximum": 1639888.125
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 79512.5,
+          "p95": 80721,
+          "maximum": 80721
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 25627.5,
+          "p95": 53435,
+          "maximum": 53435
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 111933.5,
+          "p95": 124781,
+          "maximum": 124781
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3079520.0,
+          "p95": 3079520,
+          "maximum": 3079520
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1007876.5,
+          "p95": 1300007,
+          "maximum": 1300007
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1297501.469,
+          "p95": 1698278.628,
+          "maximum": 1698278.628
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1222359.892,
+          "pss_kib": 79445,
+          "setup_us": 24994,
+          "hint_us": 110227,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 941355,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1218670,
+            "cpu_us": 941355,
+            "vcpu": {
+              "exits": 10746,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 701,
+              "irq_exits": 1355,
+              "irq_injections": 801,
+              "pf_fixed": 1941,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19545,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1941,
+          "total_us": 1350819.091,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 928865.581,
+          "pss_kib": 79317,
+          "setup_us": 23583,
+          "hint_us": 78612,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 826024,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 930981,
+            "cpu_us": 826024,
+            "vcpu": {
+              "exits": 10303,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 691,
+              "irq_exits": 1195,
+              "irq_injections": 784,
+              "pf_fixed": 1970,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19509,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1970,
+          "total_us": 974294.194,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 1040954.428,
+          "pss_kib": 80721,
+          "setup_us": 53435,
+          "hint_us": 113640,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 890150,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1047998,
+            "cpu_us": 890150,
+            "vcpu": {
+              "exits": 10170,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 732,
+              "irq_exits": 1007,
+              "irq_injections": 821,
+              "pf_fixed": 2080,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19862,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2080,
+          "total_us": 1104752.843,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 1354199.592,
+          "pss_kib": 79580,
+          "setup_us": 18006,
+          "hint_us": 123086,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 1074398,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1356636,
+            "cpu_us": 1074398,
+            "vcpu": {
+              "exits": 11385,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 790,
+              "irq_exits": 1326,
+              "irq_injections": 926,
+              "pf_fixed": 2037,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19573,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2037,
+          "total_us": 1418817.017,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 1189093.182,
+          "pss_kib": 79318,
+          "setup_us": 28091,
+          "hint_us": 124781,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 1239049,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1191305,
+            "cpu_us": 1239049,
+            "vcpu": {
+              "exits": 10374,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 705,
+              "irq_exits": 1330,
+              "irq_injections": 807,
+              "pf_fixed": 2005,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19510,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2005,
+          "total_us": 1244183.847,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 1639888.125,
+          "pss_kib": 80657,
+          "setup_us": 26261,
+          "hint_us": 104094,
+          "policy": "small",
+          "memory_kib": 3079520,
+          "cpu_us": 1300007,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1643886,
+            "cpu_us": 1300007,
+            "vcpu": {
+              "exits": 11618,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 796,
+              "irq_exits": 1984,
+              "irq_injections": 970,
+              "pf_fixed": 1987,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 19829,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1987,
+          "total_us": 1698278.628,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3073,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1370085.4805,
+          "p95": 1622131.176,
+          "maximum": 1622131.176
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 149314.5,
+          "p95": 150127,
+          "maximum": 150127
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 27813.5,
+          "p95": 35736,
+          "maximum": 35736
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 107885.0,
+          "p95": 303538,
+          "maximum": 303538
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3012192.0,
+          "p95": 3012192,
+          "maximum": 3012192
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1348476.5,
+          "p95": 1449734,
+          "maximum": 1449734
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1454205.2635,
+          "p95": 1743350.393,
+          "maximum": 1743350.393
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1051828.771,
+          "pss_kib": 149594,
+          "setup_us": 17072,
+          "hint_us": 66413,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1145364,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1058414,
+            "cpu_us": 1145364,
+            "vcpu": {
+              "exits": 10011,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 713,
+              "irq_exits": 1419,
+              "irq_injections": 805,
+              "pf_fixed": 1333,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 37062,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1333,
+          "total_us": 1162521.133,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 1622131.176,
+          "pss_kib": 150127,
+          "setup_us": 35736,
+          "hint_us": 134413,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1449734,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1630068,
+            "cpu_us": 1449734,
+            "vcpu": {
+              "exits": 11485,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 783,
+              "irq_exits": 1839,
+              "irq_injections": 916,
+              "pf_fixed": 1380,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 37212,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1380,
+          "total_us": 1743350.393,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 1520706.998,
+          "pss_kib": 149371,
+          "setup_us": 25262,
+          "hint_us": 118986,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1362765,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1525611,
+            "cpu_us": 1362765,
+            "vcpu": {
+              "exits": 10592,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 718,
+              "irq_exits": 1890,
+              "irq_injections": 822,
+              "pf_fixed": 1320,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 37020,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1320,
+          "total_us": 1599385.761,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 1357641.006,
+          "pss_kib": 148057,
+          "setup_us": 32438,
+          "hint_us": 96784,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1447353,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1362019,
+            "cpu_us": 1447353,
+            "vcpu": {
+              "exits": 10249,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 745,
+              "irq_exits": 1678,
+              "irq_injections": 855,
+              "pf_fixed": 1412,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36678,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1412,
+          "total_us": 1428333.766,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 1382529.955,
+          "pss_kib": 149258,
+          "setup_us": 19327,
+          "hint_us": 303538,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1334188,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1393395,
+            "cpu_us": 1334188,
+            "vcpu": {
+              "exits": 9931,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 712,
+              "irq_exits": 1501,
+              "irq_injections": 802,
+              "pf_fixed": 1387,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36979,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1387,
+          "total_us": 1480076.761,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 1086091.165,
+          "pss_kib": 148327,
+          "setup_us": 30365,
+          "hint_us": 84840,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1195633,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1090472,
+            "cpu_us": 1195633,
+            "vcpu": {
+              "exits": 10039,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 714,
+              "irq_exits": 1394,
+              "irq_injections": 805,
+              "pf_fixed": 1361,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36757,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1361,
+          "total_us": 1178791.534,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3073,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1405360.704,
+          "p95": 1621149.604,
+          "maximum": 1621149.604
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 149119.5,
+          "p95": 150407,
+          "maximum": 150407
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 22281.0,
+          "p95": 26420,
+          "maximum": 26420
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 182617.5,
+          "p95": 206087,
+          "maximum": 206087
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3012192.0,
+          "p95": 3012192,
+          "maximum": 3012192
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1339300.5,
+          "p95": 1454060,
+          "maximum": 1454060
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1488888.3025,
+          "p95": 1733392.393,
+          "maximum": 1733392.393
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1621149.604,
+          "pss_kib": 150407,
+          "setup_us": 22141,
+          "hint_us": 192132,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1186315,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1627485,
+            "cpu_us": 1186315,
+            "vcpu": {
+              "exits": 10379,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 725,
+              "irq_exits": 1912,
+              "irq_injections": 831,
+              "pf_fixed": 1475,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 37277,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1475,
+          "total_us": 1733392.393,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 1432066.377,
+          "pss_kib": 147981,
+          "setup_us": 21560,
+          "hint_us": 206087,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1405127,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1438041,
+            "cpu_us": 1405127,
+            "vcpu": {
+              "exits": 10533,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 744,
+              "irq_exits": 1675,
+              "irq_injections": 863,
+              "pf_fixed": 1435,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36684,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1435,
+          "total_us": 1505889.132,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 1378655.031,
+          "pss_kib": 150322,
+          "setup_us": 15493,
+          "hint_us": 173103,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1454060,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1382485,
+            "cpu_us": 1454060,
+            "vcpu": {
+              "exits": 11794,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 751,
+              "irq_exits": 1928,
+              "irq_injections": 864,
+              "pf_fixed": 1371,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 37244,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1371,
+          "total_us": 1442332.943,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 1494017.866,
+          "pss_kib": 148973,
+          "setup_us": 22772,
+          "hint_us": 194774,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1359939,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1502074,
+            "cpu_us": 1359939,
+            "vcpu": {
+              "exits": 10092,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 754,
+              "irq_exits": 1550,
+              "irq_injections": 892,
+              "pf_fixed": 1414,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36918,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1414,
+          "total_us": 1593253.573,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 1237553.228,
+          "pss_kib": 149266,
+          "setup_us": 22421,
+          "hint_us": 171253,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1318662,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1242914,
+            "cpu_us": 1318662,
+            "vcpu": {
+              "exits": 10598,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 726,
+              "irq_exits": 1485,
+              "irq_injections": 825,
+              "pf_fixed": 1283,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36981,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1283,
+          "total_us": 1322023.209,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 1246496.632,
+          "pss_kib": 148139,
+          "setup_us": 26420,
+          "hint_us": 152315,
+          "policy": "small",
+          "memory_kib": 3012192,
+          "cpu_us": 1074979,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1253535,
+            "cpu_us": 1074979,
+            "vcpu": {
+              "exits": 9748,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 720,
+              "irq_exits": 1192,
+              "irq_injections": 822,
+              "pf_fixed": 1333,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 36716,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1333,
+          "total_us": 1471887.473,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 8192,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1569950.738,
+          "p95": 2460915.293,
+          "maximum": 2460915.293
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 246122.5,
+          "p95": 247021,
+          "maximum": 247021
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 21716.0,
+          "p95": 28132,
+          "maximum": 28132
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 165352.5,
+          "p95": 311823,
+          "maximum": 311823
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 8168032.0,
+          "p95": 8168032,
+          "maximum": 8168032
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1864987.0,
+          "p95": 2130318,
+          "maximum": 2130318
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1722601.0244999998,
+          "p95": 2597333.294,
+          "maximum": 2597333.294
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1483818.58,
+          "pss_kib": 246329,
+          "setup_us": 23253,
+          "hint_us": 165384,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1719951,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1505317,
+            "cpu_us": 1719951,
+            "vcpu": {
+              "exits": 10358,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 716,
+              "irq_exits": 1802,
+              "irq_injections": 813,
+              "pf_fixed": 1355,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61264,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1355,
+          "total_us": 1673807.98,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 1645614.273,
+          "pss_kib": 247021,
+          "setup_us": 18055,
+          "hint_us": 96550,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1938339,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1656418,
+            "cpu_us": 1938339,
+            "vcpu": {
+              "exits": 10994,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 737,
+              "irq_exits": 2165,
+              "irq_injections": 869,
+              "pf_fixed": 1534,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61443,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1534,
+          "total_us": 1771394.069,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 1494287.203,
+          "pss_kib": 246724,
+          "setup_us": 16374,
+          "hint_us": 127462,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1791635,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1503084,
+            "cpu_us": 1791635,
+            "vcpu": {
+              "exits": 10242,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 720,
+              "irq_exits": 1828,
+              "irq_injections": 821,
+              "pf_fixed": 1457,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61366,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1457,
+          "total_us": 1629696.62,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 2460915.293,
+          "pss_kib": 244848,
+          "setup_us": 23468,
+          "hint_us": 165321,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 2130318,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2477351,
+            "cpu_us": 2130318,
+            "vcpu": {
+              "exits": 12329,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 749,
+              "irq_exits": 3032,
+              "irq_injections": 861,
+              "pf_fixed": 1496,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 60901,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1496,
+          "total_us": 2597333.294,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 2176518.863,
+          "pss_kib": 245336,
+          "setup_us": 20179,
+          "hint_us": 216809,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1963344,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2187331,
+            "cpu_us": 1963344,
+            "vcpu": {
+              "exits": 10902,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 790,
+              "irq_exits": 2375,
+              "irq_injections": 910,
+              "pf_fixed": 1109,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61018,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1109,
+          "total_us": 2297453.002,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 1386977.381,
+          "pss_kib": 245916,
+          "setup_us": 28132,
+          "hint_us": 311823,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1334067,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1407535,
+            "cpu_us": 1334067,
+            "vcpu": {
+              "exits": 9505,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 683,
+              "irq_exits": 1400,
+              "irq_injections": 752,
+              "pf_fixed": 1251,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61160,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1251,
+          "total_us": 1528296.47,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 8192,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1661208.087,
+          "p95": 2015629.763,
+          "maximum": 2015629.763
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 246586.0,
+          "p95": 247081,
+          "maximum": 247081
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 19547.0,
+          "p95": 44102,
+          "maximum": 44102
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 359662.0,
+          "p95": 467781,
+          "maximum": 467781
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 8168032.0,
+          "p95": 8168032,
+          "maximum": 8168032
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 1623617.0,
+          "p95": 1924919,
+          "maximum": 1924919
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1803936.1105,
+          "p95": 2200847.438,
+          "maximum": 2200847.438
+        }
+      },
+      "samples": [
+        {
+          "first_us": 2015629.763,
+          "pss_kib": 246650,
+          "setup_us": 44102,
+          "hint_us": 467781,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1924919,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2040673,
+            "cpu_us": 1924919,
+            "vcpu": {
+              "exits": 11206,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 737,
+              "irq_exits": 2247,
+              "irq_injections": 863,
+              "pf_fixed": 1439,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61348,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1439,
+          "total_us": 2200847.438,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 1876127.077,
+          "pss_kib": 246522,
+          "setup_us": 17589,
+          "hint_us": 420354,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1688190,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1887214,
+            "cpu_us": 1688190,
+            "vcpu": {
+              "exits": 10134,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 732,
+              "irq_exits": 1694,
+              "irq_injections": 846,
+              "pf_fixed": 1404,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61313,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1404,
+          "total_us": 1972696.589,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 1467219.44,
+          "pss_kib": 244353,
+          "setup_us": 18434,
+          "hint_us": 278219,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1463633,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1477861,
+            "cpu_us": 1463633,
+            "vcpu": {
+              "exits": 10122,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 726,
+              "irq_exits": 1426,
+              "irq_injections": 802,
+              "pf_fixed": 1350,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 60754,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1350,
+          "total_us": 1582315.96,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 1797187.628,
+          "pss_kib": 246885,
+          "setup_us": 19820,
+          "hint_us": 371394,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1690448,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1957659,
+            "cpu_us": 1690448,
+            "vcpu": {
+              "exits": 10374,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 711,
+              "irq_exits": 1681,
+              "irq_injections": 836,
+              "pf_fixed": 1476,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61385,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1476,
+          "total_us": 2155036.335,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 1525228.546,
+          "pss_kib": 247081,
+          "setup_us": 24486,
+          "hint_us": 296165,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1509704,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1534298,
+            "cpu_us": 1509704,
+            "vcpu": {
+              "exits": 10888,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 742,
+              "irq_exits": 1685,
+              "irq_injections": 827,
+              "pf_fixed": 1525,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 61434,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1525,
+          "total_us": 1629564.036,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 1518291.38,
+          "pss_kib": 244159,
+          "setup_us": 19274,
+          "hint_us": 347930,
+          "policy": "small",
+          "memory_kib": 8168032,
+          "cpu_us": 1559044,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1527799,
+            "cpu_us": 1559044,
+            "vcpu": {
+              "exits": 12435,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 703,
+              "irq_exits": 2043,
+              "irq_injections": 797,
+              "pf_fixed": 1300,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 60704,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1300,
+          "total_us": 1635175.632,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 16384,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 1677150.4165,
+          "p95": 1900165.455,
+          "maximum": 1900165.455
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 391788.0,
+          "p95": 392381,
+          "maximum": 392381
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 17210.0,
+          "p95": 18578,
+          "maximum": 18578
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 127187.5,
+          "p95": 203220,
+          "maximum": 203220
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 16413276.0,
+          "p95": 16413276,
+          "maximum": 16413276
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 2265708.0,
+          "p95": 2497881,
+          "maximum": 2497881
+        },
+        "total_us": {
+          "count": 6,
+          "median": 1852899.3835,
+          "p95": 2079480.138,
+          "maximum": 2079480.138
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1900165.455,
+          "pss_kib": 388772,
+          "setup_us": 17554,
+          "hint_us": 167393,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2267501,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1914199,
+            "cpu_us": 2267501,
+            "vcpu": {
+              "exits": 10449,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 682,
+              "irq_exits": 1890,
+              "irq_injections": 799,
+              "pf_fixed": 1635,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 96879,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1635,
+          "total_us": 2079480.138,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 1649064.456,
+          "pss_kib": 387974,
+          "setup_us": 14235,
+          "hint_us": 124005,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2213550,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1673558,
+            "cpu_us": 2213550,
+            "vcpu": {
+              "exits": 11288,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 709,
+              "irq_exits": 2317,
+              "irq_injections": 781,
+              "pf_fixed": 1426,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 96670,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1426,
+          "total_us": 1843748.848,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 1645900.348,
+          "pss_kib": 391654,
+          "setup_us": 15411,
+          "hint_us": 130370,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2099778,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1663350,
+            "cpu_us": 2099778,
+            "vcpu": {
+              "exits": 12198,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 723,
+              "irq_exits": 2372,
+              "irq_injections": 814,
+              "pf_fixed": 1848,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97597,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1848,
+          "total_us": 1796746.377,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 1705236.377,
+          "pss_kib": 392381,
+          "setup_us": 17492,
+          "hint_us": 120818,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2302344,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1726026,
+            "cpu_us": 2302344,
+            "vcpu": {
+              "exits": 11351,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 714,
+              "irq_exits": 2201,
+              "irq_injections": 784,
+              "pf_fixed": 2027,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97776,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2027,
+          "total_us": 1862049.919,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 1629865.063,
+          "pss_kib": 391999,
+          "setup_us": 18578,
+          "hint_us": 203220,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2263915,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1646756,
+            "cpu_us": 2263915,
+            "vcpu": {
+              "exits": 11782,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 699,
+              "irq_exits": 2029,
+              "irq_injections": 764,
+              "pf_fixed": 1939,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97688,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1939,
+          "total_us": 1778329.605,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 1808201.293,
+          "pss_kib": 391922,
+          "setup_us": 16928,
+          "hint_us": 121406,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2497881,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1836811,
+            "cpu_us": 2497881,
+            "vcpu": {
+              "exits": 12056,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 703,
+              "irq_exits": 2493,
+              "irq_injections": 786,
+              "pf_fixed": 1914,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97663,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1914,
+          "total_us": 2002342.294,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 16384,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 2002182.634,
+          "p95": 2621699.3,
+          "maximum": 2621699.3
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 391467.5,
+          "p95": 392718,
+          "maximum": 392718
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 20089.5,
+          "p95": 33094,
+          "maximum": 33094
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 384013.0,
+          "p95": 640096,
+          "maximum": 640096
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 16413276.0,
+          "p95": 16413276,
+          "maximum": 16413276
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 2377536.5,
+          "p95": 3042000,
+          "maximum": 3042000
+        },
+        "total_us": {
+          "count": 6,
+          "median": 2159334.7644999996,
+          "p95": 2773380.498,
+          "maximum": 2773380.498
+        }
+      },
+      "samples": [
+        {
+          "first_us": 1978180.521,
+          "pss_kib": 390601,
+          "setup_us": 16880,
+          "hint_us": 383765,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2327247,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1994207,
+            "cpu_us": 2327247,
+            "vcpu": {
+              "exits": 12257,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 713,
+              "irq_exits": 2625,
+              "irq_injections": 789,
+              "pf_fixed": 1588,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97337,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1588,
+          "total_us": 2134559.803,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 2026184.747,
+          "pss_kib": 392718,
+          "setup_us": 22090,
+          "hint_us": 412791,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2427826,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2045983,
+            "cpu_us": 2427826,
+            "vcpu": {
+              "exits": 11889,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 700,
+              "irq_exits": 2135,
+              "irq_injections": 752,
+              "pf_fixed": 2107,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97856,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2107,
+          "total_us": 2184109.726,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 1840125.091,
+          "pss_kib": 389423,
+          "setup_us": 16345,
+          "hint_us": 384261,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2102690,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1854188,
+            "cpu_us": 2102690,
+            "vcpu": {
+              "exits": 11102,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 718,
+              "irq_exits": 2235,
+              "irq_injections": 793,
+              "pf_fixed": 1792,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97036,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1792,
+          "total_us": 1990736.904,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 1828823.549,
+          "pss_kib": 388529,
+          "setup_us": 33094,
+          "hint_us": 356194,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2192866,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 1848132,
+            "cpu_us": 2192866,
+            "vcpu": {
+              "exits": 11261,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 691,
+              "irq_exits": 2109,
+              "irq_injections": 743,
+              "pf_fixed": 1570,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 96814,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 1570,
+          "total_us": 1994464.333,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 2229527.696,
+          "pss_kib": 392334,
+          "setup_us": 30708,
+          "hint_us": 640096,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 2693474,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2247025,
+            "cpu_us": 2693474,
+            "vcpu": {
+              "exits": 11810,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 693,
+              "irq_exits": 2132,
+              "irq_injections": 756,
+              "pf_fixed": 2011,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97760,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2011,
+          "total_us": 2373590.032,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 2621699.3,
+          "pss_kib": 392603,
+          "setup_us": 18089,
+          "hint_us": 353566,
+          "policy": "small",
+          "memory_kib": 16413276,
+          "cpu_us": 3042000,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 2639247,
+            "cpu_us": 3042000,
+            "vcpu": {
+              "exits": 11948,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 716,
+              "irq_exits": 2722,
+              "irq_injections": 794,
+              "pf_fixed": 2084,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 97833,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 2084,
+          "total_us": 2773380.498,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 65536,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 5314759.707,
+          "p95": 5980622.583,
+          "maximum": 5980622.583
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 1261698.5,
+          "p95": 1262528,
+          "maximum": 1262528
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 19871.5,
+          "p95": 67303,
+          "maximum": 67303
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 391990.0,
+          "p95": 430078,
+          "maximum": 430078
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 65884736.0,
+          "p95": 65884736,
+          "maximum": 65884736
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 6857204.5,
+          "p95": 7467781,
+          "maximum": 7467781
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5777216.3255,
+          "p95": 6393914.505,
+          "maximum": 6393914.505
+        }
+      },
+      "samples": [
+        {
+          "first_us": 5693669.26,
+          "pss_kib": 1261700,
+          "setup_us": 18095,
+          "hint_us": 388708,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 7467781,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5757436,
+            "cpu_us": 7467781,
+            "vcpu": {
+              "exits": 19161,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 771,
+              "irq_exits": 6791,
+              "irq_injections": 895,
+              "pf_fixed": 4311,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315100,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4311,
+          "total_us": 6144820.362,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 5980622.583,
+          "pss_kib": 1258839,
+          "setup_us": 67303,
+          "hint_us": 395272,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 7064574,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6032221,
+            "cpu_us": 7064574,
+            "vcpu": {
+              "exits": 18782,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 756,
+              "irq_exits": 6814,
+              "irq_injections": 862,
+              "pf_fixed": 4112,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 314397,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4112,
+          "total_us": 6393914.505,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 5581975.734,
+          "pss_kib": 1262303,
+          "setup_us": 17679,
+          "hint_us": 377110,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 7332496,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5635648,
+            "cpu_us": 7332496,
+            "vcpu": {
+              "exits": 19101,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 747,
+              "irq_exits": 6650,
+              "irq_injections": 852,
+              "pf_fixed": 4475,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315264,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4475,
+          "total_us": 6065474.784,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 4645837.277,
+          "pss_kib": 1262528,
+          "setup_us": 32343,
+          "hint_us": 421646,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 5694459,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4701022,
+            "cpu_us": 5694459,
+            "vcpu": {
+              "exits": 18259,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 793,
+              "irq_exits": 5143,
+              "irq_injections": 907,
+              "pf_fixed": 4509,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315298,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4509,
+          "total_us": 5125472.484,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 4661043.292,
+          "pss_kib": 1258649,
+          "setup_us": 17000,
+          "hint_us": 378163,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 5792736,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4713713,
+            "cpu_us": 5792736,
+            "vcpu": {
+              "exits": 17505,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 732,
+              "irq_exits": 5449,
+              "irq_injections": 836,
+              "pf_fixed": 4062,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 314346,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4062,
+          "total_us": 5080154.844,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 5047543.68,
+          "pss_kib": 1261697,
+          "setup_us": 21648,
+          "hint_us": 430078,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 6649835,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5105496,
+            "cpu_us": 6649835,
+            "vcpu": {
+              "exits": 17847,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 773,
+              "irq_exits": 5733,
+              "irq_injections": 871,
+              "pf_fixed": 4320,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315109,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4320,
+          "total_us": 5488957.867,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "fast",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 65536,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 6479641.291,
+          "p95": 8275616.305,
+          "maximum": 8275616.305
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 1261552.5,
+          "p95": 1262669,
+          "maximum": 1262669
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 17971.5,
+          "p95": 31294,
+          "maximum": 31294
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 1070184.5,
+          "p95": 1352015,
+          "maximum": 1352015
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 65884736.0,
+          "p95": 65884736,
+          "maximum": 65884736
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 7012908.5,
+          "p95": 9155253,
+          "maximum": 9155253
+        },
+        "total_us": {
+          "count": 6,
+          "median": 6971688.2215,
+          "p95": 8869884.63,
+          "maximum": 8869884.63
+        }
+      },
+      "samples": [
+        {
+          "first_us": 5639777.615,
+          "pss_kib": 1259733,
+          "setup_us": 23901,
+          "hint_us": 1026951,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 6694696,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5696916,
+            "cpu_us": 6694696,
+            "vcpu": {
+              "exits": 17439,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 750,
+              "irq_exits": 5596,
+              "irq_injections": 845,
+              "pf_fixed": 4325,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 314609,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4325,
+          "total_us": 6016872.176,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 6491478.66,
+          "pss_kib": 1261600,
+          "setup_us": 16281,
+          "hint_us": 990024,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 6915731,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6545814,
+            "cpu_us": 6915731,
+            "vcpu": {
+              "exits": 18009,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 765,
+              "irq_exits": 6077,
+              "irq_injections": 909,
+              "pf_fixed": 4294,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315083,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4294,
+          "total_us": 7035703.051,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 8275616.305,
+          "pss_kib": 1260812,
+          "setup_us": 17824,
+          "hint_us": 1113418,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 9155253,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 8379898,
+            "cpu_us": 9155253,
+            "vcpu": {
+              "exits": 20923,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 832,
+              "irq_exits": 8808,
+              "irq_injections": 989,
+              "pf_fixed": 4078,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 314867,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4078,
+          "total_us": 8869884.63,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 7058849.017,
+          "pss_kib": 1262669,
+          "setup_us": 31294,
+          "hint_us": 1352015,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 7110086,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7137898,
+            "cpu_us": 7110086,
+            "vcpu": {
+              "exits": 18989,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 800,
+              "irq_exits": 6987,
+              "irq_injections": 952,
+              "pf_fixed": 4543,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315332,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4543,
+          "total_us": 7564908.47,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 5634357.274,
+          "pss_kib": 1261505,
+          "setup_us": 14163,
+          "hint_us": 1189860,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 6247105,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5689960,
+            "cpu_us": 6247105,
+            "vcpu": {
+              "exits": 17035,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 725,
+              "irq_exits": 5441,
+              "irq_injections": 824,
+              "pf_fixed": 4270,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315059,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4270,
+          "total_us": 6108826.346,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 6467803.922,
+          "pss_kib": 1262405,
+          "setup_us": 18119,
+          "hint_us": 1003908,
+          "policy": "small",
+          "memory_kib": 65884736,
+          "cpu_us": 7509729,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6521780,
+            "cpu_us": 7509729,
+            "vcpu": {
+              "exits": 18737,
+              "io_exits": 65,
+              "mmio_exits": 0,
+              "halt_exits": 792,
+              "irq_exits": 6540,
+              "irq_injections": 896,
+              "pf_fixed": 4486,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 735
+            },
+            "mmu": {
+              "pages_4k": 315275,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 4486,
+          "total_us": 6907673.392,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3072,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 5216889.717,
+          "p95": 5940609.841,
+          "maximum": 5940609.841
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 211977.0,
+          "p95": 212645,
+          "maximum": 212645
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 34109.5,
+          "p95": 36322,
+          "maximum": 36322
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 41578.0,
+          "p95": 68890,
+          "maximum": 68890
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3036672.0,
+          "p95": 3036676,
+          "maximum": 3036676
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5760495.0,
+          "p95": 6515506,
+          "maximum": 6515506
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5317892.3065,
+          "p95": 6051372.295,
+          "maximum": 6051372.295
+        }
+      },
+      "samples": [
+        {
+          "first_us": 5028346.567,
+          "pss_kib": 211384,
+          "setup_us": 35410,
+          "hint_us": 51630,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 5655155,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5035789,
+            "cpu_us": 5655155,
+            "vcpu": {
+              "exits": 63327,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4795,
+              "irq_exits": 6548,
+              "irq_injections": 6772,
+              "pf_fixed": 31774,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52250,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31774,
+          "total_us": 5115039.972,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 5573716.865,
+          "pss_kib": 212116,
+          "setup_us": 36322,
+          "hint_us": 31526,
+          "policy": "small",
+          "memory_kib": 3036676,
+          "cpu_us": 6065892,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5583140,
+            "cpu_us": 6065892,
+            "vcpu": {
+              "exits": 66199,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5031,
+              "irq_exits": 7303,
+              "irq_injections": 7667,
+              "pf_fixed": 31961,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52437,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31961,
+          "total_us": 5728370.905,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 5940609.841,
+          "pss_kib": 211891,
+          "setup_us": 33003,
+          "hint_us": 26971,
+          "policy": "small",
+          "memory_kib": 3036668,
+          "cpu_us": 6515506,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5950076,
+            "cpu_us": 6515506,
+            "vcpu": {
+              "exits": 61507,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4378,
+              "irq_exits": 6271,
+              "irq_injections": 6323,
+              "pf_fixed": 31904,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52380,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31904,
+          "total_us": 6051372.295,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 4495540.242,
+          "pss_kib": 212063,
+          "setup_us": 35216,
+          "hint_us": 68890,
+          "policy": "small",
+          "memory_kib": 3036668,
+          "cpu_us": 5175873,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4504572,
+            "cpu_us": 5175873,
+            "vcpu": {
+              "exits": 61709,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4507,
+              "irq_exits": 5952,
+              "irq_injections": 6264,
+              "pf_fixed": 31944,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52420,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31944,
+          "total_us": 4629739.69,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 4773174.259,
+          "pss_kib": 209215,
+          "setup_us": 32581,
+          "hint_us": 54688,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 5461207,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4783487,
+            "cpu_us": 5461207,
+            "vcpu": {
+              "exits": 59255,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4231,
+              "irq_exits": 5828,
+              "irq_injections": 5638,
+              "pf_fixed": 31210,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 51686,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31210,
+          "total_us": 4864243.98,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 5405432.867,
+          "pss_kib": 212645,
+          "setup_us": 25038,
+          "hint_us": 27033,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 5865835,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5415158,
+            "cpu_us": 5865835,
+            "vcpu": {
+              "exits": 65115,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4782,
+              "irq_exits": 6937,
+              "irq_injections": 7058,
+              "pf_fixed": 32078,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52554,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32078,
+          "total_us": 5520744.641,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3072,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 4950991.3375,
+          "p95": 5905741.353,
+          "maximum": 5905741.353
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 210845.0,
+          "p95": 212743,
+          "maximum": 212743
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 22182.5,
+          "p95": 86332,
+          "maximum": 86332
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 68219.0,
+          "p95": 77526,
+          "maximum": 77526
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 3036672.0,
+          "p95": 3036672,
+          "maximum": 3036672
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5480916.0,
+          "p95": 6538054,
+          "maximum": 6538054
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5065498.817,
+          "p95": 5997147.0,
+          "maximum": 5997147.0
+        }
+      },
+      "samples": [
+        {
+          "first_us": 5905741.353,
+          "pss_kib": 212743,
+          "setup_us": 18929,
+          "hint_us": 67476,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 6538054,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5914905,
+            "cpu_us": 6538054,
+            "vcpu": {
+              "exits": 63683,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4809,
+              "irq_exits": 6869,
+              "irq_injections": 6746,
+              "pf_fixed": 32110,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52586,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32110,
+          "total_us": 5997147.0,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 5300590.776,
+          "pss_kib": 211010,
+          "setup_us": 20011,
+          "hint_us": 60746,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 5899762,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5321207,
+            "cpu_us": 5899762,
+            "vcpu": {
+              "exits": 63873,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4903,
+              "irq_exits": 6813,
+              "irq_injections": 7095,
+              "pf_fixed": 31670,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52146,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31670,
+          "total_us": 5450528.512,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 4635032.678,
+          "pss_kib": 212233,
+          "setup_us": 24669,
+          "hint_us": 73305,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 5062070,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4645319,
+            "cpu_us": 5062070,
+            "vcpu": {
+              "exits": 60437,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4509,
+              "irq_exits": 4987,
+              "irq_injections": 6349,
+              "pf_fixed": 31967,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52443,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31967,
+          "total_us": 4750077.746,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 5266949.997,
+          "pss_kib": 209942,
+          "setup_us": 86332,
+          "hint_us": 77526,
+          "policy": "small",
+          "memory_kib": 3036664,
+          "cpu_us": 5905867,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5278832,
+            "cpu_us": 5905867,
+            "vcpu": {
+              "exits": 59506,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4140,
+              "irq_exits": 5939,
+              "irq_injections": 5636,
+              "pf_fixed": 31393,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 51869,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31393,
+          "total_us": 5380919.888,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 4177446.31,
+          "pss_kib": 210253,
+          "setup_us": 20896,
+          "hint_us": 68962,
+          "policy": "small",
+          "memory_kib": 3036672,
+          "cpu_us": 4800180,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4192951,
+            "cpu_us": 4800180,
+            "vcpu": {
+              "exits": 60656,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4377,
+              "irq_exits": 5795,
+              "irq_injections": 6031,
+              "pf_fixed": 31483,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 51959,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31483,
+          "total_us": 4280816.847,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 4392240.229,
+          "pss_kib": 210680,
+          "setup_us": 23469,
+          "hint_us": 62437,
+          "policy": "small",
+          "memory_kib": 3036668,
+          "cpu_us": 4995847,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4401149,
+            "cpu_us": 4995847,
+            "vcpu": {
+              "exits": 60547,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4356,
+              "irq_exits": 5357,
+              "irq_injections": 6228,
+              "pf_fixed": 31586,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 52062,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31586,
+          "total_us": 4492415.617,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3073,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 4910982.47,
+          "p95": 5594304.292,
+          "maximum": 5594304.292
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 283271.5,
+          "p95": 284323,
+          "maximum": 284323
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 24919.0,
+          "p95": 27727,
+          "maximum": 27727
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 76093.0,
+          "p95": 98301,
+          "maximum": 98301
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 2969344.0,
+          "p95": 2969344,
+          "maximum": 2969344
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5442183.0,
+          "p95": 6022932,
+          "maximum": 6022932
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5032685.0375,
+          "p95": 5790920.53,
+          "maximum": 5790920.53
+        }
+      },
+      "samples": [
+        {
+          "first_us": 4858706.788,
+          "pss_kib": 281859,
+          "setup_us": 25273,
+          "hint_us": 82176,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5540938,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4869486,
+            "cpu_us": 5540938,
+            "vcpu": {
+              "exits": 63148,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4945,
+              "irq_exits": 6647,
+              "irq_injections": 6808,
+              "pf_fixed": 30696,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69860,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30696,
+          "total_us": 4973601.681,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 4678753.259,
+          "pss_kib": 281803,
+          "setup_us": 24565,
+          "hint_us": 53200,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5353967,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4691434,
+            "cpu_us": 5353967,
+            "vcpu": {
+              "exits": 62136,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4890,
+              "irq_exits": 6299,
+              "irq_injections": 6718,
+              "pf_fixed": 30666,
+              "tlb_flush": 58,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69834,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30666,
+          "total_us": 4787808.702,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 5594304.292,
+          "pss_kib": 284323,
+          "setup_us": 24250,
+          "hint_us": 59045,
+          "policy": "small",
+          "memory_kib": 2969340,
+          "cpu_us": 6022932,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5626118,
+            "cpu_us": 6022932,
+            "vcpu": {
+              "exits": 64266,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4715,
+              "irq_exits": 7510,
+              "irq_injections": 6924,
+              "pf_fixed": 31299,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 70463,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31299,
+          "total_us": 5790920.53,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 4968034.818,
+          "pss_kib": 283853,
+          "setup_us": 26833,
+          "hint_us": 98301,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5431077,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4993354,
+            "cpu_us": 5431077,
+            "vcpu": {
+              "exits": 62899,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4912,
+              "irq_exits": 6452,
+              "irq_injections": 6895,
+              "pf_fixed": 31196,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 70360,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31196,
+          "total_us": 5096539.148,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 4963258.152,
+          "pss_kib": 283445,
+          "setup_us": 27727,
+          "hint_us": 81756,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5419107,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4991367,
+            "cpu_us": 5419107,
+            "vcpu": {
+              "exits": 63042,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4828,
+              "irq_exits": 6612,
+              "irq_injections": 6887,
+              "pf_fixed": 31101,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 70265,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31101,
+          "total_us": 5091768.394,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 4553203.299,
+          "pss_kib": 283098,
+          "setup_us": 24353,
+          "hint_us": 70430,
+          "policy": "small",
+          "memory_kib": 2969340,
+          "cpu_us": 5453289,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4564467,
+            "cpu_us": 5453289,
+            "vcpu": {
+              "exits": 60923,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4342,
+              "irq_exits": 6249,
+              "irq_injections": 6095,
+              "pf_fixed": 31007,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 70171,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31007,
+          "total_us": 4663144.894,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 3073,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 4916954.0835,
+          "p95": 5616186.267,
+          "maximum": 5616186.267
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 281471.0,
+          "p95": 282854,
+          "maximum": 282854
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 29968.0,
+          "p95": 37923,
+          "maximum": 37923
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 139957.0,
+          "p95": 155702,
+          "maximum": 155702
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 2969344.0,
+          "p95": 2969344,
+          "maximum": 2969344
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5550639.5,
+          "p95": 6352743,
+          "maximum": 6352743
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5040770.697,
+          "p95": 5724005.98,
+          "maximum": 5724005.98
+        }
+      },
+      "samples": [
+        {
+          "first_us": 4818365.087,
+          "pss_kib": 280977,
+          "setup_us": 18656,
+          "hint_us": 135482,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5670035,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4832581,
+            "cpu_us": 5670035,
+            "vcpu": {
+              "exits": 62790,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5114,
+              "irq_exits": 6573,
+              "irq_injections": 7117,
+              "pf_fixed": 30471,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69635,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30471,
+          "total_us": 4940810.162,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 4569530.392,
+          "pss_kib": 282140,
+          "setup_us": 31323,
+          "hint_us": 124684,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5331207,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4581372,
+            "cpu_us": 5331207,
+            "vcpu": {
+              "exits": 60059,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4491,
+              "irq_exits": 5834,
+              "irq_injections": 6037,
+              "pf_fixed": 30751,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69915,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30751,
+          "total_us": 4692102.7,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 5146662.624,
+          "pss_kib": 282854,
+          "setup_us": 37418,
+          "hint_us": 150291,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5685655,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5164629,
+            "cpu_us": 5685655,
+            "vcpu": {
+              "exits": 60865,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4560,
+              "irq_exits": 6395,
+              "irq_injections": 6348,
+              "pf_fixed": 30933,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 70097,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30933,
+          "total_us": 5295645.137,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 5015543.08,
+          "pss_kib": 281965,
+          "setup_us": 28613,
+          "hint_us": 127184,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 5431244,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5029826,
+            "cpu_us": 5431244,
+            "vcpu": {
+              "exits": 62266,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4633,
+              "irq_exits": 6318,
+              "irq_injections": 6873,
+              "pf_fixed": 30732,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69896,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30732,
+          "total_us": 5140731.232,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 5616186.267,
+          "pss_kib": 280054,
+          "setup_us": 37923,
+          "hint_us": 155702,
+          "policy": "small",
+          "memory_kib": 2969344,
+          "cpu_us": 6352743,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5628778,
+            "cpu_us": 6352743,
+            "vcpu": {
+              "exits": 60410,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4685,
+              "irq_exits": 6078,
+              "irq_injections": 6402,
+              "pf_fixed": 30230,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69394,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30230,
+          "total_us": 5724005.98,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 4592310.69,
+          "pss_kib": 280330,
+          "setup_us": 24035,
+          "hint_us": 144432,
+          "policy": "small",
+          "memory_kib": 2969340,
+          "cpu_us": 5073240,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4605399,
+            "cpu_us": 5073240,
+            "vcpu": {
+              "exits": 59704,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4537,
+              "irq_exits": 5614,
+              "irq_injections": 6379,
+              "pf_fixed": 30320,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 69484,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 30320,
+          "total_us": 4715521.104,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 8192,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 4783619.5265,
+          "p95": 5503210.59,
+          "maximum": 5503210.59
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 388270.0,
+          "p95": 390022,
+          "maximum": 390022
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 23728.5,
+          "p95": 35049,
+          "maximum": 35049
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 89352.0,
+          "p95": 127648,
+          "maximum": 127648
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 8125180.0,
+          "p95": 8125180,
+          "maximum": 8125180
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5774136.0,
+          "p95": 6015680,
+          "maximum": 6015680
+        },
+        "total_us": {
+          "count": 6,
+          "median": 4955395.6435,
+          "p95": 5667021.261,
+          "maximum": 5667021.261
+        }
+      },
+      "samples": [
+        {
+          "first_us": 4788044.498,
+          "pss_kib": 387878,
+          "setup_us": 20701,
+          "hint_us": 92497,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5681335,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4808213,
+            "cpu_us": 5681335,
+            "vcpu": {
+              "exits": 62435,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4701,
+              "irq_exits": 6421,
+              "irq_injections": 6408,
+              "pf_fixed": 31349,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96369,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31349,
+          "total_us": 4963695.773,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 4528482.765,
+          "pss_kib": 389126,
+          "setup_us": 23701,
+          "hint_us": 87564,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5493366,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4546833,
+            "cpu_us": 5493366,
+            "vcpu": {
+              "exits": 59875,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4469,
+              "irq_exits": 5416,
+              "irq_injections": 5945,
+              "pf_fixed": 31659,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96679,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31659,
+          "total_us": 4690733.018,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 4770466.966,
+          "pss_kib": 390022,
+          "setup_us": 23478,
+          "hint_us": 89796,
+          "policy": "small",
+          "memory_kib": 8125176,
+          "cpu_us": 5744419,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4788458,
+            "cpu_us": 5744419,
+            "vcpu": {
+              "exits": 63331,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4876,
+              "irq_exits": 6337,
+              "irq_injections": 6669,
+              "pf_fixed": 31884,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96904,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31884,
+          "total_us": 4942488.043,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 5029408.864,
+          "pss_kib": 388414,
+          "setup_us": 32847,
+          "hint_us": 88908,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 6015680,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5046774,
+            "cpu_us": 6015680,
+            "vcpu": {
+              "exits": 59928,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4538,
+              "irq_exits": 6118,
+              "irq_injections": 5964,
+              "pf_fixed": 31465,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96485,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31465,
+          "total_us": 5174108.044,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 4779194.555,
+          "pss_kib": 388126,
+          "setup_us": 23756,
+          "hint_us": 76850,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5878897,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4801829,
+            "cpu_us": 5878897,
+            "vcpu": {
+              "exits": 63551,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5348,
+              "irq_exits": 6325,
+              "irq_injections": 7087,
+              "pf_fixed": 31408,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96428,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31408,
+          "total_us": 4947095.514,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 5503210.59,
+          "pss_kib": 387516,
+          "setup_us": 35049,
+          "hint_us": 127648,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5803853,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5522391,
+            "cpu_us": 5803853,
+            "vcpu": {
+              "exits": 66861,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5220,
+              "irq_exits": 7892,
+              "irq_injections": 7750,
+              "pf_fixed": 31260,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96280,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31260,
+          "total_us": 5667021.261,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 8192,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 4924209.4885,
+          "p95": 5694876.62,
+          "maximum": 5694876.62
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 388151.5,
+          "p95": 389749,
+          "maximum": 389749
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 26604.5,
+          "p95": 33432,
+          "maximum": 33432
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 217942.5,
+          "p95": 281223,
+          "maximum": 281223
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 8125180.0,
+          "p95": 8125180,
+          "maximum": 8125180
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 5766689.0,
+          "p95": 6782433,
+          "maximum": 6782433
+        },
+        "total_us": {
+          "count": 6,
+          "median": 5082345.017,
+          "p95": 5879495.451,
+          "maximum": 5879495.451
+        }
+      },
+      "samples": [
+        {
+          "first_us": 5687526.833,
+          "pss_kib": 389749,
+          "setup_us": 27773,
+          "hint_us": 253498,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 6782433,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5702909,
+            "cpu_us": 6782433,
+            "vcpu": {
+              "exits": 66501,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5561,
+              "irq_exits": 7362,
+              "irq_injections": 7590,
+              "pf_fixed": 31798,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96818,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31798,
+          "total_us": 5828882.343,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 4523201.738,
+          "pss_kib": 387892,
+          "setup_us": 22477,
+          "hint_us": 213185,
+          "policy": "small",
+          "memory_kib": 8125176,
+          "cpu_us": 5384112,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4539867,
+            "cpu_us": 5384112,
+            "vcpu": {
+              "exits": 60471,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4390,
+              "irq_exits": 5790,
+              "irq_injections": 5817,
+              "pf_fixed": 31334,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96354,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31334,
+          "total_us": 4675179.863,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 4780194.549,
+          "pss_kib": 387026,
+          "setup_us": 33432,
+          "hint_us": 217441,
+          "policy": "small",
+          "memory_kib": 8125176,
+          "cpu_us": 5543325,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4800345,
+            "cpu_us": 5543325,
+            "vcpu": {
+              "exits": 59068,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4339,
+              "irq_exits": 5483,
+              "irq_injections": 5701,
+              "pf_fixed": 31129,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96149,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31129,
+          "total_us": 4930924.915,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 4694203.08,
+          "pss_kib": 389404,
+          "setup_us": 23674,
+          "hint_us": 204996,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5543307,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 4713689,
+            "cpu_us": 5543307,
+            "vcpu": {
+              "exits": 61299,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 4693,
+              "irq_exits": 5850,
+              "irq_injections": 6382,
+              "pf_fixed": 31713,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96733,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31713,
+          "total_us": 4848112.483,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 5068224.428,
+          "pss_kib": 387631,
+          "setup_us": 27358,
+          "hint_us": 218444,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 5990053,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5086477,
+            "cpu_us": 5990053,
+            "vcpu": {
+              "exits": 61706,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5014,
+              "irq_exits": 6000,
+              "irq_injections": 6769,
+              "pf_fixed": 31289,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96309,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31289,
+          "total_us": 5233765.119,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 5694876.62,
+          "pss_kib": 388411,
+          "setup_us": 25851,
+          "hint_us": 281223,
+          "policy": "small",
+          "memory_kib": 8125180,
+          "cpu_us": 6310967,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5717366,
+            "cpu_us": 6310967,
+            "vcpu": {
+              "exits": 67336,
+              "io_exits": 130,
+              "mmio_exits": 364,
+              "halt_exits": 5419,
+              "irq_exits": 7338,
+              "irq_injections": 7919,
+              "pf_fixed": 31462,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1142
+            },
+            "mmu": {
+              "pages_4k": 96482,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31462,
+          "total_us": 5879495.451,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 16384,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 6070076.5955,
+          "p95": 16125961.653,
+          "maximum": 16125961.653
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 533732.0,
+          "p95": 535908,
+          "maximum": 535908
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 25925.0,
+          "p95": 115165,
+          "maximum": 115165
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 158994.0,
+          "p95": 1366427,
+          "maximum": 1366427
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 16370424.0,
+          "p95": 16370424,
+          "maximum": 16370424
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 6691778.5,
+          "p95": 7345123,
+          "maximum": 7345123
+        },
+        "total_us": {
+          "count": 6,
+          "median": 6276701.8795,
+          "p95": 17336904.24,
+          "maximum": 17336904.24
+        }
+      },
+      "samples": [
+        {
+          "first_us": 6463618.19,
+          "pss_kib": 535908,
+          "setup_us": 24334,
+          "hint_us": 206924,
+          "policy": "small",
+          "memory_kib": 16370420,
+          "cpu_us": 6723468,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6533923,
+            "cpu_us": 6723468,
+            "vcpu": {
+              "exits": 69879,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5541,
+              "irq_exits": 8466,
+              "irq_injections": 8210,
+              "pf_fixed": 32496,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 133356,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32496,
+          "total_us": 6690869.327,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 6196825.554,
+          "pss_kib": 533586,
+          "setup_us": 27516,
+          "hint_us": 163861,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 7345123,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6220658,
+            "cpu_us": 7345123,
+            "vcpu": {
+              "exits": 63200,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4966,
+              "irq_exits": 6783,
+              "irq_injections": 6491,
+              "pf_fixed": 31928,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132788,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31928,
+          "total_us": 6393536.335,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 5943327.637,
+          "pss_kib": 533764,
+          "setup_us": 32399,
+          "hint_us": 154127,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 7227051,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5970374,
+            "cpu_us": 7227051,
+            "vcpu": {
+              "exits": 62802,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5045,
+              "irq_exits": 6781,
+              "irq_injections": 6631,
+              "pf_fixed": 31984,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132844,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31984,
+          "total_us": 6159867.424,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 5554977.945,
+          "pss_kib": 533700,
+          "setup_us": 22399,
+          "hint_us": 131758,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6660089,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5581584,
+            "cpu_us": 6660089,
+            "vcpu": {
+              "exits": 62890,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4858,
+              "irq_exits": 6509,
+              "irq_injections": 6431,
+              "pf_fixed": 31956,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132816,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31956,
+          "total_us": 5767001.965,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 5508414.205,
+          "pss_kib": 533351,
+          "setup_us": 19713,
+          "hint_us": 135833,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6599569,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5544172,
+            "cpu_us": 6599569,
+            "vcpu": {
+              "exits": 61326,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4617,
+              "irq_exits": 6193,
+              "irq_injections": 6016,
+              "pf_fixed": 31871,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132731,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 31871,
+          "total_us": 5723357.385,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 16125961.653,
+          "pss_kib": 535104,
+          "setup_us": 115165,
+          "hint_us": 1366427,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6311728,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 16305615,
+            "cpu_us": 6311728,
+            "vcpu": {
+              "exits": 73750,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 6460,
+              "irq_exits": 9423,
+              "irq_injections": 9298,
+              "pf_fixed": 32306,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 133166,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32306,
+          "total_us": 17336904.24,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 16384,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 6561029.3985,
+          "p95": 7632386.164,
+          "maximum": 7632386.164
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 534384.0,
+          "p95": 538186,
+          "maximum": 538186
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 24988.0,
+          "p95": 31251,
+          "maximum": 31251
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 431578.5,
+          "p95": 476813,
+          "maximum": 476813
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 16370424.0,
+          "p95": 16370428,
+          "maximum": 16370428
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 6679565.0,
+          "p95": 8540141,
+          "maximum": 8540141
+        },
+        "total_us": {
+          "count": 6,
+          "median": 6747213.5315,
+          "p95": 8409434.025,
+          "maximum": 8409434.025
+        }
+      },
+      "samples": [
+        {
+          "first_us": 6040670.088,
+          "pss_kib": 538186,
+          "setup_us": 25420,
+          "hint_us": 431849,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6506423,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6070419,
+            "cpu_us": 6506423,
+            "vcpu": {
+              "exits": 68608,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5316,
+              "irq_exits": 7883,
+              "irq_injections": 7588,
+              "pf_fixed": 33063,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 133923,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 33063,
+          "total_us": 6283378.686,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 6180026.019,
+          "pss_kib": 536941,
+          "setup_us": 31251,
+          "hint_us": 476813,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6643346,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6206283,
+            "cpu_us": 6643346,
+            "vcpu": {
+              "exits": 69773,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5504,
+              "irq_exits": 8279,
+              "irq_injections": 8073,
+              "pf_fixed": 32764,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 133624,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32764,
+          "total_us": 6378669.037,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 7487548.61,
+          "pss_kib": 534473,
+          "setup_us": 24556,
+          "hint_us": 431308,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 8540141,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7514528,
+            "cpu_us": 8540141,
+            "vcpu": {
+              "exits": 65620,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5081,
+              "irq_exits": 8233,
+              "irq_injections": 6920,
+              "pf_fixed": 32137,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132997,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32137,
+          "total_us": 7720251.528,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 6942032.778,
+          "pss_kib": 534081,
+          "setup_us": 23748,
+          "hint_us": 448412,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 7862367,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6963653,
+            "cpu_us": 7862367,
+            "vcpu": {
+              "exits": 62315,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4754,
+              "irq_exits": 7058,
+              "irq_injections": 6201,
+              "pf_fixed": 32037,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132897,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32037,
+          "total_us": 7115758.026,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 5553590.822,
+          "pss_kib": 534295,
+          "setup_us": 28857,
+          "hint_us": 377599,
+          "policy": "small",
+          "memory_kib": 16370424,
+          "cpu_us": 6504326,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 5578400,
+            "cpu_us": 6504326,
+            "vcpu": {
+              "exits": 62654,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4823,
+              "irq_exits": 6302,
+              "irq_injections": 6410,
+              "pf_fixed": 32092,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132952,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32092,
+          "total_us": 5765264.864,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 7632386.164,
+          "pss_kib": 534192,
+          "setup_us": 23217,
+          "hint_us": 378007,
+          "policy": "small",
+          "memory_kib": 16370428,
+          "cpu_us": 6715784,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7721548,
+            "cpu_us": 6715784,
+            "vcpu": {
+              "exits": 65317,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5139,
+              "irq_exits": 7084,
+              "irq_injections": 7028,
+              "pf_fixed": 32078,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 132938,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 32078,
+          "total_us": 8409434.025,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 65536,
+        "binary": "bloodbox"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 6437059.6065,
+          "p95": 15148535.462,
+          "maximum": 15148535.462
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 1411516.0,
+          "p95": 1413081,
+          "maximum": 1413081
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 25904.5,
+          "p95": 146657,
+          "maximum": 146657
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 356929.5,
+          "p95": 3041419,
+          "maximum": 3041419
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 65841872.0,
+          "p95": 65841872,
+          "maximum": 65841872
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 8181339.0,
+          "p95": 9448679,
+          "maximum": 9448679
+        },
+        "total_us": {
+          "count": 6,
+          "median": 6907409.482,
+          "p95": 15621521.959,
+          "maximum": 15621521.959
+        }
+      },
+      "samples": [
+        {
+          "first_us": 15148535.462,
+          "pss_kib": 1413081,
+          "setup_us": 146657,
+          "hint_us": 3041419,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 9448679,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 15211681,
+            "cpu_us": 9448679,
+            "vcpu": {
+              "exits": 73244,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5365,
+              "irq_exits": 9922,
+              "irq_injections": 7934,
+              "pf_fixed": 35233,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352669,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 35233,
+          "total_us": 15621521.959,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "first_us": 7032699.196,
+          "pss_kib": 1412893,
+          "setup_us": 24520,
+          "hint_us": 384800,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8708964,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7089598,
+            "cpu_us": 8708964,
+            "vcpu": {
+              "exits": 70883,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5461,
+              "irq_exits": 8071,
+              "irq_injections": 7751,
+              "pf_fixed": 35182,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352618,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 35182,
+          "total_us": 7455996.872,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "first_us": 6388206.008,
+          "pss_kib": 1410540,
+          "setup_us": 27289,
+          "hint_us": 357635,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8160948,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6452966,
+            "cpu_us": 8160948,
+            "vcpu": {
+              "exits": 66341,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4909,
+              "irq_exits": 7311,
+              "irq_injections": 6476,
+              "pf_fixed": 34598,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352034,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34598,
+          "total_us": 6875519.358,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "first_us": 6314116.372,
+          "pss_kib": 1412045,
+          "setup_us": 28761,
+          "hint_us": 355618,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8107294,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6378760,
+            "cpu_us": 8107294,
+            "vcpu": {
+              "exits": 66335,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4928,
+              "irq_exits": 7078,
+              "irq_injections": 6481,
+              "pf_fixed": 34972,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352408,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34972,
+          "total_us": 6754704.905,
+          "round": 3,
+          "order": 1
+        },
+        {
+          "first_us": 6485913.205,
+          "pss_kib": 1410797,
+          "setup_us": 23012,
+          "hint_us": 356224,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8201730,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6547682,
+            "cpu_us": 8201730,
+            "vcpu": {
+              "exits": 66435,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4983,
+              "irq_exits": 7209,
+              "irq_injections": 6520,
+              "pf_fixed": 34643,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352079,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34643,
+          "total_us": 6939299.606,
+          "round": 4,
+          "order": 0
+        },
+        {
+          "first_us": 6199471.368,
+          "pss_kib": 1410987,
+          "setup_us": 18732,
+          "hint_us": 341893,
+          "policy": "small",
+          "memory_kib": 65841864,
+          "cpu_us": 7884648,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 6262339,
+            "cpu_us": 7884648,
+            "vcpu": {
+              "exits": 65677,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4838,
+              "irq_exits": 6930,
+              "irq_injections": 6359,
+              "pf_fixed": 34699,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352135,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34699,
+          "total_us": 6646843.614,
+          "round": 5,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "large-boot",
+      "options": {
+        "kernel": "ubuntu",
+        "policy": "small",
+        "cpus": 8,
+        "memory_mib": 65536,
+        "binary": "serialboot"
+      },
+      "summary": {
+        "first_us": {
+          "count": 6,
+          "median": 7348352.637499999,
+          "p95": 8680837.192,
+          "maximum": 8680837.192
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 1411513.5,
+          "p95": 1413860,
+          "maximum": 1413860
+        },
+        "setup_us": {
+          "count": 6,
+          "median": 25480.0,
+          "p95": 31108,
+          "maximum": 31108
+        },
+        "hint_us": {
+          "count": 6,
+          "median": 1066236.0,
+          "p95": 1300128,
+          "maximum": 1300128
+        },
+        "memory_kib": {
+          "count": 6,
+          "median": 65841870.0,
+          "p95": 65841872,
+          "maximum": 65841872
+        },
+        "cpu_us": {
+          "count": 6,
+          "median": 8466613.5,
+          "p95": 9404065,
+          "maximum": 9404065
+        },
+        "total_us": {
+          "count": 6,
+          "median": 7811096.2995,
+          "p95": 9345803.256,
+          "maximum": 9345803.256
+        }
+      },
+      "samples": [
+        {
+          "first_us": 8680837.192,
+          "pss_kib": 1413860,
+          "setup_us": 23907,
+          "hint_us": 1254463,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 9404065,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 8900093,
+            "cpu_us": 9404065,
+            "vcpu": {
+              "exits": 74336,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5718,
+              "irq_exits": 9708,
+              "irq_injections": 8323,
+              "pf_fixed": 35404,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352840,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 35404,
+          "total_us": 9345803.256,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "first_us": 7694379.995,
+          "pss_kib": 1412960,
+          "setup_us": 31108,
+          "hint_us": 1109266,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8655164,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7759148,
+            "cpu_us": 8655164,
+            "vcpu": {
+              "exits": 70643,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5102,
+              "irq_exits": 8842,
+              "irq_injections": 7205,
+              "pf_fixed": 35201,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352637,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 35201,
+          "total_us": 8177599.628,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "first_us": 7229454.311,
+          "pss_kib": 1411332,
+          "setup_us": 27704,
+          "hint_us": 1023206,
+          "policy": "small",
+          "memory_kib": 65841864,
+          "cpu_us": 8327706,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7294380,
+            "cpu_us": 8327706,
+            "vcpu": {
+              "exits": 65625,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4667,
+              "irq_exits": 7215,
+              "irq_injections": 6206,
+              "pf_fixed": 34787,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352223,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34787,
+          "total_us": 7704928.134,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "first_us": 6976171.365,
+          "pss_kib": 1411304,
+          "setup_us": 27053,
+          "hint_us": 935142,
+          "policy": "small",
+          "memory_kib": 65841868,
+          "cpu_us": 8116767,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7038806,
+            "cpu_us": 8116767,
+            "vcpu": {
+              "exits": 66450,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4946,
+              "irq_exits": 7216,
+              "irq_injections": 6530,
+              "pf_fixed": 34767,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352203,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34767,
+          "total_us": 7441990.425,
+          "round": 3,
+          "order": 0
+        },
+        {
+          "first_us": 7467250.964,
+          "pss_kib": 1411695,
+          "setup_us": 20223,
+          "hint_us": 932183,
+          "policy": "small",
+          "memory_kib": 65841868,
+          "cpu_us": 8605521,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7530971,
+            "cpu_us": 8605521,
+            "vcpu": {
+              "exits": 68178,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 5169,
+              "irq_exits": 7701,
+              "irq_injections": 6860,
+              "pf_fixed": 34885,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352321,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34885,
+          "total_us": 7917264.465,
+          "round": 4,
+          "order": 1
+        },
+        {
+          "first_us": 7214382.808,
+          "pss_kib": 1411063,
+          "setup_us": 23635,
+          "hint_us": 1300128,
+          "policy": "small",
+          "memory_kib": 65841872,
+          "cpu_us": 8319835,
+          "counters": {
+            "instance": 1,
+            "elapsed_us": 7270157,
+            "cpu_us": 8319835,
+            "vcpu": {
+              "exits": 65200,
+              "io_exits": 130,
+              "mmio_exits": 353,
+              "halt_exits": 4735,
+              "irq_exits": 6858,
+              "irq_injections": 6241,
+              "pf_fixed": 34721,
+              "tlb_flush": 69,
+              "hypercalls": 0,
+              "insn_emulation": 1131
+            },
+            "mmu": {
+              "pages_4k": 352157,
+              "pages_2m": 0,
+              "pages_1g": 0,
+              "remote_tlb_flush": 0
+            }
+          },
+          "page_faults": 34721,
+          "total_us": 7654877.869,
+          "round": 5,
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/large_boot.py": "86aa01634e22c5dd55b67aafd424487384c40d1cf64e34a7ae281cbeda175923",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "b6535cd765cf7f913bb5884a8af015500702070416b83bcb199b537a54b1a22e",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "kernels/ubuntu/initrd": "c3b3394ada3124caa308188f1dfafed6e0a02a9d72eda739bd4656f2d365b240",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "serialboot": "45cf810e0b5ab4c87845f76fb885d10db833299d767127374adb880be5551e1d",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e"
+  },
+  "finished_utc": "2026-12-29T23:54:51.712161+00:00"
+}

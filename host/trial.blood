@@ -1,0 +1,49 @@
+namespace bloodbox
+
+// A standalone trial uses a private, nested mark. A dedicated rollout
+// worker can reuse a mark prepared once at checkout. Only a trusted local
+// controller may ask to return to a mark that predates this command.
+fn trial(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 || vm.side != 0 {
+        return problem("trial requires a running agent without a terminal or a private link")
+    }
+    if req.language == "steps" {
+        if !req.atomic || !req.source.is_empty() || !req.cmd.is_empty() || !req.argv.is_empty() ||
+           !req.cwd.is_empty() || !req.env.is_empty() || !req.stdin.is_empty() || req.stdin_base64 {
+            return problem("a steps trial requires an atomic steps array without outer command fields")
+        }
+        return exec_many(mut vm, req, mut buffer)
+    }
+    if !req.steps.is_empty() { return problem("steps require a steps trial") }
+    let exec = req.language == "exec"
+    if !exec && req.language != "shell" && req.language != "python" && req.language != "javascript" {
+        return problem("trial language must be exec, shell, python, javascript or steps")
+    }
+    if (exec && (!req.source.is_empty() || req.cmd.is_empty() == req.argv.is_empty())) ||
+       (!exec && (req.source.is_empty() || !req.cmd.is_empty() || !req.argv.is_empty() ||
+         !req.cwd.is_empty() || !req.env.is_empty() || !req.stdin.is_empty() || req.stdin_base64)) {
+        return problem("provide cmd or argv for exec, source for interpreter trials")
+    }
+    if req.to_mark {
+        if Kvm.savepoint_depth() > 0 { return problem("finish the active savepoint first") }
+        if Kvm.marked() == 0 { return problem("trial worker needs an explicit mark") }
+    } else if Kvm.memory_checkpoint(4) != 0 {
+        return problem("could not create trial rollback point")
+    }
+    let q = Request { op: req.language.clone(), cmd: req.cmd.clone(), argv: req.argv.clone(),
+        source: req.source.clone(), cwd: req.cwd.clone(), env: req.env.clone(), stdin: req.stdin.clone(),
+        stdin_base64: req.stdin_base64, capture: req.capture.clone(), limit: req.limit,
+        base64: req.base64, timeout_ms: req.timeout_ms }
+    let result = tool(mut vm, q, mut buffer)
+    let start = std.perf.now_ns()
+    if !vm.running || Kvm.memory_checkpoint(2) != 0 || (!req.to_mark && Kvm.memory_checkpoint(3) != 0) {
+        Kvm.stop()
+        vm.running = false
+        return problem("trial rollback failed, VM stopped")
+    }
+    result.rewind_us = .Some((std.perf.now_ns() - start) / 1000)
+    // The returned streams and exit code belong to the attempted command.
+    // Its interpreter may no longer be present after restoring the old RAM.
+    result.running = .None
+    result
+}

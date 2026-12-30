@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">Bloodbox</title>
+  <rect width="64" height="64" rx="14" fill="#0e0e13"/>
+  <path d="M10 44 32 55 54 44M10 37 32 48 54 37" stroke="#ff3d57" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M10 31 32 20 54 31 32 42Z" fill="#531126" stroke="#ff7b77" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M32 6 22 19 19 26 21 32 25 36 32 38 39 36 43 32 45 26 42 19Z" fill="#ff4356"/>
+  <path d="M32 6 19 26 27 23Z" fill="#ff9782"/>
+  <path d="M32 6 38 24 42 19Z" fill="#ca0a33"/>
+  <path d="M19 26 27 23 24 30Z" fill="#ffdfb6"/>
+  <path d="M27 23 38 24 24 30Z" fill="#ff7874"/>
+  <path d="M24 30 38 24 32 38Z" fill="#ee0d3d"/>
+  <path d="M38 24 45 26 39 36 32 38Z" fill="#a8002d"/>
+</svg>

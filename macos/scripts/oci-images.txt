@@ -1,0 +1,7 @@
+# name  repository  digest of the linux/arm64 manifest   (Docker Official Images; tag when pinned on 2026-12-29)
+python library/python sha256:078a9749779e596fb8de1df43eec3501f730393f537766141fddf557b376d179 3.14.11-slim-trixie
+node library/node sha256:d7c0d0e26a08caae4633b9be54935402065f0fa12746fbeabc4ce59a2e19c365 24-bookworm-slim
+gcc library/gcc sha256:b5459551600c726d70d234a53ad13bab2490b62479122e1401b370d5cb635b6a 15.3.0
+# for scripts/setup-docker.sh, pinned on 2026-12-30: the engine (29.10.2), and the first image it contains
+docker library/docker sha256:ecf921bd820a6edfee3770395c87f67160766a1c50caefd546e578e58c987da1 29.10.2-dind
+alpine-oci library/alpine sha256:b5ac4df5e99669dffdfe70f57cf3002dc86c84de66424814811c8c035428ed4a 3.25.1

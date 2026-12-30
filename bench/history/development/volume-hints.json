@@ -1,0 +1,4836 @@
+{
+  "started_utc": "2026-12-30T01:54:29.519972+00:00",
+  "description": "Measure and verify a stack of whole-VM savepoints with a writable ext4 disk.\n\nThe guest changes one block, scattered blocks or the whole file per step.\nEvery edit includes sync. Direct I/O bypasses the guest page cache for all\nchecksums, including the final leaf and each undo. Times exclude validation.\nPSS growth includes the guest, disk mapping and controller as seen in the VMM\nprocess. File mode can also consume filesystem blocks outside this measure.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "edit"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 57512.0,
+          "p95": 57537,
+          "maximum": 57537
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 66149.5,
+          "p95": 66242,
+          "maximum": 66242
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 8672.0,
+          "p95": 10711,
+          "maximum": 10711
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 58452.0,
+          "p95": 58498,
+          "maximum": 58498
+        },
+        "create_us": {
+          "count": 4,
+          "median": 4376.150500000001,
+          "p95": 4825.597,
+          "maximum": 4825.597
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 4542.412,
+          "p95": 4822.3465,
+          "maximum": 4822.3465
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 3372.3909999999996,
+          "p95": 3479.7035,
+          "maximum": 3479.7035
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 40459.031,
+          "p95": 42676.991,
+          "maximum": 42676.991
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 37092.485,
+          "p95": 39753.655,
+          "maximum": 39753.655
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 27790.621,
+          "p95": 28396.365,
+          "maximum": 28396.365
+        },
+        "total_us": {
+          "count": 4,
+          "median": 104878.5655,
+          "p95": 110827.011,
+          "maximum": 110827.011
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 57514,
+          "stacked_kib": 66242,
+          "growth_kib": 8728,
+          "after_kib": 58458,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9787.126,
+              "edit_us": 4077.068,
+              "rollback_us": 2966.082,
+              "internal_us": 2618
+            },
+            {
+              "level": 2,
+              "create_us": 4125.899,
+              "edit_us": 5637.586,
+              "rollback_us": 2585.202,
+              "internal_us": 2326
+            },
+            {
+              "level": 3,
+              "create_us": 4038.568,
+              "edit_us": 4510.949,
+              "rollback_us": 2648.834,
+              "internal_us": 2379
+            },
+            {
+              "level": 4,
+              "create_us": 3935.375,
+              "edit_us": 4298.963,
+              "rollback_us": 3475.683,
+              "internal_us": 3132
+            },
+            {
+              "level": 5,
+              "create_us": 4239.892,
+              "edit_us": 4376.546,
+              "rollback_us": 3528.935,
+              "internal_us": 3198
+            },
+            {
+              "level": 6,
+              "create_us": 3786.621,
+              "edit_us": 5758.439,
+              "rollback_us": 3271.169,
+              "internal_us": 2978
+            },
+            {
+              "level": 7,
+              "create_us": 4928.678,
+              "edit_us": 3946.005,
+              "rollback_us": 3927.355,
+              "internal_us": 3620
+            },
+            {
+              "level": 8,
+              "create_us": 5203.856,
+              "edit_us": 3608.677,
+              "rollback_us": 5280.158,
+              "internal_us": 4935
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7131648,
+            "savepoint_disk_bytes": 43409408,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98308096
+          },
+          "full_checks": 10,
+          "create_us": 4182.8955000000005,
+          "edit_us": 4337.7545,
+          "rollback_us": 3373.426,
+          "create_total_us": 40046.015,
+          "edit_total_us": 36214.233,
+          "rollback_total_us": 27683.418,
+          "total_us": 103943.666,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 57510,
+          "stacked_kib": 66126,
+          "growth_kib": 8616,
+          "after_kib": 58442,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9190.652,
+              "edit_us": 3996.216,
+              "rollback_us": 2756.847,
+              "internal_us": 2418
+            },
+            {
+              "level": 2,
+              "create_us": 3523.515,
+              "edit_us": 5210.426,
+              "rollback_us": 2679.444,
+              "internal_us": 2439
+            },
+            {
+              "level": 3,
+              "create_us": 3985.526,
+              "edit_us": 4694.633,
+              "rollback_us": 2921.211,
+              "internal_us": 2644
+            },
+            {
+              "level": 4,
+              "create_us": 4570.001,
+              "edit_us": 4950.06,
+              "rollback_us": 3048.953,
+              "internal_us": 2763
+            },
+            {
+              "level": 5,
+              "create_us": 4885.148,
+              "edit_us": 5078.763,
+              "rollback_us": 3195.937,
+              "internal_us": 2905
+            },
+            {
+              "level": 6,
+              "create_us": 4568.81,
+              "edit_us": 6423.495,
+              "rollback_us": 4131.95,
+              "internal_us": 3722
+            },
+            {
+              "level": 7,
+              "create_us": 5633.206,
+              "edit_us": 4141.2,
+              "rollback_us": 3464.004,
+              "internal_us": 3192
+            },
+            {
+              "level": 8,
+              "create_us": 4515.189,
+              "edit_us": 3475.944,
+              "rollback_us": 4772.335,
+              "internal_us": 4443
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7033016,
+            "savepoint_disk_bytes": 43409408,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98279424
+          },
+          "full_checks": 10,
+          "create_us": 4569.405500000001,
+          "edit_us": 4822.3465,
+          "rollback_us": 3122.4449999999997,
+          "create_total_us": 40872.047,
+          "edit_total_us": 37970.737,
+          "rollback_total_us": 26970.681,
+          "total_us": 105813.465,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 57537,
+          "stacked_kib": 66122,
+          "growth_kib": 8585,
+          "after_kib": 58498,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10824.392,
+              "edit_us": 4573.52,
+              "rollback_us": 2944.601,
+              "internal_us": 2597
+            },
+            {
+              "level": 2,
+              "create_us": 3374.053,
+              "edit_us": 5516.072,
+              "rollback_us": 2976.863,
+              "internal_us": 2705
+            },
+            {
+              "level": 3,
+              "create_us": 3858.163,
+              "edit_us": 4477.519,
+              "rollback_us": 2711.166,
+              "internal_us": 2435
+            },
+            {
+              "level": 4,
+              "create_us": 4108.849,
+              "edit_us": 4063.038,
+              "rollback_us": 3713.11,
+              "internal_us": 3473
+            },
+            {
+              "level": 5,
+              "create_us": 4133.099,
+              "edit_us": 4208.69,
+              "rollback_us": 3303.349,
+              "internal_us": 3061
+            },
+            {
+              "level": 6,
+              "create_us": 4135.51,
+              "edit_us": 5953.784,
+              "rollback_us": 3783.972,
+              "internal_us": 3488
+            },
+            {
+              "level": 7,
+              "create_us": 4874.899,
+              "edit_us": 3713.509,
+              "rollback_us": 3656.058,
+              "internal_us": 3336
+            },
+            {
+              "level": 8,
+              "create_us": 4736.154,
+              "edit_us": 3124.855,
+              "rollback_us": 4808.705,
+              "internal_us": 4489
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 6983392,
+            "savepoint_disk_bytes": 43409408,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98177024
+          },
+          "full_checks": 10,
+          "create_us": 4134.3045,
+          "edit_us": 4343.1044999999995,
+          "rollback_us": 3479.7035,
+          "create_total_us": 40045.119,
+          "edit_total_us": 35630.987,
+          "rollback_total_us": 27897.824,
+          "total_us": 103573.93,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 55462,
+          "stacked_kib": 66173,
+          "growth_kib": 10711,
+          "after_kib": 58446,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10002.401,
+              "edit_us": 6861.505,
+              "rollback_us": 2848.609,
+              "internal_us": 2596
+            },
+            {
+              "level": 2,
+              "create_us": 4540.999,
+              "edit_us": 4926.469,
+              "rollback_us": 2789.208,
+              "internal_us": 2472
+            },
+            {
+              "level": 3,
+              "create_us": 3623.118,
+              "edit_us": 3965.575,
+              "rollback_us": 2865.45,
+              "internal_us": 2540
+            },
+            {
+              "level": 4,
+              "create_us": 4525.889,
+              "edit_us": 4556.97,
+              "rollback_us": 3324.33,
+              "internal_us": 3028
+            },
+            {
+              "level": 5,
+              "create_us": 4926.819,
+              "edit_us": 5087.631,
+              "rollback_us": 3418.382,
+              "internal_us": 3162
+            },
+            {
+              "level": 6,
+              "create_us": 5037.242,
+              "edit_us": 6811.053,
+              "rollback_us": 4445.997,
+              "internal_us": 3998
+            },
+            {
+              "level": 7,
+              "create_us": 5296.148,
+              "edit_us": 3913.485,
+              "rollback_us": 3626.907,
+              "internal_us": 3316
+            },
+            {
+              "level": 8,
+              "create_us": 4724.375,
+              "edit_us": 3630.967,
+              "rollback_us": 5077.482,
+              "internal_us": 4718
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7073720,
+            "savepoint_disk_bytes": 43409408,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 95768576
+          },
+          "full_checks": 10,
+          "create_us": 4825.597,
+          "edit_us": 4741.7195,
+          "rollback_us": 3371.3559999999998,
+          "create_total_us": 42676.991,
+          "edit_total_us": 39753.655,
+          "rollback_total_us": 28396.365,
+          "total_us": 110827.011,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "edit"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 57460.0,
+          "p95": 57510,
+          "maximum": 57510
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 66170.0,
+          "p95": 66206,
+          "maximum": 66206
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 8676.0,
+          "p95": 10744,
+          "maximum": 10744
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 58442.5,
+          "p95": 58450,
+          "maximum": 58450
+        },
+        "create_us": {
+          "count": 4,
+          "median": 4721.419250000001,
+          "p95": 5000.9005,
+          "maximum": 5000.9005
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 4435.8017500000005,
+          "p95": 4764.5105,
+          "maximum": 4764.5105
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 3849.96025,
+          "p95": 4073.3985000000002,
+          "maximum": 4073.3985000000002
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 42512.311,
+          "p95": 44714.984000000004,
+          "maximum": 44714.984000000004
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 35579.665,
+          "p95": 38707.292,
+          "maximum": 38707.292
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 31450.7045,
+          "p95": 32538.135,
+          "maximum": 32538.135
+        },
+        "total_us": {
+          "count": 4,
+          "median": 109845.121,
+          "p95": 115194.356,
+          "maximum": 115194.356
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 57510,
+          "stacked_kib": 66190,
+          "growth_kib": 8680,
+          "after_kib": 58446,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9848.768,
+              "edit_us": 3778.542,
+              "rollback_us": 2905.39,
+              "internal_us": 2597
+            },
+            {
+              "level": 2,
+              "create_us": 3236.767,
+              "edit_us": 3743.151,
+              "rollback_us": 3009.332,
+              "internal_us": 2677
+            },
+            {
+              "level": 3,
+              "create_us": 4340.415,
+              "edit_us": 3462.763,
+              "rollback_us": 3375.692,
+              "internal_us": 3068
+            },
+            {
+              "level": 4,
+              "create_us": 4102.19,
+              "edit_us": 3362.361,
+              "rollback_us": 3562.476,
+              "internal_us": 3292
+            },
+            {
+              "level": 5,
+              "create_us": 4229.162,
+              "edit_us": 4678.163,
+              "rollback_us": 4715.224,
+              "internal_us": 4331
+            },
+            {
+              "level": 6,
+              "create_us": 5485.322,
+              "edit_us": 6843.794,
+              "rollback_us": 3871.193,
+              "internal_us": 3536
+            },
+            {
+              "level": 7,
+              "create_us": 5164.755,
+              "edit_us": 3480.183,
+              "rollback_us": 3972.226,
+              "internal_us": 3656
+            },
+            {
+              "level": 8,
+              "create_us": 5218.635,
+              "edit_us": 3715.261,
+              "rollback_us": 5118.313,
+              "internal_us": 4751
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7095688,
+            "savepoint_disk_bytes": 43413504,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98054144
+          },
+          "full_checks": 10,
+          "create_us": 4752.585,
+          "edit_us": 3729.206,
+          "rollback_us": 3716.8345,
+          "create_total_us": 41626.014,
+          "edit_total_us": 33064.218,
+          "rollback_total_us": 30529.846,
+          "total_us": 105220.07800000001,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 57442,
+          "stacked_kib": 66114,
+          "growth_kib": 8672,
+          "after_kib": 58378,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9265.863,
+              "edit_us": 4398.856,
+              "rollback_us": 2749.907,
+              "internal_us": 2441
+            },
+            {
+              "level": 2,
+              "create_us": 3948.735,
+              "edit_us": 4937.529,
+              "rollback_us": 2855.709,
+              "internal_us": 2532
+            },
+            {
+              "level": 3,
+              "create_us": 3833.113,
+              "edit_us": 4264.952,
+              "rollback_us": 4155.149,
+              "internal_us": 3820
+            },
+            {
+              "level": 4,
+              "create_us": 3836.732,
+              "edit_us": 3524.836,
+              "rollback_us": 4114.429,
+              "internal_us": 3785
+            },
+            {
+              "level": 5,
+              "create_us": 3653.499,
+              "edit_us": 4612.132,
+              "rollback_us": 4264.872,
+              "internal_us": 3939
+            },
+            {
+              "level": 6,
+              "create_us": 5267.186,
+              "edit_us": 5816.05,
+              "rollback_us": 3804.631,
+              "internal_us": 3470
+            },
+            {
+              "level": 7,
+              "create_us": 5595.415,
+              "edit_us": 3289.411,
+              "rollback_us": 4032.368,
+              "internal_us": 3697
+            },
+            {
+              "level": 8,
+              "create_us": 6064.297,
+              "edit_us": 4159.901,
+              "rollback_us": 5152.264,
+              "internal_us": 4730
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7097488,
+            "savepoint_disk_bytes": 43413504,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98148352
+          },
+          "full_checks": 10,
+          "create_us": 4607.9605,
+          "edit_us": 4331.904,
+          "rollback_us": 4073.3985000000002,
+          "create_total_us": 41464.84,
+          "edit_total_us": 35003.667,
+          "rollback_total_us": 31129.329,
+          "total_us": 107597.836,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 55462,
+          "stacked_kib": 66206,
+          "growth_kib": 10744,
+          "after_kib": 58450,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9570.79,
+              "edit_us": 5466.091,
+              "rollback_us": 2860.589,
+              "internal_us": 2570
+            },
+            {
+              "level": 2,
+              "create_us": 3993.256,
+              "edit_us": 5033.511,
+              "rollback_us": 3960.114,
+              "internal_us": 3577
+            },
+            {
+              "level": 3,
+              "create_us": 4324.283,
+              "edit_us": 4379.635,
+              "rollback_us": 3300.898,
+              "internal_us": 2877
+            },
+            {
+              "level": 4,
+              "create_us": 4456.027,
+              "edit_us": 4668.603,
+              "rollback_us": 3418.461,
+              "internal_us": 3156
+            },
+            {
+              "level": 5,
+              "create_us": 4975.419,
+              "edit_us": 4860.418,
+              "rollback_us": 3560.505,
+              "internal_us": 3273
+            },
+            {
+              "level": 6,
+              "create_us": 5026.382,
+              "edit_us": 6466.295,
+              "rollback_us": 3946.175,
+              "internal_us": 3573
+            },
+            {
+              "level": 7,
+              "create_us": 6746.082,
+              "edit_us": 3689.519,
+              "rollback_us": 4862.757,
+              "internal_us": 4553
+            },
+            {
+              "level": 8,
+              "create_us": 5622.745,
+              "edit_us": 4143.22,
+              "rollback_us": 5862.581,
+              "internal_us": 5412
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7109568,
+            "savepoint_disk_bytes": 43413504,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 95932416
+          },
+          "full_checks": 10,
+          "create_us": 5000.9005,
+          "edit_us": 4764.5105,
+          "rollback_us": 3753.34,
+          "create_total_us": 44714.984000000004,
+          "edit_total_us": 38707.292,
+          "rollback_total_us": 31772.08,
+          "total_us": 115194.356,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 57478,
+          "stacked_kib": 66150,
+          "growth_kib": 8672,
+          "after_kib": 58439,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10936.254,
+              "edit_us": 4379.545,
+              "rollback_us": 3933.355,
+              "internal_us": 3612
+            },
+            {
+              "level": 2,
+              "create_us": 4556.73,
+              "edit_us": 5710.528,
+              "rollback_us": 3040.253,
+              "internal_us": 2713
+            },
+            {
+              "level": 3,
+              "create_us": 4337.185,
+              "edit_us": 4699.854,
+              "rollback_us": 3424.332,
+              "internal_us": 3137
+            },
+            {
+              "level": 4,
+              "create_us": 4760.425,
+              "edit_us": 4297.374,
+              "rollback_us": 3181.547,
+              "internal_us": 2869
+            },
+            {
+              "level": 5,
+              "create_us": 4292.374,
+              "edit_us": 4914.918,
+              "rollback_us": 5351.629,
+              "internal_us": 4900
+            },
+            {
+              "level": 6,
+              "create_us": 4620.082,
+              "edit_us": 5519.723,
+              "rollback_us": 4427.257,
+              "internal_us": 4070
+            },
+            {
+              "level": 7,
+              "create_us": 4991.98,
+              "edit_us": 3509.875,
+              "rollback_us": 3959.806,
+              "internal_us": 3619
+            },
+            {
+              "level": 8,
+              "create_us": 4903.578,
+              "edit_us": 3123.846,
+              "rollback_us": 5219.956,
+              "internal_us": 4874
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 7068952,
+            "savepoint_disk_bytes": 43413504,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 98271232
+          },
+          "full_checks": 10,
+          "create_us": 4690.253500000001,
+          "edit_us": 4539.699500000001,
+          "rollback_us": 3946.5805,
+          "create_total_us": 43398.608,
+          "edit_total_us": 36155.663,
+          "rollback_total_us": 32538.135,
+          "total_us": 112092.406,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "scatter"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 57530.0,
+          "p95": 57537,
+          "maximum": 57537
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 77250.0,
+          "p95": 78057,
+          "maximum": 78057
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 19716.5,
+          "p95": 22572,
+          "maximum": 22572
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 58376.0,
+          "p95": 58382,
+          "maximum": 58382
+        },
+        "create_us": {
+          "count": 4,
+          "median": 9905.9415,
+          "p95": 10116.769,
+          "maximum": 10116.769
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 38339.34175,
+          "p95": 39145.839,
+          "maximum": 39145.839
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 5305.816000000001,
+          "p95": 5474.762000000001,
+          "maximum": 5474.762000000001
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 79983.0655,
+          "p95": 82516.482,
+          "maximum": 82516.482
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 313228.194,
+          "p95": 321656.968,
+          "maximum": 321656.968
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 42908.0815,
+          "p95": 45276.166,
+          "maximum": 45276.166
+        },
+        "total_us": {
+          "count": 4,
+          "median": 436119.341,
+          "p95": 449449.616,
+          "maximum": 449449.616
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 55485,
+          "stacked_kib": 78057,
+          "growth_kib": 22572,
+          "after_kib": 56329,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9148.18,
+              "edit_us": 46743.868,
+              "rollback_us": 4628.172,
+              "internal_us": 4274
+            },
+            {
+              "level": 2,
+              "create_us": 8522.806,
+              "edit_us": 36696.475,
+              "rollback_us": 4780.226,
+              "internal_us": 4489
+            },
+            {
+              "level": 3,
+              "create_us": 8669.308,
+              "edit_us": 40396.974,
+              "rollback_us": 4488.18,
+              "internal_us": 4162
+            },
+            {
+              "level": 4,
+              "create_us": 11153.099,
+              "edit_us": 37787.152,
+              "rollback_us": 6106.907,
+              "internal_us": 5712
+            },
+            {
+              "level": 5,
+              "create_us": 9074.019,
+              "edit_us": 39114.872,
+              "rollback_us": 5509.554,
+              "internal_us": 5117
+            },
+            {
+              "level": 6,
+              "create_us": 10630.568,
+              "edit_us": 43719.784,
+              "rollback_us": 5300.058,
+              "internal_us": 4973
+            },
+            {
+              "level": 7,
+              "create_us": 12738.288,
+              "edit_us": 38021.037,
+              "rollback_us": 5671.987,
+              "internal_us": 5364
+            },
+            {
+              "level": 8,
+              "create_us": 12580.214,
+              "edit_us": 39176.806,
+              "rollback_us": 8791.082,
+              "internal_us": 8335
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15513680,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 122589184
+          },
+          "full_checks": 10,
+          "create_us": 9889.374,
+          "edit_us": 39145.839,
+          "rollback_us": 5404.8060000000005,
+          "create_total_us": 82516.482,
+          "edit_total_us": 321656.968,
+          "rollback_total_us": 45276.166,
+          "total_us": 449449.616,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 57537,
+          "stacked_kib": 77486,
+          "growth_kib": 19949,
+          "after_kib": 58382,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10797.481,
+              "edit_us": 47423.054,
+              "rollback_us": 3628.687,
+              "internal_us": 3382
+            },
+            {
+              "level": 2,
+              "create_us": 8837.924,
+              "edit_us": 38421.547,
+              "rollback_us": 4647.312,
+              "internal_us": 4415
+            },
+            {
+              "level": 3,
+              "create_us": 9854.808,
+              "edit_us": 39769.699,
+              "rollback_us": 4881.238,
+              "internal_us": 4638
+            },
+            {
+              "level": 4,
+              "create_us": 10406.91,
+              "edit_us": 37321.97,
+              "rollback_us": 5562.705,
+              "internal_us": 5309
+            },
+            {
+              "level": 5,
+              "create_us": 9163.372,
+              "edit_us": 37539.886,
+              "rollback_us": 5001.39,
+              "internal_us": 4721
+            },
+            {
+              "level": 6,
+              "create_us": 9774.895,
+              "edit_us": 37986.927,
+              "rollback_us": 5412.262,
+              "internal_us": 5140
+            },
+            {
+              "level": 7,
+              "create_us": 9990.21,
+              "edit_us": 35355.732,
+              "rollback_us": 5678.127,
+              "internal_us": 5374
+            },
+            {
+              "level": 8,
+              "create_us": 11789.805,
+              "edit_us": 37013.762,
+              "rollback_us": 8291.9,
+              "internal_us": 7933
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 14941664,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 127754240
+          },
+          "full_checks": 10,
+          "create_us": 9922.509,
+          "edit_us": 37763.4065,
+          "rollback_us": 5206.826,
+          "create_total_us": 80615.405,
+          "edit_total_us": 310832.577,
+          "rollback_total_us": 43103.621,
+          "total_us": 434551.603,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 57530,
+          "stacked_kib": 76113,
+          "growth_kib": 18583,
+          "after_kib": 58382,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 8657.148,
+              "edit_us": 43796.727,
+              "rollback_us": 3609.797,
+              "internal_us": 3360
+            },
+            {
+              "level": 2,
+              "create_us": 9026.608,
+              "edit_us": 37017.083,
+              "rollback_us": 4907.309,
+              "internal_us": 4635
+            },
+            {
+              "level": 3,
+              "create_us": 8394.732,
+              "edit_us": 39216.266,
+              "rollback_us": 4670.812,
+              "internal_us": 4359
+            },
+            {
+              "level": 4,
+              "create_us": 10030.311,
+              "edit_us": 36287.295,
+              "rollback_us": 5054.752,
+              "internal_us": 4808
+            },
+            {
+              "level": 5,
+              "create_us": 8651.519,
+              "edit_us": 36513.35,
+              "rollback_us": 5016.931,
+              "internal_us": 4703
+            },
+            {
+              "level": 6,
+              "create_us": 9475.908,
+              "edit_us": 39225.256,
+              "rollback_us": 5099.003,
+              "internal_us": 4831
+            },
+            {
+              "level": 7,
+              "create_us": 10571.085,
+              "edit_us": 39447.872,
+              "rollback_us": 5183.185,
+              "internal_us": 4883
+            },
+            {
+              "level": 8,
+              "create_us": 10608.356,
+              "edit_us": 38154.59,
+              "rollback_us": 8312.18,
+              "internal_us": 7988
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 13524232,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 126767104
+          },
+          "full_checks": 10,
+          "create_us": 9251.258,
+          "edit_us": 38685.428,
+          "rollback_us": 5035.8415,
+          "create_total_us": 75415.667,
+          "edit_total_us": 309658.439,
+          "rollback_total_us": 41853.969,
+          "total_us": 426928.075,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 57530,
+          "stacked_kib": 77014,
+          "growth_kib": 19484,
+          "after_kib": 58370,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 11961.909,
+              "edit_us": 55779.996,
+              "rollback_us": 3297.25,
+              "internal_us": 3063
+            },
+            {
+              "level": 2,
+              "create_us": 9625.912,
+              "edit_us": 39304.068,
+              "rollback_us": 4445.008,
+              "internal_us": 4189
+            },
+            {
+              "level": 3,
+              "create_us": 8944.357,
+              "edit_us": 36813.938,
+              "rollback_us": 6502.338,
+              "internal_us": 6143
+            },
+            {
+              "level": 4,
+              "create_us": 10256.808,
+              "edit_us": 34074.262,
+              "rollback_us": 5376.09,
+              "internal_us": 5023
+            },
+            {
+              "level": 5,
+              "create_us": 7856.789,
+              "edit_us": 38610.661,
+              "rollback_us": 5595.624,
+              "internal_us": 5322
+            },
+            {
+              "level": 6,
+              "create_us": 10160.855,
+              "edit_us": 39182.985,
+              "rollback_us": 5573.434,
+              "internal_us": 5312
+            },
+            {
+              "level": 7,
+              "create_us": 10072.683,
+              "edit_us": 34482.051,
+              "rollback_us": 5345.139,
+              "internal_us": 5084
+            },
+            {
+              "level": 8,
+              "create_us": 10471.413,
+              "edit_us": 37375.85,
+              "rollback_us": 6577.659,
+              "internal_us": 6254
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 14443888,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 123662336
+          },
+          "full_checks": 10,
+          "create_us": 10116.769,
+          "edit_us": 37993.2555,
+          "rollback_us": 5474.762000000001,
+          "create_total_us": 79350.726,
+          "edit_total_us": 315623.811,
+          "rollback_total_us": 42712.542,
+          "total_us": 437687.07899999997,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "scatter"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 56488.5,
+          "p95": 57527,
+          "maximum": 57527
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 77455.0,
+          "p95": 77638,
+          "maximum": 77638
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 20958.0,
+          "p95": 22184,
+          "maximum": 22184
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 58360.0,
+          "p95": 58378,
+          "maximum": 58378
+        },
+        "create_us": {
+          "count": 4,
+          "median": 11314.055250000001,
+          "p95": 11610.16,
+          "maximum": 11610.16
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 41413.28875,
+          "p95": 43718.1985,
+          "maximum": 43718.1985
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 6002.80725,
+          "p95": 6575.8835,
+          "maximum": 6575.8835
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 90457.3185,
+          "p95": 92492.12,
+          "maximum": 92492.12
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 336425.54099999997,
+          "p95": 345599.736,
+          "maximum": 345599.736
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 51329.633499999996,
+          "p95": 54971.458999999995,
+          "maximum": 54971.458999999995
+        },
+        "total_us": {
+          "count": 4,
+          "median": 478148.278,
+          "p95": 490324.18499999994,
+          "maximum": 490324.18499999994
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 57527,
+          "stacked_kib": 77503,
+          "growth_kib": 19976,
+          "after_kib": 58378,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10056.522,
+              "edit_us": 45598.599,
+              "rollback_us": 4610.152,
+              "internal_us": 4330
+            },
+            {
+              "level": 2,
+              "create_us": 9253.332,
+              "edit_us": 43939.09,
+              "rollback_us": 5420.351,
+              "internal_us": 5072
+            },
+            {
+              "level": 3,
+              "create_us": 11977.438,
+              "edit_us": 40275.791,
+              "rollback_us": 5739.649,
+              "internal_us": 5434
+            },
+            {
+              "level": 4,
+              "create_us": 10147.944,
+              "edit_us": 36865.139,
+              "rollback_us": 7154.443,
+              "internal_us": 6874
+            },
+            {
+              "level": 5,
+              "create_us": 9921.639,
+              "edit_us": 37461.564,
+              "rollback_us": 5843.881,
+              "internal_us": 5575
+            },
+            {
+              "level": 6,
+              "create_us": 11895.637,
+              "edit_us": 41636.804,
+              "rollback_us": 6134.638,
+              "internal_us": 5879
+            },
+            {
+              "level": 7,
+              "create_us": 12587.014,
+              "edit_us": 40863.565,
+              "rollback_us": 6428.335,
+              "internal_us": 6129
+            },
+            {
+              "level": 8,
+              "create_us": 13387.872,
+              "edit_us": 42536.986,
+              "rollback_us": 9095.489,
+              "internal_us": 8729
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 14951552,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 125222912
+          },
+          "full_checks": 10,
+          "create_us": 11021.7905,
+          "edit_us": 41250.1845,
+          "rollback_us": 5989.2595,
+          "create_total_us": 89227.398,
+          "edit_total_us": 329177.538,
+          "rollback_total_us": 50426.938,
+          "total_us": 468831.874,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 55454,
+          "stacked_kib": 77638,
+          "growth_kib": 22184,
+          "after_kib": 56313,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 8391.653,
+              "edit_us": 46931.432,
+              "rollback_us": 3495.913,
+              "internal_us": 3212
+            },
+            {
+              "level": 2,
+              "create_us": 7306.656,
+              "edit_us": 42718.35,
+              "rollback_us": 5124.283,
+              "internal_us": 4846
+            },
+            {
+              "level": 3,
+              "create_us": 11406.104,
+              "edit_us": 35662.26,
+              "rollback_us": 6367.194,
+              "internal_us": 6093
+            },
+            {
+              "level": 4,
+              "create_us": 11485.197,
+              "edit_us": 46135.803,
+              "rollback_us": 5700.867,
+              "internal_us": 5466
+            },
+            {
+              "level": 5,
+              "create_us": 10863.232,
+              "edit_us": 35706.802,
+              "rollback_us": 5348.16,
+              "internal_us": 4990
+            },
+            {
+              "level": 6,
+              "create_us": 11704.963,
+              "edit_us": 45190.72,
+              "rollback_us": 6331.843,
+              "internal_us": 5926
+            },
+            {
+              "level": 7,
+              "create_us": 10729.458,
+              "edit_us": 34981.684,
+              "rollback_us": 6981.837,
+              "internal_us": 6696
+            },
+            {
+              "level": 8,
+              "create_us": 12369.849,
+              "edit_us": 44718.047,
+              "rollback_us": 8511.335,
+              "internal_us": 8216
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15113008,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 122671104
+          },
+          "full_checks": 10,
+          "create_us": 11134.668,
+          "edit_us": 43718.1985,
+          "rollback_us": 6016.355,
+          "create_total_us": 84257.112,
+          "edit_total_us": 332045.098,
+          "rollback_total_us": 47861.432,
+          "total_us": 464163.642,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 55467,
+          "stacked_kib": 77407,
+          "growth_kib": 21940,
+          "after_kib": 58366,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 8956.435,
+              "edit_us": 55731.324,
+              "rollback_us": 5255.727,
+              "internal_us": 4925
+            },
+            {
+              "level": 2,
+              "create_us": 9300.554,
+              "edit_us": 49419.483,
+              "rollback_us": 5235.857,
+              "internal_us": 4878
+            },
+            {
+              "level": 3,
+              "create_us": 14625.033,
+              "edit_us": 40914.777,
+              "rollback_us": 5520.195,
+              "internal_us": 5224
+            },
+            {
+              "level": 4,
+              "create_us": 11015.154,
+              "edit_us": 39956.415,
+              "rollback_us": 8652.649,
+              "internal_us": 8377
+            },
+            {
+              "level": 5,
+              "create_us": 11450.887,
+              "edit_us": 39146.295,
+              "rollback_us": 6800.364,
+              "internal_us": 6494
+            },
+            {
+              "level": 6,
+              "create_us": 11721.833,
+              "edit_us": 40688.751,
+              "rollback_us": 8396.463,
+              "internal_us": 7964
+            },
+            {
+              "level": 7,
+              "create_us": 11535.998,
+              "edit_us": 37172.497,
+              "rollback_us": 6351.403,
+              "internal_us": 6021
+            },
+            {
+              "level": 8,
+              "create_us": 13081.345,
+              "edit_us": 37776.442,
+              "rollback_us": 8758.801,
+              "internal_us": 8287
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 14876168,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 125329408
+          },
+          "full_checks": 10,
+          "create_us": 11493.442500000001,
+          "edit_us": 40322.583,
+          "rollback_us": 6575.8835,
+          "create_total_us": 91687.239,
+          "edit_total_us": 340805.984,
+          "rollback_total_us": 54971.458999999995,
+          "total_us": 487464.682,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 57510,
+          "stacked_kib": 75950,
+          "growth_kib": 18440,
+          "after_kib": 58354,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 12086.132,
+              "edit_us": 54542.346,
+              "rollback_us": 4788.875,
+              "internal_us": 4538
+            },
+            {
+              "level": 2,
+              "create_us": 9050.478,
+              "edit_us": 50396.386,
+              "rollback_us": 4643.962,
+              "internal_us": 4362
+            },
+            {
+              "level": 3,
+              "create_us": 12329.406,
+              "edit_us": 42736.251,
+              "rollback_us": 5726.688,
+              "internal_us": 5372
+            },
+            {
+              "level": 4,
+              "create_us": 10812.242,
+              "edit_us": 38388.905,
+              "rollback_us": 6986.939,
+              "internal_us": 6676
+            },
+            {
+              "level": 5,
+              "create_us": 10301.528,
+              "edit_us": 40416.535,
+              "rollback_us": 5733.888,
+              "internal_us": 5443
+            },
+            {
+              "level": 6,
+              "create_us": 11134.188,
+              "edit_us": 38514.579,
+              "rollback_us": 5662.846,
+              "internal_us": 5285
+            },
+            {
+              "level": 7,
+              "create_us": 12898.792,
+              "edit_us": 37852.023,
+              "rollback_us": 7971.073,
+              "internal_us": 7644
+            },
+            {
+              "level": 8,
+              "create_us": 13879.354,
+              "edit_us": 42752.711,
+              "rollback_us": 10718.058,
+              "internal_us": 10366
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 13399528,
+            "savepoint_disk_bytes": 43417600,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 128946176
+          },
+          "full_checks": 10,
+          "create_us": 11610.16,
+          "edit_us": 41576.393,
+          "rollback_us": 5730.2880000000005,
+          "create_total_us": 92492.12,
+          "edit_total_us": 345599.736,
+          "rollback_total_us": 52232.329,
+          "total_us": 490324.18499999994,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "rewrite"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 55461.0,
+          "p95": 57530,
+          "maximum": 57530
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 69756.0,
+          "p95": 69848,
+          "maximum": 69848
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 14280.0,
+          "p95": 14392,
+          "maximum": 14392
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 56245.5,
+          "p95": 58316,
+          "maximum": 58316
+        },
+        "create_us": {
+          "count": 4,
+          "median": 6443.35575,
+          "p95": 8128.4915,
+          "maximum": 8128.4915
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 82147.36624999999,
+          "p95": 91339.538,
+          "maximum": 91339.538
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 3183.64425,
+          "p95": 3826.3275000000003,
+          "maximum": 3826.3275000000003
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 53431.09,
+          "p95": 71134.36,
+          "maximum": 71134.36
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 667575.579,
+          "p95": 733556.885,
+          "maximum": 733556.885
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 27179.387,
+          "p95": 30075.076,
+          "maximum": 30075.076
+        },
+        "total_us": {
+          "count": 4,
+          "median": 747019.9575,
+          "p95": 834766.321,
+          "maximum": 834766.321
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 55414,
+          "stacked_kib": 69622,
+          "growth_kib": 14208,
+          "after_kib": 56194,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9246.423,
+              "edit_us": 82660.365,
+              "rollback_us": 2978.142,
+              "internal_us": 2654
+            },
+            {
+              "level": 2,
+              "create_us": 4869.438,
+              "edit_us": 92165.755,
+              "rollback_us": 4193.041,
+              "internal_us": 3620
+            },
+            {
+              "level": 3,
+              "create_us": 8233.749,
+              "edit_us": 89025.597,
+              "rollback_us": 2809.918,
+              "internal_us": 2528
+            },
+            {
+              "level": 4,
+              "create_us": 5678.288,
+              "edit_us": 79467.907,
+              "rollback_us": 2726.056,
+              "internal_us": 2426
+            },
+            {
+              "level": 5,
+              "create_us": 5971.635,
+              "edit_us": 78733.128,
+              "rollback_us": 3100.574,
+              "internal_us": 2792
+            },
+            {
+              "level": 6,
+              "create_us": 5980.645,
+              "edit_us": 79935.769,
+              "rollback_us": 3090.875,
+              "internal_us": 2767
+            },
+            {
+              "level": 7,
+              "create_us": 6583.79,
+              "edit_us": 79356.483,
+              "rollback_us": 2879.021,
+              "internal_us": 2585
+            },
+            {
+              "level": 8,
+              "create_us": 6144.258,
+              "edit_us": 80748.278,
+              "rollback_us": 4584.85,
+              "internal_us": 4167
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8520016,
+            "savepoint_disk_bytes": 73388032,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 88006656
+          },
+          "full_checks": 10,
+          "create_us": 6062.4515,
+          "edit_us": 80342.02350000001,
+          "rollback_us": 3034.5085,
+          "create_total_us": 52708.226,
+          "edit_total_us": 662093.282,
+          "rollback_total_us": 26362.477,
+          "total_us": 741163.985,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 57530,
+          "stacked_kib": 69694,
+          "growth_kib": 12164,
+          "after_kib": 58316,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 15817.822,
+              "edit_us": 92328.987,
+              "rollback_us": 2950.882,
+              "internal_us": 2683
+            },
+            {
+              "level": 2,
+              "create_us": 6183.709,
+              "edit_us": 92160.503,
+              "rollback_us": 4252.412,
+              "internal_us": 3881
+            },
+            {
+              "level": 3,
+              "create_us": 8186.738,
+              "edit_us": 88981.667,
+              "rollback_us": 3688.719,
+              "internal_us": 3253
+            },
+            {
+              "level": 4,
+              "create_us": 6116.178,
+              "edit_us": 90518.573,
+              "rollback_us": 3163.767,
+              "internal_us": 2736
+            },
+            {
+              "level": 5,
+              "create_us": 8097.555,
+              "edit_us": 96500.976,
+              "rollback_us": 3148.745,
+              "internal_us": 2806
+            },
+            {
+              "level": 6,
+              "create_us": 6661.492,
+              "edit_us": 104396.019,
+              "rollback_us": 3976.216,
+              "internal_us": 3644
+            },
+            {
+              "level": 7,
+              "create_us": 11911.438,
+              "edit_us": 82415.799,
+              "rollback_us": 3963.936,
+              "internal_us": 3346
+            },
+            {
+              "level": 8,
+              "create_us": 8159.428,
+              "edit_us": 86254.361,
+              "rollback_us": 4930.399,
+              "internal_us": 4537
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8516168,
+            "savepoint_disk_bytes": 73388032,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 89989120
+          },
+          "full_checks": 10,
+          "create_us": 8128.4915,
+          "edit_us": 91339.538,
+          "rollback_us": 3826.3275000000003,
+          "create_total_us": 71134.36,
+          "edit_total_us": 733556.885,
+          "rollback_total_us": 30075.076,
+          "total_us": 834766.321,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 55466,
+          "stacked_kib": 69818,
+          "growth_kib": 14352,
+          "after_kib": 56255,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 10839.231,
+              "edit_us": 88828.193,
+              "rollback_us": 3285.349,
+              "internal_us": 2998
+            },
+            {
+              "level": 2,
+              "create_us": 4691.793,
+              "edit_us": 82032.899,
+              "rollback_us": 3044.263,
+              "internal_us": 2710
+            },
+            {
+              "level": 3,
+              "create_us": 6439.916,
+              "edit_us": 81747.042,
+              "rollback_us": 2950.511,
+              "internal_us": 2694
+            },
+            {
+              "level": 4,
+              "create_us": 5572.184,
+              "edit_us": 80746.278,
+              "rollback_us": 2811.488,
+              "internal_us": 2437
+            },
+            {
+              "level": 5,
+              "create_us": 7516.501,
+              "edit_us": 81625.369,
+              "rollback_us": 2950.471,
+              "internal_us": 2645
+            },
+            {
+              "level": 6,
+              "create_us": 6067.116,
+              "edit_us": 81777.542,
+              "rollback_us": 3178.877,
+              "internal_us": 2798
+            },
+            {
+              "level": 7,
+              "create_us": 6629.28,
+              "edit_us": 86159.669,
+              "rollback_us": 3455.624,
+              "internal_us": 3142
+            },
+            {
+              "level": 8,
+              "create_us": 6017.695,
+              "edit_us": 90140.884,
+              "rollback_us": 4367.755,
+              "internal_us": 3934
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8663496,
+            "savepoint_disk_bytes": 73388032,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 85528576
+          },
+          "full_checks": 10,
+          "create_us": 6253.516,
+          "edit_us": 81905.2205,
+          "rollback_us": 3111.5699999999997,
+          "create_total_us": 53773.716,
+          "edit_total_us": 673057.876,
+          "rollback_total_us": 26044.338,
+          "total_us": 752875.93,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 55456,
+          "stacked_kib": 69848,
+          "growth_kib": 14392,
+          "after_kib": 56236,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 8314.04,
+              "edit_us": 84348.515,
+              "rollback_us": 2967.182,
+              "internal_us": 2475
+            },
+            {
+              "level": 2,
+              "create_us": 6354.695,
+              "edit_us": 80955.612,
+              "rollback_us": 3544.255,
+              "internal_us": 3229
+            },
+            {
+              "level": 3,
+              "create_us": 7027.071,
+              "edit_us": 83829.513,
+              "rollback_us": 3681.699,
+              "internal_us": 3320
+            },
+            {
+              "level": 4,
+              "create_us": 4943.418,
+              "edit_us": 80780.218,
+              "rollback_us": 3624.287,
+              "internal_us": 3228
+            },
+            {
+              "level": 5,
+              "create_us": 6939.878,
+              "edit_us": 82582.511,
+              "rollback_us": 2948.622,
+              "internal_us": 2691
+            },
+            {
+              "level": 6,
+              "create_us": 6242.971,
+              "edit_us": 83744.429,
+              "rollback_us": 2850.329,
+              "internal_us": 2603
+            },
+            {
+              "level": 7,
+              "create_us": 6700.162,
+              "edit_us": 80478.072,
+              "rollback_us": 2942.391,
+              "internal_us": 2650
+            },
+            {
+              "level": 8,
+              "create_us": 6566.229,
+              "edit_us": 82196.513,
+              "rollback_us": 5437.532,
+              "internal_us": 5124
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8697784,
+            "savepoint_disk_bytes": 73388032,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 85495808
+          },
+          "full_checks": 10,
+          "create_us": 6633.1955,
+          "edit_us": 82389.512,
+          "rollback_us": 3255.7185,
+          "create_total_us": 53088.464,
+          "edit_total_us": 658915.383,
+          "rollback_total_us": 27996.297,
+          "total_us": 740000.1440000001,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 4,
+        "disk_mode": "file",
+        "workload": "rewrite"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 55486.5,
+          "p95": 57491,
+          "maximum": 57491
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 69842.0,
+          "p95": 69943,
+          "maximum": 69943
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 14372.0,
+          "p95": 14477,
+          "maximum": 14477
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 57309.0,
+          "p95": 58350,
+          "maximum": 58350
+        },
+        "create_us": {
+          "count": 4,
+          "median": 6698.6895,
+          "p95": 6854.02,
+          "maximum": 6854.02
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 138880.42275,
+          "p95": 139792.14750000002,
+          "maximum": 139792.14750000002
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 3639.2557500000003,
+          "p95": 4264.9985,
+          "maximum": 4264.9985
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 56246.635500000004,
+          "p95": 59348.922,
+          "maximum": 59348.922
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 1020402.1865000001,
+          "p95": 1033441.329,
+          "maximum": 1033441.329
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 30051.904000000002,
+          "p95": 33785.678,
+          "maximum": 33785.678
+        },
+        "total_us": {
+          "count": 4,
+          "median": 1108749.02,
+          "p95": 1120754.008,
+          "maximum": 1120754.008
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 55433,
+          "stacked_kib": 69910,
+          "growth_kib": 14477,
+          "after_kib": 56295,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 8686.63,
+              "edit_us": 81656.389,
+              "rollback_us": 3251.299,
+              "internal_us": 3017
+            },
+            {
+              "level": 2,
+              "create_us": 4843.617,
+              "edit_us": 84272.543,
+              "rollback_us": 4705.565,
+              "internal_us": 4378
+            },
+            {
+              "level": 3,
+              "create_us": 6546.988,
+              "edit_us": 141155.685,
+              "rollback_us": 3523.066,
+              "internal_us": 3176
+            },
+            {
+              "level": 4,
+              "create_us": 6437.035,
+              "edit_us": 136457.942,
+              "rollback_us": 4486.74,
+              "internal_us": 3924
+            },
+            {
+              "level": 5,
+              "create_us": 6861.276,
+              "edit_us": 140910.779,
+              "rollback_us": 4837.855,
+              "internal_us": 4248
+            },
+            {
+              "level": 6,
+              "create_us": 6430.065,
+              "edit_us": 157985.151,
+              "rollback_us": 4043.257,
+              "internal_us": 3751
+            },
+            {
+              "level": 7,
+              "create_us": 7133.581,
+              "edit_us": 152329.324,
+              "rollback_us": 3971.976,
+              "internal_us": 3625
+            },
+            {
+              "level": 8,
+              "create_us": 6587.809,
+              "edit_us": 138673.516,
+              "rollback_us": 4965.92,
+              "internal_us": 4631
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8712160,
+            "savepoint_disk_bytes": 73412608,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 87822336
+          },
+          "full_checks": 10,
+          "create_us": 6567.3985,
+          "edit_us": 139792.14750000002,
+          "rollback_us": 4264.9985,
+          "create_total_us": 53527.001,
+          "edit_total_us": 1033441.329,
+          "rollback_total_us": 33785.678,
+          "total_us": 1120754.008,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 55486,
+          "stacked_kib": 69774,
+          "growth_kib": 14288,
+          "after_kib": 58350,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 14588.652,
+              "edit_us": 85538.274,
+              "rollback_us": 2792.608,
+              "internal_us": 2497
+            },
+            {
+              "level": 2,
+              "create_us": 4809.056,
+              "edit_us": 82789.806,
+              "rollback_us": 3296.65,
+              "internal_us": 3001
+            },
+            {
+              "level": 3,
+              "create_us": 6170.879,
+              "edit_us": 136236.517,
+              "rollback_us": 3713.85,
+              "internal_us": 3435
+            },
+            {
+              "level": 4,
+              "create_us": 6012.644,
+              "edit_us": 142472.777,
+              "rollback_us": 3630.128,
+              "internal_us": 3352
+            },
+            {
+              "level": 5,
+              "create_us": 7057.511,
+              "edit_us": 136128.793,
+              "rollback_us": 3354.521,
+              "internal_us": 3065
+            },
+            {
+              "level": 6,
+              "create_us": 6538.008,
+              "edit_us": 151811.031,
+              "rollback_us": 3697.089,
+              "internal_us": 3440
+            },
+            {
+              "level": 7,
+              "create_us": 7602.844,
+              "edit_us": 148894.551,
+              "rollback_us": 3776.121,
+              "internal_us": 3511
+            },
+            {
+              "level": 8,
+              "create_us": 6569.328,
+              "edit_us": 140866.988,
+              "rollback_us": 4490.118,
+              "internal_us": 4231
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8562336,
+            "savepoint_disk_bytes": 73412608,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 85770240
+          },
+          "full_checks": 10,
+          "create_us": 6553.668,
+          "edit_us": 138551.7525,
+          "rollback_us": 3663.6085000000003,
+          "create_total_us": 59348.922,
+          "edit_total_us": 1024738.737,
+          "rollback_total_us": 28751.085,
+          "total_us": 1112838.744,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 57491,
+          "stacked_kib": 69747,
+          "growth_kib": 12256,
+          "after_kib": 58315,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9583.041,
+              "edit_us": 81119.807,
+              "rollback_us": 3665.0,
+              "internal_us": 3142
+            },
+            {
+              "level": 2,
+              "create_us": 4931.029,
+              "edit_us": 80694.017,
+              "rollback_us": 2964.472,
+              "internal_us": 2708
+            },
+            {
+              "level": 3,
+              "create_us": 7120.961,
+              "edit_us": 140249.013,
+              "rollback_us": 3423.803,
+              "internal_us": 3105
+            },
+            {
+              "level": 4,
+              "create_us": 6359.864,
+              "edit_us": 138169.173,
+              "rollback_us": 3116.015,
+              "internal_us": 2851
+            },
+            {
+              "level": 5,
+              "create_us": 6641.101,
+              "edit_us": 150241.254,
+              "rollback_us": 3789.012,
+              "internal_us": 3406
+            },
+            {
+              "level": 6,
+              "create_us": 6282.54,
+              "edit_us": 142979.83,
+              "rollback_us": 3681.939,
+              "internal_us": 3307
+            },
+            {
+              "level": 7,
+              "create_us": 7018.86,
+              "edit_us": 142059.045,
+              "rollback_us": 3564.806,
+              "internal_us": 3293
+            },
+            {
+              "level": 8,
+              "create_us": 7060.22,
+              "edit_us": 137179.878,
+              "rollback_us": 4800.756,
+              "internal_us": 4465
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8593528,
+            "savepoint_disk_bytes": 73412608,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 90251264
+          },
+          "full_checks": 10,
+          "create_us": 6829.9805,
+          "edit_us": 139209.093,
+          "rollback_us": 3614.9030000000002,
+          "create_total_us": 54997.616,
+          "edit_total_us": 1012692.017,
+          "rollback_total_us": 29005.803,
+          "total_us": 1096695.436,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 55487,
+          "stacked_kib": 69943,
+          "growth_kib": 14456,
+          "after_kib": 56303,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 9559.65,
+              "edit_us": 83857.222,
+              "rollback_us": 3073.533,
+              "internal_us": 2792
+            },
+            {
+              "level": 2,
+              "create_us": 5899.102,
+              "edit_us": 82947.81,
+              "rollback_us": 2869.089,
+              "internal_us": 2582
+            },
+            {
+              "level": 3,
+              "create_us": 7024.769,
+              "edit_us": 142129.588,
+              "rollback_us": 3432.552,
+              "internal_us": 3077
+            },
+            {
+              "level": 4,
+              "create_us": 8917.105,
+              "edit_us": 154329.602,
+              "rollback_us": 3180.366,
+              "internal_us": 2942
+            },
+            {
+              "level": 5,
+              "create_us": 6809.424,
+              "edit_us": 137251.181,
+              "rollback_us": 4658.162,
+              "internal_us": 4367
+            },
+            {
+              "level": 6,
+              "create_us": 5869.471,
+              "edit_us": 136636.546,
+              "rollback_us": 4167.371,
+              "internal_us": 3886
+            },
+            {
+              "level": 7,
+              "create_us": 6898.616,
+              "edit_us": 139950.475,
+              "rollback_us": 3770.6,
+              "internal_us": 3487
+            },
+            {
+              "level": 8,
+              "create_us": 6517.518,
+              "edit_us": 138963.212,
+              "rollback_us": 5946.332,
+              "internal_us": 5613
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8749680,
+            "savepoint_disk_bytes": 73412608,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 87826432
+          },
+          "full_checks": 10,
+          "create_us": 6854.02,
+          "edit_us": 138107.19650000002,
+          "rollback_us": 3601.576,
+          "create_total_us": 57495.655,
+          "edit_total_us": 1016065.636,
+          "rollback_total_us": 31098.005,
+          "total_us": 1104659.296,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "edit"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 112846.5,
+          "p95": 112851,
+          "maximum": 112851
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 122638.5,
+          "p95": 123699,
+          "maximum": 123699
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 9800.0,
+          "p95": 12864,
+          "maximum": 12864
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 114598.0,
+          "p95": 114655,
+          "maximum": 114655
+        },
+        "create_us": {
+          "count": 4,
+          "median": 6532.858,
+          "p95": 6814.6245,
+          "maximum": 6814.6245
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 4163.025,
+          "p95": 4905.313,
+          "maximum": 4905.313
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 6847.023,
+          "p95": 8433.1485,
+          "maximum": 8433.1485
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 79218.87,
+          "p95": 80669.206,
+          "maximum": 80669.206
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 35748.777,
+          "p95": 38801.837,
+          "maximum": 38801.837
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 60131.0355,
+          "p95": 67558.602,
+          "maximum": 67558.602
+        },
+        "total_us": {
+          "count": 4,
+          "median": 176034.1165,
+          "p95": 181044.678,
+          "maximum": 181044.678
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 112851,
+          "stacked_kib": 121551,
+          "growth_kib": 8700,
+          "after_kib": 114581,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 35409.153,
+              "edit_us": 5404.841,
+              "rollback_us": 6432.645,
+              "internal_us": 6085
+            },
+            {
+              "level": 2,
+              "create_us": 6881.816,
+              "edit_us": 4004.475,
+              "rollback_us": 5841.871,
+              "internal_us": 5542
+            },
+            {
+              "level": 3,
+              "create_us": 6253.971,
+              "edit_us": 6077.725,
+              "rollback_us": 5997.163,
+              "internal_us": 5674
+            },
+            {
+              "level": 4,
+              "create_us": 6721.642,
+              "edit_us": 3977.406,
+              "rollback_us": 5983.813,
+              "internal_us": 5588
+            },
+            {
+              "level": 5,
+              "create_us": 6491.207,
+              "edit_us": 4731.995,
+              "rollback_us": 6635.981,
+              "internal_us": 6329
+            },
+            {
+              "level": 6,
+              "create_us": 6114.717,
+              "edit_us": 4630.212,
+              "rollback_us": 6530.278,
+              "internal_us": 6160
+            },
+            {
+              "level": 7,
+              "create_us": 6438.436,
+              "edit_us": 3790.922,
+              "rollback_us": 7322.586,
+              "internal_us": 7002
+            },
+            {
+              "level": 8,
+              "create_us": 6310.232,
+              "edit_us": 3210.468,
+              "rollback_us": 8430.963,
+              "internal_us": 8079
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8501120,
+            "savepoint_disk_bytes": 278282240,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 335880192
+          },
+          "full_checks": 10,
+          "create_us": 6464.8215,
+          "edit_us": 4317.3435,
+          "rollback_us": 6481.4615,
+          "create_total_us": 80621.174,
+          "edit_total_us": 35828.044,
+          "rollback_total_us": 53175.3,
+          "total_us": 169624.518,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 112842,
+          "stacked_kib": 121594,
+          "growth_kib": 8752,
+          "after_kib": 114655,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 33478.827,
+              "edit_us": 6057.856,
+              "rollback_us": 6244.321,
+              "internal_us": 5891
+            },
+            {
+              "level": 2,
+              "create_us": 6369.203,
+              "edit_us": 5113.283,
+              "rollback_us": 6449.856,
+              "internal_us": 6069
+            },
+            {
+              "level": 3,
+              "create_us": 6138.849,
+              "edit_us": 5171.275,
+              "rollback_us": 6935.418,
+              "internal_us": 6486
+            },
+            {
+              "level": 4,
+              "create_us": 6526.377,
+              "edit_us": 4029.748,
+              "rollback_us": 7627.934,
+              "internal_us": 7141
+            },
+            {
+              "level": 5,
+              "create_us": 6587.908,
+              "edit_us": 4697.343,
+              "rollback_us": 9011.068,
+              "internal_us": 8535
+            },
+            {
+              "level": 6,
+              "create_us": 7041.341,
+              "edit_us": 5647.316,
+              "rollback_us": 6353.202,
+              "internal_us": 5996
+            },
+            {
+              "level": 7,
+              "create_us": 7155.393,
+              "edit_us": 4399.437,
+              "rollback_us": 6978.818,
+              "internal_us": 6691
+            },
+            {
+              "level": 8,
+              "create_us": 7371.308,
+              "edit_us": 3685.579,
+              "rollback_us": 9037.077,
+              "internal_us": 8589
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8491232,
+            "savepoint_disk_bytes": 278282240,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 336089088
+          },
+          "full_checks": 10,
+          "create_us": 6814.6245,
+          "edit_us": 4905.313,
+          "rollback_us": 6957.118,
+          "create_total_us": 80669.206,
+          "edit_total_us": 38801.837,
+          "rollback_total_us": 58637.693999999996,
+          "total_us": 178108.737,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 110819,
+          "stacked_kib": 123683,
+          "growth_kib": 12864,
+          "after_kib": 112567,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 33818.186,
+              "edit_us": 8755.171,
+              "rollback_us": 5954.094,
+              "internal_us": 5660
+            },
+            {
+              "level": 2,
+              "create_us": 5998.985,
+              "edit_us": 3320.08,
+              "rollback_us": 6568.339,
+              "internal_us": 6224
+            },
+            {
+              "level": 3,
+              "create_us": 5624.056,
+              "edit_us": 4099.459,
+              "rollback_us": 6096.877,
+              "internal_us": 5726
+            },
+            {
+              "level": 4,
+              "create_us": 6156.099,
+              "edit_us": 3070.803,
+              "rollback_us": 6109.647,
+              "internal_us": 5828
+            },
+            {
+              "level": 5,
+              "create_us": 5853.761,
+              "edit_us": 4430.307,
+              "rollback_us": 10175.285,
+              "internal_us": 9791
+            },
+            {
+              "level": 6,
+              "create_us": 6377.884,
+              "edit_us": 4713.154,
+              "rollback_us": 7014.509,
+              "internal_us": 6718
+            },
+            {
+              "level": 7,
+              "create_us": 6930.837,
+              "edit_us": 3387.951,
+              "rollback_us": 6905.517,
+              "internal_us": 6587
+            },
+            {
+              "level": 8,
+              "create_us": 6323.253,
+              "edit_us": 3475.133,
+              "rollback_us": 12800.109,
+              "internal_us": 12233
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8568144,
+            "savepoint_disk_bytes": 278282240,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 339963904
+          },
+          "full_checks": 10,
+          "create_us": 6239.6759999999995,
+          "edit_us": 3787.296,
+          "rollback_us": 6736.928,
+          "create_total_us": 77083.061,
+          "edit_total_us": 35252.058,
+          "rollback_total_us": 61624.377,
+          "total_us": 173959.49599999998,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 112851,
+          "stacked_kib": 123699,
+          "growth_kib": 10848,
+          "after_kib": 114615,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32691.218,
+              "edit_us": 6055.086,
+              "rollback_us": 5710.618,
+              "internal_us": 5435
+            },
+            {
+              "level": 2,
+              "create_us": 5767.859,
+              "edit_us": 4032.567,
+              "rollback_us": 5870.272,
+              "internal_us": 5564
+            },
+            {
+              "level": 3,
+              "create_us": 6035.725,
+              "edit_us": 3764.301,
+              "rollback_us": 12032.571,
+              "internal_us": 11439
+            },
+            {
+              "level": 4,
+              "create_us": 6721.342,
+              "edit_us": 4384.346,
+              "rollback_us": 7832.709,
+              "internal_us": 7242
+            },
+            {
+              "level": 5,
+              "create_us": 6584.659,
+              "edit_us": 3984.846,
+              "rollback_us": 10215.946,
+              "internal_us": 9422
+            },
+            {
+              "level": 6,
+              "create_us": 6617.13,
+              "edit_us": 6412.474,
+              "rollback_us": 7825.09,
+              "internal_us": 7449
+            },
+            {
+              "level": 7,
+              "create_us": 6907.357,
+              "edit_us": 3471.194,
+              "rollback_us": 9037.808,
+              "internal_us": 8506
+            },
+            {
+              "level": 8,
+              "create_us": 6491.276,
+              "edit_us": 3564.696,
+              "rollback_us": 9033.588,
+              "internal_us": 8568
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8584760,
+            "savepoint_disk_bytes": 278282240,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 342110208
+          },
+          "full_checks": 10,
+          "create_us": 6600.8945,
+          "edit_us": 4008.7065000000002,
+          "rollback_us": 8433.1485,
+          "create_total_us": 77816.566,
+          "edit_total_us": 35669.51,
+          "rollback_total_us": 67558.602,
+          "total_us": 181044.678,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "edit"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 112849.0,
+          "p95": 112869,
+          "maximum": 112869
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 123583.0,
+          "p95": 123691,
+          "maximum": 123691
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 10758.0,
+          "p95": 10822,
+          "maximum": 10822
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 114597.5,
+          "p95": 114633,
+          "maximum": 114633
+        },
+        "create_us": {
+          "count": 4,
+          "median": 6646.44075,
+          "p95": 7000.929,
+          "maximum": 7000.929
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 4574.1182499999995,
+          "p95": 4793.2305,
+          "maximum": 4793.2305
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 7083.81575,
+          "p95": 7362.227999999999,
+          "maximum": 7362.227999999999
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 84062.647,
+          "p95": 88215.102,
+          "maximum": 88215.102
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 36801.89,
+          "p95": 38209.361,
+          "maximum": 38209.361
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 58900.1365,
+          "p95": 63311.426,
+          "maximum": 63311.426
+        },
+        "total_us": {
+          "count": 4,
+          "median": 179592.73200000002,
+          "p95": 187714.869,
+          "maximum": 187714.869
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 112869,
+          "stacked_kib": 123691,
+          "growth_kib": 10822,
+          "after_kib": 114633,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 39837.351,
+              "edit_us": 6118.487,
+              "rollback_us": 6623.06,
+              "internal_us": 6287
+            },
+            {
+              "level": 2,
+              "create_us": 5913.072,
+              "edit_us": 5493.873,
+              "rollback_us": 6038.676,
+              "internal_us": 5701
+            },
+            {
+              "level": 3,
+              "create_us": 5936.443,
+              "edit_us": 4116.64,
+              "rollback_us": 6604.839,
+              "internal_us": 6262
+            },
+            {
+              "level": 4,
+              "create_us": 5650.216,
+              "edit_us": 3782.761,
+              "rollback_us": 6675.7,
+              "internal_us": 6330
+            },
+            {
+              "level": 5,
+              "create_us": 5755.969,
+              "edit_us": 4592.391,
+              "rollback_us": 7004.899,
+              "internal_us": 6711
+            },
+            {
+              "level": 6,
+              "create_us": 6343.642,
+              "edit_us": 4562.62,
+              "rollback_us": 7391.688,
+              "internal_us": 7037
+            },
+            {
+              "level": 7,
+              "create_us": 7067.841,
+              "edit_us": 4271.802,
+              "rollback_us": 7197.544,
+              "internal_us": 6830
+            },
+            {
+              "level": 8,
+              "create_us": 8399.532,
+              "edit_us": 3896.724,
+              "rollback_us": 9816.976,
+              "internal_us": 9346
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8567560,
+            "savepoint_disk_bytes": 278290432,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 341987328
+          },
+          "full_checks": 10,
+          "create_us": 6140.0425,
+          "edit_us": 4417.210999999999,
+          "rollback_us": 6840.2995,
+          "create_total_us": 84904.066,
+          "edit_total_us": 36835.298,
+          "rollback_total_us": 57353.382,
+          "total_us": 179092.746,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 112843,
+          "stacked_kib": 123639,
+          "growth_kib": 10796,
+          "after_kib": 114607,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 41956.172,
+              "edit_us": 5453.701,
+              "rollback_us": 6698.011,
+              "internal_us": 6276
+            },
+            {
+              "level": 2,
+              "create_us": 5750.899,
+              "edit_us": 4537.309,
+              "rollback_us": 6745.622,
+              "internal_us": 6400
+            },
+            {
+              "level": 3,
+              "create_us": 5698.057,
+              "edit_us": 4357.576,
+              "rollback_us": 7428.61,
+              "internal_us": 7060
+            },
+            {
+              "level": 4,
+              "create_us": 6243.082,
+              "edit_us": 3925.284,
+              "rollback_us": 7288.496,
+              "internal_us": 6917
+            },
+            {
+              "level": 5,
+              "create_us": 5947.534,
+              "edit_us": 4559.2,
+              "rollback_us": 7295.846,
+              "internal_us": 6997
+            },
+            {
+              "level": 6,
+              "create_us": 6563.97,
+              "edit_us": 5671.276,
+              "rollback_us": 7765.177,
+              "internal_us": 7411
+            },
+            {
+              "level": 7,
+              "create_us": 7627.043,
+              "edit_us": 4555.22,
+              "rollback_us": 8335.181,
+              "internal_us": 7900
+            },
+            {
+              "level": 8,
+              "create_us": 8428.345,
+              "edit_us": 3128.775,
+              "rollback_us": 11754.483,
+              "internal_us": 11303
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8535824,
+            "savepoint_disk_bytes": 278290432,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 339816448
+          },
+          "full_checks": 10,
+          "create_us": 6403.526,
+          "edit_us": 4546.2645,
+          "rollback_us": 7362.227999999999,
+          "create_total_us": 88215.102,
+          "edit_total_us": 36188.341,
+          "rollback_total_us": 63311.426,
+          "total_us": 187714.869,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 112855,
+          "stacked_kib": 121563,
+          "growth_kib": 8708,
+          "after_kib": 114588,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32378.461,
+              "edit_us": 5949.445,
+              "rollback_us": 6792.084,
+              "internal_us": 6480
+            },
+            {
+              "level": 2,
+              "create_us": 5642.325,
+              "edit_us": 4508.789,
+              "rollback_us": 6558.148,
+              "internal_us": 6183
+            },
+            {
+              "level": 3,
+              "create_us": 6009.086,
+              "edit_us": 4629.643,
+              "rollback_us": 7451.54,
+              "internal_us": 7080
+            },
+            {
+              "level": 4,
+              "create_us": 9691.254,
+              "edit_us": 4863.358,
+              "rollback_us": 6958.408,
+              "internal_us": 6638
+            },
+            {
+              "level": 5,
+              "create_us": 6663.34,
+              "edit_us": 4574.301,
+              "rollback_us": 6874.955,
+              "internal_us": 6566
+            },
+            {
+              "level": 6,
+              "create_us": 8986.537,
+              "edit_us": 5658.577,
+              "rollback_us": 8773.343,
+              "internal_us": 8368
+            },
+            {
+              "level": 7,
+              "create_us": 7115.371,
+              "edit_us": 3652.678,
+              "rollback_us": 8621.568,
+              "internal_us": 8213
+            },
+            {
+              "level": 8,
+              "create_us": 6531.277,
+              "edit_us": 2931.691,
+              "rollback_us": 8276.539,
+              "internal_us": 7860
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8514736,
+            "savepoint_disk_bytes": 278290432,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 335765504
+          },
+          "full_checks": 10,
+          "create_us": 6889.3555,
+          "edit_us": 4601.972,
+          "rollback_us": 7204.974,
+          "create_total_us": 83017.651,
+          "edit_total_us": 36768.482,
+          "rollback_total_us": 60306.585,
+          "total_us": 180092.718,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 112807,
+          "stacked_kib": 123527,
+          "growth_kib": 10720,
+          "after_kib": 114575,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 34447.821,
+              "edit_us": 5972.614,
+              "rollback_us": 6661.572,
+              "internal_us": 6325
+            },
+            {
+              "level": 2,
+              "create_us": 6679.271,
+              "edit_us": 4731.524,
+              "rollback_us": 6691.42,
+              "internal_us": 6345
+            },
+            {
+              "level": 3,
+              "create_us": 6793.364,
+              "edit_us": 6445.995,
+              "rollback_us": 6276.821,
+              "internal_us": 5936
+            },
+            {
+              "level": 4,
+              "create_us": 7063.44,
+              "edit_us": 4118.44,
+              "rollback_us": 7233.895,
+              "internal_us": 6837
+            },
+            {
+              "level": 5,
+              "create_us": 6938.418,
+              "edit_us": 4854.937,
+              "rollback_us": 8201.009,
+              "internal_us": 7807
+            },
+            {
+              "level": 6,
+              "create_us": 7377.328,
+              "edit_us": 5196.435,
+              "rollback_us": 7419.979,
+              "internal_us": 6847
+            },
+            {
+              "level": 7,
+              "create_us": 6715.342,
+              "edit_us": 3428.383,
+              "rollback_us": 6643.48,
+              "internal_us": 6348
+            },
+            {
+              "level": 8,
+              "create_us": 7206.244,
+              "edit_us": 3461.033,
+              "rollback_us": 8365.512,
+              "internal_us": 7977
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 8450520,
+            "savepoint_disk_bytes": 278290432,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 342216704
+          },
+          "full_checks": 10,
+          "create_us": 7000.929,
+          "edit_us": 4793.2305,
+          "rollback_us": 6962.6575,
+          "create_total_us": 83221.228,
+          "edit_total_us": 38209.361,
+          "rollback_total_us": 57493.688,
+          "total_us": 178924.277,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "scatter"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 111823.5,
+          "p95": 112831,
+          "maximum": 112831
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 135521.0,
+          "p95": 136226,
+          "maximum": 136226
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 23697.5,
+          "p95": 25427,
+          "maximum": 25427
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 115657.5,
+          "p95": 115671,
+          "maximum": 115671
+        },
+        "create_us": {
+          "count": 4,
+          "median": 13164.0825,
+          "p95": 13716.481,
+          "maximum": 13716.481
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 38727.009000000005,
+          "p95": 39731.1975,
+          "maximum": 39731.1975
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 8612.5255,
+          "p95": 9256.668,
+          "maximum": 9256.668
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 129309.554,
+          "p95": 132162.508,
+          "maximum": 132162.508
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 322607.277,
+          "p95": 326860.984,
+          "maximum": 326860.984
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 72063.801,
+          "p95": 75869.822,
+          "maximum": 75869.822
+        },
+        "total_us": {
+          "count": 4,
+          "median": 523980.632,
+          "p95": 534893.314,
+          "maximum": 534893.314
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 112831,
+          "stacked_kib": 135107,
+          "growth_kib": 22276,
+          "after_kib": 115659,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 39375.74,
+              "edit_us": 44449.582,
+              "rollback_us": 9514.91,
+              "internal_us": 9128
+            },
+            {
+              "level": 2,
+              "create_us": 12877.571,
+              "edit_us": 37082.564,
+              "rollback_us": 8206.388,
+              "internal_us": 7839
+            },
+            {
+              "level": 3,
+              "create_us": 12112.692,
+              "edit_us": 38961.449,
+              "rollback_us": 8072.284,
+              "internal_us": 7742
+            },
+            {
+              "level": 4,
+              "create_us": 12333.088,
+              "edit_us": 37894.614,
+              "rollback_us": 8106.864,
+              "internal_us": 7737
+            },
+            {
+              "level": 5,
+              "create_us": 11653.692,
+              "edit_us": 35608.93,
+              "rollback_us": 8781.13,
+              "internal_us": 8414
+            },
+            {
+              "level": 6,
+              "create_us": 12187.044,
+              "edit_us": 45032.177,
+              "rollback_us": 8479.635,
+              "internal_us": 8101
+            },
+            {
+              "level": 7,
+              "create_us": 13629.778,
+              "edit_us": 40276.401,
+              "rollback_us": 8871.235,
+              "internal_us": 8485
+            },
+            {
+              "level": 8,
+              "create_us": 13144.377,
+              "edit_us": 38057.348,
+              "rollback_us": 9223.992,
+              "internal_us": 8755
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15432632,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 368234496
+          },
+          "full_checks": 10,
+          "create_us": 12605.3295,
+          "edit_us": 38509.398499999996,
+          "rollback_us": 8630.3825,
+          "create_total_us": 127313.98199999999,
+          "edit_total_us": 317363.065,
+          "rollback_total_us": 69256.438,
+          "total_us": 513933.485,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 110799,
+          "stacked_kib": 136226,
+          "growth_kib": 25427,
+          "after_kib": 113659,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32141.035,
+              "edit_us": 48516.941,
+              "rollback_us": 10323.5,
+              "internal_us": 9814
+            },
+            {
+              "level": 2,
+              "create_us": 12622.485,
+              "edit_us": 37223.258,
+              "rollback_us": 8086.254,
+              "internal_us": 7793
+            },
+            {
+              "level": 3,
+              "create_us": 13596.248,
+              "edit_us": 37307.34,
+              "rollback_us": 8585.879,
+              "internal_us": 8227
+            },
+            {
+              "level": 4,
+              "create_us": 13607.428,
+              "edit_us": 40564.678,
+              "rollback_us": 8633.58,
+              "internal_us": 8276
+            },
+            {
+              "level": 5,
+              "create_us": 13221.119,
+              "edit_us": 39214.116,
+              "rollback_us": 8172.978,
+              "internal_us": 7754
+            },
+            {
+              "level": 6,
+              "create_us": 11141.059,
+              "edit_us": 43858.138,
+              "rollback_us": 8125.226,
+              "internal_us": 7838
+            },
+            {
+              "level": 7,
+              "create_us": 19571.802,
+              "edit_us": 36362.817,
+              "rollback_us": 8603.458,
+              "internal_us": 8210
+            },
+            {
+              "level": 8,
+              "create_us": 14831.817,
+              "edit_us": 37941.055,
+              "rollback_us": 10545.144,
+              "internal_us": 10041
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 16538640,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 371109888
+          },
+          "full_checks": 10,
+          "create_us": 13601.838,
+          "edit_us": 38577.5855,
+          "rollback_us": 8594.6685,
+          "create_total_us": 130732.993,
+          "edit_total_us": 320988.343,
+          "rollback_total_us": 71076.019,
+          "total_us": 522797.355,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 110823,
+          "stacked_kib": 135679,
+          "growth_kib": 24856,
+          "after_kib": 115671,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 38591.281,
+              "edit_us": 52379.934,
+              "rollback_us": 8234.739,
+              "internal_us": 7851
+            },
+            {
+              "level": 2,
+              "create_us": 12670.086,
+              "edit_us": 38986.58,
+              "rollback_us": 7972.703,
+              "internal_us": 7620
+            },
+            {
+              "level": 3,
+              "create_us": 14822.248,
+              "edit_us": 39337.739,
+              "rollback_us": 8074.283,
+              "internal_us": 7596
+            },
+            {
+              "level": 4,
+              "create_us": 12782.568,
+              "edit_us": 38766.285,
+              "rollback_us": 8658.669,
+              "internal_us": 8221
+            },
+            {
+              "level": 5,
+              "create_us": 11626.65,
+              "edit_us": 36740.476,
+              "rollback_us": 8979.668,
+              "internal_us": 8524
+            },
+            {
+              "level": 6,
+              "create_us": 12195.134,
+              "edit_us": 38406.447,
+              "rollback_us": 7891.391,
+              "internal_us": 7557
+            },
+            {
+              "level": 7,
+              "create_us": 12058.731,
+              "edit_us": 37534.615,
+              "rollback_us": 10439.021,
+              "internal_us": 10027
+            },
+            {
+              "level": 8,
+              "create_us": 13139.417,
+              "edit_us": 42074.135,
+              "rollback_us": 12801.109,
+              "internal_us": 12239
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15991632,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 365350912
+          },
+          "full_checks": 10,
+          "create_us": 12726.327,
+          "edit_us": 38876.4325,
+          "rollback_us": 8446.704,
+          "create_total_us": 127886.115,
+          "edit_total_us": 324226.211,
+          "rollback_total_us": 73051.583,
+          "total_us": 525163.909,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 112824,
+          "stacked_kib": 135363,
+          "growth_kib": 22539,
+          "after_kib": 115656,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 37715.901,
+              "edit_us": 46755.278,
+              "rollback_us": 8994.358,
+              "internal_us": 8498
+            },
+            {
+              "level": 2,
+              "create_us": 12847.62,
+              "edit_us": 37510.925,
+              "rollback_us": 8253.27,
+              "internal_us": 7829
+            },
+            {
+              "level": 3,
+              "create_us": 13587.217,
+              "edit_us": 42459.165,
+              "rollback_us": 9552.221,
+              "internal_us": 8899
+            },
+            {
+              "level": 4,
+              "create_us": 12179.683,
+              "edit_us": 40242.319,
+              "rollback_us": 10531.414,
+              "internal_us": 10155
+            },
+            {
+              "level": 5,
+              "create_us": 13828.904,
+              "edit_us": 38681.823,
+              "rollback_us": 9026.517,
+              "internal_us": 8567
+            },
+            {
+              "level": 6,
+              "create_us": 13604.058,
+              "edit_us": 43460.689,
+              "rollback_us": 8456.664,
+              "internal_us": 8026
+            },
+            {
+              "level": 7,
+              "create_us": 13857.875,
+              "edit_us": 39220.076,
+              "rollback_us": 9486.819,
+              "internal_us": 8956
+            },
+            {
+              "level": 8,
+              "create_us": 14541.25,
+              "edit_us": 38530.709,
+              "rollback_us": 11568.559,
+              "internal_us": 10984
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15699136,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 367755264
+          },
+          "full_checks": 10,
+          "create_us": 13716.481,
+          "edit_us": 39731.1975,
+          "rollback_us": 9256.668,
+          "create_total_us": 132162.508,
+          "edit_total_us": 326860.984,
+          "rollback_total_us": 75869.822,
+          "total_us": 534893.314,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "scatter"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 112853.0,
+          "p95": 112863,
+          "maximum": 112863
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 135462.5,
+          "p95": 136744,
+          "maximum": 136744
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 22609.5,
+          "p95": 25948,
+          "maximum": 25948
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 115679.0,
+          "p95": 115719,
+          "maximum": 115719
+        },
+        "create_us": {
+          "count": 4,
+          "median": 14007.543,
+          "p95": 14463.318500000001,
+          "maximum": 14463.318500000001
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 39778.722,
+          "p95": 42404.3775,
+          "maximum": 42404.3775
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 9018.677,
+          "p95": 9327.0545,
+          "maximum": 9327.0545
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 130425.47750000001,
+          "p95": 137294.508,
+          "maximum": 137294.508
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 324402.0,
+          "p95": 340236.306,
+          "maximum": 340236.306
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 75566.59599999999,
+          "p95": 82010.965,
+          "maximum": 82010.965
+        },
+        "total_us": {
+          "count": 4,
+          "median": 531134.773,
+          "p95": 553038.913,
+          "maximum": 553038.913
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 112863,
+          "stacked_kib": 134979,
+          "growth_kib": 22116,
+          "after_kib": 115647,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 36227.322,
+              "edit_us": 49224.257,
+              "rollback_us": 11949.948,
+              "internal_us": 11489
+            },
+            {
+              "level": 2,
+              "create_us": 14106.66,
+              "edit_us": 42809.992,
+              "rollback_us": 7504.831,
+              "internal_us": 7213
+            },
+            {
+              "level": 3,
+              "create_us": 14819.977,
+              "edit_us": 41998.763,
+              "rollback_us": 9301.244,
+              "internal_us": 8839
+            },
+            {
+              "level": 4,
+              "create_us": 14086.079,
+              "edit_us": 37817.723,
+              "rollback_us": 9183.901,
+              "internal_us": 8799
+            },
+            {
+              "level": 5,
+              "create_us": 13203.66,
+              "edit_us": 45349.873,
+              "rollback_us": 8919.955,
+              "internal_us": 8606
+            },
+            {
+              "level": 6,
+              "create_us": 13510.035,
+              "edit_us": 44583.155,
+              "rollback_us": 9085.679,
+              "internal_us": 8759
+            },
+            {
+              "level": 7,
+              "create_us": 15892.712,
+              "edit_us": 38917.73,
+              "rollback_us": 8744.22,
+              "internal_us": 8399
+            },
+            {
+              "level": 8,
+              "create_us": 15448.063,
+              "edit_us": 39534.813,
+              "rollback_us": 10818.321,
+              "internal_us": 10388
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15279384,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 366166016
+          },
+          "full_checks": 10,
+          "create_us": 14463.318500000001,
+          "edit_us": 42404.3775,
+          "rollback_us": 9134.79,
+          "create_total_us": 137294.508,
+          "edit_total_us": 340236.306,
+          "rollback_total_us": 75508.099,
+          "total_us": 553038.913,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 110796,
+          "stacked_kib": 136744,
+          "growth_kib": 25948,
+          "after_kib": 113683,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32010.261,
+              "edit_us": 56384.96,
+              "rollback_us": 8312.93,
+              "internal_us": 7998
+            },
+            {
+              "level": 2,
+              "create_us": 16917.458,
+              "edit_us": 40616.949,
+              "rollback_us": 7926.841,
+              "internal_us": 7596
+            },
+            {
+              "level": 3,
+              "create_us": 13577.808,
+              "edit_us": 34947.653,
+              "rollback_us": 7972.382,
+              "internal_us": 7646
+            },
+            {
+              "level": 4,
+              "create_us": 12302.228,
+              "edit_us": 36405.017,
+              "rollback_us": 10053.214,
+              "internal_us": 9633
+            },
+            {
+              "level": 5,
+              "create_us": 13272.48,
+              "edit_us": 37321.73,
+              "rollback_us": 8372.273,
+              "internal_us": 8060
+            },
+            {
+              "level": 6,
+              "create_us": 15015.472,
+              "edit_us": 38872.337,
+              "rollback_us": 8856.165,
+              "internal_us": 8401
+            },
+            {
+              "level": 7,
+              "create_us": 13222.27,
+              "edit_us": 38598.462,
+              "rollback_us": 9074.379,
+              "internal_us": 8687
+            },
+            {
+              "level": 8,
+              "create_us": 13603.859,
+              "edit_us": 37041.374,
+              "rollback_us": 10035.442,
+              "internal_us": 9609
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 17083856,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 368971776
+          },
+          "full_checks": 10,
+          "create_us": 13590.8335,
+          "edit_us": 37960.096000000005,
+          "rollback_us": 8614.219000000001,
+          "create_total_us": 129921.836,
+          "edit_total_us": 320188.482,
+          "rollback_total_us": 70603.626,
+          "total_us": 520713.944,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 112843,
+          "stacked_kib": 135626,
+          "growth_kib": 22783,
+          "after_kib": 115719,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 31924.97,
+              "edit_us": 47454.275,
+              "rollback_us": 6745.763,
+              "internal_us": 6434
+            },
+            {
+              "level": 2,
+              "create_us": 12480.851,
+              "edit_us": 43841.688,
+              "rollback_us": 7705.185,
+              "internal_us": 7436
+            },
+            {
+              "level": 3,
+              "create_us": 14226.393,
+              "edit_us": 42354.161,
+              "rollback_us": 16464.666,
+              "internal_us": 16050
+            },
+            {
+              "level": 4,
+              "create_us": 15984.466,
+              "edit_us": 38224.342,
+              "rollback_us": 8779.652,
+              "internal_us": 8394
+            },
+            {
+              "level": 5,
+              "create_us": 13756.763,
+              "edit_us": 39008.381,
+              "rollback_us": 9289.563,
+              "internal_us": 8940
+            },
+            {
+              "level": 6,
+              "create_us": 14622.112,
+              "edit_us": 42408.683,
+              "rollback_us": 9364.546,
+              "internal_us": 8959
+            },
+            {
+              "level": 7,
+              "create_us": 14653.794,
+              "edit_us": 40106.608,
+              "rollback_us": 9426.557,
+              "internal_us": 9081
+            },
+            {
+              "level": 8,
+              "create_us": 13279.77,
+              "edit_us": 35217.38,
+              "rollback_us": 14235.033,
+              "internal_us": 13788
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15936272,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 371384320
+          },
+          "full_checks": 10,
+          "create_us": 14424.252499999999,
+          "edit_us": 41230.3845,
+          "rollback_us": 9327.0545,
+          "create_total_us": 130929.119,
+          "edit_total_us": 328615.518,
+          "rollback_total_us": 82010.965,
+          "total_us": 541555.602,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 112863,
+          "stacked_kib": 135299,
+          "growth_kib": 22436,
+          "after_kib": 115711,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 33610.081,
+              "edit_us": 49744.0,
+              "rollback_us": 8851.514,
+              "internal_us": 8537
+            },
+            {
+              "level": 2,
+              "create_us": 12218.194,
+              "edit_us": 39892.153,
+              "rollback_us": 8887.414,
+              "internal_us": 8527
+            },
+            {
+              "level": 3,
+              "create_us": 12387.038,
+              "edit_us": 38082.108,
+              "rollback_us": 10661.617,
+              "internal_us": 10197
+            },
+            {
+              "level": 4,
+              "create_us": 13393.954,
+              "edit_us": 35807.104,
+              "rollback_us": 8917.714,
+              "internal_us": 8562
+            },
+            {
+              "level": 5,
+              "create_us": 11790.823,
+              "edit_us": 35659.549,
+              "rollback_us": 8612.888,
+              "internal_us": 8012
+            },
+            {
+              "level": 6,
+              "create_us": 12890.041,
+              "edit_us": 39168.455,
+              "rollback_us": 10591.286,
+              "internal_us": 10113
+            },
+            {
+              "level": 7,
+              "create_us": 13767.273,
+              "edit_us": 37320.05,
+              "rollback_us": 8259.139,
+              "internal_us": 7900
+            },
+            {
+              "level": 8,
+              "create_us": 13199.939,
+              "edit_us": 38572.011,
+              "rollback_us": 10843.521,
+              "internal_us": 10389
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 15586584,
+            "savepoint_disk_bytes": 278294528,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 369958912
+          },
+          "full_checks": 10,
+          "create_us": 13044.99,
+          "edit_us": 38327.0595,
+          "rollback_us": 8902.564,
+          "create_total_us": 123257.343,
+          "edit_total_us": 314245.43,
+          "rollback_total_us": 75625.093,
+          "total_us": 513127.866,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "rewrite"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 112828.0,
+          "p95": 112866,
+          "maximum": 112866
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 187238.5,
+          "p95": 187394,
+          "maximum": 187394
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 74416.0,
+          "p95": 74528,
+          "maximum": 74528
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 114559.0,
+          "p95": 114595,
+          "maximum": 114595
+        },
+        "create_us": {
+          "count": 4,
+          "median": 19551.400999999998,
+          "p95": 21764.559500000003,
+          "maximum": 21764.559500000003
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 644374.1499999999,
+          "p95": 652519.5390000001,
+          "maximum": 652519.5390000001
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 8622.0605,
+          "p95": 8876.3245,
+          "maximum": 8876.3245
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 172582.82799999998,
+          "p95": 187468.791,
+          "maximum": 187468.791
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 5155142.874,
+          "p95": 5192190.697000001,
+          "maximum": 5192190.697000001
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 73491.1975,
+          "p95": 76695.419,
+          "maximum": 76695.419
+        },
+        "total_us": {
+          "count": 4,
+          "median": 5399893.488,
+          "p95": 5446304.485,
+          "maximum": 5446304.485
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 112823,
+          "stacked_kib": 187290,
+          "growth_kib": 74467,
+          "after_kib": 114538,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 38102.669,
+              "edit_us": 625315.723,
+              "rollback_us": 7585.233,
+              "internal_us": 7241
+            },
+            {
+              "level": 2,
+              "create_us": 18356.443,
+              "edit_us": 627411.754,
+              "rollback_us": 8624.339,
+              "internal_us": 8231
+            },
+            {
+              "level": 3,
+              "create_us": 20174.627,
+              "edit_us": 650448.959,
+              "rollback_us": 8618.467,
+              "internal_us": 8218
+            },
+            {
+              "level": 4,
+              "create_us": 21565.63,
+              "edit_us": 667554.77,
+              "rollback_us": 8395.162,
+              "internal_us": 8092
+            },
+            {
+              "level": 5,
+              "create_us": 19379.227,
+              "edit_us": 653533.653,
+              "rollback_us": 9019.638,
+              "internal_us": 8624
+            },
+            {
+              "level": 6,
+              "create_us": 21963.489,
+              "edit_us": 656490.515,
+              "rollback_us": 12073.501,
+              "internal_us": 11727
+            },
+            {
+              "level": 7,
+              "create_us": 23615.1,
+              "edit_us": 654334.203,
+              "rollback_us": 7911.651,
+              "internal_us": 7620
+            },
+            {
+              "level": 8,
+              "create_us": 24311.606,
+              "edit_us": 651505.425,
+              "rollback_us": 10012.701,
+              "internal_us": 9596
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20135904,
+            "savepoint_disk_bytes": 618786816,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 324521984
+          },
+          "full_checks": 10,
+          "create_us": 21764.559500000003,
+          "edit_us": 652519.5390000001,
+          "rollback_us": 8621.403,
+          "create_total_us": 187468.791,
+          "edit_total_us": 5186595.002,
+          "rollback_total_us": 72240.692,
+          "total_us": 5446304.485,
+          "round": 0,
+          "order": 0
+        },
+        {
+          "before_kib": 112822,
+          "stacked_kib": 187187,
+          "growth_kib": 74365,
+          "after_kib": 114551,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32570.215,
+              "edit_us": 656727.99,
+              "rollback_us": 8754.841,
+              "internal_us": 8287
+            },
+            {
+              "level": 2,
+              "create_us": 20076.853,
+              "edit_us": 633590.682,
+              "rollback_us": 12629.095,
+              "internal_us": 12122
+            },
+            {
+              "level": 3,
+              "create_us": 18088.057,
+              "edit_us": 625000.255,
+              "rollback_us": 8367.743,
+              "internal_us": 8004
+            },
+            {
+              "level": 4,
+              "create_us": 17181.474,
+              "edit_us": 605281.49,
+              "rollback_us": 8298.529,
+              "internal_us": 8007
+            },
+            {
+              "level": 5,
+              "create_us": 17231.136,
+              "edit_us": 642711.373,
+              "rollback_us": 9448.068,
+              "internal_us": 9052
+            },
+            {
+              "level": 6,
+              "create_us": 22199.235,
+              "edit_us": 703111.189,
+              "rollback_us": 8490.595,
+              "internal_us": 8136
+            },
+            {
+              "level": 7,
+              "create_us": 19181.062,
+              "edit_us": 667445.359,
+              "rollback_us": 7918.91,
+              "internal_us": 7545
+            },
+            {
+              "level": 8,
+              "create_us": 22022.362,
+              "edit_us": 658322.359,
+              "rollback_us": 10833.922,
+              "internal_us": 10261
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20025392,
+            "savepoint_disk_bytes": 618786816,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 325021696
+          },
+          "full_checks": 10,
+          "create_us": 19628.9575,
+          "edit_us": 649719.6815,
+          "rollback_us": 8622.718,
+          "create_total_us": 168550.394,
+          "edit_total_us": 5192190.697000001,
+          "rollback_total_us": 74741.703,
+          "total_us": 5435482.794000001,
+          "round": 1,
+          "order": 1
+        },
+        {
+          "before_kib": 112866,
+          "stacked_kib": 187394,
+          "growth_kib": 74528,
+          "after_kib": 114595,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 37445.693,
+              "edit_us": 638200.104,
+              "rollback_us": 8645.879,
+              "internal_us": 8250
+            },
+            {
+              "level": 2,
+              "create_us": 19561.872,
+              "edit_us": 682631.955,
+              "rollback_us": 8931.605,
+              "internal_us": 8548
+            },
+            {
+              "level": 3,
+              "create_us": 16682.262,
+              "edit_us": 646139.645,
+              "rollback_us": 8162.837,
+              "internal_us": 7774
+            },
+            {
+              "level": 4,
+              "create_us": 18960.017,
+              "edit_us": 648798.119,
+              "rollback_us": 8767.722,
+              "internal_us": 8369
+            },
+            {
+              "level": 5,
+              "create_us": 17628.865,
+              "edit_us": 636857.082,
+              "rollback_us": 8296.779,
+              "internal_us": 7904
+            },
+            {
+              "level": 6,
+              "create_us": 21583.22,
+              "edit_us": 617475.884,
+              "rollback_us": 8366.943,
+              "internal_us": 8009
+            },
+            {
+              "level": 7,
+              "create_us": 20373.882,
+              "edit_us": 634322.28,
+              "rollback_us": 7975.014,
+              "internal_us": 7570
+            },
+            {
+              "level": 8,
+              "create_us": 18661.771,
+              "edit_us": 619265.677,
+              "rollback_us": 10569.075,
+              "internal_us": 10063
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20198744,
+            "savepoint_disk_bytes": 618786816,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 324628480
+          },
+          "full_checks": 10,
+          "create_us": 19260.944499999998,
+          "edit_us": 637528.5930000001,
+          "rollback_us": 8506.411,
+          "create_total_us": 170897.582,
+          "edit_total_us": 5123690.746,
+          "rollback_total_us": 69715.854,
+          "total_us": 5364304.182,
+          "round": 2,
+          "order": 0
+        },
+        {
+          "before_kib": 112833,
+          "stacked_kib": 186998,
+          "growth_kib": 74165,
+          "after_kib": 114567,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 40936.537,
+              "edit_us": 608409.296,
+              "rollback_us": 7784.588,
+              "internal_us": 7391
+            },
+            {
+              "level": 2,
+              "create_us": 18632.75,
+              "edit_us": 602168.175,
+              "rollback_us": 8993.558,
+              "internal_us": 8606
+            },
+            {
+              "level": 3,
+              "create_us": 16073.338,
+              "edit_us": 675812.811,
+              "rollback_us": 7896.861,
+              "internal_us": 7595
+            },
+            {
+              "level": 4,
+              "create_us": 19743.556,
+              "edit_us": 651463.124,
+              "rollback_us": 9989.101,
+              "internal_us": 9573
+            },
+            {
+              "level": 5,
+              "create_us": 18049.475,
+              "edit_us": 656823.173,
+              "rollback_us": 8759.091,
+              "internal_us": 8402
+            },
+            {
+              "level": 6,
+              "create_us": 19934.441,
+              "edit_us": 643874.201,
+              "rollback_us": 9220.652,
+              "internal_us": 8855
+            },
+            {
+              "level": 7,
+              "create_us": 21693.844,
+              "edit_us": 634183.036,
+              "rollback_us": 8730.21,
+              "internal_us": 8330
+            },
+            {
+              "level": 8,
+              "create_us": 19204.133,
+              "edit_us": 628603.091,
+              "rollback_us": 15321.358,
+              "internal_us": 14776
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 19820840,
+            "savepoint_disk_bytes": 618786816,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 324681728
+          },
+          "full_checks": 10,
+          "create_us": 19473.8445,
+          "edit_us": 639028.6185,
+          "rollback_us": 8876.3245,
+          "create_total_us": 174268.074,
+          "edit_total_us": 5101336.907,
+          "rollback_total_us": 76695.419,
+          "total_us": 5352300.399999999,
+          "round": 3,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "volume_levels",
+      "options": {
+        "binary": "bloodbox-prev",
+        "cpus": 1,
+        "levels": 8,
+        "file_mib": 32,
+        "disk_mode": "file",
+        "workload": "rewrite"
+      },
+      "summary": {
+        "before_kib": {
+          "count": 4,
+          "median": 111818.0,
+          "p95": 112857,
+          "maximum": 112857
+        },
+        "stacked_kib": {
+          "count": 4,
+          "median": 187263.5,
+          "p95": 189409,
+          "maximum": 189409
+        },
+        "growth_kib": {
+          "count": 4,
+          "median": 75348.5,
+          "p95": 78643,
+          "maximum": 78643
+        },
+        "after_kib": {
+          "count": 4,
+          "median": 114578.5,
+          "p95": 114594,
+          "maximum": 114594
+        },
+        "create_us": {
+          "count": 4,
+          "median": 19374.67475,
+          "p95": 19980.5075,
+          "maximum": 19980.5075
+        },
+        "edit_us": {
+          "count": 4,
+          "median": 1159351.2917499999,
+          "p95": 1209008.462,
+          "maximum": 1209008.462
+        },
+        "rollback_us": {
+          "count": 4,
+          "median": 9599.0445,
+          "p95": 9933.0455,
+          "maximum": 9933.0455
+        },
+        "create_total_us": {
+          "count": 4,
+          "median": 170181.1295,
+          "p95": 179098.651,
+          "maximum": 179098.651
+        },
+        "edit_total_us": {
+          "count": 4,
+          "median": 8107630.0295,
+          "p95": 8596855.97,
+          "maximum": 8596855.97
+        },
+        "rollback_total_us": {
+          "count": 4,
+          "median": 78830.3615,
+          "p95": 90401.193,
+          "maximum": 90401.193
+        },
+        "total_us": {
+          "count": 4,
+          "median": 8355973.37,
+          "p95": 8861023.374,
+          "maximum": 8861023.374
+        }
+      },
+      "samples": [
+        {
+          "before_kib": 110813,
+          "stacked_kib": 187025,
+          "growth_kib": 76212,
+          "after_kib": 114580,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 37748.099,
+              "edit_us": 625567.829,
+              "rollback_us": 8533.136,
+              "internal_us": 8202
+            },
+            {
+              "level": 2,
+              "create_us": 18196.67,
+              "edit_us": 632856.175,
+              "rollback_us": 9512.6,
+              "internal_us": 8844
+            },
+            {
+              "level": 3,
+              "create_us": 17301.717,
+              "edit_us": 1185253.759,
+              "rollback_us": 14977.142,
+              "internal_us": 14482
+            },
+            {
+              "level": 4,
+              "create_us": 19197.363,
+              "edit_us": 987488.958,
+              "rollback_us": 17432.661,
+              "internal_us": 16969
+            },
+            {
+              "level": 5,
+              "create_us": 19397.009,
+              "edit_us": 1241783.102,
+              "rollback_us": 9702.444,
+              "internal_us": 9299
+            },
+            {
+              "level": 6,
+              "create_us": 20639.068,
+              "edit_us": 1232763.165,
+              "rollback_us": 9360.777,
+              "internal_us": 9012
+            },
+            {
+              "level": 7,
+              "create_us": 20159.206,
+              "edit_us": 1388802.929,
+              "rollback_us": 8544.336,
+              "internal_us": 8229
+            },
+            {
+              "level": 8,
+              "create_us": 21127.079,
+              "edit_us": 1302340.053,
+              "rollback_us": 12338.097,
+              "internal_us": 11833
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 19839208,
+            "savepoint_disk_bytes": 618799104,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 320380928
+          },
+          "full_checks": 10,
+          "create_us": 19778.1075,
+          "edit_us": 1209008.462,
+          "rollback_us": 9607.522,
+          "create_total_us": 173766.211,
+          "edit_total_us": 8596855.97,
+          "rollback_total_us": 90401.193,
+          "total_us": 8861023.374,
+          "round": 0,
+          "order": 1
+        },
+        {
+          "before_kib": 110766,
+          "stacked_kib": 189409,
+          "growth_kib": 78643,
+          "after_kib": 112547,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 34996.504,
+              "edit_us": 634687.849,
+              "rollback_us": 8267.389,
+              "internal_us": 7939
+            },
+            {
+              "level": 2,
+              "create_us": 17510.862,
+              "edit_us": 657841.706,
+              "rollback_us": 9797.537,
+              "internal_us": 9429
+            },
+            {
+              "level": 3,
+              "create_us": 17428.271,
+              "edit_us": 1207424.714,
+              "rollback_us": 9148.151,
+              "internal_us": 8863
+            },
+            {
+              "level": 4,
+              "create_us": 20876.883,
+              "edit_us": 971195.836,
+              "rollback_us": 9729.365,
+              "internal_us": 9351
+            },
+            {
+              "level": 5,
+              "create_us": 17497.042,
+              "edit_us": 1160434.621,
+              "rollback_us": 9294.314,
+              "internal_us": 8942
+            },
+            {
+              "level": 6,
+              "create_us": 19376.857,
+              "edit_us": 1200997.868,
+              "rollback_us": 9077.389,
+              "internal_us": 8781
+            },
+            {
+              "level": 7,
+              "create_us": 17552.944,
+              "edit_us": 1237665.264,
+              "rollback_us": 8406.102,
+              "internal_us": 8110
+            },
+            {
+              "level": 8,
+              "create_us": 21356.685,
+              "edit_us": 1166339.223,
+              "rollback_us": 11748.593,
+              "internal_us": 11320
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20179576,
+            "savepoint_disk_bytes": 618799104,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 337125376
+          },
+          "full_checks": 10,
+          "create_us": 18464.9005,
+          "edit_us": 1163386.922,
+          "rollback_us": 9221.2325,
+          "create_total_us": 166596.048,
+          "edit_total_us": 8236587.081,
+          "rollback_total_us": 75468.84,
+          "total_us": 8478651.969,
+          "round": 1,
+          "order": 0
+        },
+        {
+          "before_kib": 112857,
+          "stacked_kib": 187342,
+          "growth_kib": 74485,
+          "after_kib": 114594,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 31889.099,
+              "edit_us": 600480.834,
+              "rollback_us": 8085.815,
+              "internal_us": 7801
+            },
+            {
+              "level": 2,
+              "create_us": 17700.387,
+              "edit_us": 612702.927,
+              "rollback_us": 9900.03,
+              "internal_us": 9454
+            },
+            {
+              "level": 3,
+              "create_us": 17034.802,
+              "edit_us": 1104955.433,
+              "rollback_us": 10359.45,
+              "internal_us": 9825
+            },
+            {
+              "level": 4,
+              "create_us": 20082.934,
+              "edit_us": 914303.362,
+              "rollback_us": 9966.061,
+              "internal_us": 9622
+            },
+            {
+              "level": 5,
+              "create_us": 16406.955,
+              "edit_us": 1136172.625,
+              "rollback_us": 8852.923,
+              "internal_us": 8489
+            },
+            {
+              "level": 6,
+              "create_us": 18707.641,
+              "edit_us": 1123588.9,
+              "rollback_us": 9897.038,
+              "internal_us": 9546
+            },
+            {
+              "level": 7,
+              "create_us": 19234.843,
+              "edit_us": 1121661.265,
+              "rollback_us": 14158.411,
+              "internal_us": 13791
+            },
+            {
+              "level": 8,
+              "create_us": 19363.436,
+              "edit_us": 1173663.288,
+              "rollback_us": 10917.853,
+              "internal_us": 10439
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20146632,
+            "savepoint_disk_bytes": 618799104,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 324550656
+          },
+          "full_checks": 10,
+          "create_us": 18971.242,
+          "edit_us": 1113308.349,
+          "rollback_us": 9933.0455,
+          "create_total_us": 160420.097,
+          "edit_total_us": 7787528.634,
+          "rollback_total_us": 82137.581,
+          "total_us": 8030086.312,
+          "round": 2,
+          "order": 1
+        },
+        {
+          "before_kib": 112823,
+          "stacked_kib": 187185,
+          "growth_kib": 74362,
+          "after_kib": 114577,
+          "levels": [
+            {
+              "level": 1,
+              "create_us": 32989.505,
+              "edit_us": 622391.553,
+              "rollback_us": 8013.902,
+              "internal_us": 7632
+            },
+            {
+              "level": 2,
+              "create_us": 18359.963,
+              "edit_us": 645680.324,
+              "rollback_us": 9780.916,
+              "internal_us": 9451
+            },
+            {
+              "level": 3,
+              "create_us": 20454.754,
+              "edit_us": 1150747.725,
+              "rollback_us": 8804.172,
+              "internal_us": 8450
+            },
+            {
+              "level": 4,
+              "create_us": 25604.627,
+              "edit_us": 886184.734,
+              "rollback_us": 9941.14,
+              "internal_us": 9556
+            },
+            {
+              "level": 5,
+              "create_us": 18249.45,
+              "edit_us": 1170624.856,
+              "rollback_us": 9425.947,
+              "internal_us": 8936
+            },
+            {
+              "level": 6,
+              "create_us": 25728.491,
+              "edit_us": 1170988.345,
+              "rollback_us": 9755.187,
+              "internal_us": 9378
+            },
+            {
+              "level": 7,
+              "create_us": 19506.261,
+              "edit_us": 1159883.598,
+              "rollback_us": 8679.4,
+              "internal_us": 8329
+            },
+            {
+              "level": 8,
+              "create_us": 18205.6,
+              "edit_us": 1172171.843,
+              "rollback_us": 11122.478,
+              "internal_us": 10587
+            }
+          ],
+          "usage": {
+            "savepoint_memory_bytes": 20029464,
+            "savepoint_disk_bytes": 618799104,
+            "savepoint_disk_shared_bytes": 0,
+            "savepoint_shared_bytes": 325611520
+          },
+          "full_checks": 10,
+          "create_us": 19980.5075,
+          "edit_us": 1155315.6615,
+          "rollback_us": 9590.567,
+          "create_total_us": 179098.651,
+          "edit_total_us": 7978672.978,
+          "rollback_total_us": 75523.14199999999,
+          "total_us": 8233294.771,
+          "round": 3,
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/volume_levels.py": "9e6a3b4d3fd72843859ea97a1356ecbf2d8cf4f598a1305495ba5362cd10e9b7",
+    "../bloodbox.py": "aed55e656d11b93ca43d4671675336b3d95d0784505561734c195aad92c2a851",
+    "../sdk/storage.py": "ab763d95b49d26f331027f97bab2863288595656284a4b0e211f6a5854f0707c",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "15170af038a307805366a4db766ebf3b4ef06bad332c21afd358c28b0ade15dc",
+    "bloodbox-prev": "173acc92a913c3fde7a0c4bc60a4679fd194a31f51c53455b869d006f49c6483",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-storage": "22839d81f6f6cfa8d304807eb1aadb25873dc2cdf663ae4d988631c0f8442ef3"
+  },
+  "finished_utc": "2026-12-30T01:59:10.975583+00:00"
+}

@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-30",
+ "bloodbox": "bloodbox 0.15.0 macos/arm64",
+ "load_average": 11.0,
+ "alpine, 1 vCPU, ms": {
+  "exec of true, no job": {
+   "n": 300,
+   "p50": 0.119,
+   "p95": 0.18
+  },
+  "start, wait for, stop: job of true": {
+   "n": 300,
+   "p50": 0.172,
+   "p95": 0.26
+  },
+  "the same as a live process": {
+   "n": 300,
+   "p50": 0.166,
+   "p95": 0.262
+  },
+  "exec of true after that, no job": {
+   "n": 300,
+   "p50": 0.134,
+   "p95": 0.256
+  },
+  "exec of true next to an idle job": {
+   "n": 300,
+   "p50": 0.112,
+   "p95": 0.166
+  },
+  "start of a job next to it": {
+   "n": 300,
+   "p50": 0.086,
+   "p95": 0.198
+  },
+  "job_poll of an idle job": {
+   "n": 300,
+   "p50": 0.027,
+   "p95": 0.033
+  },
+  "jobs": {
+   "n": 300,
+   "p50": 0.024,
+   "p95": 0.03
+  },
+  "job_pause and job_resume": {
+   "n": 100,
+   "p50": 0.056,
+   "p95": 0.16
+  },
+  "job_poll of 64 KiB from one that floods": {
+   "n": 100,
+   "p50": 0.41,
+   "p95": 0.551
+  },
+  "job_poll of 16 KiB from it": {
+   "n": 100,
+   "p50": 0.12,
+   "p95": 0.151
+  },
+  "exec of true next to it": {
+   "n": 200,
+   "p50": 0.105,
+   "p95": 0.234
+  },
+  "MiB/s that it writes, with nobody reading": 284,
+  "8 jobs of 20 ms together": {
+   "n": 40,
+   "p50": 22.098,
+   "p95": 23.237
+  },
+  "the same 8 one after another with exec": {
+   "n": 20,
+   "p50": 169.982,
+   "p95": 170.786
+  },
+  "savepoint, poll, rollback with a running job": {
+   "n": 100,
+   "p50": 0.889,
+   "p95": 1.22
+  },
+  "branch with a running job, up to its first poll, and end": {
+   "n": 20,
+   "p50": 10.121,
+   "p95": 10.737
+  }
+ },
+ "ubuntu, 4 vCPUs, 1 GiB, ms": {
+  "exec of true, no job": {
+   "n": 300,
+   "p50": 0.156,
+   "p95": 0.205
+  },
+  "start, wait for, stop: job of true": {
+   "n": 300,
+   "p50": 0.194,
+   "p95": 0.35
+  },
+  "the same as a live process": {
+   "n": 300,
+   "p50": 0.182,
+   "p95": 0.237
+  },
+  "exec of true after that, no job": {
+   "n": 300,
+   "p50": 0.153,
+   "p95": 0.19
+  },
+  "exec of true next to an idle job": {
+   "n": 300,
+   "p50": 0.147,
+   "p95": 0.198
+  },
+  "start of a job next to it": {
+   "n": 300,
+   "p50": 0.139,
+   "p95": 0.184
+  },
+  "job_poll of an idle job": {
+   "n": 300,
+   "p50": 0.034,
+   "p95": 0.042
+  },
+  "jobs": {
+   "n": 300,
+   "p50": 0.029,
+   "p95": 0.043
+  },
+  "job_pause and job_resume": {
+   "n": 100,
+   "p50": 0.169,
+   "p95": 0.198
+  },
+  "job_poll of 64 KiB from one that floods": {
+   "n": 100,
+   "p50": 0.444,
+   "p95": 0.583
+  },
+  "job_poll of 16 KiB from it": {
+   "n": 100,
+   "p50": 0.183,
+   "p95": 0.296
+  },
+  "exec of true next to it": {
+   "n": 200,
+   "p50": 0.173,
+   "p95": 0.21
+  },
+  "MiB/s that it writes, with nobody reading": 3591,
+  "8 jobs of 20 ms together": {
+   "n": 40,
+   "p50": 22.857,
+   "p95": 23.827
+  },
+  "the same 8 one after another with exec": {
+   "n": 20,
+   "p50": 174.638,
+   "p95": 177.624
+  },
+  "savepoint, poll, rollback with a running job": {
+   "n": 100,
+   "p50": 1.513,
+   "p95": 2.006
+  },
+  "branch with a running job, up to its first poll, and end": {
+   "n": 20,
+   "p50": 10.392,
+   "p95": 10.868
+  }
+ },
+ "idle VM, alpine from its snapshot, 1 vCPU": {
+  "no job": {
+   "CPU, ms per s": 0.081,
+   "MiB charged": 8.27
+  },
+  "one job that sleeps": {
+   "CPU, ms per s": 0.067,
+   "MiB charged": 8.94
+  },
+  "eight": {
+   "CPU, ms per s": 0.068,
+   "MiB charged": 10.79
+  },
+  "eight whose 128 KiB of output are full": {
+   "CPU, ms per s": 0.071,
+   "MiB charged": 13.4
+  }
+ },
+ "docker run --rm alpine true, 4 vCPUs, 2 GiB, ms": {
+  "with exec": {
+   "n": 20,
+   "p50": 40.316,
+   "p95": 45.852
+  },
+  "8 as jobs together": {
+   "n": 10,
+   "p50": 109.336,
+   "p95": 111.462
+  }
+ }
+}

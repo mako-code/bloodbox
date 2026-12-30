@@ -1,0 +1,336 @@
+namespace bloodbox
+
+// The model can change this guest and undo its own changes. Stopping a VM,
+// publishing state and the host snapshot namespace belong to the controller.
+fn catalog() -> str {
+    r#"{"tools":[
+{"name":"exec","description":"Run a shell command (cmd) or a direct argument list (argv) in the offline VM. cwd is relative to /workspace. Files persist. Each call ends its process tree.","inputSchema":{"type":"object","properties":{"cmd":{"type":"string","minLength":1},"argv":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":256},"cwd":{"type":"string"},"env":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string"}},"stdin":{"type":"string"},"capture":{"enum":["head","tail","head_tail"],"description":"Keep the first, last or both ends of each output stream. For head_tail, split fields give the byte index between the retained halves."},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"oneOf":[{"required":["cmd"]},{"required":["argv"]}],"additionalProperties":false}},
+{"name":"exec_many","description":"Run ordered commands, each with a fresh process tree. Share a deadline. Stop on failure by default. Any failure or dry_run restores the entire VM. Each stream has at most limit bytes and an equal share of the reply buffer. See stream_limit and results.","inputSchema":{"type":"object","properties":{"commands":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"object","properties":{"cmd":{"type":"string","minLength":1},"argv":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":256},"cwd":{"type":"string"},"env":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string"}},"stdin":{"type":"string"}},"oneOf":[{"required":["cmd"]},{"required":["argv"]}],"additionalProperties":false}},"stop_on_error":{"type":"boolean"},"dry_run":{"type":"boolean"},"capture":{"enum":["head","tail","head_tail"],"description":"Keep the first, last or both ends of each output stream. For head_tail, split fields give the byte index between the retained halves."},"limit":{"type":"integer","minimum":1,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["commands"],"additionalProperties":false}},
+{"name":"run_steps","description":"Mix enabled file, process and interpreter tools in order. One deadline. Any failure or dry_run restores files and live processes. Stop on the first failure by default. Output shares a bounded budget.","inputSchema":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"object","properties":{"op":{"type":"string","enum":["read","write","exec","python","shell","javascript","cell_close"]},"path":{"type":"string"},"offset":{"type":"integer","minimum":0},"data":{"type":"string"},"cmd":{"type":"string"},"argv":{"type":"array","items":{"type":"string"}},"env":{"type":"object","additionalProperties":{"type":"string"}},"cwd":{"type":"string"},"stdin":{"type":"string"},"source":{"type":"string"},"forked":{"type":"boolean"}},"required":["op"],"additionalProperties":false}},"limit":{"type":"integer","minimum":1,"maximum":262144},"capture":{"type":"string","enum":["head","tail","head_tail"]},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"dry_run":{"type":"boolean"},"stop_on_error":{"type":"boolean"}},"required":["steps"],"additionalProperties":false}},
+{"name":"trial","description":"Execute once and undo the full guest state afterwards, including files and interpreter variables, even on failure. Provide cmd for a new shell, or source and a language for an interpreter.","inputSchema":{"type":"object","properties":{"cmd":{"type":"string"},"source":{"type":"string"},"language":{"type":"string","enum":["exec","shell","python","javascript"]},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144},"capture":{"type":"string","enum":["head","tail","head_tail"]}},"additionalProperties":false}},
+{"name":"shell","description":"Run a script in a persistent guest /bin/sh. Variables, functions and working directory survive until cell_close, timeout or exit. Use exec for a fresh shell. One interpreter at a time.","inputSchema":{"type":"object","properties":{"forked":{"type":"boolean","description":"Run a disposable subshell. Guest files stay shared."},"source":{"type":"string","minLength":1},"capture":{"enum":["head","tail","head_tail"]},"limit":{"type":"integer","minimum":1,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["source"],"additionalProperties":false}},
+{"name":"python","description":"Run a cell in a persistent guest Python 3 process. Use print for results. Variables and imports survive until cell_close, timeout or process exit. Requires the interpreter in the image. One language at a time.","inputSchema":{"type":"object","properties":{"forked":{"type":"boolean","description":"Run a disposable copy of a single-threaded interpreter. Guest files stay shared."},"source":{"type":"string","minLength":1},"capture":{"enum":["head","tail","head_tail"]},"limit":{"type":"integer","minimum":1,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["source"],"additionalProperties":false}},
+{"name":"javascript","description":"Run a cell in a persistent guest Node.js process. Use console.log for results. Returned promises are awaited. Variables and imports survive until cell_close, timeout or process exit. Requires the interpreter in the image. One language at a time.","inputSchema":{"type":"object","properties":{"source":{"type":"string","minLength":1},"capture":{"enum":["head","tail","head_tail"]},"limit":{"type":"integer","minimum":1,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["source"],"additionalProperties":false}},
+{"name":"cell_close","description":"Stop the guest interpreter and its children. The workspace survives.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"jobs","description":"List reserved service slots with guest PIDs, status and log counts. Completed jobs keep their slot until job_stop.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"job_pause","description":"Pause the process tree of a running service. Other tools continue to run.","inputSchema":{"type":"object","properties":{"slot":{"type":"integer","minimum":1,"maximum":8}},"required":["slot"],"additionalProperties":false}},
+{"name":"job_resume","description":"Resume a paused guest service tree.","inputSchema":{"type":"object","properties":{"slot":{"type":"integer","minimum":1,"maximum":8}},"required":["slot"],"additionalProperties":false}},
+{"name":"job_start","description":"Launch a background service in one of 8 guest slots. It runs only during tool calls. Supply cmd or argv. Release the slot with job_stop.","inputSchema":{"type":"object","properties":{"slot":{"type":"integer","minimum":1,"maximum":8},"cmd":{"type":"string","minLength":1},"argv":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":256},"cwd":{"type":"string"},"env":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string"}},"stdin":{"type":"string"}},"required":["slot"],"additionalProperties":false,"oneOf":[{"required":["cmd"]},{"required":["argv"]}]}},
+{"name":"job_poll","description":"Return running state, exit code and the most recent stdout and stderr. Wait up to wait_ms for exit. Logs are bounded to 64 KiB each.","inputSchema":{"type":"object","properties":{"slot":{"type":"integer","minimum":1,"maximum":8},"wait_ms":{"type":"integer","minimum":0,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["slot"],"additionalProperties":false}},
+{"name":"job_stop","description":"End one guest service and its descendants. Return final log tails and release the slot.","inputSchema":{"type":"object","properties":{"slot":{"type":"integer","minimum":1,"maximum":8},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["slot"],"additionalProperties":false}},
+{"name":"wait_port","description":"Wait for a TCP listener on this VM’s own loopback address.","inputSchema":{"type":"object","properties":{"port":{"type":"integer","minimum":1,"maximum":65535},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["port"],"additionalProperties":false}},
+{"name":"process_start","description":"Start a command with live stdin and separate stdout and stderr. Pick a fresh process ID. Shares 8 slots with jobs. Use process_io to drain the pipes and process_close to release the slot.","inputSchema":{"type":"object","properties":{"process":{"type":"integer","minimum":1,"maximum":281474976710655},"slot":{"type":"integer","minimum":1,"maximum":8},"cmd":{"type":"string","minLength":1},"argv":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":256},"cwd":{"type":"string"},"env":{"type":"object","maxProperties":128,"additionalProperties":{"type":"string"}}},"required":["process"],"additionalProperties":false,"oneOf":[{"required":["cmd"]},{"required":["argv"]}]}},
+{"name":"processes","description":"List open process handles, status and byte counters. Completed processes keep unread output and occupy their slot until process_close.","inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false}},
+{"name":"process_io","description":"Send a text prefix and drain available output. Check input_bytes before resending. readline stops stdout at the next newline or a prefix of up to 4096 bytes. shutdown closes stdin when all sent bytes are accepted. Keep reading until running is false and both EOF flags are true.","inputSchema":{"type":"object","properties":{"process":{"type":"integer","minimum":1,"maximum":281474976710655},"stdin":{"type":"string"},"shutdown":{"type":"boolean"},"readline":{"type":"boolean"},"wait_ms":{"type":"integer","minimum":0,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["process"],"additionalProperties":false}},
+{"name":"process_signal","description":"Interrupt or terminate the main process. Pause, resume or kill its whole tree. Unread bytes stay in the pipes.","inputSchema":{"type":"object","properties":{"process":{"type":"integer","minimum":1,"maximum":281474976710655},"action":{"type":"string","enum":["interrupt","terminate","kill","pause","resume"]}},"required":["process","action"],"additionalProperties":false}},
+{"name":"process_close","description":"Release the process slot, stop the entire tree and discard any unread bytes. Safe to repeat.","inputSchema":{"type":"object","properties":{"process":{"type":"integer","minimum":1,"maximum":281474976710655}},"required":["process"],"additionalProperties":false}},
+{"name":"connect","description":"Open a persistent TCP connection to a service on guest loopback only. Choose a unique positive connection ID. Up to 16 live connections are preserved across marks and rewinds.","inputSchema":{"type":"object","properties":{"port":{"type":"integer","minimum":1,"maximum":65535},"connection":{"type":"integer","minimum":1,"maximum":281474976710655},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"required":["connection","port"],"additionalProperties":false}},
+{"name":"connections","description":"List open guest TCP connections, ports, per-direction byte counts and half-close states.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"stream","description":"Send text, receive text or both on one guest TCP connection. Check input_bytes before resending. Empty output means no data yet unless read_eof. Set shutdown for a write half-close after all bytes are accepted.","inputSchema":{"type":"object","properties":{"connection":{"type":"integer","minimum":1,"maximum":281474976710655},"stdin":{"type":"string"},"receive":{"type":"boolean"},"shutdown":{"type":"boolean"},"wait_ms":{"type":"integer","minimum":0,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["connection"],"additionalProperties":false}},
+{"name":"disconnect","description":"Close the guest TCP connection and discard unread bytes. Safe to repeat.","inputSchema":{"type":"object","properties":{"connection":{"type":"integer","minimum":1,"maximum":281474976710655}},"required":["connection"],"additionalProperties":false}},
+{"name":"tcp","description":"Send stdin to a guest loopback service, half-close the request and read until EOF or limit. Use Connection: close for HTTP.","inputSchema":{"type":"object","properties":{"port":{"type":"integer","minimum":1,"maximum":65535},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144},"stdin":{"type":"string"}},"required":["port"],"additionalProperties":false}},
+{"name":"read","description":"Read a workspace file by relative path. Page by byte offset and limit.","inputSchema":{"type":"object","properties":{"path":{"type":"string"},"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["path"],"additionalProperties":false}},
+{"name":"original","description":"Read a regular workspace file from the immutable input, including a file since deleted inside the guest. Uses byte offsets and limits.","inputSchema":{"type":"object","properties":{"path":{"type":"string"},"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["path"],"additionalProperties":false}},
+{"name":"read_many","description":"Read a group of workspace files in one call. Limit applies to each file, with 256 KiB shared across the group. Check each result for truncation and errors.","inputSchema":{"type":"object","properties":{"paths":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":128},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["paths"],"additionalProperties":false}},
+{"name":"find","description":"Find files and directories without following symlinks. Hidden names are omitted by default. Page with scan.next_offset on an unchanged tree.","inputSchema":{"type":"object","properties":{"path":{"type":"string","description":"Workspace subdirectory. Omit for workspace root."},"glob":{"type":"string","description":"Basename glob. Defaults to *."},"exclude":{"type":"string","description":"Basename glob to prune, including matching directories."},"hidden":{"type":"boolean"},"depth":{"type":"integer","minimum":1,"maximum":64},"max_results":{"type":"integer","minimum":1,"maximum":512},"offset":{"type":"integer","minimum":0,"maximum":1000000},"limit":{"type":"integer","minimum":64,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"additionalProperties":false}},
+{"name":"changes","description":"List additions, edits, deletions and replacements relative to the immutable workspace input. Includes hidden names. Page with scan.next_offset on a quiet workspace and check skipped.","inputSchema":{"type":"object","properties":{"glob":{"type":"string","description":"Basename glob. Defaults to *."},"exclude":{"type":"string","description":"Basename glob to prune, including matching directories."},"depth":{"type":"integer","minimum":1,"maximum":64},"max_results":{"type":"integer","minimum":1,"maximum":512},"offset":{"type":"integer","minimum":0,"maximum":1000000},"limit":{"type":"integer","minimum":64,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"additionalProperties":false}},
+{"name":"search","description":"Find a literal in workspace text files up to 1 MiB. One hit per line with a 1-based byte column and clipped context. Case folding is ASCII. Page with scan.next_offset.","inputSchema":{"type":"object","properties":{"query":{"type":"string","minLength":1},"ignore_case":{"type":"boolean"},"path":{"type":"string","description":"Workspace subdirectory. Omit for workspace root."},"glob":{"type":"string","description":"Basename glob. Defaults to *."},"exclude":{"type":"string","description":"Basename glob to prune, including matching directories."},"hidden":{"type":"boolean"},"depth":{"type":"integer","minimum":1,"maximum":64},"max_results":{"type":"integer","minimum":1,"maximum":512},"offset":{"type":"integer","minimum":0,"maximum":1000000},"limit":{"type":"integer","minimum":64,"maximum":262144},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000}},"additionalProperties":false,"required":["query"]}},
+{"name":"mark","description":"Save one temporary rollback point for this session. Release an existing mark first.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"rewind","description":"Undo all guest changes since your mark. The mark remains available.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"unmark","description":"Release your mark and keep the current guest state.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"savepoint","description":"Start a nested VM rollback point. Save its ticket. Finish the newest ticket first with rollback or release. Up to 16 levels.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+{"name":"rollback","description":"Undo guest changes since the newest savepoint and remove that level. Previously returned output remains visible.","inputSchema":{"type":"object","properties":{"ticket":{"type":"integer","minimum":1,"maximum":2147483647}},"required":["ticket"],"additionalProperties":false}},
+{"name":"release","description":"Keep the changes since the newest savepoint and remove that level. An outer rollback can still undo them.","inputSchema":{"type":"object","properties":{"ticket":{"type":"integer","minimum":1,"maximum":2147483647}},"required":["ticket"],"additionalProperties":false}},
+{"name":"write","description":"Atomically create or replace a workspace text file. Parent directory must exist.","inputSchema":{"type":"object","properties":{"path":{"type":"string"},"data":{"type":"string"}},"required":["path","data"],"additionalProperties":false}},
+{"name":"apply","description":"Apply up to 128 ordered workspace actions in one call. Write data with optional integer mode (493 for executable), mkdir with optional parents, move to a new name, or remove a file or empty directory. Use check for a shell test. Undo all guest changes on failure or dry_run. Max 256 KiB combined including paths and headers.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"object","required":["kind","path"],"properties":{"kind":{"enum":["write","mkdir","move","remove"]},"path":{"type":"string"},"to":{"type":"string"},"data":{"type":"string"},"mode":{"type":"integer","minimum":0,"maximum":511},"parents":{"type":"boolean"}},"additionalProperties":false}},"check":{"type":"string"},"dry_run":{"type":"boolean"},"capture":{"enum":["head","tail","head_tail"]},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["actions"],"additionalProperties":false}},
+{"name":"patch","description":"Apply 1-64 unique text replacements in order and optionally run a shell check. Undo all guest changes on edit or check failure, or for dry_run. failed_index is zero-based. Your mark survives.","inputSchema":{"type":"object","properties":{"edits":{"type":"array","minItems":1,"maxItems":64,"items":{"type":"object","required":["path","old","data"],"properties":{"path":{"type":"string"},"old":{"type":"string"},"data":{"type":"string"}},"additionalProperties":false}},"check":{"type":"string"},"dry_run":{"type":"boolean"},"capture":{"enum":["head","tail","head_tail"]},"timeout_ms":{"type":"integer","minimum":1,"maximum":120000},"limit":{"type":"integer","minimum":1,"maximum":262144}},"required":["edits"],"additionalProperties":false}},
+{"name":"edit","description":"Replace exactly one match of old with data in a UTF-8 workspace file. Supply enough context to identify a unique match.","inputSchema":{"type":"object","properties":{"path":{"type":"string"},"old":{"type":"string"},"data":{"type":"string"}},"required":["path","old","data"],"additionalProperties":false}}
+]}"#.replace("\n", "")
+}
+
+// Build one immutable list per MCP session. Discovery and execution share
+// the same set. A client cannot request a broader catalog after reconnecting
+// to this server or restoring a guest mark.
+fn configure_tools(mut vm: Session, selection: str) -> bool {
+    let selected = Set.new<str>()
+    if !selection.is_empty() {
+        if selection.len() > 1024 || selection.byte(selection.len() - 1) == ',' { return false }
+        for tool in selection.split(",") {
+            if !valid_name(tool) || !selected.insert(tool.clone()) { return false }
+        }
+    }
+    let all = catalog()
+    let items = std.json.Cursor.new(all).field("tools") ?? return false
+    let visible = r#"{"tools":["#
+    loop {
+        let next = items.next_elem() ?? return false
+        let .Some(item) = next else { break }
+        let name = item.str_or("name", "") ?? return false
+        if name.is_empty() { return false }
+        if vm.system && (name == "changes" || name == "original") { continue }
+        if !selection.is_empty() && !selected.contains(name) { continue }
+        if !vm.model_tools.is_empty() { visible.push(",") }
+        if !vm.model_tools.insert(move name) { return false }
+        visible.push(std.text.from_utf8_lossy(item.raw() ?? return false))
+    }
+    if vm.model_tools.is_empty() || (!selection.is_empty() && vm.model_tools.len() != selected.len()) {
+        return false
+    }
+    visible.push("]}")
+    vm.model_catalog = move visible
+    true
+}
+
+fn rpc_error(id: str, code: i64, msg: str) -> str {
+    let encoded = std.json.encode(msg)
+    "{\"jsonrpc\":\"2.0\",\"id\":$id,\"error\":{\"code\":$code,\"message\":$encoded}}"
+}
+
+fn rpc_result(id: str, result: str) -> str {
+    "{\"jsonrpc\":\"2.0\",\"id\":$id,\"result\":$result}"
+}
+
+// Keep protocol and lifecycle fields out of model arguments. The JSON
+// decoder checks value types. This pass enforces the closed key sets too.
+fn mcp_args(name: str, args: std.json.Cursor) -> bool {
+    let task = if name == "tool_step" { args.str_or("op", "") ?? return false } else { "" }
+    let c = std.json.Cursor.new(args.raw() ?? return false)
+    let seen = Set.new<str>()
+    loop {
+        let next = c.next_field() ?? return false
+        let .Some(field) = next else { break }
+        let key = field.key_str() ?? return false
+        let allowed = match name {
+            "trial" => key == "cmd" || key == "source" || key == "language" || key == "limit" ||
+                key == "timeout_ms" || key == "capture",
+            "exec" => key == "cmd" || key == "argv" || key == "cwd" || key == "stdin" || key == "capture" ||
+                      key == "env" || key == "limit" || key == "timeout_ms",
+            "step" => key == "cmd" || key == "argv" || key == "cwd" || key == "stdin" || key == "env",
+            "exec_many" => key == "commands" || key == "stop_on_error" || key == "dry_run" ||
+                           key == "capture" || key == "limit" || key == "timeout_ms",
+            "run_steps" => key == "steps" || key == "stop_on_error" || key == "dry_run" ||
+                           key == "capture" || key == "limit" || key == "timeout_ms",
+            "tool_step" => key == "op" || (match task {
+                "read" => key == "path" || key == "offset",
+                "write" => key == "path" || key == "data",
+                "exec" => key == "cmd" || key == "argv" || key == "cwd" || key == "env" || key == "stdin",
+                "python" | "shell" | "javascript" => key == "source" || (key == "forked" && task != "javascript"),
+                _ => false
+            }),
+            "python" | "javascript" | "shell" => key == "source" || key == "limit" || key == "timeout_ms" || key == "capture" ||
+                (key == "forked" && name != "javascript"),
+            "job_start" => key == "slot" || key == "cmd" || key == "argv" || key == "cwd" ||
+                key == "stdin" || key == "env",
+            "job_pause" | "job_resume" => key == "slot",
+            "process_start" => key == "process" || key == "slot" || key == "cmd" || key == "argv" ||
+                key == "cwd" || key == "env",
+            "process_io" => key == "process" || key == "stdin" || key == "shutdown" || key == "readline" ||
+                key == "wait_ms" || key == "limit",
+            "process_signal" => key == "process" || key == "action",
+            "process_close" => key == "process",
+            "job_poll" | "job_stop" => key == "slot" || key == "limit" ||
+                (name == "job_poll" && key == "wait_ms"),
+            "connect" => key == "connection" || key == "port" || key == "timeout_ms",
+            "stream" => key == "connection" || key == "stdin" || key == "receive" ||
+                key == "shutdown" || key == "wait_ms" || key == "limit",
+            "disconnect" => key == "connection",
+            "tcp" | "wait_port" => key == "port" || key == "timeout_ms" ||
+                (name == "tcp" && (key == "stdin" || key == "limit")),
+            "read" | "original" => key == "path" || key == "offset" || key == "limit",
+            "read_many" => key == "paths" || key == "limit",
+            "changes" => key == "glob" || key == "exclude" || key == "depth" || key == "max_results" ||
+                key == "offset" || key == "limit" || key == "timeout_ms",
+            "find" | "search" => key == "path" || key == "glob" || key == "exclude" ||
+                key == "hidden" || key == "depth" || key == "max_results" || key == "offset" ||
+                key == "limit" || key == "timeout_ms" ||
+                (name == "search" && (key == "query" || key == "ignore_case")),
+            "write" => key == "path" || key == "data",
+            "mutation" => key == "kind" || key == "path" || key == "to" || key == "data" ||
+                key == "mode" || key == "parents",
+            "apply" | "patch" => (name == "apply" && key == "actions") || (name == "patch" && key == "edits") || key == "check" || key == "dry_run" ||
+                key == "timeout_ms" || key == "limit" || key == "capture",
+            "edit" => key == "path" || key == "old" || key == "data",
+            "rollback" | "release" => key == "ticket",
+            _ => false
+        }
+        if !allowed || !seen.insert(move key) { return false }
+    }
+    match name {
+        "tool_step" => seen.contains("op") && (match task {
+            "read" => seen.contains("path"),
+            "write" => seen.contains("path") && seen.contains("data"),
+            "exec" => seen.contains("cmd") != seen.contains("argv"),
+            "python" | "shell" | "javascript" => seen.contains("source"),
+            "cell_close" => true,
+            _ => false
+        }),
+        "trial" => seen.contains("cmd") != seen.contains("source"),
+        "exec" | "step" => seen.contains("cmd") != seen.contains("argv"),
+        "jobs" | "changes" | "find" | "mark" | "rewind" | "unmark" | "savepoint" | "cell_close" => true,
+        "rollback" | "release" => seen.contains("ticket"),
+        "python" | "javascript" | "shell" => seen.contains("source"),
+        "search" => seen.contains("query"),
+        "job_start" => seen.contains("slot") && (seen.contains("cmd") != seen.contains("argv")),
+        "job_pause" | "job_resume" | "job_poll" | "job_stop" => seen.contains("slot"),
+        "process_start" => seen.contains("process") && (seen.contains("cmd") != seen.contains("argv")),
+        "process_signal" => seen.contains("process") && seen.contains("action"),
+        "process_io" | "process_close" => seen.contains("process"),
+        "processes" => true,
+        "connect" => seen.contains("connection") && seen.contains("port"),
+        "stream" | "disconnect" => seen.contains("connection"),
+        "connections" => true,
+        "tcp" | "wait_port" => seen.contains("port"),
+        "original" | "read" => seen.contains("path"),
+        "read_many" => seen.contains("paths"),
+        "write" => seen.contains("path") && seen.contains("data"),
+        "mutation" => seen.contains("kind") && seen.contains("path"),
+        "apply" | "patch" | "exec_many" | "run_steps" => {
+            let apply = name == "apply"
+            let plan = name == "exec_many"
+            let mixed = name == "run_steps"
+            let field = if apply { "actions" } else if plan { "commands" } else if mixed { "steps" } else { "edits" }
+            let changes = args.field(field) ?? return false
+            let cap: u64 = if apply || plan || mixed { 128 } else { 64 }
+            let item_name = if apply { "mutation" } else if plan { "step" } else if mixed { "tool_step" } else { "edit" }
+            let count: u64 = 0
+            loop {
+                let item = changes.next_elem() ?? return false
+                let .Some(edit) = item else { break }
+                if count == cap || !mcp_args(item_name, edit) { return false }
+                count = count + 1
+            }
+            count > 0
+        },
+        "edit" => seen.contains("path") && seen.contains("old") && seen.contains("data"),
+        _ => false
+    }
+}
+
+// A model should not have to read empty streams, zero counters or storage
+// details in every reply. Keep the full schema on the controller API.
+@derive(std.Json)
+struct StepText {
+    code: u32
+    @std.Json(omit_empty) running: Option<bool>
+    @std.Json(omit_empty) stdout: str
+    @std.Json(omit_empty) stderr: str
+    @std.Json(omit_empty) timed_out: Option<bool>
+    @std.Json(omit_empty) stdout_total_bytes: Option<u64>
+    @std.Json(omit_empty) stderr_total_bytes: Option<u64>
+    @std.Json(omit_empty) stdout_split: Option<u32>
+    @std.Json(omit_empty) stderr_split: Option<u32>
+    elapsed_us: u64
+}
+
+@derive(std.Json)
+struct ToolText {
+    code: i32
+    @std.Json(omit_empty) stdout: str
+    @std.Json(omit_empty) stderr: str
+    @std.Json(omit_empty) error: str
+    @std.Json(omit_empty) files: Vec<FileRead>
+    @std.Json(omit_empty) results: Vec<StepText>
+    @std.Json(omit_empty) stream_limit: Option<u32>
+    @std.Json(omit_empty) rolled_back: Option<bool>
+    @std.Json(omit_empty) scan: Option<Scan>
+    @std.Json(omit_empty) patch: Option<PatchResult>
+    @std.Json(omit_empty) connections: Option<Vec<ConnectionInfo>>
+    @std.Json(omit_empty) processes: Option<Vec<ProcessInfo>>
+    @std.Json(omit_empty) slot: Option<u32>
+    @std.Json(omit_empty) stdin_closed: Option<bool>
+    @std.Json(omit_empty) stdout_eof: Option<bool>
+    @std.Json(omit_empty) stderr_eof: Option<bool>
+    @std.Json(omit_empty) input_bytes: Option<u32>
+    @std.Json(omit_empty) read_eof: Option<bool>
+    @std.Json(omit_empty) write_closed: Option<bool>
+    @std.Json(omit_empty) jobs: Option<Vec<Service>>
+    @std.Json(omit_empty) paused: Option<bool>
+    @std.Json(omit_empty) running: Option<bool>
+    @std.Json(omit_empty) rewind_us: Option<u64>
+    @std.Json(omit_empty) ticket: Option<u32>
+    @std.Json(omit_empty) savepoint_depth: Option<u32>
+    @std.Json(omit_empty) timed_out: Option<bool>
+    @std.Json(omit_empty) stdout_truncated: Option<bool>
+    @std.Json(omit_empty) stderr_truncated: Option<bool>
+    @std.Json(omit_empty) stdout_total_bytes: Option<u64>
+    @std.Json(omit_empty) stderr_total_bytes: Option<u64>
+    @std.Json(omit_empty) stdout_split: Option<u32>
+    @std.Json(omit_empty) stderr_split: Option<u32>
+    elapsed_us: u64
+}
+
+fn if_set(v: bool) -> Option<bool> { if v { .Some(true) } else { .None } }
+
+fn tool_text(move r: Reply) -> str {
+    let results = Vec.with_capacity<StepText>(r.results.len())
+    for step in r.results {
+        results.push(StepText { code: step.code, elapsed_us: step.elapsed_us, running: step.running,
+            stdout: step.stdout.clone(), stderr: step.stderr.clone(), timed_out: if_set(step.timed_out),
+            stdout_total_bytes: step.stdout_total_bytes, stderr_total_bytes: step.stderr_total_bytes,
+            stdout_split: step.stdout_split, stderr_split: step.stderr_split })
+    }
+    std.json.encode(ToolText {
+        results: move results, rolled_back: r.rolled_back, stream_limit: r.stream_limit,
+        connections: move r.connections, input_bytes: r.input_bytes, read_eof: r.read_eof,
+        processes: move r.processes, slot: r.slot, stdin_closed: r.stdin_closed,
+        stdout_eof: r.stdout_eof, stderr_eof: r.stderr_eof,
+        write_closed: r.write_closed, code: r.code, jobs: move r.jobs, paused: r.paused, running: r.running, elapsed_us: r.elapsed_us, rewind_us: r.rewind_us, timed_out: if_set(r.timed_out),
+        ticket: r.ticket, savepoint_depth: r.savepoint_depth,
+        stdout_truncated: if_set(r.stdout_truncated), stderr_truncated: if_set(r.stderr_truncated),
+        stdout_total_bytes: r.stdout_total_bytes, stderr_total_bytes: r.stderr_total_bytes,
+        stdout_split: r.stdout_split, stderr_split: r.stderr_split,
+        stdout: move r.stdout, stderr: move r.stderr, error: move r.error, files: move r.files, scan: move r.scan, patch: move r.patch
+    })
+}
+
+fn mcp(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> str needs { Kvm } {
+    let cursor = std.json.Cursor.new(line)
+    let doc = std.json.Cursor.next_doc(mut cursor) ?? return rpc_error("null", -32700, "Invalid JSON")
+    let .Some(msg) = doc else { return rpc_error("null", -32700, "Empty frame") }
+    if !cursor.at_end() { return rpc_error("null", -32700, "Expected one JSON object") }
+    let version = msg.str_or("jsonrpc", "") ?? ""
+    let method = msg.str_or("method", "") ?? ""
+    if version != "2.0" || method.is_empty() {
+        return rpc_error("null", -32600, "Invalid JSON-RPC request")
+    }
+    let key = msg.field("id") ?? return ""
+    let id = if (key.kind() ?? .Null) == .Str {
+        std.json.encode(key.as_str() ?? "")
+    } else {
+        let n = key.as_i64() ?? return rpc_error("null", -32600, "Invalid request ID")
+        "$n"
+    }
+    if method == "initialize" {
+        vm.initialized = true
+        return rpc_result(id, r#"{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"bloodbox","version":"0.1.0"}}"#)
+    }
+    if method == "ping" { return rpc_result(id, "{}") }
+    if !vm.initialized { return rpc_error(id, -32002, "Initialize first") }
+    if method == "tools/list" { return rpc_result(id, vm.model_catalog) }
+    if method != "tools/call" { return rpc_error(id, -32601, "Method not found") }
+    let params = msg.field("params") ?? return rpc_error(id, -32602, "Missing params")
+    let name = params.str_or("name", "") ?? ""
+    if !vm.model_tools.contains(name) { return rpc_error(id, -32602, "Unknown tool") }
+    let args = params.field("arguments") ?? std.json.Cursor.new("{}")
+    if !mcp_args(name, args) { return rpc_error(id, -32602, "Invalid tool arguments") }
+    let req = args.decode<Request>() ?? return rpc_error(id, -32602, "Invalid tool arguments")
+    if name == "run_steps" {
+        for step in req.steps {
+            if !vm.model_tools.contains(step.op) { return rpc_error(id, -32602, "Unavailable step") }
+        }
+    }
+    req.op = name
+    let start = std.perf.now_ns()
+    let ready = if vm.system { wait_service(mut vm, mut buffer) } else { Reply { ok: true } }
+    let response = if !ready.ok { move ready }
+    else if (req.op == "rewind" || req.op == "unmark") && !vm.model_mark {
+        // Never allow an implicit rewind to a host-selected source snapshot.
+        problem("create a mark first")
+    } else { dispatch(mut vm, req, mut buffer) }
+    if response.ok && req.op == "mark" { vm.model_mark = true }
+    if response.ok && req.op == "unmark" { vm.model_mark = false }
+    response.elapsed_us = (std.perf.now_ns() - start) / 1000
+    let bad = !response.ok
+    let text = std.json.encode(tool_text(move response))
+    rpc_result(id, "{\"content\":[{\"type\":\"text\",\"text\":$text}],\"isError\":$bad}")
+}

@@ -1,0 +1,47 @@
+namespace bloodbox
+
+fn has_nul(s: str) -> bool {
+    for i in 0..s.len() {
+        if s.byte(i) == 0 { return true }
+    }
+    false
+}
+
+// A counted list of NUL-terminated fields. Empty argument strings survive
+// intact. Environment and arguments never pass through shell interpolation.
+fn pack_exec(req: Request, mut out: std.bytes.Bytes) -> str {
+    if !req.cwd.is_empty() && (!valid_path(req.cwd) || has_nul(req.cwd)) {
+        return "cwd must be a relative directory beneath /workspace"
+    }
+    if req.env.len() > 128 || req.argv.len() > 256 {
+        return "at most 128 environment variables and 256 arguments"
+    }
+    if !req.argv.is_empty() && req.argv[0].is_empty() { return "missing executable" }
+    out.push_u16_le(req.env.len().to_u16())
+    out.push_u16_le(req.argv.len().to_u16())
+    out.push_str(req.cwd)
+    out.push_byte(0)
+    for name in req.env.keys_view() {
+        let value = req.env.get(name) ?? return "missing environment value"
+        if name.is_empty() || name.contains("=") || has_nul(name) || has_nul(value) {
+            return "invalid environment variable"
+        }
+        out.push_str(name)
+        out.push_byte('=')
+        out.push_str(value)
+        out.push_byte(0)
+    }
+    if req.argv.is_empty() {
+        if has_nul(req.cmd) { return "NUL in command" }
+        out.push_str(req.cmd)
+        out.push_byte(0)
+    } else {
+        for arg in req.argv {
+            if has_nul(arg) { return "NUL in argument" }
+            out.push_str(arg)
+            out.push_byte(0)
+        }
+    }
+    if out.len() > 65535 { return "command and environment exceed 65535 bytes" }
+    ""
+}

@@ -1,0 +1,396 @@
+{
+  "started_utc": "2026-12-29T13:27:45.966949+00:00",
+  "description": "Exercise large Linux guests with measured allocations and exact data checks.\n\nKeep the allocated memory separate from the configured ceiling. Each MiB has\na unique marker. Every new timeline re-hashes the live process's full mapping.\nThe raw disk test uses a separate Alpine boot disk and bypasses the guest page\ncache. No guest filesystem is mounted on the host.\n",
+  "complete": false,
+  "trials": [
+    {
+      "name": "memory",
+      "options": {
+        "kernel": "fast",
+        "cpus": 32,
+        "configured_mib": 65536
+      },
+      "summary": {
+        "mem_total_kib": {
+          "count": 1,
+          "median": 65880116,
+          "p95": 65880116,
+          "maximum": 65880116
+        },
+        "launch_us": {
+          "count": 1,
+          "median": 2595205.513,
+          "p95": 2595205.513,
+          "maximum": 2595205.513
+        },
+        "anonymous_mib": {
+          "count": 1,
+          "median": 4096,
+          "p95": 4096,
+          "maximum": 4096
+        },
+        "idle_kib": {
+          "count": 1,
+          "median": 1297943,
+          "p95": 1297943,
+          "maximum": 1297943
+        },
+        "write_verify_us": {
+          "count": 1,
+          "median": 19867913.093,
+          "p95": 19867913.093,
+          "maximum": 19867913.093
+        },
+        "filled_kib": {
+          "count": 1,
+          "median": 5524442,
+          "p95": 5524442,
+          "maximum": 5524442
+        },
+        "mark_us": {
+          "count": 1,
+          "median": 9960091.414,
+          "p95": 9960091.414,
+          "maximum": 9960091.414
+        },
+        "rewind_us": {
+          "count": 1,
+          "median": 489591.605,
+          "p95": 489591.605,
+          "maximum": 489591.605
+        },
+        "save_us": {
+          "count": 1,
+          "median": 6577838.365,
+          "p95": 6577838.365,
+          "maximum": 6577838.365
+        },
+        "incremental_us": {
+          "count": 1,
+          "median": 1977727.76,
+          "p95": 1977727.76,
+          "maximum": 1977727.76
+        },
+        "allocated_kib": {
+          "count": 1,
+          "median": 5831972,
+          "p95": 5831972,
+          "maximum": 5831972
+        },
+        "template_us": {
+          "count": 1,
+          "median": 6345681.608,
+          "p95": 6345681.608,
+          "maximum": 6345681.608
+        },
+        "branch_us": {
+          "count": 1,
+          "median": 147119.951,
+          "p95": 147119.951,
+          "maximum": 147119.951
+        },
+        "branch_rewind_us": {
+          "count": 1,
+          "median": 50819.273,
+          "p95": 50819.273,
+          "maximum": 50819.273
+        },
+        "restore_us": {
+          "count": 1,
+          "median": 180085.015,
+          "p95": 180085.015,
+          "maximum": 180085.015
+        },
+        "delta_restore_us": {
+          "count": 1,
+          "median": 294333.54,
+          "p95": 294333.54,
+          "maximum": 294333.54
+        }
+      },
+      "samples": [
+        {
+          "vcpus": 32,
+          "release": "6.18.71",
+          "mem_total_kib": 65880116,
+          "launch_us": 2595205.513,
+          "anonymous_mib": 4096,
+          "idle_kib": 1297943,
+          "sha256": [
+            "ea4915d45869b7078ddbb5b1da147df0a3ab6e4845513e9abf39b58ee73080c6",
+            "d1197b28363ecc71239729a259ff56b12fed7b7832a7ab9403b66ee8422ed85e",
+            "a2e34586d1499b77701f009553d49693f590eba866b470adf51cee0f31e40b20"
+          ],
+          "write_verify_us": 19867913.093,
+          "filled_kib": 5524442,
+          "mark_us": 9960091.414,
+          "rewind_us": 489591.605,
+          "save_us": 6577838.365,
+          "save_method": "full",
+          "tracking": true,
+          "incremental_us": 1977727.76,
+          "delta_method": "tracked",
+          "delta_ram_bytes": 44273664,
+          "allocated_kib": 5831972,
+          "template_us": 6345681.608,
+          "branch_us": 147119.951,
+          "branch_rewind_us": 50819.273,
+          "restore_us": 180085.015,
+          "delta_restore_us": 294333.54,
+          "full_hash_checks": 10
+        }
+      ]
+    },
+    {
+      "name": "disk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 32,
+        "capacity_mib": 131072,
+        "mode": "file"
+      },
+      "summary": {
+        "sweep_us": {
+          "count": 1,
+          "median": 1956342.639,
+          "p95": 1956342.639,
+          "maximum": 1956342.639
+        },
+        "before_mark_kib": {
+          "count": 1,
+          "median": 178771,
+          "p95": 178771,
+          "maximum": 178771
+        },
+        "mark_us": {
+          "count": 1,
+          "median": 398962.13,
+          "p95": 398962.13,
+          "maximum": 398962.13
+        },
+        "marked_kib": {
+          "count": 1,
+          "median": 342899,
+          "p95": 342899,
+          "maximum": 342899
+        },
+        "rewind_us": {
+          "count": 1,
+          "median": 35200.349,
+          "p95": 35200.349,
+          "maximum": 35200.349
+        },
+        "save_us": {
+          "count": 1,
+          "median": 161136.841,
+          "p95": 161136.841,
+          "maximum": 161136.841
+        },
+        "restore_us": {
+          "count": 1,
+          "median": 55617.728,
+          "p95": 55617.728,
+          "maximum": 55617.728
+        },
+        "export_kib": {
+          "count": 1,
+          "median": 164,
+          "p95": 164,
+          "maximum": 164
+        },
+        "original_kib": {
+          "count": 1,
+          "median": 164,
+          "p95": 164,
+          "maximum": 164
+        }
+      },
+      "samples": [
+        {
+          "last_block": 33554431,
+          "far_writes": 512,
+          "verified_blocks": 40,
+          "sweep_us": 1956342.639,
+          "before_mark_kib": 178771,
+          "mark_us": 398962.13,
+          "marked_kib": 342899,
+          "rewind_us": 35200.349,
+          "save_us": 161136.841,
+          "restore_us": 55617.728,
+          "export_kib": 164,
+          "original_kib": 164
+        }
+      ]
+    },
+    {
+      "name": "disk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 32,
+        "capacity_mib": 131072,
+        "mode": "memory"
+      },
+      "summary": {
+        "sweep_us": {
+          "count": 1,
+          "median": 1730022.288,
+          "p95": 1730022.288,
+          "maximum": 1730022.288
+        },
+        "before_mark_kib": {
+          "count": 1,
+          "median": 170730,
+          "p95": 170730,
+          "maximum": 170730
+        },
+        "mark_us": {
+          "count": 1,
+          "median": 36278.052,
+          "p95": 36278.052,
+          "maximum": 36278.052
+        },
+        "marked_kib": {
+          "count": 1,
+          "median": 335958,
+          "p95": 335958,
+          "maximum": 335958
+        },
+        "rewind_us": {
+          "count": 1,
+          "median": 14179.701,
+          "p95": 14179.701,
+          "maximum": 14179.701
+        },
+        "save_us": {
+          "count": 1,
+          "median": 136942.597,
+          "p95": 136942.597,
+          "maximum": 136942.597
+        },
+        "restore_us": {
+          "count": 1,
+          "median": 52674.288,
+          "p95": 52674.288,
+          "maximum": 52674.288
+        },
+        "export_kib": {
+          "count": 1,
+          "median": 164,
+          "p95": 164,
+          "maximum": 164
+        },
+        "original_kib": {
+          "count": 1,
+          "median": 164,
+          "p95": 164,
+          "maximum": 164
+        }
+      },
+      "samples": [
+        {
+          "last_block": 33554431,
+          "far_writes": 512,
+          "verified_blocks": 40,
+          "sweep_us": 1730022.288,
+          "before_mark_kib": 170730,
+          "mark_us": 36278.052,
+          "marked_kib": 335958,
+          "rewind_us": 14179.701,
+          "save_us": 136942.597,
+          "restore_us": 52674.288,
+          "export_kib": 164,
+          "original_kib": 164
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "options": {
+        "kernel": "fast",
+        "cpus": 32,
+        "capacity_mib": 131072
+      },
+      "summary": {
+        "mem_total_kib": {
+          "count": 1,
+          "median": 756608,
+          "p95": 756608,
+          "maximum": 756608
+        },
+        "filesystem_kib": {
+          "count": 1,
+          "median": 131001348,
+          "p95": 131001348,
+          "maximum": 131001348
+        },
+        "publish_us": {
+          "count": 1,
+          "median": 141707.632,
+          "p95": 141707.632,
+          "maximum": 141707.632
+        }
+      },
+      "samples": [
+        {
+          "vcpus": 32,
+          "release": "6.18.71",
+          "mem_total_kib": 756608,
+          "filesystem_kib": 131001348,
+          "publish_us": 141707.632
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "7f455dcc579667cbf6e79927e57edcaef41028e165fa94f8cbe392f42e8f5624",
+    "initrd": "9f8a27ca4ab572888b94a0d85426a07bad03f2888859952979fcf2e5c7478131",
+    "kernels/ubuntu/initrd": "c5ce0bb709712aa75cb11d229aa0ee23b37fce905f9b2f724d72b8b17d88e9f7",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "4f2b4e57d7fd2b6dcbffa3981430a5b520f65ea3be64186f3102270827a9b117",
+    "python.sqfs": "086ce2df778e291ef99fc4a2812580bbe285f0566c59e2beebce78e2f3fd09f8",
+    "systems/alpine.ext4": "958cf9f59e4a3c05f84b23db0be647f5001d0261dff872e2b583e59354374763",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e",
+    "vmlinux-storage": "c5e1646d2857d2a99abe229fa0905c75794d41f6023bced11b04fa6c2a961d63",
+    "vmlinux-system": "ec2129c0095498a527b169386e364f0a66974b8f93f8de0e2cd789925a5f602c"
+  },
+  "failed_case": {
+    "kernel": "ubuntu",
+    "vcpus": 32,
+    "memory_mib": 65536,
+    "allocated_mib": 4096,
+    "mode": "on demand",
+    "stage": "first full SHA-256 in live template branch",
+    "error": "bloodbox.ToolError: process_io: watchdog stopped the VM"
+  },
+  "followups": [
+    {
+      "stage": "allocating a fresh 4 GiB working set under concurrent load before taking a template",
+      "error": "RuntimeError: bloodbox channel closed (status 125)"
+    },
+    {
+      "stage": "two concurrent cold on-demand scans of 4 GiB, one watchdog stop",
+      "detail": [
+        "call fail 653238 op=43 ms=250 rc=-2 code=-1 nout=0 nerr=0 flags=264 accepted=0",
+        "control avail=354 used=354 pending=0 interrupt=1",
+        "core=0 rip=ffffffffa494504b CS=10 FLAGS=246 MP=3 ISR=00000000 IRR=00000000 LVT=400ec TMI=0",
+        "core=2 rip=ffffffffa3aeac14 CS=10 FLAGS=2 MP=0 ISR=00000000 IRR=00000001 LVT=400ec TMI=0",
+        "core=24 rip=7e7400e53980 CS=33 FLAGS=212 MP=0 ISR=00000000 IRR=00000000 LVT=400ec TMI=0",
+        "bloodbox.ToolError: process_io: watchdog stopped the VM"
+      ],
+      "kernel_symbols": {
+        "source": "linux-modules-7.0.0-56-generic.deb, boot/System.map-7.0.0-56-generic",
+        "sha256": "25a6186121fb2d9e8d7ce4a78ebdb5a2d361af93b32a0b8916f0daaa5bf41440",
+        "kaslr_slide": "0x22200000",
+        "core0": "pv_native_safe_halt+0xb",
+        "core2": "page_reporting_cycle+0x1b4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "description": "Failures recorded while developing full-system binary I/O. Diagnostic retries are independent runs. The paired benchmark contains only complete, verified runs.",
+  "scenarios": [
+    {
+      "transport": "ttyS0",
+      "image": "alpine",
+      "cpus": 1,
+      "bytes": 1048689,
+      "stage": "initial",
+      "deadline_ms": 600000,
+      "detail": "TimeoutError: serial deadline exceeded, last output b''"
+    },
+    {
+      "transport": "ttyS0",
+      "image": "alpine",
+      "cpus": 1,
+      "bytes": 1048689,
+      "stage": "diagnostic",
+      "detail": "STALL 267008 1048689 16105 bytearray(b'') ready",
+      "accepted": 267008,
+      "calls": 16105
+    },
+    {
+      "transport": "ttyS0",
+      "image": "alpine",
+      "cpus": 1,
+      "bytes": 1048689,
+      "stage": "refill",
+      "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+      "seconds": 81.808,
+      "calls": 58201
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 1,
+      "bytes": 1048583,
+      "stage": "refill",
+      "detail": "watchdog: BUG: soft lockup - CPU#0 stuck for 23s! [sh:143]"
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 1,
+      "bytes": 1048583,
+      "stage": "paced refill",
+      "sha256": "cb6fed1944ae53555229ce41bf752aeea2f7e1bc7fab5af7befd075a490e628e",
+      "seconds": 65.449,
+      "calls": 47444
+    },
+    {
+      "transport": "hvc0",
+      "image": "ubuntu",
+      "stage": "unescaped binary",
+      "detail": "sysrq: Power Off",
+      "mitigation": "For the pinned Ubuntu kernel only, double Ctrl-O on hvc0. Prefer a separate raw port for arbitrary binary protocols."
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 4,
+      "stage": "output stress",
+      "trial": 2,
+      "bytes": 1048689,
+      "observed": 1048789,
+      "expected": 1048709,
+      "detail": "80 extra output bytes with a valid upload digest. The partial result records the earlier configurations."
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 4,
+      "stage": "repeat with first mismatch logging",
+      "trial": 2,
+      "bytes": 1048689,
+      "extra": 80,
+      "offset": 966496,
+      "unaffected_prefix_and_suffix": true,
+      "detail": "watchdog: BUG: soft lockup - CPU#3 stuck for 26s! [swapper/3:0]"
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 4,
+      "stage": "output-only control",
+      "bytes": 3145728,
+      "extra": 86,
+      "offset": 1048688,
+      "detail": "watchdog: BUG: soft lockup - CPU#3 stuck for 24s! [systemd-udevd:154]"
+    },
+    {
+      "transport": "ttyS0",
+      "image": "ubuntu",
+      "cpus": 4,
+      "stage": "paced transmit control",
+      "bytes": 3145728,
+      "zero_filled": true,
+      "seconds": [
+        93.412,
+        91.016
+      ],
+      "extra": 0,
+      "detail": "Both full lengths verified. No warning in either stream or kernel warning log."
+    }
+  ],
+  "runs": {
+    "console-tty-hvc.json": {
+      "sha256": "bb07c6b8514c15569d8a065f1ee0989d86d597880d8532efb67f8d7c8afdcff1",
+      "measurements": [
+        {
+          "image": "alpine",
+          "cpus": 1,
+          "console": "ttyS0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 0.013622777604647269,
+          "download_mib_per_s": 0.03072831736214956
+        },
+        {
+          "image": "alpine",
+          "cpus": 1,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 4.159316519257743,
+          "download_mib_per_s": 9.59390530718954
+        },
+        {
+          "image": "alpine",
+          "cpus": 4,
+          "console": "ttyS0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 0.011478200523452697,
+          "download_mib_per_s": 0.0301346664399889
+        },
+        {
+          "image": "alpine",
+          "cpus": 4,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 2.7400679682753877,
+          "download_mib_per_s": 11.379831136015722
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 1,
+          "console": "ttyS0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 0.015374073508701435,
+          "download_mib_per_s": 0.03545514085220556
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 1,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 4.247302277734609,
+          "download_mib_per_s": 8.769574465492658
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 4,
+          "console": "ttyS0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 0.014097307094459466,
+          "download_mib_per_s": 0.03553877178910338
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 4,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 3,
+          "upload_mib_per_s": 7.676525304161274,
+          "download_mib_per_s": 10.962060431314258
+        }
+      ]
+    },
+    "console-raw-pilot.json": {
+      "sha256": "2b86937d24514fcf03c21fa15ec6161ff93c5a9f98801025e2e0be144975866d",
+      "measurements": [
+        {
+          "image": "alpine",
+          "cpus": 1,
+          "console": "raw",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 25.881656443738258,
+          "download_mib_per_s": 119.5552961275412
+        },
+        {
+          "image": "alpine",
+          "cpus": 1,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 5.881709307226025,
+          "download_mib_per_s": 8.909785670291754
+        },
+        {
+          "image": "alpine",
+          "cpus": 4,
+          "console": "raw",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 21.30762750341872,
+          "download_mib_per_s": 122.08017115864342
+        },
+        {
+          "image": "alpine",
+          "cpus": 4,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 9.05696632491058,
+          "download_mib_per_s": 11.131149988383338
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 1,
+          "console": "raw",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 22.674687767217772,
+          "download_mib_per_s": 62.369155075972984
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 1,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 3.275736035893843,
+          "download_mib_per_s": 7.070031462696106
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 4,
+          "console": "raw",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 17.472573506249255,
+          "download_mib_per_s": 64.29279195848382
+        },
+        {
+          "image": "ubuntu",
+          "cpus": 4,
+          "console": "hvc0",
+          "bytes": 1048689,
+          "trials": 2,
+          "upload_mib_per_s": 8.050340657753896,
+          "download_mib_per_s": 9.399417612710021
+        }
+      ]
+    },
+    "console-partial3.json": {
+      "sha256": "c375b8ef6a1bc2fb1e69f60fc590535dad1f73025d74212aff636100c1342937",
+      "complete": false
+    },
+    "console-pacing.json": {
+      "sha256": "afe67f338572b221d6b4f99ac61f527ea3239aa67102f845b7c74c175e2c65cb",
+      "complete": true
+    }
+  }
+}

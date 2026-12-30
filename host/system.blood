@@ -1,0 +1,173 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct SystemInfo {
+    savepoint_depth: u32 = 0
+    savepoint_memory_bytes: u64 = 0
+    savepoint_disk_bytes: u64 = 0
+    savepoint_disk_shared_bytes: u64 = 0
+    savepoint_shared_bytes: u64 = 0
+    @std.Json(omit_empty) balloon: Option<BalloonInfo> = .None
+    image: str = "system"
+    system: bool = true
+    serial_port: str = ""
+    port_connected: bool = false
+    console_dropped_bytes: u64 = 0
+    memory_mib: u32
+    vcpus: u32
+    state: str
+    @std.Json(omit_empty) halt_reason: str = ""
+    kernel: str
+    volume: str
+    drives: Vec<str> = []
+    drive_sizes_mib: Vec<u32> = []
+    @std.Json(omit_empty) generation_id: str = ""
+    network: bool = false
+    link_side: u32 = 0
+    rx_packets: u64 = 0
+    tx_packets: u64 = 0
+    dropped_packets: u64 = 0
+    console: str = "ttyS0"
+    clock: str
+    suspended_us: u64
+    setup_us: u64
+    hint_pages: u32
+    hint_us: u64
+    private_disk: bool = false
+    sparse_mib: u32
+    prefetch: bool
+}
+
+fn system_info(vm: Session) -> Reply needs { Kvm } {
+    let hex = Vec.filled<u8>(32, 0)
+    let generation = if Kvm.generation(mut hex) == 0 { std.text.from_utf8_lossy(hex) } else { "" }
+    let disks: Vec<str> = []
+    let sizes: Vec<u32> = []
+    if !vm.drives.is_empty() {
+        for disk in vm.drives.split(",") { disks.push(disk.clone()) }
+    }
+    if vm.running {
+        let i = 0u32
+        while i <= disks.len().to_u32() {
+            sizes.push(Kvm.drive_size(i))
+            i += 1
+        }
+    }
+    let reason = match Kvm.halted() {
+        0 => "", 2 => "reset", 3 => "poweroff", 4 => "crash", _ => "unknown"
+    }
+    let state = if !vm.running { "stopped" } else if !reason.is_empty() { "halted" }
+                else if vm.paused { "paused" } else { "ready" }
+    Reply { ok: true, stdout: std.json.encode(SystemInfo {
+        savepoint_depth: Kvm.savepoint_depth(),
+        savepoint_memory_bytes: Kvm.savepoint_bytes(0), savepoint_disk_bytes: Kvm.savepoint_bytes(1),
+        savepoint_shared_bytes: Kvm.savepoint_bytes(2),
+        savepoint_disk_shared_bytes: Kvm.savepoint_bytes(3),
+        serial_port: match (if vm.running { Kvm.port_mode() } else { vm.port_mode }) {
+            1 => "raw", 2 => "agent", _ => ""
+        },
+        port_connected: Kvm.port_connected() != 0, console_dropped_bytes: Kvm.console_dropped(),
+        console: if (vm.running && Kvm.uses_hvc() != 0) || (!vm.running && vm.hvc) { "hvc0" } else { "ttyS0" },
+        balloon: balloon_info(vm),
+        clock: if Kvm.wall_clock() != 0 { "wall" } else { "active" }, suspended_us: Kvm.suspended_us(),
+        network: Kvm.linked() != 0, link_side: vm.side, generation_id: move generation,
+        drives: move disks, drive_sizes_mib: move sizes,
+        rx_packets: Kvm.received(), tx_packets: Kvm.transmitted(), dropped_packets: Kvm.dropped(),
+        memory_mib: vm.memory, vcpus: vm.cpus, state: move state, halt_reason: move reason, kernel: vm.kernel.clone(),
+        hint_pages: Kvm.hinted(), hint_us: Kvm.hint_us(),
+        volume: vm.volume.clone(), setup_us: Kvm.setup_us(), sparse_mib: Kvm.sparse_mib(), private_disk: Kvm.private_disk() != 0,
+        prefetch: Kvm.prefetch() != 0
+    }) }
+}
+
+// Advance startup without exposing or writing the operator console.
+// Initialization, discovery, pings and bad requests never block on cloud-init.
+fn wait_service(mut vm: Session, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let budget = vm.agent_wait_ms * 1000000
+    vm.agent_wait_ms = 0
+    let start = std.perf.now_ns()
+    while Kvm.port_connected() == 0 {
+        if !vm.running || Kvm.halted() != 0 { return problem("guest stopped before agent startup") }
+        let elapsed = std.perf.now_ns() - start
+        if elapsed >= budget { return problem("system agent unavailable, restart the session") }
+        let left = (budget - elapsed + 999999) / 1000000
+        let slice = if left > 25 { 25u32 } else { left.to_u32() }
+        let done = Completion {}
+        let rc = Kvm.console("", "", slice, 16384, 0, mut done, mut buffer)
+        if rc != 0 {
+            if rc == -2 { vm.running = false }
+            return problem("system guest stopped on a device or KVM error")
+        }
+    }
+    Reply { ok: true }
+}
+
+fn power_cycle(mut vm: Session, force: bool) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused { return problem("resume the system guest first") }
+    if Kvm.marked() != 0 { return problem("unmark before cycling system power") }
+    if !force && Kvm.halted() == 0 { return problem("shut down the guest first or request a forced power cycle") }
+    start_machine(mut vm, "", if force { 2 } else { 1 })
+}
+
+fn port_io(mut vm: Session, req: Request, mut buffer: Vec<u8>, raw: bool, body: [u8]) -> Reply needs { Kvm } {
+    if !vm.system || !vm.running || vm.paused { return problem("resume the system guest first") }
+    if Kvm.port_mode() != 1 { return problem("no raw serial port is attached") }
+    if req.wait_ms < 1 || req.wait_ms > 120000 || req.limit < 1 || req.limit > 262144 ||
+       req.stdin.len() > 349528 || req.until_base64.len() > 344 {
+        return problem("use wait_ms 1-120000, at most 262144 bytes per direction and a marker up to 256 bytes")
+    }
+    let bytes = if req.stdin_base64 {
+        std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 input")
+    } else { std.bytes.of_str(req.stdin) }
+    let marker = if req.until_base64.is_empty() { std.bytes.of_str("") } else {
+        std.enc.base64_decode_vec(req.until_base64, .Standard) ?? return problem("invalid base64 marker")
+    }
+    if bytes.len() > 262144 || body.len() > 262144 || marker.len() > 256 {
+        return problem("port input or marker exceeds limit")
+    }
+    let done = Completion {}
+    let more = if req.more_input { 1i32 } else { 0i32 }
+    let rc = if raw {
+        Kvm.port_exchange(body, marker, req.wait_ms.to_u32(), req.limit.to_u32(), more, mut done, mut buffer)
+    } else {
+        Kvm.port_exchange(bytes, marker, req.wait_ms.to_u32(), req.limit.to_u32(), more, mut done, mut buffer)
+    }
+    if rc != 0 {
+        if rc == -2 { vm.running = false }
+        return problem("serial port stopped on a device or KVM error")
+    }
+    Reply {
+        ok: true, running: .Some((done.flags & 8) != 0), input_bytes: .Some(done.accepted),
+        connected: .Some((done.flags & 16) != 0), console_full: .Some((done.flags & 32) != 0),
+        stdout_bytes: done.out_len,
+        stdout: if raw { "" } else { encode_output(buffer[0..done.out_len.to_u64()], req.base64) }
+    }
+}
+
+fn console(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused { return problem("resume the system guest first") }
+    if req.wait_ms < 1 || req.wait_ms > 120000 || req.limit < 1 || req.limit > 16384 {
+        return problem("console wait_ms must be 1-120000 and limit 1-16384")
+    }
+    let bytes = if req.stdin_base64 {
+        std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 input")
+    } else { std.bytes.of_str(req.stdin) }
+    if bytes.len() > 4096 { return problem("console input exceeds 4096 bytes") }
+    if req.until_base64.len() > 344 { return problem("console marker exceeds 256 bytes") }
+    let marker = if req.until_base64.is_empty() { std.bytes.of_str("") } else {
+        std.enc.base64_decode_vec(req.until_base64, .Standard) ?? return problem("invalid base64 console marker")
+    }
+    if marker.len() > 256 { return problem("console marker exceeds 256 bytes") }
+    let done = Completion {}
+    let rc = Kvm.console(bytes, marker, req.wait_ms.to_u32(), req.limit.to_u32(),
+                         if req.more_input { 1 } else { 0 }, mut done, mut buffer)
+    if rc != 0 {
+        if rc == -2 { vm.running = false }
+        return problem("system guest stopped on a device or KVM error")
+    }
+    Reply {
+        ok: true, running: .Some((done.flags & 8) != 0), input_bytes: .Some(done.accepted),
+        stdout_bytes: done.out_len,
+        stdout: encode_output(buffer[0..done.out_len.to_u64()], req.base64)
+    }
+}

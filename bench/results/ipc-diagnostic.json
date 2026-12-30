@@ -1,0 +1,631 @@
+{
+  "command": "cd /tmp && stress-ng --sockpair 1 --epoll 1 --eventfd 1 --sem 1 --sem-procs 2 --timeout {seconds} --verify --metrics-brief --timestamp",
+  "cpus": 8,
+  "memory_mib": 1024,
+  "concurrent": true,
+  "time": "2026-12-29T06:23:27.865190+00:00",
+  "firecracker": "1.19.0",
+  "results": [
+    {
+      "label": "optimized",
+      "guest": "8\n6.18.71\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\n",
+      "samples": [
+        {
+          "requested": 3,
+          "wall_seconds": 3.17750289599644,
+          "bogo_ops": 170371,
+          "oom_kill": 0,
+          "available_kib": 980988,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.044479741016403,
+          "bogo_ops": 173090,
+          "oom_kill": 0,
+          "available_kib": 971024,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0453155520081054,
+          "bogo_ops": 169185,
+          "oom_kill": 0,
+          "available_kib": 972344,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0516102529945783,
+          "bogo_ops": 163376,
+          "oom_kill": 0,
+          "available_kib": 963952,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.03698548299144,
+          "bogo_ops": 162726,
+          "oom_kill": 0,
+          "available_kib": 973744,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.040123697021045,
+          "bogo_ops": 170638,
+          "oom_kill": 0,
+          "available_kib": 970260,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.036954451003112,
+          "bogo_ops": 173715,
+          "oom_kill": 0,
+          "available_kib": 975224,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0496034449897707,
+          "bogo_ops": 175207,
+          "oom_kill": 0,
+          "available_kib": 971760,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0429874949913938,
+          "bogo_ops": 174192,
+          "oom_kill": 0,
+          "available_kib": 959276,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.04031117100385,
+          "bogo_ops": 184351,
+          "oom_kill": 0,
+          "available_kib": 957024,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.038154759997269,
+          "bogo_ops": 185010,
+          "oom_kill": 0,
+          "available_kib": 958660,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.045464174996596,
+          "bogo_ops": 178275,
+          "oom_kill": 0,
+          "available_kib": 957900,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0442388169758487,
+          "bogo_ops": 190149,
+          "oom_kill": 0,
+          "available_kib": 972716,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0393327080237214,
+          "bogo_ops": 187434,
+          "oom_kill": 0,
+          "available_kib": 969924,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.040790761995595,
+          "bogo_ops": 177151,
+          "oom_kill": 0,
+          "available_kib": 981184,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0362708660250064,
+          "bogo_ops": 183100,
+          "oom_kill": 0,
+          "available_kib": 967340,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0356186289864127,
+          "bogo_ops": 175512,
+          "oom_kill": 0,
+          "available_kib": 953408,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0387972349999472,
+          "bogo_ops": 179130,
+          "oom_kill": 0,
+          "available_kib": 958484,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.041947680991143,
+          "bogo_ops": 198685,
+          "oom_kill": 0,
+          "available_kib": 959508,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0293928390019573,
+          "bogo_ops": 197591,
+          "oom_kill": 0,
+          "available_kib": 967312,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.031103292974876,
+          "bogo_ops": 1850426,
+          "oom_kill": 0,
+          "available_kib": 965632,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.25408310999046,
+          "bogo_ops": 1772986,
+          "oom_kill": 0,
+          "available_kib": 975556,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.052631724014645,
+          "bogo_ops": 1642539,
+          "oom_kill": 0,
+          "available_kib": 968764,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.049188780016266,
+          "bogo_ops": 1668831,
+          "oom_kill": 0,
+          "available_kib": 980628,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.037047050020192,
+          "bogo_ops": 1749349,
+          "oom_kill": 0,
+          "available_kib": 960488,
+          "messages": []
+        }
+      ]
+    },
+    {
+      "label": "ubuntu",
+      "guest": "8\n7.0.0-56-generic\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 7.0.0-56-generic)\n",
+      "samples": [
+        {
+          "requested": 3,
+          "wall_seconds": 3.058712452999316,
+          "bogo_ops": 99759,
+          "oom_kill": 0,
+          "available_kib": 832732,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0529065129812807,
+          "bogo_ops": 97264,
+          "oom_kill": 0,
+          "available_kib": 832616,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.058130929013714,
+          "bogo_ops": 87010,
+          "oom_kill": 0,
+          "available_kib": 835816,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.067162956984248,
+          "bogo_ops": 98960,
+          "oom_kill": 0,
+          "available_kib": 835684,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.052082183014136,
+          "bogo_ops": 95740,
+          "oom_kill": 0,
+          "available_kib": 834588,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.050450335984351,
+          "bogo_ops": 101853,
+          "oom_kill": 0,
+          "available_kib": 835364,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0573893300024793,
+          "bogo_ops": 99005,
+          "oom_kill": 0,
+          "available_kib": 835268,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0538570060161874,
+          "bogo_ops": 97941,
+          "oom_kill": 0,
+          "available_kib": 839912,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.048138858983293,
+          "bogo_ops": 99551,
+          "oom_kill": 0,
+          "available_kib": 832748,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.144187536003301,
+          "bogo_ops": 108122,
+          "oom_kill": 0,
+          "available_kib": 831424,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0673761510115582,
+          "bogo_ops": 104224,
+          "oom_kill": 0,
+          "available_kib": 829180,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0724804630153812,
+          "bogo_ops": 101558,
+          "oom_kill": 0,
+          "available_kib": 833108,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0559415869938675,
+          "bogo_ops": 109948,
+          "oom_kill": 0,
+          "available_kib": 830340,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0525878350017592,
+          "bogo_ops": 102218,
+          "oom_kill": 0,
+          "available_kib": 825620,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.059040530992206,
+          "bogo_ops": 109847,
+          "oom_kill": 0,
+          "available_kib": 836096,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0578660919854883,
+          "bogo_ops": 108099,
+          "oom_kill": 0,
+          "available_kib": 831928,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.050595158012584,
+          "bogo_ops": 100637,
+          "oom_kill": 0,
+          "available_kib": 836432,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0636050019820686,
+          "bogo_ops": 107435,
+          "oom_kill": 0,
+          "available_kib": 834760,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.133772305009188,
+          "bogo_ops": 119822,
+          "oom_kill": 0,
+          "available_kib": 832900,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0461398710031062,
+          "bogo_ops": 121901,
+          "oom_kill": 0,
+          "available_kib": 832788,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.051839948020643,
+          "bogo_ops": 1035860,
+          "oom_kill": 0,
+          "available_kib": 831156,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.055167154991068,
+          "bogo_ops": 983523,
+          "oom_kill": 0,
+          "available_kib": 830620,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.158812112989835,
+          "bogo_ops": 922154,
+          "oom_kill": 0,
+          "available_kib": 831112,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.064557160018012,
+          "bogo_ops": 928419,
+          "oom_kill": 0,
+          "available_kib": 827204,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.070036142977187,
+          "bogo_ops": 993140,
+          "oom_kill": 0,
+          "available_kib": 831356,
+          "messages": [
+            "stress-ng: 06:23:25.53 fail:  [494] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid"
+          ],
+          "log": "stress-ng: 06:22:55.50 info:  [489] setting to a 30 secs run per stressor\nstress-ng: 06:22:55.52 info:  [489] dispatching hogs: 1 sockpair, 1 epoll, 1 eventfd, 1 sem\nstress-ng: 06:22:55.53 info:  [492] eventfd: using 512B file system space per stressor instance (total 512B of 477.00MB available file system space)\nstress-ng: 06:23:25.53 fail:  [494] sockpair: write failed, errno=104 (Connection reset by peer), server process may be killed due to low memory, maybe try using --oom-avoid\nstress-ng: 06:23:25.54 metrc: [489] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: 06:23:25.54 metrc: [489]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: 06:23:25.54 metrc: [489] sockpair         993140     30.01      5.99     32.02     33088.71       26124.84\nstress-ng: 06:23:25.54 metrc: [489] epoll            925170     30.00     11.60     46.23     30837.92       15999.13\nstress-ng: 06:23:25.54 metrc: [489] eventfd          242608     30.00      2.37     18.52      8086.77       11614.63\nstress-ng: 06:23:25.54 metrc: [489] sem            27344000     30.00     25.29     34.43    911463.08      457833.79\nstress-ng: 06:23:25.54 info:  [489] skipped: 0\nstress-ng: 06:23:25.54 info:  [489] passed: 4: sockpair (1) epoll (1) eventfd (1) sem (1)\nstress-ng: 06:23:25.54 info:  [489] failed: 0\nstress-ng: 06:23:25.54 info:  [489] metrics untrustworthy: 0\nstress-ng: 06:23:25.54 info:  [489] successful run completed in 30.02 secs\n"
+        }
+      ]
+    },
+    {
+      "label": "firecracker",
+      "guest": "8\n6.18.71\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\n",
+      "samples": [
+        {
+          "requested": 3,
+          "wall_seconds": 3.0934015449893195,
+          "bogo_ops": 83544,
+          "oom_kill": 0,
+          "available_kib": 977572,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0669512700114865,
+          "bogo_ops": 166143,
+          "oom_kill": 0,
+          "available_kib": 977780,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0863638680020813,
+          "bogo_ops": 191816,
+          "oom_kill": 0,
+          "available_kib": 982052,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0778030219953507,
+          "bogo_ops": 195324,
+          "oom_kill": 0,
+          "available_kib": 983772,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0882147809898015,
+          "bogo_ops": 214157,
+          "oom_kill": 0,
+          "available_kib": 981452,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1038596169964876,
+          "bogo_ops": 235376,
+          "oom_kill": 0,
+          "available_kib": 978376,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.110134726011893,
+          "bogo_ops": 236306,
+          "oom_kill": 0,
+          "available_kib": 985208,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.091295624995837,
+          "bogo_ops": 224503,
+          "oom_kill": 0,
+          "available_kib": 980576,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1266725049936213,
+          "bogo_ops": 256038,
+          "oom_kill": 0,
+          "available_kib": 974360,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.131148242013296,
+          "bogo_ops": 238522,
+          "oom_kill": 0,
+          "available_kib": 969564,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.118571669998346,
+          "bogo_ops": 254134,
+          "oom_kill": 0,
+          "available_kib": 972064,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.103002928022761,
+          "bogo_ops": 243870,
+          "oom_kill": 0,
+          "available_kib": 973656,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1228131920215674,
+          "bogo_ops": 249177,
+          "oom_kill": 0,
+          "available_kib": 979860,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1158672450110316,
+          "bogo_ops": 253319,
+          "oom_kill": 0,
+          "available_kib": 977568,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1230551470071077,
+          "bogo_ops": 254896,
+          "oom_kill": 0,
+          "available_kib": 982352,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.111724015994696,
+          "bogo_ops": 247503,
+          "oom_kill": 0,
+          "available_kib": 979828,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1239367090165615,
+          "bogo_ops": 251678,
+          "oom_kill": 0,
+          "available_kib": 983924,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.095341792999534,
+          "bogo_ops": 240332,
+          "oom_kill": 0,
+          "available_kib": 985856,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.0833131139806937,
+          "bogo_ops": 250624,
+          "oom_kill": 0,
+          "available_kib": 976380,
+          "messages": []
+        },
+        {
+          "requested": 3,
+          "wall_seconds": 3.1170713539759163,
+          "bogo_ops": 266740,
+          "oom_kill": 0,
+          "available_kib": 981716,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.13416091000545,
+          "bogo_ops": 1794345,
+          "oom_kill": 0,
+          "available_kib": 988580,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.193736549990717,
+          "bogo_ops": 1755062,
+          "oom_kill": 0,
+          "available_kib": 987720,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.224882818001788,
+          "bogo_ops": 1743716,
+          "oom_kill": 0,
+          "available_kib": 978548,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.099850716011133,
+          "bogo_ops": 1699692,
+          "oom_kill": 0,
+          "available_kib": 986576,
+          "messages": []
+        },
+        {
+          "requested": 30,
+          "wall_seconds": 30.096999649016652,
+          "bogo_ops": 1844349,
+          "oom_kill": 0,
+          "available_kib": 979268,
+          "messages": []
+        }
+      ]
+    }
+  ]
+}

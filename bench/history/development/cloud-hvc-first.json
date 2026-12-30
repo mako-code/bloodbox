@@ -1,0 +1,171 @@
+{
+  "started_utc": "2026-12-29T17:58:02.092913+00:00",
+  "description": "Boot pinned cloud images and branch a running SQLite WAL transaction over a guest console.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "cloud",
+      "options": {
+        "image": "debian",
+        "kernel": "6.12.122+deb13-cloud-amd64",
+        "cpus": 4,
+        "memory": 1024,
+        "disk_mode": "file",
+        "storage": "file",
+        "console": "hvc0",
+        "first_ready_us": 17568912.723,
+        "mark_us": 810562.185,
+        "template_us": 465285.187,
+        "durable_save_us": 435301.732,
+        "restore_to_read_us": 1316716.416,
+        "reboot_ready_us": 6913747.485,
+        "offline": {
+          "e2fsck": "/dev/vdb1: 25478/188416 files (0.1% non-contiguous), 182654/753408 blocks",
+          "database_sha256": "51b8b53b6ee28e267700d10ce127ed68506a503b64c73972b645d41245a061bb",
+          "rows": {
+            "base": "cae662172fd450bb0cd710a769079c05bfc5d8e35efa6576edc7d0377afdd4a2",
+            "root": "43dcd92d1677edad7160f77ad754726173f1864e6c18aeac0cc98967b403a44e"
+          }
+        },
+        "verified_uuids": 22,
+        "generations": 7
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 2,
+          "median": 239690.7315,
+          "p95": 329412.6,
+          "maximum": 329412.6
+        },
+        "pss_kib": {
+          "count": 2,
+          "median": 665324.0,
+          "p95": 666352,
+          "maximum": 666352
+        },
+        "branch_to_read_us": {
+          "count": 2,
+          "median": 1126535.3545,
+          "p95": 1167587.032,
+          "maximum": 1167587.032
+        },
+        "child_pss_kib": {
+          "count": 2,
+          "median": 181393.0,
+          "p95": 185992,
+          "maximum": 185992
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 329412.6,
+          "pss_kib": 666352,
+          "branch_to_read_us": 1085483.677,
+          "child_pss_kib": 176794
+        },
+        {
+          "rewind_to_read_us": 149968.863,
+          "pss_kib": 664296,
+          "branch_to_read_us": 1167587.032,
+          "child_pss_kib": 185992
+        }
+      ]
+    },
+    {
+      "name": "cloud",
+      "options": {
+        "image": "ubuntu",
+        "kernel": "6.8.0-155-generic",
+        "cpus": 4,
+        "memory": 1024,
+        "disk_mode": "file",
+        "storage": "file",
+        "console": "hvc0",
+        "first_ready_us": 19120368.091,
+        "mark_us": 248702.956,
+        "template_us": 493838.888,
+        "durable_save_us": 509058.95,
+        "restore_to_read_us": 1269138.591,
+        "reboot_ready_us": 12533755.872,
+        "offline": {
+          "e2fsck": "cloudimg-rootfs: 85364/327680 files (0.0% non-contiguous), 449211/655099 blocks",
+          "database_sha256": "06574b014c3d54927306e41e2d34de1dda31d97309508245beea4302dfb2b5a7",
+          "rows": {
+            "base": "cae662172fd450bb0cd710a769079c05bfc5d8e35efa6576edc7d0377afdd4a2",
+            "root": "43dcd92d1677edad7160f77ad754726173f1864e6c18aeac0cc98967b403a44e"
+          }
+        },
+        "verified_uuids": 22,
+        "generations": 7
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 2,
+          "median": 224386.74699999997,
+          "p95": 307103.518,
+          "maximum": 307103.518
+        },
+        "pss_kib": {
+          "count": 2,
+          "median": 994337.0,
+          "p95": 994337,
+          "maximum": 994337
+        },
+        "branch_to_read_us": {
+          "count": 2,
+          "median": 983785.2079999999,
+          "p95": 1074847.944,
+          "maximum": 1074847.944
+        },
+        "child_pss_kib": {
+          "count": 2,
+          "median": 218530.0,
+          "p95": 219174,
+          "maximum": 219174
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 307103.518,
+          "pss_kib": 994337,
+          "branch_to_read_us": 892722.472,
+          "child_pss_kib": 219174
+        },
+        {
+          "rewind_to_read_us": 141669.976,
+          "pss_kib": 994337,
+          "branch_to_read_us": 1074847.944,
+          "child_pss_kib": 217886
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/cloud.py": "ea01e5bad879b748f2fa130f005cda6febabb6ceb5efe3c0f331e32ef0239ff2",
+    "../bench/cloud_guest.py": "628392a91cf066db49d68d1b87de3977f81e997401a1ef0768783bbfbfae02cd",
+    "../bench/power.py": "27c6faa77d187903f1f89ef9d977b98a045c776924b8323df706715e9b961c8b",
+    "../bloodbox.py": "357bf820ff5e380adfe48a55e6f30371abcfaa4ac9a9fcb35d69a808892d931f",
+    "../scripts/cloud_images.py": "d77fdb2210fc992fa11506a5d4ac397d2892f4c807a36ce9293e00a31b8a0b20",
+    "../sdk/nocloud.py": "04086052b8e2351f8634f683a3535d20324803e3faefebdb4fd720db4e6fa7af",
+    "../sdk/serial.py": "a9701af9408412005ef54feb70b362cc6d5d3bf9dba59c67ffd85a9545b53677",
+    "../sdk/storage.py": "5085a9ede203f3963143fa7f9f96576fdaad572135fff06b520f790107be36d4",
+    "bloodbox": "98c36a9a2efa530358016d5f868714b458f108121501153f75818aff8f357f27",
+    "initrd": "f246fc203eeab7db3c0a75509e61c9a125cc1baccd1b464ecf75452a0068a095",
+    "kernels/debian13-cloud/boot-initrd": "e14dfeb7e16857e7a567b24445470a4877e6370e589ec5b9c174d6ff0ba948b9",
+    "kernels/debian13-cloud/vmlinuz": "bedb91c1e9d46402fd5fff6831533429c4861b66918eb201eb2bd9c63bba47b4",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "kernels/ubuntu2404-cloud/boot-initrd": "0b16dcd0caa974e76c0cf3db6f8a0e94bcc3a68bd2f1f7672b52e249a706800a",
+    "kernels/ubuntu2404-cloud/vmgenid.ko": "70152d6d08adb868d790c2c9a3fd409068fd31cb1818ea5669f0457a52cf9ef0",
+    "kernels/ubuntu2404-cloud/vmlinuz": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "systems/debian13-cloud.raw": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+    "systems/ubuntu.ext4": "6678da8bc67257ccd4f6f4757864613c2678f70245519bca120498e2678d9ab0",
+    "systems/ubuntu2404-cloud.raw": "da738e39e4bc8a9635a40514a7fc31b5143eed6eacbcb14914bc6a9d4e209a5c",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028"
+  },
+  "finished_utc": "2026-12-29T18:01:47.073647+00:00"
+}

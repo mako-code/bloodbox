@@ -1,0 +1,3919 @@
+{
+  "started_utc": "2026-12-29T18:47:09.100932+00:00",
+  "description": "Verify first programs and measure RAM faults, startup and the next five-command repair.\n\nUse --baseline NAME for a paired run against a trusted earlier Linux VMM\nsaved under build/. Each side gets identical copies of the SDK, initrd,\nkernel, page policy and images. Alternate which version runs first.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "first-program",
+      "options": {
+        "image": "alpine",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 127721.128,
+          "p95": 152277.354,
+          "maximum": 152277.354
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 32470.0,
+          "p95": 32724,
+          "maximum": 32724
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 16277.0,
+          "p95": 16297,
+          "maximum": 16297
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 123389.0,
+          "p95": 147161,
+          "maximum": 147161
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 6851.39,
+          "p95": 8613.267,
+          "maximum": 8613.267
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 16563.0,
+          "p95": 16577,
+          "maximum": 16577
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20535884,
+            "MemAvailable": 64168440,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 145948.712,
+          "peak_rss_kib": 32180,
+          "first_pss_kib": 16297,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 128970,
+          "faults": 3,
+          "warm_us": 5833.911,
+          "final_pss_kib": 16577
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21361180,
+            "MemAvailable": 65006000,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 120652.224,
+          "peak_rss_kib": 32216,
+          "first_pss_kib": 16278,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 116907,
+          "faults": 3,
+          "warm_us": 7059.2,
+          "final_pss_kib": 16554
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21201568,
+            "MemAvailable": 64847588,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 135963.922,
+          "peak_rss_kib": 32468,
+          "first_pss_kib": 16275,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 129010,
+          "faults": 3,
+          "warm_us": 6193.669,
+          "final_pss_kib": 16555
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21133864,
+            "MemAvailable": 64780620,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 130121.672,
+          "peak_rss_kib": 32704,
+          "first_pss_kib": 16278,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 122335,
+          "faults": 3,
+          "warm_us": 8511.435,
+          "final_pss_kib": 16562
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21011020,
+            "MemAvailable": 64659312,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 129700.582,
+          "peak_rss_kib": 32724,
+          "first_pss_kib": 16278,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124443,
+          "faults": 3,
+          "warm_us": 6829.854,
+          "final_pss_kib": 16574
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20843216,
+            "MemAvailable": 64493308,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 126698.568,
+          "peak_rss_kib": 32684,
+          "first_pss_kib": 16265,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124663,
+          "faults": 3,
+          "warm_us": 5512.112,
+          "final_pss_kib": 16569
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21023140,
+            "MemAvailable": 64674384,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 121049.413,
+          "peak_rss_kib": 32516,
+          "first_pss_kib": 16262,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 119388,
+          "faults": 3,
+          "warm_us": 6872.926,
+          "final_pss_kib": 16570
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20780424,
+            "MemAvailable": 64433156,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 117575.441,
+          "peak_rss_kib": 32228,
+          "first_pss_kib": 16249,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 114930,
+          "faults": 3,
+          "warm_us": 7911.701,
+          "final_pss_kib": 16541
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20587308,
+            "MemAvailable": 64241248,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 123374.46,
+          "peak_rss_kib": 32248,
+          "first_pss_kib": 16284,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 117871,
+          "faults": 3,
+          "warm_us": 8613.267,
+          "final_pss_kib": 16572
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20575096,
+            "MemAvailable": 64229764,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 152277.354,
+          "peak_rss_kib": 32444,
+          "first_pss_kib": 16276,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 147161,
+          "faults": 3,
+          "warm_us": 6409.013,
+          "final_pss_kib": 16564
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20897788,
+            "MemAvailable": 64554300,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 128743.688,
+          "peak_rss_kib": 32472,
+          "first_pss_kib": 16285,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124546,
+          "faults": 3,
+          "warm_us": 7034.949,
+          "final_pss_kib": 16561
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20978536,
+            "MemAvailable": 64637956,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 120170.783,
+          "peak_rss_kib": 32512,
+          "first_pss_kib": 16257,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 115781,
+          "faults": 3,
+          "warm_us": 6249.081,
+          "final_pss_kib": 16557
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "alpine",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 126562.80600000001,
+          "p95": 139526.828,
+          "maximum": 139526.828
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 32344.0,
+          "p95": 32532,
+          "maximum": 32532
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 16275.5,
+          "p95": 16286,
+          "maximum": 16286
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 123584.0,
+          "p95": 137518,
+          "maximum": 137518
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 6845.139999999999,
+          "p95": 8121.996,
+          "maximum": 8121.996
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 16564.0,
+          "p95": 16580,
+          "maximum": 16580
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21000444,
+            "MemAvailable": 64641856,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 138850.311,
+          "peak_rss_kib": 32236,
+          "first_pss_kib": 16253,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 122702,
+          "faults": 3,
+          "warm_us": 7945.631,
+          "final_pss_kib": 16533
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21426524,
+            "MemAvailable": 65070148,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 139526.828,
+          "peak_rss_kib": 32444,
+          "first_pss_kib": 16277,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 137518,
+          "faults": 3,
+          "warm_us": 6965.048,
+          "final_pss_kib": 16573
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21303880,
+            "MemAvailable": 64949396,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 126682.099,
+          "peak_rss_kib": 32164,
+          "first_pss_kib": 16286,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124200,
+          "faults": 3,
+          "warm_us": 8121.996,
+          "final_pss_kib": 16574
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21058012,
+            "MemAvailable": 64705708,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 123453.391,
+          "peak_rss_kib": 32532,
+          "first_pss_kib": 16282,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 121011,
+          "faults": 3,
+          "warm_us": 5785.159,
+          "final_pss_kib": 16566
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20958080,
+            "MemAvailable": 64606904,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 122155.72,
+          "peak_rss_kib": 32128,
+          "first_pss_kib": 16275,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 117973,
+          "faults": 3,
+          "warm_us": 6766.103,
+          "final_pss_kib": 16563
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20858792,
+            "MemAvailable": 64508148,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 126443.513,
+          "peak_rss_kib": 32480,
+          "first_pss_kib": 16278,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 123875,
+          "faults": 3,
+          "warm_us": 5998.594,
+          "final_pss_kib": 16578
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20958536,
+            "MemAvailable": 64610360,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 135671.705,
+          "peak_rss_kib": 32456,
+          "first_pss_kib": 16271,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 132048,
+          "faults": 3,
+          "warm_us": 6000.004,
+          "final_pss_kib": 16563
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20806608,
+            "MemAvailable": 64458964,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 122489.118,
+          "peak_rss_kib": 32452,
+          "first_pss_kib": 16268,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 119825,
+          "faults": 3,
+          "warm_us": 6695.481,
+          "final_pss_kib": 16560
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20675844,
+            "MemAvailable": 64329248,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 120865.908,
+          "peak_rss_kib": 32240,
+          "first_pss_kib": 16264,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 117676,
+          "faults": 3,
+          "warm_us": 7503.57,
+          "final_pss_kib": 16560
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20925468,
+            "MemAvailable": 64581360,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 0.75,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 133563.884,
+          "peak_rss_kib": 32444,
+          "first_pss_kib": 16256,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124091,
+          "faults": 3,
+          "warm_us": 5987.355,
+          "final_pss_kib": 16548
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21175196,
+            "MemAvailable": 64833192,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 130678.726,
+          "peak_rss_kib": 32224,
+          "first_pss_kib": 16276,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 128190,
+          "faults": 3,
+          "warm_us": 6924.177,
+          "final_pss_kib": 16580
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21047640,
+            "MemAvailable": 64706616,
+            "AnonHugePages": 34914304,
+            "largest_zone_free_2mib_blocks": 639,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 125742.547,
+          "peak_rss_kib": 32244,
+          "first_pss_kib": 16285,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 123293,
+          "faults": 3,
+          "warm_us": 7282.866,
+          "final_pss_kib": 16565
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "ubuntu",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 134983.81900000002,
+          "p95": 147929.52,
+          "maximum": 147929.52
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 33218.0,
+          "p95": 33276,
+          "maximum": 33276
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 17231.0,
+          "p95": 17278,
+          "maximum": 17278
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 130981.5,
+          "p95": 146046,
+          "maximum": 146046
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 16444.481,
+          "p95": 19019.357,
+          "maximum": 19019.357
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 19504.5,
+          "p95": 19533,
+          "maximum": 19533
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20805860,
+            "MemAvailable": 64467324,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 133909.233,
+          "peak_rss_kib": 32752,
+          "first_pss_kib": 17210,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 130113,
+          "faults": 3,
+          "warm_us": 14421.277,
+          "final_pss_kib": 19498
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20818704,
+            "MemAvailable": 64481408,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 147929.52,
+          "peak_rss_kib": 33276,
+          "first_pss_kib": 17234,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 146046,
+          "faults": 3,
+          "warm_us": 16360.234,
+          "final_pss_kib": 19506
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21131616,
+            "MemAvailable": 64797048,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 128882.962,
+          "peak_rss_kib": 33228,
+          "first_pss_kib": 17213,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 126831,
+          "faults": 3,
+          "warm_us": 15924.064,
+          "final_pss_kib": 19481
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21200432,
+            "MemAvailable": 64869528,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 126872.444,
+          "peak_rss_kib": 33208,
+          "first_pss_kib": 17246,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124495,
+          "faults": 3,
+          "warm_us": 14609.212,
+          "final_pss_kib": 19522
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21358944,
+            "MemAvailable": 65028712,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 136993.946,
+          "peak_rss_kib": 33208,
+          "first_pss_kib": 17278,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 131850,
+          "faults": 3,
+          "warm_us": 14515.719,
+          "final_pss_kib": 19530
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21212728,
+            "MemAvailable": 64887092,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 140630.455,
+          "peak_rss_kib": 33260,
+          "first_pss_kib": 17228,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 138363,
+          "faults": 3,
+          "warm_us": 17829.299,
+          "final_pss_kib": 19504
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21040432,
+            "MemAvailable": 64797728,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 131888.515,
+          "peak_rss_kib": 33248,
+          "first_pss_kib": 17213,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 129343,
+          "faults": 3,
+          "warm_us": 17805.079,
+          "final_pss_kib": 19477
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21003648,
+            "MemAvailable": 64799180,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 621,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 139512.827,
+          "peak_rss_kib": 33264,
+          "first_pss_kib": 17229,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 133407,
+          "faults": 3,
+          "warm_us": 19019.357,
+          "final_pss_kib": 19505
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21593768,
+            "MemAvailable": 65405204,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 621,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 146112.706,
+          "peak_rss_kib": 33208,
+          "first_pss_kib": 17233,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 143249,
+          "faults": 3,
+          "warm_us": 17772.137,
+          "final_pss_kib": 19501
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21522320,
+            "MemAvailable": 65438460,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 136058.405,
+          "peak_rss_kib": 33248,
+          "first_pss_kib": 17208,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 133331,
+          "faults": 3,
+          "warm_us": 17236.095,
+          "final_pss_kib": 19484
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21344752,
+            "MemAvailable": 65265792,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 124653.971,
+          "peak_rss_kib": 33184,
+          "first_pss_kib": 17233,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 122451,
+          "faults": 3,
+          "warm_us": 15421.541,
+          "final_pss_kib": 19509
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21244960,
+            "MemAvailable": 65167192,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 132602.002,
+          "peak_rss_kib": 33148,
+          "first_pss_kib": 17241,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 129727,
+          "faults": 3,
+          "warm_us": 16528.728,
+          "final_pss_kib": 19533
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "ubuntu",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 132141.126,
+          "p95": 152071.891,
+          "maximum": 152071.891
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 33188.0,
+          "p95": 33268,
+          "maximum": 33268
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 17223.5,
+          "p95": 17239,
+          "maximum": 17239
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 129577.0,
+          "p95": 145909,
+          "maximum": 145909
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 17122.0865,
+          "p95": 19694.064,
+          "maximum": 19694.064
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 19510.5,
+          "p95": 19522,
+          "maximum": 19522
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20886976,
+            "MemAvailable": 64547228,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 131107.167,
+          "peak_rss_kib": 33264,
+          "first_pss_kib": 17233,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 126680,
+          "faults": 3,
+          "warm_us": 14714.994,
+          "final_pss_kib": 19501
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21250248,
+            "MemAvailable": 64914304,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 146155.628,
+          "peak_rss_kib": 33060,
+          "first_pss_kib": 17222,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 142833,
+          "faults": 3,
+          "warm_us": 17071.06,
+          "final_pss_kib": 19514
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21016820,
+            "MemAvailable": 64683308,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 152071.891,
+          "peak_rss_kib": 32664,
+          "first_pss_kib": 17226,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 145909,
+          "faults": 3,
+          "warm_us": 14681.123,
+          "final_pss_kib": 19522
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21002712,
+            "MemAvailable": 64670288,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 129930.667,
+          "peak_rss_kib": 33228,
+          "first_pss_kib": 17198,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 128436,
+          "faults": 3,
+          "warm_us": 14341.916,
+          "final_pss_kib": 19469
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21272856,
+            "MemAvailable": 64944336,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 141481.226,
+          "peak_rss_kib": 33188,
+          "first_pss_kib": 17218,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 138320,
+          "faults": 3,
+          "warm_us": 19694.064,
+          "final_pss_kib": 19510
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21296116,
+            "MemAvailable": 64968904,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 139997.301,
+          "peak_rss_kib": 32740,
+          "first_pss_kib": 17221,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 137703,
+          "faults": 3,
+          "warm_us": 18657.169,
+          "final_pss_kib": 19489
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21188172,
+            "MemAvailable": 64891452,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 631,
+            "cpu_pressure": 1.13,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 128740.999,
+          "peak_rss_kib": 33196,
+          "first_pss_kib": 17239,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 126349,
+          "faults": 3,
+          "warm_us": 18012.434,
+          "final_pss_kib": 19511
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20945988,
+            "MemAvailable": 64750232,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 621,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 132036.039,
+          "peak_rss_kib": 32728,
+          "first_pss_kib": 17225,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 129018,
+          "faults": 3,
+          "warm_us": 17357.468,
+          "final_pss_kib": 19505
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21599632,
+            "MemAvailable": 65467572,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 603,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 138230.397,
+          "peak_rss_kib": 32716,
+          "first_pss_kib": 17216,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 136314,
+          "faults": 3,
+          "warm_us": 17173.113,
+          "final_pss_kib": 19516
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21505872,
+            "MemAvailable": 65408420,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 126920.935,
+          "peak_rss_kib": 33268,
+          "first_pss_kib": 17237,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 124802,
+          "faults": 3,
+          "warm_us": 16065.567,
+          "final_pss_kib": 19517
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21436984,
+            "MemAvailable": 65356224,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.1,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 132246.213,
+          "peak_rss_kib": 33260,
+          "first_pss_kib": 17228,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 130136,
+          "faults": 3,
+          "warm_us": 17579.983,
+          "final_pss_kib": 19512
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21182296,
+            "MemAvailable": 65105628,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 131051.274,
+          "peak_rss_kib": 33188,
+          "first_pss_kib": 17201,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 127726,
+          "faults": 3,
+          "warm_us": 16588.289,
+          "final_pss_kib": 19485
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "python",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 309007.55700000003,
+          "p95": 539706.279,
+          "maximum": 539706.279
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 42564.0,
+          "p95": 42736,
+          "maximum": 42736
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 28382.0,
+          "p95": 28413,
+          "maximum": 28413
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 9257.0,
+          "p95": 13909,
+          "maximum": 13909
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 10240.0,
+          "p95": 10240,
+          "maximum": 10240
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 301675.5,
+          "p95": 526682,
+          "maximum": 526682
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 142858.133,
+          "p95": 174672.634,
+          "maximum": 174672.634
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 28793.5,
+          "p95": 28829,
+          "maximum": 28829
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21110444,
+            "MemAvailable": 65034268,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 273727.068,
+          "peak_rss_kib": 42564,
+          "first_pss_kib": 28391,
+          "launch_hint_us": 8970,
+          "launch_hint_kib": 10240,
+          "cpu_us": 270917,
+          "faults": 561,
+          "warm_us": 125342.786,
+          "final_pss_kib": 28803
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20921540,
+            "MemAvailable": 64853516,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 286439.354,
+          "peak_rss_kib": 42584,
+          "first_pss_kib": 28377,
+          "launch_hint_us": 8237,
+          "launch_hint_kib": 10240,
+          "cpu_us": 284582,
+          "faults": 594,
+          "warm_us": 139779.524,
+          "final_pss_kib": 28801
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20496692,
+            "MemAvailable": 64506960,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 305913.362,
+          "peak_rss_kib": 42384,
+          "first_pss_kib": 28357,
+          "launch_hint_us": 8766,
+          "launch_hint_kib": 10240,
+          "cpu_us": 298941,
+          "faults": 563,
+          "warm_us": 145936.742,
+          "final_pss_kib": 28793
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20769112,
+            "MemAvailable": 64787172,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 300015.42,
+          "peak_rss_kib": 42608,
+          "first_pss_kib": 28358,
+          "launch_hint_us": 9420,
+          "launch_hint_kib": 10240,
+          "cpu_us": 298266,
+          "faults": 595,
+          "warm_us": 130043.49,
+          "final_pss_kib": 28794
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20572036,
+            "MemAvailable": 64650552,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 587,
+            "cpu_pressure": 1.86,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 269671.832,
+          "peak_rss_kib": 42588,
+          "first_pss_kib": 28405,
+          "launch_hint_us": 7995,
+          "launch_hint_kib": 10240,
+          "cpu_us": 266261,
+          "faults": 533,
+          "warm_us": 123635.625,
+          "final_pss_kib": 28789
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20042340,
+            "MemAvailable": 64294984,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 577,
+            "cpu_pressure": 2.25,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 270270.594,
+          "peak_rss_kib": 42596,
+          "first_pss_kib": 28365,
+          "launch_hint_us": 7938,
+          "launch_hint_kib": 10240,
+          "cpu_us": 267956,
+          "faults": 529,
+          "warm_us": 150986.784,
+          "final_pss_kib": 28789
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19599624,
+            "MemAvailable": 63865784,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 576,
+            "cpu_pressure": 2.2,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 333295.121,
+          "peak_rss_kib": 42736,
+          "first_pss_kib": 28413,
+          "launch_hint_us": 10836,
+          "launch_hint_kib": 10240,
+          "cpu_us": 325999,
+          "faults": 536,
+          "warm_us": 137488.249,
+          "final_pss_kib": 28816
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19296552,
+            "MemAvailable": 63564508,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 573,
+            "cpu_pressure": 2.2,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 312101.752,
+          "peak_rss_kib": 42360,
+          "first_pss_kib": 28387,
+          "launch_hint_us": 9094,
+          "launch_hint_kib": 10240,
+          "cpu_us": 304410,
+          "faults": 608,
+          "warm_us": 127994.13,
+          "final_pss_kib": 28787
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19211152,
+            "MemAvailable": 63483656,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 572,
+            "cpu_pressure": 3.43,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 481604.211,
+          "peak_rss_kib": 42564,
+          "first_pss_kib": 28341,
+          "launch_hint_us": 10327,
+          "launch_hint_kib": 10240,
+          "cpu_us": 465255,
+          "faults": 540,
+          "warm_us": 151917.716,
+          "final_pss_kib": 28769
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19294796,
+            "MemAvailable": 63573136,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 576,
+            "cpu_pressure": 5.35,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 478708.272,
+          "peak_rss_kib": 41360,
+          "first_pss_kib": 28341,
+          "launch_hint_us": 12991,
+          "launch_hint_kib": 10240,
+          "cpu_us": 472593,
+          "faults": 572,
+          "warm_us": 148199.518,
+          "final_pss_kib": 28749
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19835152,
+            "MemAvailable": 64137596,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 576,
+            "cpu_pressure": 5.35,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 539706.279,
+          "peak_rss_kib": 41788,
+          "first_pss_kib": 28393,
+          "launch_hint_us": 13909,
+          "launch_hint_kib": 10240,
+          "cpu_us": 526682,
+          "faults": 549,
+          "warm_us": 174672.634,
+          "final_pss_kib": 28829
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20517088,
+            "MemAvailable": 64820952,
+            "AnonHugePages": 34961408,
+            "largest_zone_free_2mib_blocks": 577,
+            "cpu_pressure": 6.66,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 474668.824,
+          "peak_rss_kib": 41696,
+          "first_pss_kib": 28398,
+          "launch_hint_us": 11707,
+          "launch_hint_kib": 10240,
+          "cpu_us": 470809,
+          "faults": 519,
+          "warm_us": 152432.078,
+          "final_pss_kib": 28821
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "python",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 382172.213,
+          "p95": 667754.25,
+          "maximum": 667754.25
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 41584.0,
+          "p95": 41780,
+          "maximum": 41780
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 28331.0,
+          "p95": 28445,
+          "maximum": 28445
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 376054.0,
+          "p95": 649484,
+          "maximum": 649484
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 133602.7205,
+          "p95": 169000.237,
+          "maximum": 169000.237
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 28773.5,
+          "p95": 28865,
+          "maximum": 28865
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20918488,
+            "MemAvailable": 64844092,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 347999.436,
+          "peak_rss_kib": 41356,
+          "first_pss_kib": 28354,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 339922,
+          "faults": 1270,
+          "warm_us": 129429.155,
+          "final_pss_kib": 28774
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21008556,
+            "MemAvailable": 64936104,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 374174.545,
+          "peak_rss_kib": 41780,
+          "first_pss_kib": 28341,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 367287,
+          "faults": 1269,
+          "warm_us": 142480.389,
+          "final_pss_kib": 28773
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20708724,
+            "MemAvailable": 64643192,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 332501.023,
+          "peak_rss_kib": 41616,
+          "first_pss_kib": 28309,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 329681,
+          "faults": 1269,
+          "warm_us": 126185.907,
+          "final_pss_kib": 28745
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20834912,
+            "MemAvailable": 64853076,
+            "AnonHugePages": 34928640,
+            "largest_zone_free_2mib_blocks": 595,
+            "cpu_pressure": 1.86,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 390169.881,
+          "peak_rss_kib": 41780,
+          "first_pss_kib": 28393,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 384821,
+          "faults": 1271,
+          "warm_us": 133742.099,
+          "final_pss_kib": 28837
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20332352,
+            "MemAvailable": 64517420,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 587,
+            "cpu_pressure": 1.86,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 326010.877,
+          "peak_rss_kib": 41764,
+          "first_pss_kib": 28321,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 323368,
+          "faults": 1268,
+          "warm_us": 161924.938,
+          "final_pss_kib": 28789
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20057428,
+            "MemAvailable": 64303512,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 579,
+            "cpu_pressure": 2.25,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 326702.113,
+          "peak_rss_kib": 41720,
+          "first_pss_kib": 28445,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 324472,
+          "faults": 1271,
+          "warm_us": 118898.441,
+          "final_pss_kib": 28865
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19794392,
+            "MemAvailable": 64058560,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 576,
+            "cpu_pressure": 2.25,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 347391.19,
+          "peak_rss_kib": 41776,
+          "first_pss_kib": 28341,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 343926,
+          "faults": 1269,
+          "warm_us": 169000.237,
+          "final_pss_kib": 28793
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19490884,
+            "MemAvailable": 63760860,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 573,
+            "cpu_pressure": 2.2,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 667754.25,
+          "peak_rss_kib": 41552,
+          "first_pss_kib": 28349,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 649484,
+          "faults": 1275,
+          "warm_us": 131638.199,
+          "final_pss_kib": 28780
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19076660,
+            "MemAvailable": 63350224,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 572,
+            "cpu_pressure": 3.43,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 620745.84,
+          "peak_rss_kib": 40368,
+          "first_pss_kib": 28309,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 606138,
+          "faults": 1271,
+          "warm_us": 133463.342,
+          "final_pss_kib": 28765
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19240924,
+            "MemAvailable": 63518956,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 576,
+            "cpu_pressure": 5.35,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 619285.625,
+          "peak_rss_kib": 40224,
+          "first_pss_kib": 28317,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 614066,
+          "faults": 1269,
+          "warm_us": 135287.426,
+          "final_pss_kib": 28769
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20291020,
+            "MemAvailable": 64593768,
+            "AnonHugePages": 34945024,
+            "largest_zone_free_2mib_blocks": 583,
+            "cpu_pressure": 6.37,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 592705.065,
+          "peak_rss_kib": 40300,
+          "first_pss_kib": 28309,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 587438,
+          "faults": 1280,
+          "warm_us": 166961.479,
+          "final_pss_kib": 28757
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20726820,
+            "MemAvailable": 65029388,
+            "AnonHugePages": 34961408,
+            "largest_zone_free_2mib_blocks": 577,
+            "cpu_pressure": 6.37,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 513188.801,
+          "peak_rss_kib": 40600,
+          "first_pss_kib": 28298,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 509988,
+          "faults": 1273,
+          "warm_us": 132586.701,
+          "final_pss_kib": 28749
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "node",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 1121698.347,
+          "p95": 1270860.197,
+          "maximum": 1270860.197
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 120274.0,
+          "p95": 120368,
+          "maximum": 120368
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 87493.5,
+          "p95": 87555,
+          "maximum": 87555
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 98954.5,
+          "p95": 115671,
+          "maximum": 115671
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 69632.0,
+          "p95": 69632,
+          "maximum": 69632
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 1112488.0,
+          "p95": 1232205,
+          "maximum": 1232205
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 192359.08049999998,
+          "p95": 225622.17,
+          "maximum": 225622.17
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 97112.0,
+          "p95": 97283,
+          "maximum": 97283
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20289632,
+            "MemAvailable": 64594744,
+            "AnonHugePages": 34961408,
+            "largest_zone_free_2mib_blocks": 597,
+            "cpu_pressure": 6.66,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1175206.256,
+          "peak_rss_kib": 120240,
+          "first_pss_kib": 87479,
+          "launch_hint_us": 112074,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1156474,
+          "faults": 1316,
+          "warm_us": 197721.457,
+          "final_pss_kib": 96887
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19938144,
+            "MemAvailable": 64268904,
+            "AnonHugePages": 34977792,
+            "largest_zone_free_2mib_blocks": 575,
+            "cpu_pressure": 8.94,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1219060.921,
+          "peak_rss_kib": 120368,
+          "first_pss_kib": 87495,
+          "launch_hint_us": 97342,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1204525,
+          "faults": 1028,
+          "warm_us": 209284.077,
+          "final_pss_kib": 97112
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18648164,
+            "MemAvailable": 63413884,
+            "AnonHugePages": 34977792,
+            "largest_zone_free_2mib_blocks": 578,
+            "cpu_pressure": 10.9,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 977603.569,
+          "peak_rss_kib": 119952,
+          "first_pss_kib": 87552,
+          "launch_hint_us": 93548,
+          "launch_hint_kib": 69632,
+          "cpu_us": 968847,
+          "faults": 1160,
+          "warm_us": 181686.993,
+          "final_pss_kib": 97072
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19487772,
+            "MemAvailable": 64414420,
+            "AnonHugePages": 34977792,
+            "largest_zone_free_2mib_blocks": 580,
+            "cpu_pressure": 11.46,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1194560.751,
+          "peak_rss_kib": 120272,
+          "first_pss_kib": 87472,
+          "launch_hint_us": 105309,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1185397,
+          "faults": 1211,
+          "warm_us": 193743.873,
+          "final_pss_kib": 97136
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19214820,
+            "MemAvailable": 64144768,
+            "AnonHugePages": 34994176,
+            "largest_zone_free_2mib_blocks": 570,
+            "cpu_pressure": 11.34,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1127019.885,
+          "peak_rss_kib": 120248,
+          "first_pss_kib": 87548,
+          "launch_hint_us": 100567,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1117014,
+          "faults": 1116,
+          "warm_us": 191538.9,
+          "final_pss_kib": 97144
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18774532,
+            "MemAvailable": 63756780,
+            "AnonHugePages": 35010560,
+            "largest_zone_free_2mib_blocks": 566,
+            "cpu_pressure": 11.7,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1270860.197,
+          "peak_rss_kib": 120292,
+          "first_pss_kib": 87480,
+          "launch_hint_us": 110442,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1232205,
+          "faults": 1181,
+          "warm_us": 193179.261,
+          "final_pss_kib": 97028
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18641176,
+            "MemAvailable": 63695768,
+            "AnonHugePages": 35010560,
+            "largest_zone_free_2mib_blocks": 572,
+            "cpu_pressure": 11.03,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1203717.701,
+          "peak_rss_kib": 120364,
+          "first_pss_kib": 87492,
+          "launch_hint_us": 115671,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1194171,
+          "faults": 1078,
+          "warm_us": 225622.17,
+          "final_pss_kib": 96972
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19246868,
+            "MemAvailable": 64343092,
+            "AnonHugePages": 35026944,
+            "largest_zone_free_2mib_blocks": 548,
+            "cpu_pressure": 13.42,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1116376.809,
+          "peak_rss_kib": 120276,
+          "first_pss_kib": 87519,
+          "launch_hint_us": 114986,
+          "launch_hint_kib": 69632,
+          "cpu_us": 1107962,
+          "faults": 1021,
+          "warm_us": 184426.128,
+          "final_pss_kib": 96911
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18326692,
+            "MemAvailable": 63646904,
+            "AnonHugePages": 35233792,
+            "largest_zone_free_2mib_blocks": 448,
+            "cpu_pressure": 12.01,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 783852.946,
+          "peak_rss_kib": 120272,
+          "first_pss_kib": 87528,
+          "launch_hint_us": 83953,
+          "launch_hint_kib": 69632,
+          "cpu_us": 780828,
+          "faults": 1585,
+          "warm_us": 193970.779,
+          "final_pss_kib": 97172
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18012952,
+            "MemAvailable": 63363868,
+            "AnonHugePages": 35256320,
+            "largest_zone_free_2mib_blocks": 439,
+            "cpu_pressure": 10.92,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 894589.081,
+          "peak_rss_kib": 120296,
+          "first_pss_kib": 87472,
+          "launch_hint_us": 86709,
+          "launch_hint_kib": 69632,
+          "cpu_us": 891031,
+          "faults": 1218,
+          "warm_us": 154413.496,
+          "final_pss_kib": 97112
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18760068,
+            "MemAvailable": 63760764,
+            "AnonHugePages": 35043328,
+            "largest_zone_free_2mib_blocks": 554,
+            "cpu_pressure": 9.36,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 809995.295,
+          "peak_rss_kib": 120348,
+          "first_pss_kib": 87432,
+          "launch_hint_us": 86863,
+          "launch_hint_kib": 69632,
+          "cpu_us": 802775,
+          "faults": 1401,
+          "warm_us": 164234.422,
+          "final_pss_kib": 97117
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18180728,
+            "MemAvailable": 63270128,
+            "AnonHugePages": 35053568,
+            "largest_zone_free_2mib_blocks": 546,
+            "cpu_pressure": 10.56,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 769987.241,
+          "peak_rss_kib": 120064,
+          "first_pss_kib": 87555,
+          "launch_hint_us": 80254,
+          "launch_hint_kib": 69632,
+          "cpu_us": 761182,
+          "faults": 1705,
+          "warm_us": 179987.562,
+          "final_pss_kib": 97283
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "node",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 3107438.0195,
+          "p95": 3441687.184,
+          "maximum": 3441687.184
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 117794.0,
+          "p95": 117980,
+          "maximum": 117980
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 87345.0,
+          "p95": 87401,
+          "maximum": 87401
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 3082677.0,
+          "p95": 3417187,
+          "maximum": 3417187
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 190020.998,
+          "p95": 244145.187,
+          "maximum": 244145.187
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 97020.0,
+          "p95": 97076,
+          "maximum": 97076
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20724932,
+            "MemAvailable": 65037680,
+            "AnonHugePages": 34961408,
+            "largest_zone_free_2mib_blocks": 607,
+            "cpu_pressure": 7.27,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3365896.101,
+          "peak_rss_kib": 117888,
+          "first_pss_kib": 87285,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3340783,
+          "faults": 15821,
+          "warm_us": 166913.407,
+          "final_pss_kib": 97065
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19825232,
+            "MemAvailable": 64139988,
+            "AnonHugePages": 35725312,
+            "largest_zone_free_2mib_blocks": 192,
+            "cpu_pressure": 9.45,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3359314.442,
+          "peak_rss_kib": 117964,
+          "first_pss_kib": 87344,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3351569,
+          "faults": 15837,
+          "warm_us": 198285.021,
+          "final_pss_kib": 96849
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19835560,
+            "MemAvailable": 64350868,
+            "AnonHugePages": 34977792,
+            "largest_zone_free_2mib_blocks": 573,
+            "cpu_pressure": 9.31,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3441687.184,
+          "peak_rss_kib": 117368,
+          "first_pss_kib": 87346,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3417187,
+          "faults": 15838,
+          "warm_us": 206120.821,
+          "final_pss_kib": 96998
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19535560,
+            "MemAvailable": 64461536,
+            "AnonHugePages": 34994176,
+            "largest_zone_free_2mib_blocks": 570,
+            "cpu_pressure": 11.02,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3119639.063,
+          "peak_rss_kib": 117972,
+          "first_pss_kib": 87357,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3094424,
+          "faults": 15842,
+          "warm_us": 219208.596,
+          "final_pss_kib": 96989
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18645248,
+            "MemAvailable": 63589920,
+            "AnonHugePages": 34994176,
+            "largest_zone_free_2mib_blocks": 570,
+            "cpu_pressure": 11.28,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3140074.985,
+          "peak_rss_kib": 117448,
+          "first_pss_kib": 87319,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3102029,
+          "faults": 15830,
+          "warm_us": 219116.803,
+          "final_pss_kib": 97019
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18581564,
+            "MemAvailable": 63534580,
+            "AnonHugePages": 35010560,
+            "largest_zone_free_2mib_blocks": 564,
+            "cpu_pressure": 11.43,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3095236.976,
+          "peak_rss_kib": 117676,
+          "first_pss_kib": 87348,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3070930,
+          "faults": 15839,
+          "warm_us": 244145.187,
+          "final_pss_kib": 97076
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18517436,
+            "MemAvailable": 63686204,
+            "AnonHugePages": 35010560,
+            "largest_zone_free_2mib_blocks": 572,
+            "cpu_pressure": 11.02,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2921650.278,
+          "peak_rss_kib": 117648,
+          "first_pss_kib": 87361,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2887217,
+          "faults": 15839,
+          "warm_us": 197867.702,
+          "final_pss_kib": 96984
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19463484,
+            "MemAvailable": 64509556,
+            "AnonHugePages": 35026944,
+            "largest_zone_free_2mib_blocks": 567,
+            "cpu_pressure": 13.16,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 3275415.632,
+          "peak_rss_kib": 117980,
+          "first_pss_kib": 87313,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 3241478,
+          "faults": 15829,
+          "warm_us": 182174.294,
+          "final_pss_kib": 97057
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18716772,
+            "MemAvailable": 63924900,
+            "AnonHugePages": 35072000,
+            "largest_zone_free_2mib_blocks": 530,
+            "cpu_pressure": 13.42,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2577834.604,
+          "peak_rss_kib": 117684,
+          "first_pss_kib": 87289,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2564031,
+          "faults": 15823,
+          "warm_us": 181400.606,
+          "final_pss_kib": 97021
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18272964,
+            "MemAvailable": 63630724,
+            "AnonHugePages": 35250176,
+            "largest_zone_free_2mib_blocks": 426,
+            "cpu_pressure": 10.92,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2233091.226,
+          "peak_rss_kib": 117912,
+          "first_pss_kib": 87401,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2228290,
+          "faults": 15851,
+          "warm_us": 179316.496,
+          "final_pss_kib": 97057
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18459024,
+            "MemAvailable": 63431592,
+            "AnonHugePages": 35043328,
+            "largest_zone_free_2mib_blocks": 554,
+            "cpu_pressure": 9.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2310682.074,
+          "peak_rss_kib": 117896,
+          "first_pss_kib": 87349,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2293916,
+          "faults": 15838,
+          "warm_us": 167059.271,
+          "final_pss_kib": 96948
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 17717548,
+            "MemAvailable": 62881616,
+            "AnonHugePages": 35059712,
+            "largest_zone_free_2mib_blocks": 544,
+            "cpu_pressure": 12.82,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2139892.813,
+          "peak_rss_kib": 117700,
+          "first_pss_kib": 87318,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2130248,
+          "faults": 15839,
+          "warm_us": 178577.298,
+          "final_pss_kib": 97062
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "gcc",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 858329.498,
+          "p95": 1297293.253,
+          "maximum": 1297293.253
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 107554.0,
+          "p95": 107800,
+          "maximum": 107800
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 75082.0,
+          "p95": 75323,
+          "maximum": 75323
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 84412.5,
+          "p95": 186452,
+          "maximum": 186452
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 57344.0,
+          "p95": 57344,
+          "maximum": 57344
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 852905.0,
+          "p95": 1099261,
+          "maximum": 1099261
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 156122.963,
+          "p95": 196756.346,
+          "maximum": 196756.346
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 80986.5,
+          "p95": 81030,
+          "maximum": 81030
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18032568,
+            "MemAvailable": 63232212,
+            "AnonHugePages": 35059712,
+            "largest_zone_free_2mib_blocks": 550,
+            "cpu_pressure": 14.04,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1297293.253,
+          "peak_rss_kib": 106236,
+          "first_pss_kib": 75323,
+          "launch_hint_us": 133519,
+          "launch_hint_kib": 57344,
+          "cpu_us": 1054864,
+          "faults": 995,
+          "warm_us": 133510.952,
+          "final_pss_kib": 80987
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 17382268,
+            "MemAvailable": 62717960,
+            "AnonHugePages": 35059712,
+            "largest_zone_free_2mib_blocks": 553,
+            "cpu_pressure": 16.03,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1208063.465,
+          "peak_rss_kib": 107204,
+          "first_pss_kib": 75070,
+          "launch_hint_us": 186452,
+          "launch_hint_kib": 57344,
+          "cpu_us": 1099261,
+          "faults": 949,
+          "warm_us": 183317.282,
+          "final_pss_kib": 80997
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 16830660,
+            "MemAvailable": 62465060,
+            "AnonHugePages": 35076096,
+            "largest_zone_free_2mib_blocks": 493,
+            "cpu_pressure": 16.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 883620.817,
+          "peak_rss_kib": 107564,
+          "first_pss_kib": 75060,
+          "launch_hint_us": 180084,
+          "launch_hint_kib": 57344,
+          "cpu_us": 879914,
+          "faults": 1135,
+          "warm_us": 152996.253,
+          "final_pss_kib": 80977
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 16902800,
+            "MemAvailable": 62378472,
+            "AnonHugePages": 35076096,
+            "largest_zone_free_2mib_blocks": 482,
+            "cpu_pressure": 16.08,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 732603.163,
+          "peak_rss_kib": 107492,
+          "first_pss_kib": 75079,
+          "launch_hint_us": 68205,
+          "launch_hint_kib": 57344,
+          "cpu_us": 730103,
+          "faults": 1388,
+          "warm_us": 143582.834,
+          "final_pss_kib": 80983
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 16739436,
+            "MemAvailable": 62237816,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 13.41,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 803870.647,
+          "peak_rss_kib": 107800,
+          "first_pss_kib": 75308,
+          "launch_hint_us": 82725,
+          "launch_hint_kib": 57344,
+          "cpu_us": 798847,
+          "faults": 1030,
+          "warm_us": 162962.902,
+          "final_pss_kib": 80991
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 17529920,
+            "MemAvailable": 63032544,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 13.88,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 904429.998,
+          "peak_rss_kib": 107720,
+          "first_pss_kib": 75310,
+          "launch_hint_us": 94327,
+          "launch_hint_kib": 57344,
+          "cpu_us": 897649,
+          "faults": 1132,
+          "warm_us": 157326.727,
+          "final_pss_kib": 81018
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20216364,
+            "MemAvailable": 65696616,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 460,
+            "cpu_pressure": 12.45,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 791840.978,
+          "peak_rss_kib": 107248,
+          "first_pss_kib": 75320,
+          "launch_hint_us": 78659,
+          "launch_hint_kib": 57344,
+          "cpu_us": 785818,
+          "faults": 1198,
+          "warm_us": 173096.536,
+          "final_pss_kib": 80984
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20034456,
+            "MemAvailable": 65528256,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 9.69,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 710451.69,
+          "peak_rss_kib": 107552,
+          "first_pss_kib": 75051,
+          "launch_hint_us": 67926,
+          "launch_hint_kib": 57344,
+          "cpu_us": 707624,
+          "faults": 1214,
+          "warm_us": 141723.371,
+          "final_pss_kib": 80958
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19644864,
+            "MemAvailable": 65265148,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 8.11,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 846039.942,
+          "peak_rss_kib": 107712,
+          "first_pss_kib": 75082,
+          "launch_hint_us": 86100,
+          "launch_hint_kib": 57344,
+          "cpu_us": 843056,
+          "faults": 1060,
+          "warm_us": 149252.793,
+          "final_pss_kib": 80986
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19658828,
+            "MemAvailable": 65407000,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 456,
+            "cpu_pressure": 7.6,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 870619.054,
+          "peak_rss_kib": 107712,
+          "first_pss_kib": 75082,
+          "launch_hint_us": 76465,
+          "launch_hint_kib": 57344,
+          "cpu_us": 862754,
+          "faults": 1273,
+          "warm_us": 196756.346,
+          "final_pss_kib": 81030
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20251664,
+            "MemAvailable": 66076680,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 458,
+            "cpu_pressure": 9.72,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1002988.74,
+          "peak_rss_kib": 106668,
+          "first_pss_kib": 75078,
+          "launch_hint_us": 98485,
+          "launch_hint_kib": 57344,
+          "cpu_us": 879413,
+          "faults": 1197,
+          "warm_us": 158433.234,
+          "final_pss_kib": 81009
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20676656,
+            "MemAvailable": 66599040,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 454,
+            "cpu_pressure": 10.68,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 794894.292,
+          "peak_rss_kib": 107556,
+          "first_pss_kib": 75174,
+          "launch_hint_us": 77369,
+          "launch_hint_kib": 57344,
+          "cpu_us": 786798,
+          "faults": 1150,
+          "warm_us": 154919.199,
+          "final_pss_kib": 80950
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "gcc",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 1878866.091,
+          "p95": 2294910.674,
+          "maximum": 2294910.674
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 104392.0,
+          "p95": 104756,
+          "maximum": 104756
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 74674.5,
+          "p95": 74698,
+          "maximum": 74698
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 1856034.0,
+          "p95": 2126023,
+          "maximum": 2126023
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 153828.7825,
+          "p95": 181013.147,
+          "maximum": 181013.147
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 80756.5,
+          "p95": 80807,
+          "maximum": 80807
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18050144,
+            "MemAvailable": 63222400,
+            "AnonHugePages": 35059712,
+            "largest_zone_free_2mib_blocks": 546,
+            "cpu_pressure": 13.39,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2294910.674,
+          "peak_rss_kib": 103684,
+          "first_pss_kib": 74695,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 2126023,
+          "faults": 12615,
+          "warm_us": 181013.147,
+          "final_pss_kib": 80755
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 17672568,
+            "MemAvailable": 63024380,
+            "AnonHugePages": 35059712,
+            "largest_zone_free_2mib_blocks": 553,
+            "cpu_pressure": 18.02,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1895736.227,
+          "peak_rss_kib": 104152,
+          "first_pss_kib": 74678,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1875152,
+          "faults": 12610,
+          "warm_us": 156112.257,
+          "final_pss_kib": 80758
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 17450004,
+            "MemAvailable": 62948508,
+            "AnonHugePages": 35076096,
+            "largest_zone_free_2mib_blocks": 493,
+            "cpu_pressure": 18.92,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1807187.736,
+          "peak_rss_kib": 104364,
+          "first_pss_kib": 74675,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1772506,
+          "faults": 12610,
+          "warm_us": 151744.252,
+          "final_pss_kib": 80791
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 16777944,
+            "MemAvailable": 62257864,
+            "AnonHugePages": 35076096,
+            "largest_zone_free_2mib_blocks": 482,
+            "cpu_pressure": 13.89,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1727000.596,
+          "peak_rss_kib": 104148,
+          "first_pss_kib": 74622,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1692076,
+          "faults": 12603,
+          "warm_us": 140819.849,
+          "final_pss_kib": 80734
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 16876480,
+            "MemAvailable": 62367232,
+            "AnonHugePages": 35076096,
+            "largest_zone_free_2mib_blocks": 473,
+            "cpu_pressure": 13.73,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1929252.184,
+          "peak_rss_kib": 103864,
+          "first_pss_kib": 74687,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1853346,
+          "faults": 12614,
+          "warm_us": 175978.527,
+          "final_pss_kib": 80788
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 17211464,
+            "MemAvailable": 62719272,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 456,
+            "cpu_pressure": 13.88,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1761313.941,
+          "peak_rss_kib": 104744,
+          "first_pss_kib": 74654,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1757105,
+          "faults": 12603,
+          "warm_us": 155766.738,
+          "final_pss_kib": 80798
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20251232,
+            "MemAvailable": 65731344,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 461,
+            "cpu_pressure": 11.28,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1854109.335,
+          "peak_rss_kib": 104684,
+          "first_pss_kib": 74658,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1848266,
+          "faults": 12614,
+          "warm_us": 151486.697,
+          "final_pss_kib": 80730
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19496120,
+            "MemAvailable": 64981920,
+            "AnonHugePages": 35092480,
+            "largest_zone_free_2mib_blocks": 463,
+            "cpu_pressure": 10.5,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1795807.062,
+          "peak_rss_kib": 104448,
+          "first_pss_kib": 74698,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1785076,
+          "faults": 12614,
+          "warm_us": 178465.126,
+          "final_pss_kib": 80782
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18979324,
+            "MemAvailable": 64614712,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 6.64,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1883263.816,
+          "peak_rss_kib": 104756,
+          "first_pss_kib": 74686,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1877456,
+          "faults": 12613,
+          "warm_us": 151447.415,
+          "final_pss_kib": 80750
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18822880,
+            "MemAvailable": 64525764,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 455,
+            "cpu_pressure": 7.07,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1874468.366,
+          "peak_rss_kib": 104500,
+          "first_pss_kib": 74629,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1858722,
+          "faults": 12601,
+          "warm_us": 151057.896,
+          "final_pss_kib": 80737
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19516320,
+            "MemAvailable": 65289944,
+            "AnonHugePages": 35108864,
+            "largest_zone_free_2mib_blocks": 460,
+            "cpu_pressure": 7.67,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 2064601.051,
+          "peak_rss_kib": 104420,
+          "first_pss_kib": 74639,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1999622,
+          "faults": 12654,
+          "warm_us": 152443.419,
+          "final_pss_kib": 80807
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20105500,
+            "MemAvailable": 66192812,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 442,
+            "cpu_pressure": 10.68,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 1933700.34,
+          "peak_rss_kib": 104120,
+          "first_pss_kib": 74674,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 1914392,
+          "faults": 12613,
+          "warm_us": 155214.146,
+          "final_pss_kib": 80746
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "node-dax",
+        "page_policy": "small",
+        "version": "current"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 448603.57649999997,
+          "p95": 610689.058,
+          "maximum": 610689.058
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 88412.0,
+          "p95": 94888,
+          "maximum": 94888
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 79476.0,
+          "p95": 86102,
+          "maximum": 86102
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 15042.0,
+          "p95": 23626,
+          "maximum": 23626
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 12288.0,
+          "p95": 12288,
+          "maximum": 12288
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 440144.0,
+          "p95": 577751,
+          "maximum": 577751
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 224854.7965,
+          "p95": 249840.952,
+          "maximum": 249840.952
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 86132.0,
+          "p95": 86318,
+          "maximum": 86318
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19311360,
+            "MemAvailable": 65474052,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 441,
+            "cpu_pressure": 9.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 432873.567,
+          "peak_rss_kib": 87984,
+          "first_pss_kib": 79417,
+          "launch_hint_us": 14777,
+          "launch_hint_kib": 12288,
+          "cpu_us": 422118,
+          "faults": 788,
+          "warm_us": 215150.23,
+          "final_pss_kib": 86109
+        },
+        {
+          "seq": 1,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18965680,
+            "MemAvailable": 65132540,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 441,
+            "cpu_pressure": 9.61,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 431023.764,
+          "peak_rss_kib": 88176,
+          "first_pss_kib": 79480,
+          "launch_hint_us": 14489,
+          "launch_hint_kib": 12288,
+          "cpu_us": 426360,
+          "faults": 791,
+          "warm_us": 230153.871,
+          "final_pss_kib": 86252
+        },
+        {
+          "seq": 2,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19355956,
+            "MemAvailable": 64962892,
+            "AnonHugePages": 35141632,
+            "largest_zone_free_2mib_blocks": 483,
+            "cpu_pressure": 10.79,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 507091.294,
+          "peak_rss_kib": 94384,
+          "first_pss_kib": 85904,
+          "launch_hint_us": 15307,
+          "launch_hint_kib": 12288,
+          "cpu_us": 455554,
+          "faults": 802,
+          "warm_us": 199381.968,
+          "final_pss_kib": 86155
+        },
+        {
+          "seq": 3,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19772280,
+            "MemAvailable": 65367184,
+            "AnonHugePages": 35141632,
+            "largest_zone_free_2mib_blocks": 483,
+            "cpu_pressure": 10.79,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 480199.098,
+          "peak_rss_kib": 87768,
+          "first_pss_kib": 79002,
+          "launch_hint_us": 18403,
+          "launch_hint_kib": 12288,
+          "cpu_us": 475328,
+          "faults": 793,
+          "warm_us": 249840.952,
+          "final_pss_kib": 86066
+        },
+        {
+          "seq": 4,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21422180,
+            "MemAvailable": 67048444,
+            "AnonHugePages": 35276800,
+            "largest_zone_free_2mib_blocks": 386,
+            "cpu_pressure": 15.52,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 511343.247,
+          "peak_rss_kib": 88204,
+          "first_pss_kib": 79472,
+          "launch_hint_us": 18392,
+          "launch_hint_kib": 12288,
+          "cpu_us": 500281,
+          "faults": 780,
+          "warm_us": 233997.172,
+          "final_pss_kib": 86273
+        },
+        {
+          "seq": 5,
+          "order": 0,
+          "allocator": {
+            "MemFree": 21192248,
+            "MemAvailable": 66875660,
+            "AnonHugePages": 35301376,
+            "largest_zone_free_2mib_blocks": 371,
+            "cpu_pressure": 15.52,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 457216.023,
+          "peak_rss_kib": 94888,
+          "first_pss_kib": 86036,
+          "launch_hint_us": 15576,
+          "launch_hint_kib": 12288,
+          "cpu_us": 451073,
+          "faults": 793,
+          "warm_us": 216231.385,
+          "final_pss_kib": 86256
+        },
+        {
+          "seq": 6,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20567944,
+            "MemAvailable": 66473356,
+            "AnonHugePages": 36169728,
+            "largest_zone_free_2mib_blocks": 0,
+            "cpu_pressure": 17.21,
+            "memory_pressure": 0.18
+          },
+          "policy": "small",
+          "first_us": 439991.13,
+          "peak_rss_kib": 88408,
+          "first_pss_kib": 79581,
+          "launch_hint_us": 13532,
+          "launch_hint_kib": 12288,
+          "cpu_us": 429215,
+          "faults": 793,
+          "warm_us": 222185.078,
+          "final_pss_kib": 86318
+        },
+        {
+          "seq": 7,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20056028,
+            "MemAvailable": 66064192,
+            "AnonHugePages": 36061184,
+            "largest_zone_free_2mib_blocks": 27,
+            "cpu_pressure": 17.21,
+            "memory_pressure": 0.18
+          },
+          "policy": "small",
+          "first_us": 610689.058,
+          "peak_rss_kib": 94076,
+          "first_pss_kib": 86102,
+          "launch_hint_us": 16083,
+          "launch_hint_kib": 12288,
+          "cpu_us": 577751,
+          "faults": 777,
+          "warm_us": 195109.187,
+          "final_pss_kib": 86303
+        },
+        {
+          "seq": 8,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20115664,
+            "MemAvailable": 65958020,
+            "AnonHugePages": 35932160,
+            "largest_zone_free_2mib_blocks": 168,
+            "cpu_pressure": 18.26,
+            "memory_pressure": 0.51
+          },
+          "policy": "small",
+          "first_us": 435900.211,
+          "peak_rss_kib": 94436,
+          "first_pss_kib": 85804,
+          "launch_hint_us": 13942,
+          "launch_hint_kib": 12288,
+          "cpu_us": 429164,
+          "faults": 809,
+          "warm_us": 210317.932,
+          "final_pss_kib": 86036
+        },
+        {
+          "seq": 9,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19933216,
+            "MemAvailable": 65670360,
+            "AnonHugePages": 35164160,
+            "largest_zone_free_2mib_blocks": 255,
+            "cpu_pressure": 17.31,
+            "memory_pressure": 0.41
+          },
+          "policy": "small",
+          "first_us": 435666.184,
+          "peak_rss_kib": 88428,
+          "first_pss_kib": 79195,
+          "launch_hint_us": 14469,
+          "launch_hint_kib": 12288,
+          "cpu_us": 417898,
+          "faults": 784,
+          "warm_us": 227974.196,
+          "final_pss_kib": 86084
+        },
+        {
+          "seq": 10,
+          "order": 1,
+          "allocator": {
+            "MemFree": 19331532,
+            "MemAvailable": 65114288,
+            "AnonHugePages": 35348480,
+            "largest_zone_free_2mib_blocks": 161,
+            "cpu_pressure": 17.25,
+            "memory_pressure": 0.34
+          },
+          "policy": "small",
+          "first_us": 408453.771,
+          "peak_rss_kib": 88416,
+          "first_pss_kib": 79125,
+          "launch_hint_us": 12332,
+          "launch_hint_kib": 12288,
+          "cpu_us": 401913,
+          "faults": 771,
+          "warm_us": 234597.446,
+          "final_pss_kib": 86085
+        },
+        {
+          "seq": 11,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18900332,
+            "MemAvailable": 64765876,
+            "AnonHugePages": 35358720,
+            "largest_zone_free_2mib_blocks": 154,
+            "cpu_pressure": 16.84,
+            "memory_pressure": 0.27
+          },
+          "policy": "small",
+          "first_us": 493038.086,
+          "peak_rss_kib": 88032,
+          "first_pss_kib": 79125,
+          "launch_hint_us": 23626,
+          "launch_hint_kib": 12288,
+          "cpu_us": 486396,
+          "faults": 788,
+          "warm_us": 227524.515,
+          "final_pss_kib": 86109
+        }
+      ]
+    },
+    {
+      "name": "first-program",
+      "options": {
+        "image": "node-dax",
+        "page_policy": "small",
+        "version": "previous"
+      },
+      "summary": {
+        "first_us": {
+          "count": 12,
+          "median": 517166.2125,
+          "p95": 639184.414,
+          "maximum": 639184.414
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 92808.0,
+          "p95": 93104,
+          "maximum": 93104
+        },
+        "first_pss_kib": {
+          "count": 12,
+          "median": 85548.5,
+          "p95": 85742,
+          "maximum": 85742
+        },
+        "launch_hint_us": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "launch_hint_kib": {
+          "count": 12,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 509569.0,
+          "p95": 621067,
+          "maximum": 621067
+        },
+        "warm_us": {
+          "count": 12,
+          "median": 216255.5545,
+          "p95": 277808.886,
+          "maximum": 277808.886
+        },
+        "final_pss_kib": {
+          "count": 12,
+          "median": 86059.5,
+          "p95": 86152,
+          "maximum": 86152
+        }
+      },
+      "samples": [
+        {
+          "seq": 0,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19460768,
+            "MemAvailable": 65605656,
+            "AnonHugePages": 35125248,
+            "largest_zone_free_2mib_blocks": 441,
+            "cpu_pressure": 10.19,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 506272.455,
+          "peak_rss_kib": 92984,
+          "first_pss_kib": 85567,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 501518,
+          "faults": 1596,
+          "warm_us": 219226.316,
+          "final_pss_kib": 86131
+        },
+        {
+          "seq": 1,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18770372,
+            "MemAvailable": 64945736,
+            "AnonHugePages": 35137536,
+            "largest_zone_free_2mib_blocks": 431,
+            "cpu_pressure": 9.86,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 514995.025,
+          "peak_rss_kib": 93064,
+          "first_pss_kib": 85532,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 503552,
+          "faults": 1589,
+          "warm_us": 208072.698,
+          "final_pss_kib": 85980
+        },
+        {
+          "seq": 2,
+          "order": 0,
+          "allocator": {
+            "MemFree": 18776816,
+            "MemAvailable": 64960932,
+            "AnonHugePages": 35141632,
+            "largest_zone_free_2mib_blocks": 432,
+            "cpu_pressure": 9.86,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 473566.238,
+          "peak_rss_kib": 85696,
+          "first_pss_kib": 78944,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 468939,
+          "faults": 1574,
+          "warm_us": 198993.62,
+          "final_pss_kib": 86152
+        },
+        {
+          "seq": 3,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20070828,
+            "MemAvailable": 65730816,
+            "AnonHugePages": 35141632,
+            "largest_zone_free_2mib_blocks": 483,
+            "cpu_pressure": 14.09,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 541497.083,
+          "peak_rss_kib": 86368,
+          "first_pss_kib": 78971,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 519937,
+          "faults": 1553,
+          "warm_us": 233305.416,
+          "final_pss_kib": 86001
+        },
+        {
+          "seq": 4,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20315668,
+            "MemAvailable": 66019552,
+            "AnonHugePages": 35178496,
+            "largest_zone_free_2mib_blocks": 444,
+            "cpu_pressure": 14.09,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 586596.718,
+          "peak_rss_kib": 92740,
+          "first_pss_kib": 85606,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 575582,
+          "faults": 1606,
+          "warm_us": 271035.803,
+          "final_pss_kib": 85974
+        },
+        {
+          "seq": 5,
+          "order": 1,
+          "allocator": {
+            "MemFree": 21125464,
+            "MemAvailable": 66820340,
+            "AnonHugePages": 35307520,
+            "largest_zone_free_2mib_blocks": 369,
+            "cpu_pressure": 16.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 556201.916,
+          "peak_rss_kib": 86192,
+          "first_pss_kib": 78869,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 548899,
+          "faults": 1555,
+          "warm_us": 201205.983,
+          "final_pss_kib": 86090
+        },
+        {
+          "seq": 6,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20958036,
+            "MemAvailable": 66759720,
+            "AnonHugePages": 35297280,
+            "largest_zone_free_2mib_blocks": 346,
+            "cpu_pressure": 16.15,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "first_us": 543188.464,
+          "peak_rss_kib": 85936,
+          "first_pss_kib": 79018,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 536908,
+          "faults": 1564,
+          "warm_us": 277808.886,
+          "final_pss_kib": 86097
+        },
+        {
+          "seq": 7,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20426768,
+            "MemAvailable": 66308516,
+            "AnonHugePages": 35932160,
+            "largest_zone_free_2mib_blocks": 152,
+            "cpu_pressure": 18.26,
+            "memory_pressure": 0.51
+          },
+          "policy": "small",
+          "first_us": 491478.14,
+          "peak_rss_kib": 92876,
+          "first_pss_kib": 85570,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 474295,
+          "faults": 1594,
+          "warm_us": 217373.062,
+          "final_pss_kib": 86019
+        },
+        {
+          "seq": 8,
+          "order": 1,
+          "allocator": {
+            "MemFree": 20514052,
+            "MemAvailable": 66235128,
+            "AnonHugePages": 35164160,
+            "largest_zone_free_2mib_blocks": 254,
+            "cpu_pressure": 18.26,
+            "memory_pressure": 0.51
+          },
+          "policy": "small",
+          "first_us": 510446.445,
+          "peak_rss_kib": 92372,
+          "first_pss_kib": 85476,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 494340,
+          "faults": 1586,
+          "warm_us": 215029.835,
+          "final_pss_kib": 86104
+        },
+        {
+          "seq": 9,
+          "order": 0,
+          "allocator": {
+            "MemFree": 20268108,
+            "MemAvailable": 65994452,
+            "AnonHugePages": 35164160,
+            "largest_zone_free_2mib_blocks": 254,
+            "cpu_pressure": 17.31,
+            "memory_pressure": 0.41
+          },
+          "policy": "small",
+          "first_us": 519337.4,
+          "peak_rss_kib": 93004,
+          "first_pss_kib": 85584,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 515586,
+          "faults": 1603,
+          "warm_us": 240423.676,
+          "final_pss_kib": 85958
+        },
+        {
+          "seq": 10,
+          "order": 0,
+          "allocator": {
+            "MemFree": 19666880,
+            "MemAvailable": 65440652,
+            "AnonHugePages": 35278848,
+            "largest_zone_free_2mib_blocks": 199,
+            "cpu_pressure": 17.25,
+            "memory_pressure": 0.34
+          },
+          "policy": "small",
+          "first_us": 639184.414,
+          "peak_rss_kib": 92892,
+          "first_pss_kib": 85742,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 621067,
+          "faults": 1640,
+          "warm_us": 214228.036,
+          "final_pss_kib": 86029
+        },
+        {
+          "seq": 11,
+          "order": 1,
+          "allocator": {
+            "MemFree": 18733560,
+            "MemAvailable": 64658800,
+            "AnonHugePages": 35383296,
+            "largest_zone_free_2mib_blocks": 142,
+            "cpu_pressure": 16.84,
+            "memory_pressure": 0.27
+          },
+          "policy": "small",
+          "first_us": 485215.177,
+          "peak_rss_kib": 93104,
+          "first_pss_kib": 85565,
+          "launch_hint_us": 0,
+          "launch_hint_kib": 0,
+          "cpu_us": 480283,
+          "faults": 1593,
+          "warm_us": 215138.047,
+          "final_pss_kib": 86149
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/launch.py": "74a4c3d4ae24721c4312ea2555b57da57710ad2f5cfd5eb1237b17bc8aa7fc87",
+    "../bench/pages.py": "63ee068cf0267409368a7b6ea72207b6b9ad7e23f1385c91eddba2cd4bfb0bf3",
+    "../bench/task_workload.py": "bd74792b798f328348057d272196e4325334fe44d254b837d7818723e18d14cb",
+    "../bench/workload.py": "ef34585c39172a57463609457d675b5b41d1b4d2f9f82adec32e096212ee855a",
+    "../bloodbox.py": "41a2e4e037319141d3eaf9cdad0b345c8279b68d74acae5c49946226beb68d97",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "675201cf495cdeeb824dc3d78013b7e9d950d7698023a6a4eed4a23bb6ee40a6",
+    "initrd": "f246fc203eeab7db3c0a75509e61c9a125cc1baccd1b464ecf75452a0068a095",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "task-gcc.sqfs": "3a53befed5115a4b580c506bdd64186ef68ee231d3d212359cac1514e62cc6b5",
+    "task-node-dax.erofs": "de88eec5f223da9259f3f092909748ce6a6f0d12a6a5d266b59f59c81acdb66b",
+    "task-node.sqfs": "7b7f6e1a4dedcb4ebccbcf07ea32e0b878dbf7c6e60d9a0f90d2ed7701a0388d",
+    "task-python.sqfs": "43f372b19c3f42b0b8df8c4fa28510a458b5366a1e4e7400681a9af128715145",
+    "touch/build/baseline": "2cae171f0a63cc8ef14f61475da9b2f0db5cc40caa5f912ec81b84895e90388a",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-direct": "f0a9b6d83cfddb2ac2dddc3efac31efd932aff41b12fcb70b6328a4e66c2f66d"
+  },
+  "finished_utc": "2026-12-29T18:49:51.512917+00:00"
+}

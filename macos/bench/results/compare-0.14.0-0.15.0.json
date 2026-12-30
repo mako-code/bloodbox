@@ -1,0 +1,15 @@
+{
+ "alpine_cold_run_ms": {"old": {"n": 40, "p50": 12.187, "p95": 12.808}, "new": {"n": 40, "p50": 12.081, "p95": 14.631}, "change_p50": "-1%"},
+ "alpine_cold_serve_first_ms": {"old": {"n": 40, "p50": 11.594, "p95": 12.121}, "new": {"n": 40, "p50": 11.524, "p95": 12.273}, "change_p50": "-1%"},
+ "alpine_snapshot_run_ms": {"old": {"n": 40, "p50": 9.461, "p95": 10.099}, "new": {"n": 40, "p50": 9.664, "p95": 10.683}, "change_p50": "+2%"},
+ "alpine_snapshot_serve_first_ms": {"old": {"n": 40, "p50": 8.225, "p95": 9.003}, "new": {"n": 40, "p50": 8.327, "p95": 9.269}, "change_p50": "+1%"},
+ "alpine_warm_5_calls_ms": {"old": {"n": 400, "p50": 1.049, "p95": 1.398}, "new": {"n": 400, "p50": 1.052, "p95": 1.418}, "change_p50": "+0%"},
+ "ubuntu_cold_run_ms": {"old": {"n": 40, "p50": 12.355, "p95": 12.926}, "new": {"n": 40, "p50": 12.291, "p95": 12.876}, "change_p50": "-1%"},
+ "ubuntu_cold_serve_first_ms": {"old": {"n": 40, "p50": 11.278, "p95": 14.962}, "new": {"n": 40, "p50": 11.356, "p95": 11.813}, "change_p50": "+1%"},
+ "ubuntu_snapshot_run_ms": {"old": {"n": 40, "p50": 9.045, "p95": 18.89}, "new": {"n": 40, "p50": 9.09, "p95": 12.735}, "change_p50": "+0%"},
+ "ubuntu_snapshot_serve_first_ms": {"old": {"n": 40, "p50": 8.218, "p95": 8.706}, "new": {"n": 40, "p50": 8.251, "p95": 8.784}, "change_p50": "+0%"},
+ "ubuntu_warm_5_calls_ms": {"old": {"n": 400, "p50": 1.843, "p95": 2.478}, "new": {"n": 400, "p50": 1.791, "p95": 2.296}, "change_p50": "-3%"},
+ "system_mib_per_vm_cold": {"old": {"n": 10, "p50": 17.192, "p95": 19.497}, "new": {"n": 10, "p50": 16.949, "p95": 17.599}, "change_p50": "-1%"},
+ "system_mib_per_vm_snapshot": {"old": {"n": 10, "p50": 7.703, "p95": 8.666}, "new": {"n": 10, "p50": 7.57, "p95": 10.293}, "change_p50": "-2%"},
+ "system_mib_per_vm_filled_then_6s_idle": {"old": {"n": 4, "p50": 27.435, "p95": 32.13}, "new": {"n": 4, "p50": 25.292, "p95": 25.548}, "change_p50": "-8%"}
+}

@@ -1,0 +1,6478 @@
+{
+  "started_utc": "2026-12-29T23:16:39.612750+00:00",
+  "description": "Measure a stack of nested whole-VM savepoints around a live interpreter.\n\nThe Python guest allocates the measured heap *after* a public RAM mark.\nEach level saves its state and changes a byte or rewrites the entire heap.\nMixed runs switch to full writes after the first quarter of the stack.\nThe host checks the interpreter and sampled regions after every undo, then\nvalidates a checksum over the complete original heap and the public mark.\nInclude the guest edit in total time because write tracking can slow it\ndown. Timings exclude validation. Memory is the VMM process PSS,\nincluding the interpreter and kernel, measured with the stack still live.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "edit"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 32360.701,
+          "p95": 36666.355,
+          "maximum": 36666.355
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59864.5,
+          "p95": 59909,
+          "maximum": 59909
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 73912.0,
+          "p95": 74045,
+          "maximum": 74045
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 14047.5,
+          "p95": 14136,
+          "maximum": 14136
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 63224.0,
+          "p95": 63257,
+          "maximum": 63257
+        },
+        "create_us": {
+          "count": 2,
+          "median": 1920.9945,
+          "p95": 2377.098,
+          "maximum": 2377.098
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 525.42325,
+          "p95": 572.029,
+          "maximum": 572.029
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 16470.9075,
+          "p95": 17431.626,
+          "maximum": 17431.626
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 257771.364,
+          "p95": 270014.73099999997,
+          "maximum": 270014.73099999997
+        },
+        "total_us": {
+          "count": 2,
+          "median": 313170.937,
+          "p95": 321490.62899999996,
+          "maximum": 321490.62899999996
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 43267.122,
+          "p95": 47815.635,
+          "maximum": 47815.635
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 12132.451000000001,
+          "p95": 12757.289,
+          "maximum": 12757.289
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 28055.047,
+          "before_kib": 59820,
+          "stacked_kib": 73779,
+          "growth_kib": 13959,
+          "after_kib": 63191,
+          "create_us": 1464.891,
+          "rollback_us": 572.029,
+          "edit_us": 17431.626,
+          "edit_total_us": 270014.73099999997,
+          "total_us": 321490.62899999996,
+          "create_total_us": 38718.609000000004,
+          "rollback_total_us": 12757.289,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 10438.932,
+              "edit_us": 2516.111,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 5093.933,
+              "edit_us": 19354.958,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 1456.106,
+              "edit_us": 18958.368,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1473.676,
+              "edit_us": 17926.663,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1361.493,
+              "edit_us": 18241.18,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 1342.643,
+              "edit_us": 17401.91,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 1358.123,
+              "edit_us": 15419.802,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 1313.221,
+              "edit_us": 17329.558,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 1372.684,
+              "edit_us": 17059.872,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 1324.972,
+              "edit_us": 17461.342,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 1308.862,
+              "edit_us": 18538.278,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 1509.977,
+              "edit_us": 16393.816,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 1767.463,
+              "edit_us": 16824.406,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 2489.79,
+              "edit_us": 20664.569,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 2423.469,
+              "edit_us": 19709.866,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 2683.265,
+              "edit_us": 16214.032,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 909.552,
+              "internal_us": 662
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 577.094,
+              "internal_us": 404
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 510.333,
+              "internal_us": 360
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 566.964,
+              "internal_us": 388
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 457.321,
+              "internal_us": 326
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 628.086,
+              "internal_us": 389
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 552.813,
+              "internal_us": 391
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 585.225,
+              "internal_us": 372
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 546.793,
+              "internal_us": 342
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 643.466,
+              "internal_us": 391
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 741.428,
+              "internal_us": 409
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 546.953,
+              "internal_us": 351
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 525.122,
+              "internal_us": 379
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 503.942,
+              "internal_us": 377
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 1316.361,
+              "internal_us": 1173
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3145.836,
+              "internal_us": 2821
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 36666.355,
+          "before_kib": 59909,
+          "stacked_kib": 74045,
+          "growth_kib": 14136,
+          "after_kib": 63257,
+          "create_us": 2377.098,
+          "rollback_us": 478.8175,
+          "edit_us": 15510.188999999998,
+          "edit_total_us": 245527.997,
+          "total_us": 304851.245,
+          "create_total_us": 47815.635,
+          "rollback_total_us": 11507.613,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 7732.075,
+              "edit_us": 2195.822,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 5771.129,
+              "edit_us": 16088.139,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 2474.92,
+              "edit_us": 15842.192,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 2343.208,
+              "edit_us": 16436.576,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 2977.063,
+              "edit_us": 18819.655,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 3012.213,
+              "edit_us": 18981.357,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 3461.473,
+              "edit_us": 20690.34,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 3349.021,
+              "edit_us": 21266.205,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 2315.506,
+              "edit_us": 16601.201,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 1912.326,
+              "edit_us": 13807.664,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 1573.868,
+              "edit_us": 15178.186,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 2213.913,
+              "edit_us": 15044.102,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 2276.365,
+              "edit_us": 13991.827,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 2191.603,
+              "edit_us": 15144.256,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 2410.988,
+              "edit_us": 12780.859,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 1799.964,
+              "edit_us": 12659.616,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 729.319,
+              "internal_us": 531
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 567.585,
+              "internal_us": 347
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 676.785,
+              "internal_us": 423
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 600.095,
+              "internal_us": 367
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 502.603,
+              "internal_us": 350
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 589.805,
+              "internal_us": 292
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 453.091,
+              "internal_us": 273
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 455.032,
+              "internal_us": 275
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 426.0,
+              "internal_us": 267
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 453.131,
+              "internal_us": 307
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 450.061,
+              "internal_us": 254
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 406.67,
+              "internal_us": 267
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 364.639,
+              "internal_us": 243
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 360.19,
+              "internal_us": 245
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 1050.476,
+              "internal_us": 915
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3422.131,
+              "internal_us": 3024
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "edit"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 23146.344,
+          "p95": 29338.969,
+          "maximum": 29338.969
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59899.0,
+          "p95": 59943,
+          "maximum": 59943
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 73799.5,
+          "p95": 73804,
+          "maximum": 73804
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 13900.5,
+          "p95": 13949,
+          "maximum": 13949
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 63247.0,
+          "p95": 63311,
+          "maximum": 63311
+        },
+        "create_us": {
+          "count": 2,
+          "median": 3218.7822499999997,
+          "p95": 3438.7129999999997,
+          "maximum": 3438.7129999999997
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 2935.663,
+          "p95": 2998.307,
+          "maximum": 2998.307
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 571.73875,
+          "p95": 614.3745,
+          "maximum": 614.3745
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 10865.807999999999,
+          "p95": 11302.862,
+          "maximum": 11302.862
+        },
+        "total_us": {
+          "count": 2,
+          "median": 121124.9615,
+          "p95": 123970.45199999999,
+          "maximum": 123970.45199999999
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 60818.6085,
+          "p95": 63467.292,
+          "maximum": 63467.292
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 49440.545,
+          "p95": 49680.792,
+          "maximum": 49680.792
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 29338.969,
+          "before_kib": 59855,
+          "stacked_kib": 73804,
+          "growth_kib": 13949,
+          "after_kib": 63183,
+          "create_us": 3438.7129999999997,
+          "rollback_us": 2998.307,
+          "edit_us": 614.3745,
+          "edit_total_us": 11302.862,
+          "total_us": 123970.45199999999,
+          "create_total_us": 63467.292,
+          "rollback_total_us": 49200.298,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 9912.709,
+              "edit_us": 2267.845,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 3475.434,
+              "edit_us": 531.273,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 3437.263,
+              "edit_us": 659.346,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 3255.149,
+              "edit_us": 562.364,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 3410.812,
+              "edit_us": 681.057,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 3195.827,
+              "edit_us": 452.481,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 4302.884,
+              "edit_us": 807.439,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 3903.424,
+              "edit_us": 711.927,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 3480.124,
+              "edit_us": 693.646,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 3384.462,
+              "edit_us": 491.332,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 3255.429,
+              "edit_us": 658.226,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 3280.729,
+              "edit_us": 627.945,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 4880.528,
+              "edit_us": 485.762,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 3285.399,
+              "edit_us": 595.154,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 3440.163,
+              "edit_us": 600.804,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 3566.956,
+              "edit_us": 476.261,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 3224.497,
+              "internal_us": 3049
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3281.35,
+              "internal_us": 3066
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3037.823,
+              "internal_us": 2764
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 2794.417,
+              "internal_us": 2392
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 2746.306,
+              "internal_us": 2448
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 2958.791,
+              "internal_us": 2592
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 2499.951,
+              "internal_us": 2278
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 2553.481,
+              "internal_us": 2271
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 2660.565,
+              "internal_us": 2362
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 2716.376,
+              "internal_us": 2356
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3179.837,
+              "internal_us": 2958
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 2725.356,
+              "internal_us": 2389
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 3079.224,
+              "internal_us": 2717
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 3795.042,
+              "internal_us": 3393
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 3965.846,
+              "internal_us": 3566
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3981.436,
+              "internal_us": 3644
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 16953.719,
+          "before_kib": 59943,
+          "stacked_kib": 73795,
+          "growth_kib": 13852,
+          "after_kib": 63311,
+          "create_us": 2998.8514999999998,
+          "rollback_us": 2873.0190000000002,
+          "edit_us": 529.1030000000001,
+          "edit_total_us": 10428.753999999999,
+          "total_us": 118279.471,
+          "create_total_us": 58169.925,
+          "rollback_total_us": 49680.792,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 6287.772,
+              "edit_us": 2264.506,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 3234.419,
+              "edit_us": 719.148,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 2943.61,
+              "edit_us": 530.402,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 2716.126,
+              "edit_us": 485.032,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 2571.153,
+              "edit_us": 494.852,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 2946.352,
+              "edit_us": 408.27,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 2844.177,
+              "edit_us": 458.691,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 2733.857,
+              "edit_us": 545.143,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 3047.923,
+              "edit_us": 438.581,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 10110.515,
+              "edit_us": 614.215,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 3274.71,
+              "edit_us": 651.486,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 3235.188,
+              "edit_us": 527.804,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 2949.78,
+              "edit_us": 903.88,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 3343.12,
+              "edit_us": 562.073,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 3078.634,
+              "edit_us": 413.711,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 2852.589,
+              "edit_us": 410.96,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 2889.569,
+              "internal_us": 2701
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3018.463,
+              "internal_us": 2793
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 2922.191,
+              "internal_us": 2564
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 2762.547,
+              "internal_us": 2415
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 2723.526,
+              "internal_us": 2432
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 2690.856,
+              "internal_us": 2410
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 2704.385,
+              "internal_us": 2415
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 2856.469,
+              "internal_us": 2513
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 2706.455,
+              "internal_us": 2426
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 2946.211,
+              "internal_us": 2609
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 2893.941,
+              "internal_us": 2657
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 2785.538,
+              "internal_us": 2531
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 2790.118,
+              "internal_us": 2523
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4228.073,
+              "internal_us": 3762
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 3763.56,
+              "internal_us": 3455
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 4998.89,
+              "internal_us": 4503
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "rewrite"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 34710.6935,
+          "p95": 39506.604,
+          "maximum": 39506.604
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59813.0,
+          "p95": 59818,
+          "maximum": 59818
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 202374.5,
+          "p95": 202407,
+          "maximum": 202407
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 142561.5,
+          "p95": 142589,
+          "maximum": 142589
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 62181.0,
+          "p95": 62186,
+          "maximum": 62186
+        },
+        "create_us": {
+          "count": 2,
+          "median": 8485.3295,
+          "p95": 10506.903,
+          "maximum": 10506.903
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 3713.35275,
+          "p95": 3768.966,
+          "maximum": 3768.966
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 3585.8845,
+          "p95": 3643.1485000000002,
+          "maximum": 3643.1485000000002
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 66296.596,
+          "p95": 69993.062,
+          "maximum": 69993.062
+        },
+        "total_us": {
+          "count": 2,
+          "median": 284828.243,
+          "p95": 308422.153,
+          "maximum": 308422.153
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 157677.2255,
+          "p95": 185654.347,
+          "maximum": 185654.347
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 60854.4215,
+          "p95": 61541.167,
+          "maximum": 61541.167
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 29914.783,
+          "before_kib": 59808,
+          "stacked_kib": 202342,
+          "growth_kib": 142534,
+          "after_kib": 62176,
+          "create_us": 10506.903,
+          "rollback_us": 3657.7394999999997,
+          "edit_us": 3643.1485000000002,
+          "edit_total_us": 62600.130000000005,
+          "total_us": 308422.153,
+          "create_total_us": 185654.347,
+          "rollback_total_us": 60167.676,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 13235.209,
+              "edit_us": 9230.674,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 7397.078,
+              "edit_us": 3170.646,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 8574.337,
+              "edit_us": 3322.08,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 8299.82,
+              "edit_us": 2788.917,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 12019.22,
+              "edit_us": 3119.906,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 5411.03,
+              "edit_us": 3895.683,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 14575.362,
+              "edit_us": 3663.838,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 13123.696,
+              "edit_us": 3818.831,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 18017.264,
+              "edit_us": 3794.262,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 4557.802,
+              "edit_us": 3887.873,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 18327.603,
+              "edit_us": 3622.459,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 10369.749,
+              "edit_us": 3960.225,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 5430.261,
+              "edit_us": 3539.336,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 10644.057,
+              "edit_us": 3524.645,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 25805.052,
+              "edit_us": 3703.469,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 9866.807,
+              "edit_us": 3557.286,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 3881.515,
+              "internal_us": 3564
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 4209.31,
+              "internal_us": 3465
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3487.675,
+              "internal_us": 3144
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3659.12,
+              "internal_us": 3399
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3585.747,
+              "internal_us": 3244
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 3498.633,
+              "internal_us": 3132
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3626.757,
+              "internal_us": 3396
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 3593.068,
+              "internal_us": 3242
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3804.623,
+              "internal_us": 3520
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 4559.101,
+              "internal_us": 4101
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3799.202,
+              "internal_us": 3488
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3704.789,
+              "internal_us": 3411
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 3656.359,
+              "internal_us": 3352
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4236.564,
+              "internal_us": 3928
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 3529.994,
+              "internal_us": 3229
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3335.219,
+              "internal_us": 3058
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 39506.604,
+          "before_kib": 59818,
+          "stacked_kib": 202407,
+          "growth_kib": 142589,
+          "after_kib": 62186,
+          "create_us": 6463.755999999999,
+          "rollback_us": 3768.966,
+          "edit_us": 3528.6205,
+          "edit_total_us": 69993.062,
+          "total_us": 261234.33299999998,
+          "create_total_us": 129700.10399999999,
+          "rollback_total_us": 61541.167,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 20822.443,
+              "edit_us": 15485.204,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 5626.066,
+              "edit_us": 3581.927,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 5029.752,
+              "edit_us": 3241.758,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 4680.473,
+              "edit_us": 3371.722,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 4954.4,
+              "edit_us": 3370.232,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 5151.155,
+              "edit_us": 3475.314,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5752.069,
+              "edit_us": 3276.489,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 6504.237,
+              "edit_us": 3695.179,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 5043.482,
+              "edit_us": 3221.358,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 14173.282,
+              "edit_us": 3690.319,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 11344.754,
+              "edit_us": 4268.423,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 7446.39,
+              "edit_us": 3327.441,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 8660.979,
+              "edit_us": 3028.043,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 9435.858,
+              "edit_us": 4132.83,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 8651.489,
+              "edit_us": 5127.803,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 6423.275,
+              "edit_us": 3699.02,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 4033.527,
+              "internal_us": 3624
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3767.571,
+              "internal_us": 3465
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 4378.356,
+              "internal_us": 3980
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3910.414,
+              "internal_us": 3581
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3872.514,
+              "internal_us": 3559
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 4103.679,
+              "internal_us": 3876
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3704.96,
+              "internal_us": 3406
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 3770.361,
+              "internal_us": 3374
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 4077.568,
+              "internal_us": 3817
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 3648.278,
+              "internal_us": 3419
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3631.788,
+              "internal_us": 3376
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3545.496,
+              "internal_us": 3354
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 3649.528,
+              "internal_us": 3463
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 3683.729,
+              "internal_us": 3483
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 4482.989,
+              "internal_us": 4161
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3280.409,
+              "internal_us": 2987
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "rewrite"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 19796.433,
+          "p95": 23280.183,
+          "maximum": 23280.183
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59841.0,
+          "p95": 59852,
+          "maximum": 59852
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 202523.0,
+          "p95": 202524,
+          "maximum": 202524
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 142682.0,
+          "p95": 142692,
+          "maximum": 142692
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 62213.0,
+          "p95": 62224,
+          "maximum": 62224
+        },
+        "create_us": {
+          "count": 2,
+          "median": 6224.71775,
+          "p95": 6230.5555,
+          "maximum": 6230.5555
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 3653.7405,
+          "p95": 3817.312,
+          "maximum": 3817.312
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 3654.09825,
+          "p95": 3738.2005,
+          "maximum": 3738.2005
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 64059.557,
+          "p95": 64096.03,
+          "maximum": 64096.03
+        },
+        "total_us": {
+          "count": 2,
+          "median": 248993.40899999999,
+          "p95": 265220.18,
+          "maximum": 265220.18
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 124761.1385,
+          "p95": 139306.785,
+          "maximum": 139306.785
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 60172.7135,
+          "p95": 61817.365,
+          "maximum": 61817.365
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 16312.683,
+          "before_kib": 59830,
+          "stacked_kib": 202522,
+          "growth_kib": 142692,
+          "after_kib": 62202,
+          "create_us": 6218.88,
+          "rollback_us": 3817.312,
+          "edit_us": 3738.2005,
+          "edit_total_us": 64096.03,
+          "total_us": 265220.18,
+          "create_total_us": 139306.785,
+          "rollback_total_us": 61817.365,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 7895.26,
+              "edit_us": 8921.387,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 4935.199,
+              "edit_us": 3702.069,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 5131.934,
+              "edit_us": 3258.299,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 4497.239,
+              "edit_us": 3291.051,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 5090.473,
+              "edit_us": 3403.152,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 5318.249,
+              "edit_us": 3874.044,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5891.602,
+              "edit_us": 3468.544,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 7844.3,
+              "edit_us": 3774.332,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 5705.148,
+              "edit_us": 3439.443,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 5688.188,
+              "edit_us": 3556.006,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 6546.158,
+              "edit_us": 4116.79,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 18290.022,
+              "edit_us": 3806.832,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 9821.478,
+              "edit_us": 3407.251,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 14481.79,
+              "edit_us": 4228.652,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 19193.003,
+              "edit_us": 3916.954,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 12976.742,
+              "edit_us": 3931.224,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 4294.663,
+              "internal_us": 3738
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 4092.969,
+              "internal_us": 3753
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3812.852,
+              "internal_us": 3580
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3897.475,
+              "internal_us": 3589
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3526.485,
+              "internal_us": 3240
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 3645.399,
+              "internal_us": 3228
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3720.71,
+              "internal_us": 3368
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 4017.557,
+              "internal_us": 3790
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3560.097,
+              "internal_us": 3354
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 3843.462,
+              "internal_us": 3619
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 4084.25,
+              "internal_us": 3902
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3821.772,
+              "internal_us": 3635
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 3731.96,
+              "internal_us": 3393
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4337.905,
+              "internal_us": 3519
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 3661.859,
+              "internal_us": 3322
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3767.95,
+              "internal_us": 3351
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 23280.183,
+          "before_kib": 59852,
+          "stacked_kib": 202524,
+          "growth_kib": 142672,
+          "after_kib": 62224,
+          "create_us": 6230.5555,
+          "rollback_us": 3490.169,
+          "edit_us": 3569.996,
+          "edit_total_us": 64023.084,
+          "total_us": 232766.638,
+          "create_total_us": 110215.492,
+          "rollback_total_us": 58528.062,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 6830.256,
+              "edit_us": 8794.663,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 4378.885,
+              "edit_us": 3004.043,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 4357.905,
+              "edit_us": 3623.236,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 5115.932,
+              "edit_us": 5101.283,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 6045.156,
+              "edit_us": 4816.495,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 6702.552,
+              "edit_us": 3822.502,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5433.221,
+              "edit_us": 4735.835,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 6415.955,
+              "edit_us": 3361.301,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 5331.019,
+              "edit_us": 3180.626,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 5562.955,
+              "edit_us": 3350.401,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 6748.594,
+              "edit_us": 3516.756,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 10461.993,
+              "edit_us": 3654.899,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 12576.395,
+              "edit_us": 3235.508,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 5841.111,
+              "edit_us": 3181.206,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 8399.552,
+              "edit_us": 2986.952,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 10014.011,
+              "edit_us": 3657.378,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 4394.635,
+              "internal_us": 4050
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3807.582,
+              "internal_us": 3522
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3459.523,
+              "internal_us": 3254
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3402.492,
+              "internal_us": 3175
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3205.848,
+              "internal_us": 3035
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 3220.278,
+              "internal_us": 3037
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3410.992,
+              "internal_us": 3224
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 3248.529,
+              "internal_us": 3028
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3327.21,
+              "internal_us": 3115
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 3514.575,
+              "internal_us": 3311
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3465.763,
+              "internal_us": 3205
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3521.855,
+              "internal_us": 3179
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 3634.448,
+              "internal_us": 3286
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4560.42,
+              "internal_us": 4206
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 4486.909,
+              "internal_us": 4123
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3867.003,
+              "internal_us": 3490
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "mixed"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 17561.999,
+          "p95": 17797.87,
+          "maximum": 17797.87
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59852.0,
+          "p95": 59856,
+          "maximum": 59856
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 169126.0,
+          "p95": 169186,
+          "maximum": 169186
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 109274.0,
+          "p95": 109330,
+          "maximum": 109330
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 63215.0,
+          "p95": 63222,
+          "maximum": 63222
+        },
+        "create_us": {
+          "count": 2,
+          "median": 5977.38975,
+          "p95": 6089.0025000000005,
+          "maximum": 6089.0025000000005
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 3695.18925,
+          "p95": 3832.8275,
+          "maximum": 3832.8275
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 4403.51375,
+          "p95": 5126.288500000001,
+          "maximum": 5126.288500000001
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 425610.73250000004,
+          "p95": 451649.64400000003,
+          "maximum": 451649.64400000003
+        },
+        "total_us": {
+          "count": 2,
+          "median": 595626.7535,
+          "p95": 648039.949,
+          "maximum": 648039.949
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 112835.76199999999,
+          "p95": 137559.286,
+          "maximum": 137559.286
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 57180.259000000005,
+          "p95": 58831.019,
+          "maximum": 58831.019
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 17326.128,
+          "before_kib": 59848,
+          "stacked_kib": 169066,
+          "growth_kib": 109218,
+          "after_kib": 63208,
+          "create_us": 6089.0025000000005,
+          "rollback_us": 3557.551,
+          "edit_us": 3680.739,
+          "edit_total_us": 399571.821,
+          "total_us": 543213.558,
+          "create_total_us": 88112.238,
+          "rollback_total_us": 55529.499,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 9102.37,
+              "edit_us": 3487.624,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 6959.308,
+              "edit_us": 22612.056,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 1263.981,
+              "edit_us": 14690.855,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1320.822,
+              "edit_us": 15420.573,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1345.463,
+              "edit_us": 304053.002,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 3132.026,
+              "edit_us": 4804.746,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5423.66,
+              "edit_us": 3377.821,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 6577.438,
+              "edit_us": 3309.01,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 6632.72,
+              "edit_us": 3173.787,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 6236.291,
+              "edit_us": 3241.009,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 5475.362,
+              "edit_us": 3219.788,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 5412.33,
+              "edit_us": 3844.833,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 5941.714,
+              "edit_us": 3642.908,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 9431.548,
+              "edit_us": 3782.172,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 6866.416,
+              "edit_us": 3193.067,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 6990.789,
+              "edit_us": 3718.57,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 3932.515,
+              "internal_us": 3605
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 4982.85,
+              "internal_us": 4089
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 4650.622,
+              "internal_us": 4016
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 4664.153,
+              "internal_us": 3578
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 4298.093,
+              "internal_us": 3673
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 3310.81,
+              "internal_us": 3056
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3489.575,
+              "internal_us": 3188
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 3604.767,
+              "internal_us": 3277
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3355.971,
+              "internal_us": 3092
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 3510.335,
+              "internal_us": 3187
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3779.771,
+              "internal_us": 3389
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 1790.423,
+              "internal_us": 1422
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 1524.297,
+              "internal_us": 1242
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 1519.176,
+              "internal_us": 1245
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 2914.09,
+              "internal_us": 2569
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 4202.051,
+              "internal_us": 3753
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 17797.87,
+          "before_kib": 59856,
+          "stacked_kib": 169186,
+          "growth_kib": 109330,
+          "after_kib": 63222,
+          "create_us": 5865.777,
+          "rollback_us": 3832.8275,
+          "edit_us": 5126.288500000001,
+          "edit_total_us": 451649.64400000003,
+          "total_us": 648039.949,
+          "create_total_us": 137559.286,
+          "rollback_total_us": 58831.019,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 7028.351,
+              "edit_us": 2446.078,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 5550.814,
+              "edit_us": 34811.79,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 1907.158,
+              "edit_us": 33772.886,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1822.613,
+              "edit_us": 23290.873,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1659.291,
+              "edit_us": 303034.016,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 3986.546,
+              "edit_us": 4897.289,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5975.724,
+              "edit_us": 5031.601,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 5755.83,
+              "edit_us": 5725.578,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 6468.447,
+              "edit_us": 4521.569,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 7365.587,
+              "edit_us": 5146.965,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 5211.377,
+              "edit_us": 5459.452,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 5683.307,
+              "edit_us": 6188.261,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 10224.157,
+              "edit_us": 4029.717,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 13265.189,
+              "edit_us": 4150.351,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 28223.702,
+              "edit_us": 4037.606,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 27431.193,
+              "edit_us": 5105.612,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 3830.363,
+              "internal_us": 3526
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3424.363,
+              "internal_us": 3154
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3706.819,
+              "internal_us": 3406
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3570.576,
+              "internal_us": 3257
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 4033.517,
+              "internal_us": 3592
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 4873.877,
+              "internal_us": 4204
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 5377.379,
+              "internal_us": 4344
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 4788.296,
+              "internal_us": 4089
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3835.292,
+              "internal_us": 3389
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 4668.934,
+              "internal_us": 4256
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3959.075,
+              "internal_us": 3610
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 1936.076,
+              "internal_us": 1686
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 1721.872,
+              "internal_us": 1281
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 2128.27,
+              "internal_us": 1710
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 2849.389,
+              "internal_us": 2496
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 4126.921,
+              "internal_us": 3629
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 4,
+        "workload": "mixed"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 28381.214999999997,
+          "p95": 37456.164,
+          "maximum": 37456.164
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 59893.5,
+          "p95": 59897,
+          "maximum": 59897
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 170651.0,
+          "p95": 170788,
+          "maximum": 170788
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 110757.5,
+          "p95": 110898,
+          "maximum": 110898
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 63285.5,
+          "p95": 63289,
+          "maximum": 63289
+        },
+        "create_us": {
+          "count": 2,
+          "median": 5434.581,
+          "p95": 5996.24,
+          "maximum": 5996.24
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 3913.5742499999997,
+          "p95": 4152.32,
+          "maximum": 4152.32
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 3607.79925,
+          "p95": 3784.406,
+          "maximum": 3784.406
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 69363.158,
+          "p95": 86290.04,
+          "maximum": 86290.04
+        },
+        "total_us": {
+          "count": 2,
+          "median": 244787.62300000002,
+          "p95": 273946.793,
+          "maximum": 273946.793
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 110787.967,
+          "p95": 118968.689,
+          "maximum": 118968.689
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 64636.498,
+          "p95": 68688.064,
+          "maximum": 68688.064
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 19306.266,
+          "before_kib": 59897,
+          "stacked_kib": 170514,
+          "growth_kib": 110617,
+          "after_kib": 63289,
+          "create_us": 4872.9220000000005,
+          "rollback_us": 3674.8284999999996,
+          "edit_us": 3431.1925,
+          "edit_total_us": 52436.276,
+          "total_us": 215628.453,
+          "create_total_us": 102607.245,
+          "rollback_total_us": 60584.932,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 32720.94,
+              "edit_us": 2507.861,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 4806.965,
+              "edit_us": 714.777,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 3346.271,
+              "edit_us": 599.455,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 3162.825,
+              "edit_us": 707.837,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 3314.13,
+              "edit_us": 8863.424,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 5038.342,
+              "edit_us": 3718.709,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 4792.326,
+              "edit_us": 3182.397,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 5070.772,
+              "edit_us": 3126.296,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 4957.32,
+              "edit_us": 3049.325,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 4556.321,
+              "edit_us": 3555.545,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 4717.144,
+              "edit_us": 3381.851,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 4763.934,
+              "edit_us": 3598.738,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 4938.879,
+              "edit_us": 4091.548,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 5598.475,
+              "edit_us": 4158.69,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 5563.583,
+              "edit_us": 3699.289,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 5259.018,
+              "edit_us": 3480.534,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 4349.085,
+              "internal_us": 4053
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3692.899,
+              "internal_us": 3351
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3655.068,
+              "internal_us": 3374
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 3656.758,
+              "internal_us": 3262
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3609.036,
+              "internal_us": 3296
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 3721.751,
+              "internal_us": 3463
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 3467.024,
+              "internal_us": 3221
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 3642.488,
+              "internal_us": 3329
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 3740.871,
+              "internal_us": 3483
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 3640.658,
+              "internal_us": 3358
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3711.629,
+              "internal_us": 3435
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3371.692,
+              "internal_us": 3141
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 4063.318,
+              "internal_us": 3578
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 3463.293,
+              "internal_us": 3172
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 4957.099,
+              "internal_us": 4611
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3842.263,
+              "internal_us": 3386
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 37456.164,
+          "before_kib": 59890,
+          "stacked_kib": 170788,
+          "growth_kib": 110898,
+          "after_kib": 63282,
+          "create_us": 5996.24,
+          "rollback_us": 4152.32,
+          "edit_us": 3784.406,
+          "edit_total_us": 86290.04,
+          "total_us": 273946.793,
+          "create_total_us": 118968.689,
+          "rollback_total_us": 68688.064,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 10164.745,
+              "edit_us": 3859.794,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 6886.366,
+              "edit_us": 829.01,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 6906.437,
+              "edit_us": 863.151,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 6125.588,
+              "edit_us": 681.846,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 5684.316,
+              "edit_us": 12986.532,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 5314.428,
+              "edit_us": 3234.318,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 5020.291,
+              "edit_us": 3333.25,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 5070.101,
+              "edit_us": 3291.759,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 5528.882,
+              "edit_us": 3564.515,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 5889.771,
+              "edit_us": 28746.683,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 5932.362,
+              "edit_us": 4279.124,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 6060.118,
+              "edit_us": 4871.178,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 12285.256,
+              "edit_us": 4358.325,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 15334.951,
+              "edit_us": 3821.743,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 4986.531,
+              "edit_us": 3754.56,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 11778.546,
+              "edit_us": 3814.252,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 4424.646,
+              "internal_us": 4250
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 3685.409,
+              "internal_us": 3454
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 3868.413,
+              "internal_us": 3693
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 4532.168,
+              "internal_us": 4196
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 3836.323,
+              "internal_us": 3613
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 4346.865,
+              "internal_us": 4045
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 5751.118,
+              "internal_us": 5250
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 5142.164,
+              "internal_us": 4531
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 5710.598,
+              "internal_us": 4469
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 4481.148,
+              "internal_us": 3907
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 3760.941,
+              "internal_us": 3529
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 3865.924,
+              "internal_us": 3532
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 4384.605,
+              "internal_us": 3936
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 3957.775,
+              "internal_us": 3603
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 3540.285,
+              "internal_us": 3332
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 3399.682,
+              "internal_us": 3180
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "edit"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 17847.4155,
+          "p95": 19439.658,
+          "maximum": 19439.658
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88624.0,
+          "p95": 88636,
+          "maximum": 88636
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 131939.5,
+          "p95": 131959,
+          "maximum": 131959
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 43315.5,
+          "p95": 43323,
+          "maximum": 43323
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 92036.0,
+          "p95": 92044,
+          "maximum": 92044
+        },
+        "create_us": {
+          "count": 2,
+          "median": 1786.8654999999999,
+          "p95": 1847.2694999999999,
+          "maximum": 1847.2694999999999
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 656.6632500000001,
+          "p95": 743.9435,
+          "maximum": 743.9435
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 21153.7035,
+          "p95": 24066.381,
+          "maximum": 24066.381
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 333268.9665,
+          "p95": 393277.692,
+          "maximum": 393277.692
+        },
+        "total_us": {
+          "count": 2,
+          "median": 416117.73749999993,
+          "p95": 469038.21699999995,
+          "maximum": 469038.21699999995
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 65432.682,
+          "p95": 71320.917,
+          "maximum": 71320.917
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 17416.089,
+          "p95": 18616.1,
+          "maximum": 18616.1
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 19439.658,
+          "before_kib": 88636,
+          "stacked_kib": 131959,
+          "growth_kib": 43323,
+          "after_kib": 92044,
+          "create_us": 1847.2694999999999,
+          "rollback_us": 569.383,
+          "edit_us": 24066.381,
+          "edit_total_us": 393277.692,
+          "total_us": 469038.21699999995,
+          "create_total_us": 59544.447,
+          "rollback_total_us": 16216.078000000001,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 24611.005,
+              "edit_us": 4882.638,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 9385.587,
+              "edit_us": 43273.414,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 1967.937,
+              "edit_us": 23113.739,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1280.96,
+              "edit_us": 14839.929,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1299.641,
+              "edit_us": 17966.993,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 1695.412,
+              "edit_us": 32692.458,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 1817.353,
+              "edit_us": 30309.641,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 2187.132,
+              "edit_us": 21441.267,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 1619.899,
+              "edit_us": 16011.007,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 1542.898,
+              "edit_us": 26048.209,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 2240.704,
+              "edit_us": 31651.524,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 1877.186,
+              "edit_us": 25014.404,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 1565.068,
+              "edit_us": 21910.199,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 1713.701,
+              "edit_us": 23118.358,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 2521.431,
+              "edit_us": 33360.945,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 2218.533,
+              "edit_us": 27642.967,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 888.382,
+              "internal_us": 502
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 652.516,
+              "internal_us": 413
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 711.707,
+              "internal_us": 442
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 572.773,
+              "internal_us": 423
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 497.202,
+              "internal_us": 384
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 511.222,
+              "internal_us": 339
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 514.383,
+              "internal_us": 347
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 511.422,
+              "internal_us": 302
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 477.391,
+              "internal_us": 325
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 459.211,
+              "internal_us": 302
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 695.536,
+              "internal_us": 407
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 449.56,
+              "internal_us": 289
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 565.993,
+              "internal_us": 373
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 850.621,
+              "internal_us": 527
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 2261.434,
+              "internal_us": 1916
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 5596.725,
+              "internal_us": 5289
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 16255.173,
+          "before_kib": 88612,
+          "stacked_kib": 131920,
+          "growth_kib": 43308,
+          "after_kib": 92028,
+          "create_us": 1726.4615,
+          "rollback_us": 743.9435,
+          "edit_us": 18241.025999999998,
+          "edit_total_us": 273260.241,
+          "total_us": 363197.258,
+          "create_total_us": 71320.917,
+          "rollback_total_us": 18616.1,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 39647.077,
+              "edit_us": 1922.086,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 8643.289,
+              "edit_us": 18146.549,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 2233.714,
+              "edit_us": 17408.261,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1212.168,
+              "edit_us": 18487.387,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1654.8,
+              "edit_us": 21697.713,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 2022.369,
+              "edit_us": 18335.503,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 1878.565,
+              "edit_us": 16592.831,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 1565.518,
+              "edit_us": 15890.872,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 1793.414,
+              "edit_us": 19302.386,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 1423.213,
+              "edit_us": 17501.613,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 1922.186,
+              "edit_us": 19731.857,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 1742.842,
+              "edit_us": 20652.478,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 1302.09,
+              "edit_us": 19969.094,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 1710.081,
+              "edit_us": 13779.872,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 1170.738,
+              "edit_us": 15384.722,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 1398.853,
+              "edit_us": 18457.017,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 1030.234,
+              "internal_us": 689
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 709.566,
+              "internal_us": 453
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 735.958,
+              "internal_us": 514
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 870.612,
+              "internal_us": 468
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 799.369,
+              "internal_us": 522
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 800.168,
+              "internal_us": 505
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 751.929,
+              "internal_us": 444
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 805.229,
+              "internal_us": 463
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 656.135,
+              "internal_us": 463
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 630.207,
+              "internal_us": 459
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 675.926,
+              "internal_us": 435
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 689.038,
+              "internal_us": 437
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 585.254,
+              "internal_us": 409
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 619.184,
+              "internal_us": 406
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 2150.953,
+              "internal_us": 1995
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 6106.338,
+              "internal_us": 5802
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "edit"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 39159.6255,
+          "p95": 62168.761,
+          "maximum": 62168.761
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88545.5,
+          "p95": 88559,
+          "maximum": 88559
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 131732.0,
+          "p95": 131790,
+          "maximum": 131790
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 43186.5,
+          "p95": 43231,
+          "maximum": 43231
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 91977.0,
+          "p95": 91986,
+          "maximum": 91986
+        },
+        "create_us": {
+          "count": 2,
+          "median": 7106.5765,
+          "p95": 7158.338,
+          "maximum": 7158.338
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 6830.97775,
+          "p95": 6837.406,
+          "maximum": 6837.406
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 885.519,
+          "p95": 932.8430000000001,
+          "maximum": 932.8430000000001
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 17885.5845,
+          "p95": 20312.036,
+          "maximum": 20312.036
+        },
+        "total_us": {
+          "count": 2,
+          "median": 315088.49199999997,
+          "p95": 321161.80199999997,
+          "maximum": 321161.80199999997
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 187614.097,
+          "p95": 196916.89299999998,
+          "maximum": 196916.89299999998
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 109588.81049999999,
+          "p95": 110391.845,
+          "maximum": 110391.845
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 62168.761,
+          "before_kib": 88532,
+          "stacked_kib": 131674,
+          "growth_kib": 43142,
+          "after_kib": 91968,
+          "create_us": 7054.8150000000005,
+          "rollback_us": 6824.549499999999,
+          "edit_us": 838.1949999999999,
+          "edit_total_us": 15459.133,
+          "total_us": 321161.80199999997,
+          "create_total_us": 196916.89299999998,
+          "rollback_total_us": 108785.776,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 82536.593,
+              "edit_us": 2067.7,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 6338.383,
+              "edit_us": 834.78,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 6123.598,
+              "edit_us": 741.997,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 6597.099,
+              "edit_us": 674.907,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 6913.427,
+              "edit_us": 723.498,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 6975.188,
+              "edit_us": 783.749,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 7275.116,
+              "edit_us": 771.549,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 7910.971,
+              "edit_us": 1268.521,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 16115.809,
+              "edit_us": 1127.027,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 6946.598,
+              "edit_us": 768.839,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 7134.442,
+              "edit_us": 1163.828,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 7277.575,
+              "edit_us": 1029.044,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 7597.573,
+              "edit_us": 913.402,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 7338.677,
+              "edit_us": 785.009,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 6890.056,
+              "edit_us": 841.61,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 6945.788,
+              "edit_us": 963.673,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 6860.906,
+              "internal_us": 6530
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 7237.605,
+              "internal_us": 6576
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 6832.525,
+              "internal_us": 6550
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 7237.755,
+              "internal_us": 6756
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 7049.0,
+              "internal_us": 6601
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 6321.832,
+              "internal_us": 6025
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 6308.502,
+              "internal_us": 5991
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 6581.909,
+              "internal_us": 6077
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 6276.211,
+              "internal_us": 5984
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 6816.574,
+              "internal_us": 6347
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 7043.02,
+              "internal_us": 6658
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 6782.253,
+              "internal_us": 6161
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 6097.167,
+              "internal_us": 5702
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 6649.061,
+              "internal_us": 6300
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 7641.995,
+              "internal_us": 7035
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 7049.461,
+              "internal_us": 6640
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 16150.49,
+          "before_kib": 88559,
+          "stacked_kib": 131790,
+          "growth_kib": 43231,
+          "after_kib": 91986,
+          "create_us": 7158.338,
+          "rollback_us": 6837.406,
+          "edit_us": 932.8430000000001,
+          "edit_total_us": 20312.036,
+          "total_us": 309015.18200000003,
+          "create_total_us": 178311.301,
+          "rollback_total_us": 110391.845,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 36033.45,
+              "edit_us": 6173.829,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 42869.994,
+              "edit_us": 995.095,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 9018.638,
+              "edit_us": 940.343,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 6636.31,
+              "edit_us": 1123.919,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 7253.985,
+              "edit_us": 777.6,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 7137.892,
+              "edit_us": 1665.151,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 6795.894,
+              "edit_us": 733.118,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 6694.221,
+              "edit_us": 641.566,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 5908.863,
+              "edit_us": 939.523,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 7239.513,
+              "edit_us": 814.379,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 7178.784,
+              "edit_us": 775.459,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 6485.097,
+              "edit_us": 759.589,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 6865.606,
+              "edit_us": 1117.107,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 6739.381,
+              "edit_us": 795.278,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 7330.517,
+              "edit_us": 1133.917,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 8123.156,
+              "edit_us": 926.163,
+              "rewrite": false
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 7391.24,
+              "internal_us": 6759
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 6965.008,
+              "internal_us": 6527
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 6743.532,
+              "internal_us": 6420
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 6791.864,
+              "internal_us": 6482
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 6868.557,
+              "internal_us": 6553
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 6508.907,
+              "internal_us": 6189
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 6553.097,
+              "internal_us": 6210
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 6806.255,
+              "internal_us": 6300
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 7065.282,
+              "internal_us": 6632
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 6518.197,
+              "internal_us": 6201
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 6379.514,
+              "internal_us": 5931
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 6912.007,
+              "internal_us": 6525
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 6365.182,
+              "internal_us": 6003
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 7603.164,
+              "internal_us": 7247
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 7532.511,
+              "internal_us": 7154
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 7387.528,
+              "internal_us": 7028
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "rewrite"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 21392.072,
+          "p95": 26616.382,
+          "maximum": 26616.382
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88568.0,
+          "p95": 88588,
+          "maximum": 88588
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 1161808.0,
+          "p95": 1161864,
+          "maximum": 1161864
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 1073240.0,
+          "p95": 1073316,
+          "maximum": 1073316
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 93474.0,
+          "p95": 93492,
+          "maximum": 93492
+        },
+        "create_us": {
+          "count": 2,
+          "median": 32073.011749999998,
+          "p95": 48741.136,
+          "maximum": 48741.136
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 9558.1155,
+          "p95": 9621.772,
+          "maximum": 9621.772
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 22272.739999999998,
+          "p95": 23436.725,
+          "maximum": 23436.725
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 416694.082,
+          "p95": 452229.793,
+          "maximum": 452229.793
+        },
+        "total_us": {
+          "count": 2,
+          "median": 1084826.261,
+          "p95": 1372347.327,
+          "maximum": 1372347.327
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 514171.5305,
+          "p95": 769886.657,
+          "maximum": 769886.657
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 153960.6485,
+          "p95": 157690.42,
+          "maximum": 157690.42
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 26616.382,
+          "before_kib": 88548,
+          "stacked_kib": 1161864,
+          "growth_kib": 1073316,
+          "after_kib": 93456,
+          "create_us": 48741.136,
+          "rollback_us": 9494.459,
+          "edit_us": 23436.725,
+          "edit_total_us": 452229.793,
+          "total_us": 1372347.327,
+          "create_total_us": 769886.657,
+          "rollback_total_us": 150230.877,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 51865.652,
+              "edit_us": 101012.528,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 78273.11,
+              "edit_us": 26387.837,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 65342.649,
+              "edit_us": 22302.797,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 69608.0,
+              "edit_us": 24053.09,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 18945.727,
+              "edit_us": 23981.919,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 25345.082,
+              "edit_us": 22115.274,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 16442.917,
+              "edit_us": 23813.255,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 42089.376,
+              "edit_us": 23611.869,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 70806.069,
+              "edit_us": 23200.12,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 40801.815,
+              "edit_us": 23758.423,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 50994.2,
+              "edit_us": 23261.581,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 51535.004,
+              "edit_us": 22571.975,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 56949.436,
+              "edit_us": 22576.505,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 46488.072,
+              "edit_us": 23030.776,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 42450.075,
+              "edit_us": 24745.617,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 41949.473,
+              "edit_us": 21806.227,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 9338.606,
+              "internal_us": 8954
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 9149.491,
+              "internal_us": 8831
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 9543.31,
+              "internal_us": 9186
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 9722.975,
+              "internal_us": 9365
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 10041.692,
+              "internal_us": 9606
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 9460.968,
+              "internal_us": 8818
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 9563.441,
+              "internal_us": 9174
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 9369.117,
+              "internal_us": 8981
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9822.537,
+              "internal_us": 9294
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9216.422,
+              "internal_us": 8908
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9527.95,
+              "internal_us": 9066
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 8978.207,
+              "internal_us": 8564
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 8831.333,
+              "internal_us": 8476
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 9785.886,
+              "internal_us": 9425
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 9721.075,
+              "internal_us": 9285
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 8157.867,
+              "internal_us": 7814
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 16167.762,
+          "before_kib": 88588,
+          "stacked_kib": 1161752,
+          "growth_kib": 1073164,
+          "after_kib": 93492,
+          "create_us": 15404.8875,
+          "rollback_us": 9621.772,
+          "edit_us": 21108.754999999997,
+          "edit_total_us": 381158.371,
+          "total_us": 797305.1950000001,
+          "create_total_us": 258456.404,
+          "rollback_total_us": 157690.42,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 23400.045,
+              "edit_us": 57056.858,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 13877.866,
+              "edit_us": 26573.722,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 15185.187,
+              "edit_us": 20526.955,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 16217.472,
+              "edit_us": 21009.487,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 14479.11,
+              "edit_us": 23035.056,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 14907.049,
+              "edit_us": 20667.189,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 15664.928,
+              "edit_us": 21565.191,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 15345.541,
+              "edit_us": 22559.185,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 15128.085,
+              "edit_us": 21440.178,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 15625.309,
+              "edit_us": 23235.721,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 15464.234,
+              "edit_us": 21122.71,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 14729.655,
+              "edit_us": 20566.136,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 19631.864,
+              "edit_us": 21094.8,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 14986.562,
+              "edit_us": 20385.341,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 18148.518,
+              "edit_us": 20395.991,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 15664.979,
+              "edit_us": 19923.851,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 8277.391,
+              "internal_us": 8011
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 9260.733,
+              "internal_us": 8781
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 10079.843,
+              "internal_us": 9546
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 10594.005,
+              "internal_us": 10211
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 9580.641,
+              "internal_us": 9199
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 9912.171,
+              "internal_us": 9287
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 11371.405,
+              "internal_us": 10859
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 9998.712,
+              "internal_us": 9599
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9662.903,
+              "internal_us": 9241
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9570.622,
+              "internal_us": 9229
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9469.728,
+              "internal_us": 9111
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 9205.034,
+              "internal_us": 8802
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 9435.698,
+              "internal_us": 9096
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 12359.138,
+              "internal_us": 11925
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 9834.277,
+              "internal_us": 9346
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 9078.119,
+              "internal_us": 8642
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "rewrite"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 19218.624499999998,
+          "p95": 19864.77,
+          "maximum": 19864.77
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88599.5,
+          "p95": 88626,
+          "maximum": 88626
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 1162616.5,
+          "p95": 1163429,
+          "maximum": 1163429
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 1074017.0,
+          "p95": 1074803,
+          "maximum": 1074803
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 94202.5,
+          "p95": 94920,
+          "maximum": 94920
+        },
+        "create_us": {
+          "count": 2,
+          "median": 15918.24675,
+          "p95": 16252.5075,
+          "maximum": 16252.5075
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 9705.437,
+          "p95": 9824.672,
+          "maximum": 9824.672
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 23149.2315,
+          "p95": 23993.5095,
+          "maximum": 23993.5095
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 412275.7285,
+          "p95": 418257.86600000004,
+          "maximum": 418257.86600000004
+        },
+        "total_us": {
+          "count": 2,
+          "median": 833735.458,
+          "p95": 835697.73,
+          "maximum": 835697.73
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 265334.728,
+          "p95": 272760.895,
+          "maximum": 272760.895
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 156125.0015,
+          "p95": 156643.244,
+          "maximum": 156643.244
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 19864.77,
+          "before_kib": 88573,
+          "stacked_kib": 1161804,
+          "growth_kib": 1073231,
+          "after_kib": 93485,
+          "create_us": 16252.5075,
+          "rollback_us": 9824.672,
+          "edit_us": 23993.5095,
+          "edit_total_us": 406293.591,
+          "total_us": 835697.73,
+          "create_total_us": 272760.895,
+          "rollback_total_us": 156643.244,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 24118.742,
+              "edit_us": 56949.415,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 15081.704,
+              "edit_us": 24469.301,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 14816.018,
+              "edit_us": 24275.036,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 15588.676,
+              "edit_us": 25156.497,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 16282.823,
+              "edit_us": 21666.483,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 16475.688,
+              "edit_us": 20391.712,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 15188.896,
+              "edit_us": 21020.648,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 15617.377,
+              "edit_us": 22278.268,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 17112.363,
+              "edit_us": 23959.999,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 17851.141,
+              "edit_us": 24166.334,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 15925.195,
+              "edit_us": 24027.02,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 16044.527,
+              "edit_us": 24819.029,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 17207.845,
+              "edit_us": 22568.795,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 16509.329,
+              "edit_us": 22802.371,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 22718.379,
+              "edit_us": 22387.181,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 16222.192,
+              "edit_us": 25355.502,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 10535.325,
+              "internal_us": 10070
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 9780.886,
+              "internal_us": 9468
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 9868.458,
+              "internal_us": 9413
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 10280.649,
+              "internal_us": 9750
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 10497.904,
+              "internal_us": 10094
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 9742.835,
+              "internal_us": 9304
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 10048.523,
+              "internal_us": 9560
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 10146.005,
+              "internal_us": 9611
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 10059.153,
+              "internal_us": 9675
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9694.644,
+              "internal_us": 9274
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9771.436,
+              "internal_us": 9274
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 9036.738,
+              "internal_us": 8740
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 10131.165,
+              "internal_us": 9766
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 8733.851,
+              "internal_us": 8373
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 9606.501,
+              "internal_us": 9196
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 8709.171,
+              "internal_us": 8313
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 18572.479,
+          "before_kib": 88626,
+          "stacked_kib": 1163429,
+          "growth_kib": 1074803,
+          "after_kib": 94920,
+          "create_us": 15583.986,
+          "rollback_us": 9586.202,
+          "edit_us": 22304.953500000003,
+          "edit_total_us": 418257.86600000004,
+          "total_us": 831773.186,
+          "create_total_us": 257908.561,
+          "rollback_total_us": 155606.759,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 23345.225,
+              "edit_us": 75100.123,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 14516.971,
+              "edit_us": 24148.514,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 14200.593,
+              "edit_us": 21747.325,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 16136.96,
+              "edit_us": 20850.613,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 15052.283,
+              "edit_us": 20250.139,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 15298.269,
+              "edit_us": 21796.195,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 16259.272,
+              "edit_us": 22278.078,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 15948.925,
+              "edit_us": 24034.81,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 14364.598,
+              "edit_us": 25077.664,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 16643.572,
+              "edit_us": 24997.465,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 15552.397,
+              "edit_us": 24229.366,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 17023.211,
+              "edit_us": 25988.967,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 17036.762,
+              "edit_us": 21608.872,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 15361.551,
+              "edit_us": 22331.829,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 15596.566,
+              "edit_us": 22229.956,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 15571.406,
+              "edit_us": 21587.95,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 9642.033,
+              "internal_us": 9211
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 10101.094,
+              "internal_us": 9672
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 13702.771,
+              "internal_us": 13301
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 10546.195,
+              "internal_us": 10139
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 10228.738,
+              "internal_us": 9814
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 9915.44,
+              "internal_us": 9480
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 9847.648,
+              "internal_us": 9444
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 8712.34,
+              "internal_us": 8346
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9197.753,
+              "internal_us": 8833
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9530.371,
+              "internal_us": 9115
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 8916.585,
+              "internal_us": 8608
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 8689.108,
+              "internal_us": 8407
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 9662.494,
+              "internal_us": 9259
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 9298.014,
+              "internal_us": 8907
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 8765.012,
+              "internal_us": 8457
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 8851.163,
+              "internal_us": 8369
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "bloodbox",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "mixed"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 20085.075,
+          "p95": 20374.112,
+          "maximum": 20374.112
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88608.0,
+          "p95": 88616,
+          "maximum": 88616
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 896454.0,
+          "p95": 896476,
+          "maximum": 896476
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 807846.0,
+          "p95": 807876,
+          "maximum": 807876
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 96338.5,
+          "p95": 98821,
+          "maximum": 98821
+        },
+        "create_us": {
+          "count": 2,
+          "median": 16512.019,
+          "p95": 16959.244,
+          "maximum": 16959.244
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 9736.553,
+          "p95": 9760.336,
+          "maximum": 9760.336
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 22134.214500000002,
+          "p95": 23032.566,
+          "maximum": 23032.566
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 2106251.2795,
+          "p95": 2132580.46,
+          "maximum": 2132580.46
+        },
+        "total_us": {
+          "count": 2,
+          "median": 2483420.573,
+          "p95": 2514806.292,
+          "maximum": 2514806.292
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 232556.4655,
+          "p95": 240340.776,
+          "maximum": 240340.776
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 144612.828,
+          "p95": 147340.6,
+          "maximum": 147340.6
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 19796.038,
+          "before_kib": 88600,
+          "stacked_kib": 896476,
+          "growth_kib": 807876,
+          "after_kib": 93856,
+          "create_us": 16064.794,
+          "rollback_us": 9712.77,
+          "edit_us": 21235.863,
+          "edit_total_us": 2079922.099,
+          "total_us": 2452034.854,
+          "create_total_us": 224772.155,
+          "rollback_total_us": 147340.6,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 28886.237,
+              "edit_us": 2977.842,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 12669.416,
+              "edit_us": 17734.658,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 1216.689,
+              "edit_us": 12328.128,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 1465.426,
+              "edit_us": 15321.93,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1718.671,
+              "edit_us": 1700899.639,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 15740.01,
+              "edit_us": 112122.507,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 16698.883,
+              "edit_us": 21133.58,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 15882.324,
+              "edit_us": 25023.234,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 16565.939,
+              "edit_us": 21987.291,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 17174.415,
+              "edit_us": 20394.163,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 14752.165,
+              "edit_us": 21338.146,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 16247.264,
+              "edit_us": 20962.317,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 16860.687,
+              "edit_us": 22900.732,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 16994.49,
+              "edit_us": 22164.994,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 15201.066,
+              "edit_us": 20796.842,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 16698.473,
+              "edit_us": 21836.096,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 10835.232,
+              "internal_us": 10322
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 9815.508,
+              "internal_us": 9410
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 17305.867,
+              "internal_us": 9675
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 9174.342,
+              "internal_us": 8790
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 9808.098,
+              "internal_us": 9463
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 10405.641,
+              "internal_us": 9990
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 10820.141,
+              "internal_us": 10391
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 10374.082,
+              "internal_us": 9996
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9617.442,
+              "internal_us": 9240
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9988.223,
+              "internal_us": 9633
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9457.248,
+              "internal_us": 9061
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 7888.811,
+              "internal_us": 7507
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 4620.342,
+              "internal_us": 4367
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4656.632,
+              "internal_us": 4296
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 6031.774,
+              "internal_us": 5764
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 6541.217,
+              "internal_us": 6174
+            }
+          ],
+          "round": 0,
+          "order": 0
+        },
+        {
+          "root_mark_us": 20374.112,
+          "before_kib": 88616,
+          "stacked_kib": 896432,
+          "growth_kib": 807816,
+          "after_kib": 98821,
+          "create_us": 16959.244,
+          "rollback_us": 9760.336,
+          "edit_us": 23032.566,
+          "edit_total_us": 2132580.46,
+          "total_us": 2514806.292,
+          "create_total_us": 240340.776,
+          "rollback_total_us": 141885.056,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 30533.418,
+              "edit_us": 3419.203,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 11437.866,
+              "edit_us": 29716.078,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 3032.113,
+              "edit_us": 16385.805,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 2473.53,
+              "edit_us": 15110.565,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 1707.751,
+              "edit_us": 1729531.71,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 13436.884,
+              "edit_us": 105887.037,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 17065.863,
+              "edit_us": 20350.7,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 22805.47,
+              "edit_us": 22365.74,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 16953.229,
+              "edit_us": 21528.3,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 16756.885,
+              "edit_us": 21039.128,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 16896.719,
+              "edit_us": 22288.327,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 17421.042,
+              "edit_us": 25324.612,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 17303.138,
+              "edit_us": 23760.213,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 17760.479,
+              "edit_us": 25914.606,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 17791.13,
+              "edit_us": 23699.392,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 16965.259,
+              "edit_us": 26259.044,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 10617.436,
+              "internal_us": 10217
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 11034.547,
+              "internal_us": 10595
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 10545.366,
+              "internal_us": 10144
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 10283.609,
+              "internal_us": 9855
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 10202.006,
+              "internal_us": 9820
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 10313.599,
+              "internal_us": 9897
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 9005.347,
+              "internal_us": 8595
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 9663.224,
+              "internal_us": 9350
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9953.49,
+              "internal_us": 9592
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9857.448,
+              "internal_us": 9448
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9502.229,
+              "internal_us": 9085
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 7743.476,
+              "internal_us": 7361
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 5160.174,
+              "internal_us": 4812
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 4934.639,
+              "internal_us": 4705
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 7054.0,
+              "internal_us": 6806
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 6014.466,
+              "internal_us": 5675
+            }
+          ],
+          "round": 1,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "savepoints",
+      "options": {
+        "binary": "memcmp",
+        "cpus": 1,
+        "levels": 16,
+        "heap_mib": 32,
+        "workload": "mixed"
+      },
+      "summary": {
+        "root_mark_us": {
+          "count": 2,
+          "median": 17624.315000000002,
+          "p95": 17865.001,
+          "maximum": 17865.001
+        },
+        "before_kib": {
+          "count": 2,
+          "median": 88594.0,
+          "p95": 88611,
+          "maximum": 88611
+        },
+        "stacked_kib": {
+          "count": 2,
+          "median": 897923.0,
+          "p95": 897975,
+          "maximum": 897975
+        },
+        "growth_kib": {
+          "count": 2,
+          "median": 809329.0,
+          "p95": 809364,
+          "maximum": 809364
+        },
+        "after_kib": {
+          "count": 2,
+          "median": 93863.0,
+          "p95": 93883,
+          "maximum": 93883
+        },
+        "create_us": {
+          "count": 2,
+          "median": 16572.9,
+          "p95": 17231.931,
+          "maximum": 17231.931
+        },
+        "rollback_us": {
+          "count": 2,
+          "median": 9456.15875,
+          "p95": 10066.7235,
+          "maximum": 10066.7235
+        },
+        "edit_us": {
+          "count": 2,
+          "median": 23350.129,
+          "p95": 23740.858,
+          "maximum": 23740.858
+        },
+        "edit_total_us": {
+          "count": 2,
+          "median": 338162.5915,
+          "p95": 340103.822,
+          "maximum": 340103.822
+        },
+        "total_us": {
+          "count": 2,
+          "median": 721820.9975,
+          "p95": 733715.807,
+          "maximum": 733715.807
+        },
+        "create_total_us": {
+          "count": 2,
+          "median": 237189.296,
+          "p95": 241682.816,
+          "maximum": 241682.816
+        },
+        "rollback_total_us": {
+          "count": 2,
+          "median": 146469.11,
+          "p95": 151929.169,
+          "maximum": 151929.169
+        }
+      },
+      "samples": [
+        {
+          "root_mark_us": 17383.629,
+          "before_kib": 88611,
+          "stacked_kib": 897975,
+          "growth_kib": 809364,
+          "after_kib": 93883,
+          "create_us": 15913.868999999999,
+          "rollback_us": 8845.594000000001,
+          "edit_us": 22959.4,
+          "edit_total_us": 336221.36100000003,
+          "total_us": 709926.1880000001,
+          "create_total_us": 232695.776,
+          "rollback_total_us": 141009.051,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 24578.433,
+              "edit_us": 2247.724,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 6775.884,
+              "edit_us": 1097.667,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 6478.607,
+              "edit_us": 733.837,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 6752.312,
+              "edit_us": 1038.835,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 7614.684,
+              "edit_us": 66982.657,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 15807.161,
+              "edit_us": 28912.668,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 15023.343,
+              "edit_us": 23201.031,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 17141.254,
+              "edit_us": 22833.303,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 15993.417,
+              "edit_us": 23085.497,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 16419.416,
+              "edit_us": 26388.699,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 17940.182,
+              "edit_us": 24412.369,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 15834.321,
+              "edit_us": 26500.111,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 18243.491,
+              "edit_us": 22822.06,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 15441.553,
+              "edit_us": 21492.499,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 16324.764,
+              "edit_us": 24004.129,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 16326.954,
+              "edit_us": 20468.275,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 8731.989,
+              "internal_us": 8447
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 8549.425,
+              "internal_us": 8214
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 9850.048,
+              "internal_us": 9517
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 8530.796,
+              "internal_us": 8248
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 9952.08,
+              "internal_us": 9551
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 8766.463,
+              "internal_us": 8396
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 9373.896,
+              "internal_us": 9014
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 9752.306,
+              "internal_us": 9354
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 9230.153,
+              "internal_us": 8869
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 9733.925,
+              "internal_us": 9376
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 8924.725,
+              "internal_us": 8519
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 10851.512,
+              "internal_us": 10462
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 6790.743,
+              "internal_us": 6358
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 7766.818,
+              "internal_us": 7195
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 7457.369,
+              "internal_us": 6965
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 6746.803,
+              "internal_us": 6349
+            }
+          ],
+          "round": 0,
+          "order": 1
+        },
+        {
+          "root_mark_us": 17865.001,
+          "before_kib": 88577,
+          "stacked_kib": 897871,
+          "growth_kib": 809294,
+          "after_kib": 93843,
+          "create_us": 17231.931,
+          "rollback_us": 10066.7235,
+          "edit_us": 23740.858,
+          "edit_total_us": 340103.822,
+          "total_us": 733715.807,
+          "create_total_us": 241682.816,
+          "rollback_total_us": 151929.169,
+          "levels": [
+            {
+              "op": "create",
+              "level": 1,
+              "cost_us": 24313.227,
+              "edit_us": 2410.788,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 2,
+              "cost_us": 6894.917,
+              "edit_us": 966.223,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 3,
+              "cost_us": 6694.861,
+              "edit_us": 759.158,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 4,
+              "cost_us": 7028.359,
+              "edit_us": 898.892,
+              "rewrite": false
+            },
+            {
+              "op": "create",
+              "level": 5,
+              "cost_us": 6607.219,
+              "edit_us": 64455.606,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 6,
+              "cost_us": 14756.117,
+              "edit_us": 29303.468,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 7,
+              "cost_us": 16740.844,
+              "edit_us": 23246.541,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 8,
+              "cost_us": 15626.878,
+              "edit_us": 22223.347,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 9,
+              "cost_us": 17591.725,
+              "edit_us": 23507.207,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 10,
+              "cost_us": 17300.788,
+              "edit_us": 24442.78,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 11,
+              "cost_us": 18996.068,
+              "edit_us": 22728.289,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 12,
+              "cost_us": 17391.57,
+              "edit_us": 24150.464,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 13,
+              "cost_us": 18044.786,
+              "edit_us": 26153.961,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 14,
+              "cost_us": 18013.095,
+              "edit_us": 23974.509,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 15,
+              "cost_us": 17163.074,
+              "edit_us": 25193.308,
+              "rewrite": true
+            },
+            {
+              "op": "create",
+              "level": 16,
+              "cost_us": 18519.288,
+              "edit_us": 25689.281,
+              "rewrite": true
+            },
+            {
+              "op": "rollback",
+              "level": 16,
+              "cost_us": 10071.904,
+              "internal_us": 9659
+            },
+            {
+              "op": "rollback",
+              "level": 15,
+              "cost_us": 8934.496,
+              "internal_us": 8689
+            },
+            {
+              "op": "rollback",
+              "level": 14,
+              "cost_us": 10195.476,
+              "internal_us": 9922
+            },
+            {
+              "op": "rollback",
+              "level": 13,
+              "cost_us": 9979.221,
+              "internal_us": 9606
+            },
+            {
+              "op": "rollback",
+              "level": 12,
+              "cost_us": 10139.565,
+              "internal_us": 9765
+            },
+            {
+              "op": "rollback",
+              "level": 11,
+              "cost_us": 10061.543,
+              "internal_us": 9513
+            },
+            {
+              "op": "rollback",
+              "level": 10,
+              "cost_us": 10602.206,
+              "internal_us": 9612
+            },
+            {
+              "op": "rollback",
+              "level": 9,
+              "cost_us": 10497.763,
+              "internal_us": 10073
+            },
+            {
+              "op": "rollback",
+              "level": 8,
+              "cost_us": 10580.326,
+              "internal_us": 10145
+            },
+            {
+              "op": "rollback",
+              "level": 7,
+              "cost_us": 10094.654,
+              "internal_us": 9624
+            },
+            {
+              "op": "rollback",
+              "level": 6,
+              "cost_us": 9465.568,
+              "internal_us": 8978
+            },
+            {
+              "op": "rollback",
+              "level": 5,
+              "cost_us": 12275.606,
+              "internal_us": 11801
+            },
+            {
+              "op": "rollback",
+              "level": 4,
+              "cost_us": 7245.515,
+              "internal_us": 6800
+            },
+            {
+              "op": "rollback",
+              "level": 3,
+              "cost_us": 7300.576,
+              "internal_us": 6799
+            },
+            {
+              "op": "rollback",
+              "level": 2,
+              "cost_us": 7155.193,
+              "internal_us": 6733
+            },
+            {
+              "op": "rollback",
+              "level": 1,
+              "cost_us": 7329.557,
+              "internal_us": 6858
+            }
+          ],
+          "round": 1,
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/savepoints.py": "3a865a8ae05e0323a7a23251504c1dcdc44d0335f98783e0a36c4c43bdf3f115",
+    "../bloodbox.py": "36c24ac15bfa6b1bc05d4848a997e85668693461499f32722421f358e8fd1ce1",
+    "bloodbox": "6e8d2b9bd7da5bbf16cdae7a15ce64b819f4829978c17e69f7bdda90fbd94f51",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "memcmp": "65dfad71154ddd924080fd506c364798f75c72a57ec691b78685a7834059de75",
+    "python-ready.sqfs": "daacf8d95ebd89542a813ab297d8d25136eeb158abc93eafb4aee7e3a636acb2",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7"
+  },
+  "finished_utc": "2026-12-29T23:17:04.663757+00:00"
+}

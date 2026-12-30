@@ -1,0 +1,721 @@
+{
+  "started_utc": "2026-12-29T15:20:00.614484+00:00",
+  "description": "Real init shutdown, reboot and filesystem verification without host filesystem mounts.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "power",
+      "options": {
+        "image": "alpine",
+        "kernel": "fast",
+        "cpus": 1,
+        "disk_mode": "memory",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 540/32768 files (0.4% non-contiguous), 8437/32768 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 2920014.2105,
+          "p95": 3788622.027,
+          "maximum": 3788622.027
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 29627.39,
+          "p95": 46145.084,
+          "maximum": 46145.084
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 357723.76249999995,
+          "p95": 359165.112,
+          "maximum": 359165.112
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 48977.0,
+          "p95": 49039,
+          "maximum": 49039
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 3762235.611,
+          "power_cycle_us": 26118.4,
+          "kernel_and_init_us": 332126.769,
+          "serial_bytes": 206,
+          "fds": 10,
+          "pss_kib": 40896,
+          "digest": "abab7893ce692a514ccb25d9a88b219eeff48c9ddebf329bff94f6fdbf6dc1a1"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 2077792.81,
+          "power_cycle_us": 46145.084,
+          "kernel_and_init_us": 357539.213,
+          "serial_bytes": 203,
+          "fds": 10,
+          "pss_kib": 48959,
+          "digest": "afc16784a6c92af659cc5f480ecb827095ddb711f0c4afb06186d0e6ccbdbdf9"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 3788622.027,
+          "power_cycle_us": 33136.38,
+          "kernel_and_init_us": 359165.112,
+          "serial_bytes": 206,
+          "fds": 10,
+          "pss_kib": 48995,
+          "digest": "99596dcb1ee080f51fd80a00033f8a35f6316a0cd2cbdbfb664667ec392b2ea0"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 2076582.799,
+          "power_cycle_us": 24290.177,
+          "kernel_and_init_us": 357908.312,
+          "serial_bytes": 203,
+          "fds": 10,
+          "pss_kib": 49039,
+          "digest": "574404dc70375c58d882f2473f03a047b762fb5228a0d8eefd6f51dccfd8d42f"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "alpine",
+        "kernel": "fast",
+        "cpus": 4,
+        "disk_mode": "memory",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 540/32768 files (0.4% non-contiguous), 8437/32768 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 2951695.135,
+          "p95": 3863378.813,
+          "maximum": 3863378.813
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 30952.802499999998,
+          "p95": 34273.887,
+          "maximum": 34273.887
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 296708.74950000003,
+          "p95": 385021.497,
+          "maximum": 385021.497
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 43020.5,
+          "p95": 43089,
+          "maximum": 43089
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 3863378.813,
+          "power_cycle_us": 30422.564,
+          "kernel_and_init_us": 310729.523,
+          "serial_bytes": 206,
+          "fds": 13,
+          "pss_kib": 42954,
+          "digest": "e22182c17fec6acb4c8f6e0795a049f93207b6aa7f46bf84482b2baf67ecf15d"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 2086236.762,
+          "power_cycle_us": 31464.07,
+          "kernel_and_init_us": 282687.976,
+          "serial_bytes": 203,
+          "fds": 13,
+          "pss_kib": 43000,
+          "digest": "79e8da0a831cbdc6ba520d2f6b0324726b6c455f09355a52b6446ff91f4b9663"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 3812083.235,
+          "power_cycle_us": 34273.887,
+          "kernel_and_init_us": 281734.701,
+          "serial_bytes": 206,
+          "fds": 13,
+          "pss_kib": 43041,
+          "digest": "2f78098987f19d73aee94555f8338e17522a20ace166cce80500d0f55f7e1b1f"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 2091307.035,
+          "power_cycle_us": 30441.535,
+          "kernel_and_init_us": 385021.497,
+          "serial_bytes": 203,
+          "fds": 13,
+          "pss_kib": 43089,
+          "digest": "fc53d6b4b674348db85179b7b36ca9d416836fe8359bc2c8e374eca1fc60be89"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "alpine",
+        "kernel": "fast",
+        "cpus": 1,
+        "disk_mode": "file",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 540/32768 files (0.4% non-contiguous), 8437/32768 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 2927586.289,
+          "p95": 3787858.939,
+          "maximum": 3787858.939
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 26839.4485,
+          "p95": 30494.766,
+          "maximum": 30494.766
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 357812.749,
+          "p95": 383438.169,
+          "maximum": 383438.169
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 45014.0,
+          "p95": 49056,
+          "maximum": 49056
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 3779465.848,
+          "power_cycle_us": 24280.637,
+          "kernel_and_init_us": 357765.128,
+          "serial_bytes": 206,
+          "fds": 10,
+          "pss_kib": 40974,
+          "digest": "2606a43770dc1b30eec1deaeeaf6731a70238c5ce2f2fe55160211d37d465ad1"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 2075706.73,
+          "power_cycle_us": 29398.26,
+          "kernel_and_init_us": 357860.37,
+          "serial_bytes": 203,
+          "fds": 10,
+          "pss_kib": 41002,
+          "digest": "8f81fe87626acd9b9a894ba8f01211cc46a38df110bba356fc51ec699326912f"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 3787858.939,
+          "power_cycle_us": 30494.766,
+          "kernel_and_init_us": 383438.169,
+          "serial_bytes": 206,
+          "fds": 10,
+          "pss_kib": 49026,
+          "digest": "133760c83fc3823ede0f1b6bb7866ebba339f321d5f292b82fbe3d86b3ad2732"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 2073895.686,
+          "power_cycle_us": 18682.051,
+          "kernel_and_init_us": 331300.18,
+          "serial_bytes": 203,
+          "fds": 10,
+          "pss_kib": 49056,
+          "digest": "ded5a455445b4a6aaf675e5c1b293613ca5d762bd46fa1d866f93ab91baa0613"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "alpine",
+        "kernel": "fast",
+        "cpus": 4,
+        "disk_mode": "file",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 540/32768 files (0.4% non-contiguous), 8437/32768 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 2968739.136,
+          "p95": 3831193.085,
+          "maximum": 3831193.085
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 26233.838499999998,
+          "p95": 36858.031,
+          "maximum": 36858.031
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 282443.86,
+          "p95": 308330.515,
+          "maximum": 308330.515
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 43140.0,
+          "p95": 43181,
+          "maximum": 43181
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 3815984.278,
+          "power_cycle_us": 25332.061,
+          "kernel_and_init_us": 282101.651,
+          "serial_bytes": 163,
+          "fds": 13,
+          "pss_kib": 43106,
+          "digest": "8993ba7a246bb8f39eb1e37d14db210c9dc16f076cba8e18b255a8df350a46b1"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 2121493.994,
+          "power_cycle_us": 26623.393,
+          "kernel_and_init_us": 308330.515,
+          "serial_bytes": 203,
+          "fds": 13,
+          "pss_kib": 43130,
+          "digest": "940ca601ff6afa29b3a6f92a93406b586b06a5b2ac51f01bf83ecaee1055dcd2"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 3831193.085,
+          "power_cycle_us": 25844.284,
+          "kernel_and_init_us": 282468.391,
+          "serial_bytes": 206,
+          "fds": 13,
+          "pss_kib": 43150,
+          "digest": "fca1a2431b9d433215207c46820725a04e489402370905623d94cc50f01d9fb7"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 2089525.893,
+          "power_cycle_us": 36858.031,
+          "kernel_and_init_us": 282419.329,
+          "serial_bytes": 203,
+          "fds": 13,
+          "pss_kib": 43181,
+          "digest": "fdafb81b3040727415ad72859e034e50bd46d5b748056e7fc066af18077c2c8c"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "ubuntu",
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "disk_mode": "memory",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 7637/32768 files (0.1% non-contiguous), 47317/131072 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 1277469.86,
+          "p95": 2097212.509,
+          "maximum": 2097212.509
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 34024.62699999999,
+          "p95": 67641.263,
+          "maximum": 67641.263
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 3805877.204,
+          "p95": 3908148.723,
+          "maximum": 3908148.723
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 265032.0,
+          "p95": 268350,
+          "maximum": 268350
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 2097212.509,
+          "power_cycle_us": 32311.06,
+          "kernel_and_init_us": 3908148.723,
+          "serial_bytes": 341,
+          "fds": 10,
+          "pss_kib": 262902,
+          "digest": "88cf09d88a17bf1d2ba499082e1937d697b9897e8255ef8b82b9f763db75e08a"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 548140.765,
+          "power_cycle_us": 67641.263,
+          "kernel_and_init_us": 3670576.428,
+          "serial_bytes": 336,
+          "fds": 10,
+          "pss_kib": 264209,
+          "digest": "0463c48efb4ec1efd3d22de5bc890fdf5880094c8f25d1595e3cfccfab21dc53"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 1990757.617,
+          "power_cycle_us": 34889.503,
+          "kernel_and_init_us": 3781525.816,
+          "serial_bytes": 341,
+          "fds": 10,
+          "pss_kib": 265855,
+          "digest": "b510b1255cc7a5f95fa60ec004d062156885d43a56ab9ff6eabaed0bc5c71022"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 564182.103,
+          "power_cycle_us": 33159.751,
+          "kernel_and_init_us": 3830228.592,
+          "serial_bytes": 336,
+          "fds": 10,
+          "pss_kib": 268350,
+          "digest": "ac42cf08a89a4f3cefa0cff864d4844473ec50020c72b3f8ae09752cba4e3c31"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "ubuntu",
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "disk_mode": "memory",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 7637/32768 files (0.1% non-contiguous), 47317/131072 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 1316903.162,
+          "p95": 2124663.48,
+          "maximum": 2124663.48
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 27543.714500000002,
+          "p95": 31804.478,
+          "maximum": 31804.478
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 3252897.9225,
+          "p95": 3264671.437,
+          "maximum": 3264671.437
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 279456.0,
+          "p95": 289125,
+          "maximum": 289125
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 2124663.48,
+          "power_cycle_us": 26481.619,
+          "kernel_and_init_us": 3181515.138,
+          "serial_bytes": 204,
+          "fds": 13,
+          "pss_kib": 277438,
+          "digest": "cb128f5a16742373e1bdadedfd964f22141c7d1a0228786feb75afe31560ada2"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 559399.207,
+          "power_cycle_us": 28605.81,
+          "kernel_and_init_us": 3244767.056,
+          "serial_bytes": 199,
+          "fds": 13,
+          "pss_kib": 275406,
+          "digest": "4e03753881baf3289b5b8c8cba92e551a670625d547a7811841fa894f7fa0bf8"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 2072715.566,
+          "power_cycle_us": 24206.834,
+          "kernel_and_init_us": 3264671.437,
+          "serial_bytes": 204,
+          "fds": 13,
+          "pss_kib": 289125,
+          "digest": "6ed02c47d82b57aee4a5673c07f97850ef1b195538cea5aeeee43f2a51a26893"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 561090.758,
+          "power_cycle_us": 31804.478,
+          "kernel_and_init_us": 3261028.789,
+          "serial_bytes": 199,
+          "fds": 13,
+          "pss_kib": 281474,
+          "digest": "16270a42d8e96ffceec59ccba52f40058691ed0def95c7a0ea449b786f270e4d"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "ubuntu",
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "disk_mode": "file",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 7637/32768 files (0.1% non-contiguous), 47316/131072 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 1298380.4855,
+          "p95": 2086431.248,
+          "maximum": 2086431.248
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 29610.6885,
+          "p95": 36697.906,
+          "maximum": 36697.906
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 3907318.5545,
+          "p95": 4011658.253,
+          "maximum": 4011658.253
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 263096.5,
+          "p95": 263658,
+          "maximum": 263658
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 2086431.248,
+          "power_cycle_us": 29117.352,
+          "kernel_and_init_us": 3826931.483,
+          "serial_bytes": 341,
+          "fds": 10,
+          "pss_kib": 260262,
+          "digest": "5e5923d8de2bb476543c88cbd2079c7ad7eeecbf8663228d1fb45fa14fe58730"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 581955.842,
+          "power_cycle_us": 30104.025,
+          "kernel_and_init_us": 3645991.973,
+          "serial_bytes": 336,
+          "fds": 10,
+          "pss_kib": 262794,
+          "digest": "9689fe8492eb32fbc5568c7f9d8a9466c9998545a40e5910ad947dfa63b710a0"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 2014805.129,
+          "power_cycle_us": 25995.128,
+          "kernel_and_init_us": 4011658.253,
+          "serial_bytes": 341,
+          "fds": 10,
+          "pss_kib": 263399,
+          "digest": "759ab412aff021ed77d721f1b47903365a92c3a8149905dc85c54ca05e7bf3ac"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 571250.483,
+          "power_cycle_us": 36697.906,
+          "kernel_and_init_us": 3987705.626,
+          "serial_bytes": 336,
+          "fds": 10,
+          "pss_kib": 263658,
+          "digest": "4c3049c72db77acc0b2d2dcecf28e0d456859ec8dff77eba19016650d8af3d77"
+        }
+      ]
+    },
+    {
+      "name": "power",
+      "options": {
+        "image": "ubuntu",
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "disk_mode": "file",
+        "distinct_boot_ids": 5,
+        "generations": 5,
+        "offline": [
+          "bloodbox: 7637/32768 files (0.1% non-contiguous), 47316/131072 blocks",
+          "bloodbox: 13/16384 files (7.7% non-contiguous), 2098/16384 blocks"
+        ]
+      },
+      "summary": {
+        "shutdown_us": {
+          "count": 4,
+          "median": 1349760.5050000001,
+          "p95": 2151765.375,
+          "maximum": 2151765.375
+        },
+        "power_cycle_us": {
+          "count": 4,
+          "median": 31425.334000000003,
+          "p95": 34098.474,
+          "maximum": 34098.474
+        },
+        "kernel_and_init_us": {
+          "count": 4,
+          "median": 3272789.207,
+          "p95": 3302875.22,
+          "maximum": 3302875.22
+        },
+        "pss_kib": {
+          "count": 4,
+          "median": 284074.5,
+          "p95": 285920,
+          "maximum": 285920
+        }
+      },
+      "samples": [
+        {
+          "cycle": 1,
+          "reason": "reset",
+          "shutdown_us": 2108992.132,
+          "power_cycle_us": 32596.008,
+          "kernel_and_init_us": 3243513.435,
+          "serial_bytes": 204,
+          "fds": 13,
+          "pss_kib": 279008,
+          "digest": "d997c5d0d3b080d03b17d6b038445ec1e41ae171c0c2a92e0f6188fcd2ac38c9"
+        },
+        {
+          "cycle": 2,
+          "reason": "poweroff",
+          "shutdown_us": 556130.048,
+          "power_cycle_us": 29617.004,
+          "kernel_and_init_us": 3215971.302,
+          "serial_bytes": 199,
+          "fds": 13,
+          "pss_kib": 283148,
+          "digest": "c77fb0f29e8c080e29c121865ed15f1d2cb905c551e1a91fa1d041aedb7a452a"
+        },
+        {
+          "cycle": 3,
+          "reason": "reset",
+          "shutdown_us": 2151765.375,
+          "power_cycle_us": 30254.66,
+          "kernel_and_init_us": 3302064.979,
+          "serial_bytes": 204,
+          "fds": 13,
+          "pss_kib": 285920,
+          "digest": "99ec7ecd3dc5acd90ae4de24e51d071f98ff02eb86a9fe0ee19999294a09d245"
+        },
+        {
+          "cycle": 4,
+          "reason": "poweroff",
+          "shutdown_us": 590528.878,
+          "power_cycle_us": 34098.474,
+          "kernel_and_init_us": 3302875.22,
+          "serial_bytes": 199,
+          "fds": 13,
+          "pss_kib": 285001,
+          "digest": "e7e28f4c8683f48c2bfdafd8c6528e0a84c30dae1919581751f3bbed23969cc8"
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/power.py": "27c6faa77d187903f1f89ef9d977b98a045c776924b8323df706715e9b961c8b",
+    "../bloodbox.py": "de7cfba7a1a3abaa19150805aa2b81175c18969da58bb0cfe24614363aa7af93",
+    "../sdk/serial.py": "a6421561c82c58a009030df08e434c6870c1357ad3e2a0521e2c7d62d336117b",
+    "bloodbox": "adbd30f4582294acdb605fbd88ec5d21c16ad06589795f1ab5e882491aeb4dcd",
+    "initrd": "9f8a27ca4ab572888b94a0d85426a07bad03f2888859952979fcf2e5c7478131",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "systems/alpine.ext4": "0f06bc002f2f7d2690303c1a793bac106b4e8b1678395622087464cc9d017881",
+    "systems/ubuntu.ext4": "30a9e8ca65c6a15f6f6edad191ef3f169594f9570bf8f92e3df62a52fe6a0b43",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-system": "ec2129c0095498a527b169386e364f0a66974b8f93f8de0e2cd789925a5f602c"
+  },
+  "finished_utc": "2026-12-29T15:23:14.010441+00:00"
+}

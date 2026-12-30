@@ -1,0 +1,71 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct Info {
+    seedable: bool = false
+    savepoint_depth: u32 = 0
+    savepoint_memory_bytes: u64 = 0
+    savepoint_disk_bytes: u64 = 0
+    savepoint_disk_shared_bytes: u64 = 0
+    savepoint_shared_bytes: u64 = 0
+    @std.Json(omit_empty) balloon: Option<BalloonInfo> = .None
+    image: str
+    memory_mib: u32
+    state: str
+    vcpus: u32 = 1
+    network: bool = false
+    link_side: u32 = 0
+    rx_packets: u64 = 0
+    tx_packets: u64 = 0
+    dropped_packets: u64 = 0
+    docker: bool = false
+    direct: bool = false
+    direct_hint_kib: u32 = 0
+    workspace: str = "/workspace"
+    @std.Json(omit_empty) project: str = ""
+    @std.Json(omit_empty) kernel: str = ""
+    @std.Json(omit_empty) volume: str = ""
+    uid: u32 = 1000
+    max_file_bytes: u64 = 262144
+    max_timeout_ms: u64 = 120000
+    hint_pages: u32 = 0
+    observed_pages: u32 = 0
+    shared_kernel_kib: u32 = 0
+    tuned: bool = false
+    private_disk: bool = false
+    sparse_mib: u32 = 0
+    clock: str
+    burst_us: u32 = 0
+    suspended_us: u64
+    setup_us: u64 = 0
+    hint_us: u64 = 0
+    launch_hint_us: u64 = 0
+    ram_readahead: bool = false
+    readahead_us: u64 = 0
+    readahead_kib: u64 = 0
+    readahead_scans: u64 = 0
+    launch_hint_kib: u32 = 0
+    page_policy: str = ""
+    prefetch: bool = false
+}
+
+fn diagnose(mut vm: Session, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let write = Request { op: "write", path: "probe", data: "bloodbox" }
+    let created = tool(mut vm, write, mut buffer)
+    if !created.ok { return problem("workspace write failed") }
+    let check = Request { op: "exec", cmd: r#"set -eu
+test "$(id -u)" = 1000
+test "$(pwd)" = /workspace
+test "$(cat probe)" = bloodbox
+test ! -e /dev/mem
+test ! -e /dev/bloodbox
+grep -q '^NoNewPrivs:.*1$' /proc/self/status
+grep -q '^CapEff:.*0000000000000000$' /proc/self/status
+. /etc/os-release
+printf '%s %s, Linux %s, ' "$ID" "$VERSION_ID" "$(uname -r)"
+grep '^MemAvailable:' /proc/meminfo
+"# }
+    let report = tool(mut vm, check, mut buffer)
+    if !report.ok { return problem("guest identity, tools or isolation check failed") }
+    report
+}

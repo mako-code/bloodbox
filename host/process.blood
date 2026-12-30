@@ -1,0 +1,156 @@
+namespace bloodbox
+
+@derive(Copy, std.Json)
+struct ProcessInfo {
+    process: u64
+    slot: u32
+    running: bool
+    paused: bool
+    @std.Json(omit_empty) pid: Option<u32>
+    @std.Json(omit_empty) code: Option<u32>
+    stdin_bytes: u64
+    stdout_bytes: u64
+    stderr_bytes: u64
+    stdin_closed: bool
+    stdout_eof: bool
+    stderr_eof: bool
+}
+
+fn valid_process(flags: u32, status: u32) -> bool {
+    if (flags & 8) != 0 { return status == 0 }
+    (flags & 16) == 0 && (flags & 32) != 0 && status <= 255
+}
+
+fn list_processes(mut vm: Session, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let done = Completion {}
+    let rc = Kvm.call(46, "", "", 1000, 384, 0, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if done.out_len > 384 || done.out_len % 48 != 0 ||
+       done.code != 0 || done.err_len != 0 || done.flags != 0 {
+        return invalid_guest_reply(mut vm)
+    }
+    let count = done.out_len.to_u64() / 48
+    let entries = Vec.with_capacity<ProcessInfo>(count)
+    let prev: u32 = 0
+    for i in 0..count {
+        let start = i * 48
+        let key = std.bytes.load_u64_le(buffer, start)
+        let slot = std.bytes.load_u32_le(buffer, start + 32)
+        let pid = std.bytes.load_u32_le(buffer, start + 36)
+        let flags = std.bytes.load_u32_le(buffer, start + 40)
+        let status = std.bytes.load_u32_le(buffer, start + 44)
+        let running = (flags & 8) != 0
+        if key == 0 || key > 281474976710655 || slot <= prev || slot > 8 ||
+           (flags & 248) != flags || running != (pid != 0) || !valid_process(flags, status) {
+            return invalid_guest_reply(mut vm)
+        }
+        for item in entries {
+            if item.process == key { return invalid_guest_reply(mut vm) }
+        }
+        prev = slot
+        entries.push(ProcessInfo { process: key, slot: slot, running: running, paused: (flags & 16) != 0,
+            pid: if running { .Some(pid) } else { .None },
+            code: if running { .None } else { .Some(status) },
+            stdin_bytes: std.bytes.load_u64_le(buffer, start + 8),
+            stdout_bytes: std.bytes.load_u64_le(buffer, start + 16),
+            stderr_bytes: std.bytes.load_u64_le(buffer, start + 24),
+            stdin_closed: (flags & 32) != 0, stdout_eof: (flags & 64) != 0, stderr_eof: (flags & 128) != 0 })
+    }
+    Reply { ok: true, processes: .Some(move entries) }
+}
+
+// The low 48 bits identify an owned process, never a PID. The high bits
+// select a slot, an operation on the process, or limits on this transfer.
+fn process_call(mut vm: Session, req: Request, mut buffer: Vec<u8>, raw: bool, body: [u8]) -> Reply needs { Kvm } {
+    if !vm.running && req.op == "process_close" && req.process > 0 &&
+       req.process <= 281474976710655 && req.stdin.is_empty() && !req.shutdown {
+        return Reply { ok: true }
+    }
+    if !vm.running || vm.paused || Kvm.terminal() != 0 {
+        return problem("processes require a running VM with no active terminal")
+    }
+    if req.op == "processes" { return list_processes(mut vm, mut buffer) }
+    if req.process == 0 || req.process > 281474976710655 || req.limit == 0 ||
+       req.limit > 262144 || req.timeout_ms < 1 || req.timeout_ms > 120000 || req.wait_ms > 120000 {
+        return problem("use a positive 48-bit process ID and a valid time and byte budget")
+    }
+    let kind: u32 = match req.op {
+        "process_start" => 42, "process_io" => 43, "process_signal" => 44, _ => 45
+    }
+    if kind != 43 && (!req.stdin.is_empty() || req.shutdown || req.readline) { return problem("use process_io for data") }
+    let packed = std.bytes.Bytes.new()
+    let limit = req.limit
+    let mode: u64 = 0
+    if kind == 42 {
+        if req.slot > 8 || req.cmd.is_empty() == req.argv.is_empty() {
+            return problem("supply exactly one command or argument list, with slot 0-8")
+        }
+        let err = pack_exec(req, mut packed)
+        if !err.is_empty() { return problem(err) }
+        mode = req.slot
+    } else if kind == 44 {
+        mode = match req.action {
+            "pause" => 1, "resume" => 2, "kill" => 3, "interrupt" => 4, "terminate" => 5,
+            _ => return problem("choose pause, resume, interrupt, terminate or kill")
+        }
+    } else if kind == 43 {
+        if req.shutdown { mode = 1 }
+        if req.readline { mode = mode + 8 }
+        // max_bytes is an optional additional *combined* bound. With 0,
+        // report whether any output is pending without consuming bytes.
+        if req.max_bytes == 0 { mode = mode + 4 }
+        else if req.max_bytes <= req.limit { mode = mode + 2; limit = req.max_bytes }
+        else if req.max_bytes < req.limit * 2 { limit = req.max_bytes / 2 }
+    }
+    let decoded = if req.stdin_base64 {
+        std.enc.base64_decode_vec(req.stdin, .Standard) ?? return problem("invalid base64 stdin")
+    } else { std.bytes.of_str(req.stdin) }
+    let data = if raw { body } else { decoded[0..decoded.len()] }
+    if data.len() > 262144 { return problem("send at most 262144 bytes per process_io") }
+    let ms = if kind == 43 { req.wait_ms } else { req.timeout_ms }
+    let done = Completion {}
+    let rc = Kvm.call(kind, packed, data, ms.to_u32(), limit.to_u32(),
+        req.process + mode * 281474976710656, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if (done.flags & 256) == 0 {
+        if done.code == 0 || done.out_len != 0 || done.accepted != 0 || (done.flags & 6) != done.flags {
+            return invalid_guest_reply(mut vm)
+        }
+        return Reply { ok: false, code: done.code, timed_out: (done.flags & 4) != 0,
+            stderr_bytes: done.err_len, stderr_truncated: (done.flags & 2) != 0,
+            stderr: if raw { "" } else { encode_output(buffer[0..done.err_len.to_u64()], req.base64) } }
+    }
+    if kind == 45 {
+        if done.flags != 256 || done.out_len != 0 || done.err_len != 0 || done.code != 0 {
+            return invalid_guest_reply(mut vm)
+        }
+        return Reply { ok: true }
+    }
+    let n = done.out_len.to_u64()
+    if req.readline && n != 0 {
+        if n > 4096 { return invalid_guest_reply(mut vm) }
+        for i in 0..(n - 1) {
+            if buffer[i] == 10 { return invalid_guest_reply(mut vm) }
+        }
+    }
+    let total = n + done.err_len.to_u64()
+    let pending = (done.flags & 512) != 0
+    let running = (done.flags & 8) != 0
+    if done.out_total == 0 || done.out_total > 8 || (done.flags & 7) != 0 ||
+       !valid_process(done.flags, done.code.to_u32()) ||
+       (pending && (kind != 43 || req.max_bytes != 0)) ||
+       (kind == 43 && total > req.max_bytes) || (kind != 43 && total != 0) ||
+       (kind == 42 && (!running || (req.slot != 0 && done.out_total != req.slot))) {
+        return invalid_guest_reply(mut vm)
+    }
+    Reply {
+        ok: true, code: done.code, slot: .Some(done.out_total.to_u32()), running: .Some(running)
+        paused: .Some((done.flags & 16) != 0), input_bytes: .Some(done.accepted)
+        stdin_closed: .Some((done.flags & 32) != 0), stdout_eof: .Some((done.flags & 64) != 0)
+        stderr_eof: .Some((done.flags & 128) != 0), output_pending: if_set(pending)
+        stdout_bytes: done.out_len, stdout: if raw { "" } else { encode_output(buffer[0..n], req.base64) }
+        stderr_bytes: done.err_len, stderr: if raw { "" } else { encode_output(buffer[n..total], req.base64) }
+    }
+}

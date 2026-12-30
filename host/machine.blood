@@ -1,0 +1,409 @@
+namespace bloodbox
+
+@repr(C) @derive(Copy)
+struct Completion {
+    code: i32 = 0
+    out_len: u32 = 0
+    err_len: u32 = 0
+    flags: u32 = 0
+    accepted: u32 = 0
+    out_total: u64 = 0
+    err_total: u64 = 0
+}
+
+@repr(C) @derive(Copy)
+struct MemoryPreparation {
+    prefetched_kib: u32 = 0
+    private_kib: u32 = 0
+    skipped_kib: u32 = 0
+}
+
+extern service Kvm {
+    fn init(cpus: u32, docker: i32) -> i32 = "bb_init"
+    fn disk_size(image: std.ffi.CStr) -> i64 = "bb_disk_size"
+    fn start(image: std.ffi.CStr, snap: std.ffi.CStr, mib: u32, disk_len: u64,
+             project: std.ffi.CStr, project_len: u64, volume: std.ffi.CStr,
+             drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
+             system: i32, direct: i32, cycle: i32, hvc: i32, port: i32) -> i32 = "bb_start"
+    fn stop() = "bb_stop"
+    fn terminal() -> i32 = "bb_terminal"
+    fn share_code() -> i32 = "bb_share_code"
+    fn shared_code() -> u32 = "bb_shared_code"
+    fn marked() -> i32 = "bb_marked"
+    fn savepoint_depth() -> u32 = "bb_savepoint_depth"
+    fn savepoint_bytes(kind: u32) -> u64 = "bb_savepoint_bytes"
+    fn seedable() -> i32 = "bb_seedable"
+    fn seal_template() -> i32 = "bb_seal_template"
+    fn savepoint(action: i32, ticket: u32) -> i32 = "bb_savepoint"
+    fn linked() -> i32 = "bb_linked"
+    fn received() -> u64 = "bb_net_received"
+    fn transmitted() -> u64 = "bb_net_transmitted"
+    fn dropped() -> u64 = "bb_net_dropped"
+    fn halted() -> i32 = "bb_halted"
+    fn uses_hvc() -> i32 = "bb_uses_hvc"
+    fn port_mode() -> i32 = "bb_port_mode"
+    fn port_connected() -> i32 = "bb_port_connected"
+    fn console_dropped() -> u64 = "bb_console_dropped"
+    fn port_exchange(input: [u8], marker: [u8], ms: u32, limit: u32, more: i32, mut result: Completion, mut payload: [u8]) -> i32 = "bb_port_exchange"
+    fn generation(mut hex: [u8]) -> i32 = "bb_generation"
+    fn console(input: [u8], marker: [u8], ms: u32, limit: u32, more: i32, mut result: Completion, mut payload: [u8]) -> i32 = "bb_console"
+    fn checkpoint(path: std.ffi.CStr, warmup: [u8], ms: u32, durable: i32, op: u32, precise: i32, incremental: i32, published: std.ffi.CStr, track: i32) -> i32 = "bb_snapshot"
+    fn recording() -> i32 = "bb_recording"
+    fn saved_bytes() -> u64 = "bb_saved_bytes"
+    fn wall_clock() -> i32 = "bb_wall_clock"
+    fn suspended_us() -> u64 = "bb_suspended_us"
+    fn metrics(mut stats: HostStats) -> i32 = "bb_metrics"
+    fn setup_us() -> u64 = "bb_setup_us"
+    fn hint_us() -> u64 = "bb_hint_us"
+    fn launch_hint_us() -> u64 = "bb_launch_hint_us"
+    fn ram_readahead() -> i32 = "bb_ram_readahead"
+    fn readahead_us() -> u64 = "bb_readahead_us"
+    fn readahead_kib() -> u64 = "bb_readahead_kib"
+    fn readahead_scans() -> u64 = "bb_readahead_scans"
+    fn launch_hint_kib() -> u32 = "bb_launch_hint_kib"
+    fn tune(path: std.ffi.CStr, warmup: [u8], ms: u32) -> i32 = "bb_tune"
+    fn trace_finish() -> i32 = "bb_trace_finish"
+    fn hinted() -> u32 = "bb_hinted"
+    fn prefetch_memory(limit_mib: u32, workers: u32, writable: i32, resident_only: i32,
+                       mut done: MemoryPreparation) -> i32 = "bb_prefetch_memory"
+    fn populate_memory(first_mib: u32, mib: u32, workers: u32,
+                       mut done: MemoryPreparation) -> i32 = "bb_populate_memory"
+    fn direct_hint_kib() -> u32 = "bb_direct_hint_kib"
+    fn observed() -> u32 = "bb_observed"
+    fn tuned() -> i32 = "bb_tuned"
+    fn pages() -> i32 = "bb_pages"
+    fn sparse_mib() -> u32 = "bb_sparse_mib"
+    fn private_disk() -> i32 = "bb_private_disk"
+    fn balloon_set(mib: u32) -> i32 = "bb_balloon_set"
+    fn trim_zeros() -> i32 = "bb_trim_zeros"
+    fn balloon_field(index: u32) -> u64 = "bb_balloon_field"
+    fn prefetch() -> i32 = "bb_prefetch_enabled"
+    fn save_volume(path: std.ffi.CStr, index: u32) -> i32 = "bb_save_volume"
+    fn drive_size(index: u32) -> u32 = "bb_drive_size"
+    fn shared() -> i32 = "bb_rpc_active"
+    fn burst(active: i32) -> i32 = "bb_burst_mode"
+    fn burst_us() -> u32 = "bb_burst_us"
+    fn receive(mut chunk: [u8]) -> i32 = "bb_rpc_read"
+    fn send(response: [u8]) -> i32 = "bb_rpc_write"
+    fn send_raw(header: [u8], data: [u8]) -> i32 = "bb_rpc_write_raw"
+    fn memory_checkpoint(op: i32) -> i32 = "bb_memory_checkpoint"
+    fn remove(path: std.ffi.CStr) -> i32 = "bb_delete"
+    fn transfer(put: i32, path: [u8], limit: u64,
+                mut result: Completion, mut payload: [u8]) -> i64 = "bb_transfer"
+    fn call(op: u32, arg: [u8], data: [u8], ms: u32, limit: u32, offset: u64,
+            mut result: Completion, mut payload: [u8]) -> i32 = "bb_call"
+}
+
+struct Session {
+    image: str
+    project: str = ""
+    volume: str = ""
+    drives: str = ""
+    kernel: str = ""
+    side: u32 = 0
+    system: bool = false
+    boot_args: str = ""
+    hvc: bool = false
+    port_mode: i32 = 0
+    memory: u32
+    cpus: u32 = 1
+    debug: bool = false
+    docker: bool = false
+    direct: bool = false
+    running: bool = false
+    paused: bool = false
+    initialized: bool = false
+    model_mark: bool = false
+    model_tools: Set<str> = Set.new<str>()
+    model_catalog: str = ""
+    // One bounded first-use wait for system MCP. No retries of tool calls.
+    agent_wait_ms: u64 = 0
+}
+
+fn valid_name(s: str) -> bool {
+    if s.is_empty() || s.len() > 48 { return false }
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' ||
+            c >= '0' && c <= '9' || c == '-' || c == '_') { return false }
+    }
+    true
+}
+
+@derive(Copy, std.Json)
+struct BalloonInfo {
+    available: bool
+    reporting: bool
+    target_pages: u64
+    actual_pages: u64
+    reported_pages: u64
+    advised_pages: u64
+}
+
+fn balloon_info(vm: Session) -> Option<BalloonInfo> needs { Kvm } {
+    if !vm.running || (!vm.system && vm.kernel.is_empty()) { return .None }
+    .Some(BalloonInfo {
+        available: Kvm.balloon_field(0) != 0, reporting: Kvm.balloon_field(1) != 0,
+        target_pages: Kvm.balloon_field(2), actual_pages: Kvm.balloon_field(3),
+        reported_pages: Kvm.balloon_field(4), advised_pages: Kvm.balloon_field(5)
+    })
+}
+
+fn balloon(vm: Session, target: Option<u64>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused { return problem("resume the guest before changing the balloon") }
+    let mib = target ?? return problem("balloon requires target_mib")
+    if mib > vm.memory.to_u64() { return problem("balloon exceeds configured memory") }
+    let rc = Kvm.balloon_set(mib.to_u32())
+    if rc == -2 { return problem("leave at least 256 MiB for a distribution kernel or 64 MiB for a compact system") }
+    if rc != 0 { return problem("no active Virtio balloon driver on this guest") }
+    Reply { ok: true, balloon: balloon_info(vm) }
+}
+
+fn snap_path(vm: Session, name: str) -> str {
+    let cpu = if vm.cpus > 1 { "+${vm.cpus}" } else { "" }
+    if vm.docker { cpu.push("+docker") }
+    if vm.system { cpu.push("+os") }
+    if vm.side > 0 { cpu.push("+n${vm.side}") }
+    if !vm.kernel.is_empty() { cpu.push("+k-${vm.kernel}") }
+    if !vm.volume.is_empty() { cpu.push("~${vm.volume}") }
+    if !vm.drives.is_empty() {
+        for disk in vm.drives.split(",") { cpu.push("~$disk") }
+    }
+    let project = if vm.project.is_empty() { "" } else { ".${vm.project}" }
+    "state/${vm.image}.${vm.memory}${cpu}${project}.$name.bb"
+}
+
+fn profile_path(vm: Session) -> str {
+    "state/${vm.image}.${vm.memory}.${vm.cpus}.bbh"
+}
+
+fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
+    start_machine(mut vm, name, 0)
+}
+
+fn start_machine(mut vm: Session, name: str, cycle: i32) -> Reply needs { Kvm } {
+    let path = if name.is_empty() { "" } else { snap_path(vm, name) }
+    start_from_path(mut vm, path, cycle)
+}
+
+fn start_from_path(mut vm: Session, path: str, cycle: i32) -> Reply needs { Kvm } {
+    let code = provide { std.mem.Arena } {
+        let packed = if vm.system { c"" } else { std.ffi.CStr.from_str("build/${vm.image}.sqfs") ?? c"" }
+        let packed_size = if vm.system { 0i64 } else { Kvm.disk_size(packed) }
+        let image = if packed_size < 0 { std.ffi.CStr.from_str("build/${vm.image}.erofs") ?? c"" } else { packed }
+        let size = if packed_size < 0 { Kvm.disk_size(image) } else { packed_size }
+        if size <= 0 && !vm.system { return problem("missing or invalid root image in build/") }
+        vm.direct = packed_size < 0
+        if vm.direct {
+            if vm.docker || !vm.kernel.is_empty() { return problem("direct images require a compact agent kernel") }
+            if size % 2097152 != 0 { return problem("direct images require 2 MiB alignment, run bloodbox direct") }
+            // Leave room for the guest's page metadata, roughly 2 MiB per 128 MiB of image.
+            if vm.memory < 64 || vm.memory.to_u64() < 32 + 2 * ((size.to_u64() + 134217727) / 134217728) {
+                return problem("increase guest memory for the direct image page map (at least 64 MiB)")
+            }
+        }
+        let project = if vm.project.is_empty() { c"" } else {
+            std.ffi.CStr.from_str("build/workspaces/${vm.project}.sqfs") ?? c""
+        }
+        let bytes = if vm.project.is_empty() { 0i64 } else { Kvm.disk_size(project) }
+        if bytes < 0 { return problem("missing or invalid project in build/workspaces/") }
+        let volume = if vm.volume.is_empty() { c"" } else {
+            std.ffi.CStr.from_str("state/volume.${vm.volume}.ext4") ?? c""
+        }
+        let args = "reboot=k panic=-1 pci=off no_timer_check"
+        // Smaller free-page reports release partially used huge pages too.
+        // A system's explicit boot arguments follow these defaults.
+        if !vm.kernel.is_empty() { args.push(" page_reporting.page_reporting_order=4") }
+        else if vm.system { args.push(" page_reporting.page_reporting_order=6") }
+        if vm.system {
+            args.push(" i8042.nokbd i8042.noaux nr_cpus=${vm.cpus}")
+            args.push(" root=/dev/vda rw rootwait")
+            if vm.port_mode == 2 { args.push(" bloodbox.agent=1") }
+            // Some distribution kernels load virtio_mmio from initramfs.
+            // Supply a local VT until the preferred hvc0 becomes available.
+            if vm.hvc { args.push(" console=tty0 console=hvc0 8250.nr_uarts=0") }
+            else { args.push(" console=ttyS0,115200 8250.nr_uarts=1") }
+            args.push(" ${vm.boot_args}")
+        } else {
+            if vm.kernel.is_empty() {
+                args.push(" bloodbox.disk=$size")
+                if vm.cpus > 1 { args.push(" nr_cpus=${vm.cpus}") }
+            }
+            else { args.push(" acpi=off i8042.nokbd i8042.noaux nr_cpus=${vm.cpus}") }
+            if vm.direct { args.push(" bb_direct=1") }
+            if vm.debug { args.push(" console=ttyS0,115200") }
+            else { args.push(" quiet loglevel=0 8250.nr_uarts=0") }
+        }
+        if vm.side > 0 { args.push(" bb_link=${vm.side} net.ifnames=0") }
+        // Stock kernels and linked guests handle frequent Virtio interrupts.
+        // Let those guests discover the I/O APIC even with only one vCPU.
+        if vm.cpus == 1 && !vm.system && vm.side == 0 && vm.kernel.is_empty() { args.push(" noapic") }
+        else if vm.cpus > 1 && !vm.system { args.push(" bb_cpus=${vm.cpus}") }
+        if bytes > 0 {
+            if vm.kernel.is_empty() { args.push(" bloodbox.project=$bytes") }
+            args.push(" bb_project=1")
+        }
+        Kvm.start(image, std.ffi.CStr.from_str(path) ?? c"", vm.memory, size.to_u64(),
+            project, bytes.to_u64(), volume, std.ffi.CStr.from_str(vm.drives) ?? c"",
+            std.ffi.CStr.from_str(args) ?? c"", std.ffi.CStr.from_str(profile_path(vm)) ?? c"",
+            std.ffi.CStr.from_str(vm.kernel) ?? c"", if vm.system { 1 } else { 0 }, if vm.direct { 1 } else { 0 },
+            cycle, if vm.hvc { 1 } else { 0 }, vm.port_mode)
+    }
+    if code != 0 {
+        return problem(match code {
+            -2 => "snapshot does not exist for this image and RAM size",
+            -3 => "KVM machine setup failed",
+            -4 => "incompatible snapshot, boot files, image, project or CPU state",
+            -5 => if vm.system { "cannot load boot kernel or initrd, check build and RAM size" }
+                  else if !vm.kernel.is_empty() { "cannot load stock kernel and initrd, run make compat or import a kernel" }
+                  else if vm.docker { "cannot load Docker guest kernel or initrd, run make containers" }
+                  else if vm.direct { "cannot load direct guest kernel or initrd, run make direct" }
+                  else if !vm.volume.is_empty() { "cannot load storage kernel or initrd, run make storage" }
+                  else if vm.cpus > 1 { "cannot load SMP kernel or initrd, run make smp" }
+                  else { "cannot load build/vmlinux or build/initrd" },
+            -6 => "guest failed to reach the tool loop",
+            -7 => "missing or invalid data volume or disk clone failed",
+            -8 => "cannot transfer the system disks for a power cycle",
+            _ => "machine creation failed"
+        })
+    }
+    vm.running = true
+    vm.paused = false
+    Reply { ok: true }
+}
+
+fn save_volume(mut vm: Session, name: str, index: u64) -> Reply needs { Kvm } {
+    if !valid_name(name) { return problem("invalid volume name") }
+    if index > 3 || (!vm.system && index > 0) { return problem("invalid disk index") }
+    if !vm.running || vm.paused || vm.volume.is_empty() {
+        return problem("attach a data volume and resume the VM first")
+    }
+    let rc = provide { std.mem.Arena } {
+        Kvm.save_volume(std.ffi.CStr.from_str("state/volume.$name.ext4") ?? c"", index.to_u32())
+    }
+    if rc == -5 { return problem("disk index is not attached") }
+    if rc == -2 { return problem("close the terminal before saving the volume") }
+    if rc == -3 { return problem("volume already exists, choose another name") }
+    if rc == -4 {
+        vm.running = false
+        vm.paused = false
+        return problem("failed to freeze or resume filesystem, VM stopped")
+    }
+    if rc < 0 { return problem("could not save the data volume") }
+    Reply { ok: true, reflink: rc == 1 }
+}
+
+fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
+    let ms = if req.timeout_ms <= 120000 { req.timeout_ms.to_u32() } else { 0 }
+    let op: u32 = match req.warmup_op { "exec" => 1, "python" => 18, "javascript" => 19, "shell" => 27, _ => 0 }
+    let precise: i32 = if req.precise { 1 } else { 0 }
+    if req.op == "tune" {
+        if op != 1 { return problem("tune requires an exec warmup") }
+        if !vm.running || vm.paused || vm.docker || vm.side > 0 || !vm.kernel.is_empty() || !vm.project.is_empty() || !vm.volume.is_empty() {
+            return problem("tune requires an ordinary running guest without extra disks")
+        }
+        let rc = provide { std.mem.Arena } {
+            Kvm.tune(std.ffi.CStr.from_str(profile_path(vm)) ?? c"", req.warmup, ms)
+        }
+        if rc == -5 { return problem("warmup failed on a disposable branch") }
+        if rc <= 0 { return problem("cannot create restore profile") }
+        return Reply { ok: true, hint_pages: .Some(rc.to_u32()) }
+    }
+    if req.op == "template" {
+        // Consume the controller descriptor on both success and failure.
+        let rc = Kvm.checkpoint(c"", req.warmup, ms, 0, op, precise, 0, c"", 0)
+        if rc == -5 { return problem("warmup failed on a disposable branch") }
+        if rc != 0 { return problem("cannot export memory template to controller") }
+        return Reply { ok: true }
+    }
+    if !valid_name(req.name) { return problem("expected a snapshot name of 1-48 letters, digits, _ or -") }
+    if req.op == "restore" { return boot(mut vm, req.name) }
+    provide { std.mem.Arena } {
+        // A staged file is invisible to snapshot lookup. The trusted local
+        // controller owns publication and durability once capture succeeds.
+        let destination = if req.op == "stage" {
+            if req.name.len() != 32 || req.durable { return problem("invalid staging request") }
+            "state/.saving-${req.name}"
+        } else { snap_path(vm, req.name) }
+        if destination.len() > 261 { return problem("combined snapshot filename exceeds 255 bytes") }
+        let path = std.ffi.CStr.from_str(destination) ?? c""
+        if req.op == "delete" {
+            if Kvm.remove(path) != 0 { return problem("cannot delete snapshot") }
+            return Reply { ok: true }
+        }
+        if !vm.running { return problem("no running VM") }
+        let published = if req.op == "stage" && !req.publish.is_empty() {
+            if !valid_name(req.publish) { return problem("invalid publication name") }
+            snap_path(vm, req.publish)
+        } else { "" }
+        if published.len() > 261 { return problem("combined snapshot filename exceeds 255 bytes") }
+        if req.track_changes && (req.op == "park" || (!req.durable && published.is_empty())) {
+            return problem("track_changes requires a running VM and a durable or staged save")
+        }
+        let code = Kvm.checkpoint(path, req.warmup, ms, if req.durable { 1 } else { 0 }, op, precise,
+            if req.incremental { 1 } else { 0 }, std.ffi.CStr.from_str(published) ?? c"",
+            if req.track_changes { 1 } else { 0 })
+        if code == -5 { return problem("warmup failed on a disposable branch") }
+        if code == -3 { return problem("snapshot exists, choose another name") }
+        if code < 0 { return problem("could not save CPU state or RAM") }
+        let written = Kvm.saved_bytes()
+        if req.op == "park" {
+            Kvm.stop()
+            vm.running = false
+            vm.paused = false
+        }
+        let method = match code {
+            4 => "kernel", 3 => "tracked", 2 => "previous", 1 => "backing", _ => "full"
+        }
+        Reply { ok: true, reflink: code > 0, durable: .Some(req.durable),
+                snapshot_method: move method, ram_written_bytes: .Some(written),
+                tracking: .Some(Kvm.recording() != 0) }
+    }
+}
+
+fn memory_checkpoint(mut vm: Session, op: str) -> Reply needs { Kvm } {
+    if !vm.running { return problem("no running VM") }
+    let action: i32 = match op { "mark" => 1, "rewind" => 2, _ => 3 }
+    let rc = Kvm.memory_checkpoint(action)
+    if rc == -3 {
+        vm.running = false
+        vm.paused = false
+        return problem("could not restore VM state safely, stopped")
+    }
+    if rc == -4 { return problem("a mark already exists, unmark it first") }
+    if rc == -5 { return problem("finish the active savepoint first") }
+    if rc == -2 { return problem("no mark or backing snapshot available") }
+    if rc != 0 { return problem("could not create memory checkpoint") }
+    Reply { ok: true }
+}
+
+// These controller-local tickets are ordering checks. A fork or named
+// snapshot copies the current VM state without copying any rollback stack.
+fn savepoint(mut vm: Session, op: str, ticket: u64) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused { return problem("resume the VM before using savepoints") }
+    if vm.side > 0 || Kvm.linked() != 0 { return problem("use a coordinated checkpoint for linked VMs") }
+    if ticket > 2147483647 || (op == "savepoint") != (ticket == 0) {
+        return problem("only rollback and release require a positive savepoint ticket")
+    }
+    let action: i32 = match op { "savepoint" => 1, "rollback" => 2, _ => 3 }
+    let start = std.perf.now_ns()
+    let rc = Kvm.savepoint(action, ticket.to_u32())
+    if rc == -3 {
+        vm.running = false
+        vm.paused = false
+        return problem("could not restore VM state safely, stopped")
+    }
+    if rc == -6 { return problem("savepoint ticket is stale or out of order") }
+    if rc == -7 { return problem("savepoint limit reached (16 levels)") }
+    if rc <= 0 { return problem("could not update the VM savepoint") }
+    let elapsed = std.perf.now_ns() - start
+    Reply { ok: true, ticket: .Some(rc.to_u32()), savepoint_depth: .Some(Kvm.savepoint_depth()),
+            rewind_us: if action == 2 { .Some(elapsed / 1000) } else { .None } }
+}
+
+test "image and snapshot identifiers are single path components" {
+    assert valid_name("case_1-A")
+    assert !valid_name("../file")
+    assert !valid_name("a/b")
+    assert !valid_name("")
+}

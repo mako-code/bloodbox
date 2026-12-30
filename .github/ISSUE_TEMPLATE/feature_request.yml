@@ -1,0 +1,21 @@
+name: Feature request
+description: Describe a workload Bloodbox could support better.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep private code and data out of public issues. [Report security concerns privately](https://github.com/mako-code/bloodbox/security/advisories/new).
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What does your agent need to do?
+      description: Describe the host, guest, client and the step that is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like?
+      description: Include an example call or a way to measure the improvement.
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -eu
+root=$(cd "$(dirname "$0")" && pwd)
+if [[ $OSTYPE == darwin* ]]; then
+    exec "$root/macos/build/bloodbox" "$@"
+fi
+if [[ ${1:-} == pack ]]; then
+    shift
+    exec "$root/scripts/workspace.sh" "$@"
+fi
+if [[ ${1:-} == direct ]]; then
+    shift
+    exec "$root/scripts/direct.sh" "$@"
+fi
+case ${1:-} in
+    kernel|system|volume|snapshot|cluster|images|tune|--help|-h)
+        exec python3 -I "$root/scripts/manage.py" "$@" ;;
+esac
+cd "$root"
+exec build/bloodbox "$@"

@@ -1,0 +1,92 @@
+namespace bloodbox
+
+// Private SDK framing only. The command header uses the same JSON schema
+// and validation as stdio. Raw input follows it and is never parsed as text.
+fn binary_call(mut vm: Session, frame: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if frame.len() < 5 { return problem("incomplete binary frame") }
+    let start = 5 + std.bytes.load_u32_le(frame, 1).to_u64()
+    if start > frame.len() || frame.len() - start > 262144 { return problem("invalid binary length") }
+    let header = std.text.from_utf8_slice(frame[5..start]) ?? return problem("expected UTF-8 header")
+    let req = std.json.decode<Request>(header) ?? return problem("invalid request JSON")
+    if req.base64 || req.stdin_base64 || !req.stdin.is_empty() || !req.data.is_empty() {
+        return problem("supply the raw input only once")
+    }
+    let body = frame[start..frame.len()]
+    if vm.system {
+        if req.op == "port_io" { return port_io(mut vm, req, mut buffer, true, body) }
+        if Kvm.port_mode() != 2 { return problem("system guest has a serial console and no tool agent") }
+        if Kvm.port_connected() == 0 { return problem("system tool agent is not connected") }
+        if req.op == "original" || req.op == "original_link" {
+            return problem("a system disk has no original workspace overlay")
+        }
+    }
+    match req.op {
+        "process_io" => process_call(mut vm, req, mut buffer, true, body),
+        "stream" => stream_call(mut vm, req, mut buffer, true, body),
+        "exec" | "tcp" | "write" => tool_data(mut vm, req, mut buffer, true, body),
+        "read" | "original" | "readlink" | "original_link" => {
+            if body.len() != 0 { return problem("file reads cannot take input") }
+            tool_data(mut vm, req, mut buffer, true, body)
+        },
+        _ => problem("unsupported binary operation")
+    }
+}
+
+// A small subset of ordinary text calls has fixed positional fields.
+// Decode into the very same Request and use the standard tool validation.
+// There are no lifecycle, descriptor, host path or privilege operations.
+fn compact_call(mut vm: Session, frame: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if vm.system {
+        if Kvm.port_mode() != 2 { return problem("system guest has a serial console and no tool agent") }
+        if Kvm.port_connected() == 0 { return problem("system tool agent is not connected") }
+    }
+    if frame.len() < 24 || frame.len() > 16384 || frame[3] != 0 { return problem("invalid compact frame") }
+    let kind = frame[1]
+    let capture = match frame[2] {
+        0 => "head", 1 => "tail", 2 => "head_tail",
+        _ => { return problem("unsupported capture") }
+    }
+    let start = 24 + std.bytes.load_u32_le(frame, 20).to_u64()
+    if start > frame.len() || (start != frame.len() && kind != 1 && kind != 3) {
+        return problem("invalid compact length")
+    }
+    let text = std.text.from_utf8_slice(frame[24..start]) ?? return problem("expected UTF-8 argument")
+    let body = std.text.from_utf8_slice(frame[start..frame.len()]) ?? return problem("expected UTF-8 input")
+    let req = match kind {
+        1 => Request { op: "exec", cmd: move text, stdin: move body },
+        2 => Request { op: "read", path: move text },
+        3 => Request { op: "write", path: move text, data: move body },
+        4 => {
+            if !text.is_empty() { return problem("unexpected argument") }
+            Request { op: "ping" }
+        },
+        5 => Request { op: "shell", source: move text },
+        6 => Request { op: "python", source: move text },
+        7 => Request { op: "javascript", source: move text },
+        8 => Request { op: "shell", source: move text, forked: true },
+        9 => Request { op: "python", source: move text, forked: true },
+        _ => { return problem("unsupported compact operation") }
+    }
+    req.timeout_ms = std.bytes.load_u32_le(frame, 4).to_u64()
+    req.limit = std.bytes.load_u32_le(frame, 8).to_u64()
+    req.offset = std.bytes.load_u64_le(frame, 12)
+    req.capture = move capture
+    tool(mut vm, req, mut buffer)
+}
+
+fn send_compact(response: Reply) -> i32 needs { Kvm } {
+    if !response.error.is_empty() || response.timed_out || response.stdout_truncated ||
+       response.stderr_truncated || response.stdout_bytes.to_u64() != response.stdout.len() ||
+       response.stderr_bytes.to_u64() != response.stderr.len() || response.elapsed_us > 4294967295 {
+        return Kvm.send(std.json.encode(response))
+    }
+    let bytes = std.bytes.Bytes.new()
+    bytes.push_u32_le(if response.running ?? false { 259 } else { 3 })
+    bytes.push_u32_le(response.code.to_u32())
+    bytes.push_u32_le(response.stdout_bytes)
+    bytes.push_u32_le(response.stderr_bytes)
+    bytes.push_u32_le(response.elapsed_us.to_u32())
+    bytes.push_str(response.stdout)
+    bytes.push_str(response.stderr)
+    Kvm.send(bytes)
+}

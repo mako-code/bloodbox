@@ -1,0 +1,4023 @@
+{
+  "started_utc": "2026-12-29T19:14:06.777005+00:00",
+  "description": "Exercise unprivileged process, file and snapshot tools under a distribution init.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 12896.481,
+          "p95": 12896.481,
+          "maximum": 12896.481
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 189963.123,
+          "p95": 189963.123,
+          "maximum": 189963.123
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 197946.615,
+          "p95": 197946.615,
+          "maximum": 197946.615
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 44299,
+          "p95": 44299,
+          "maximum": 44299
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 12896.481,
+          "ready_us": 189963.123,
+          "verified_us": 197946.615,
+          "pss_kib": 44299,
+          "serial_bytes": 22,
+          "boot_id": "cd6eb19e-b8d7-4a2e-903d-b34be606cb6d",
+          "release": "6.18.71"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 1030.5300000000002,
+          "p95": 1623.949,
+          "maximum": 1678.94
+        },
+        "five_us": {
+          "count": 64,
+          "median": 2958.5815000000002,
+          "p95": 4175.98,
+          "maximum": 6996.878
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 1158.768,
+          "five_us": 6941.237
+        },
+        {
+          "exec_us": 1189.779,
+          "five_us": 3674.399
+        },
+        {
+          "exec_us": 1029.525,
+          "five_us": 3089.285
+        },
+        {
+          "exec_us": 1650.67,
+          "five_us": 4175.98
+        },
+        {
+          "exec_us": 1242.77,
+          "five_us": 3654.468
+        },
+        {
+          "exec_us": 1145.878,
+          "five_us": 3639.668
+        },
+        {
+          "exec_us": 1349.612,
+          "five_us": 3362.64
+        },
+        {
+          "exec_us": 929.142,
+          "five_us": 2752.586
+        },
+        {
+          "exec_us": 943.173,
+          "five_us": 2989.342
+        },
+        {
+          "exec_us": 1089.527,
+          "five_us": 2829.448
+        },
+        {
+          "exec_us": 900.032,
+          "five_us": 3202.587
+        },
+        {
+          "exec_us": 1031.535,
+          "five_us": 2995.483
+        },
+        {
+          "exec_us": 885.971,
+          "five_us": 2663.255
+        },
+        {
+          "exec_us": 900.751,
+          "five_us": 6996.878
+        },
+        {
+          "exec_us": 1136.858,
+          "five_us": 2739.776
+        },
+        {
+          "exec_us": 948.773,
+          "five_us": 2827.898
+        },
+        {
+          "exec_us": 986.344,
+          "five_us": 3237.958
+        },
+        {
+          "exec_us": 1001.195,
+          "five_us": 2870.999
+        },
+        {
+          "exec_us": 1623.949,
+          "five_us": 4237.282
+        },
+        {
+          "exec_us": 1678.94,
+          "five_us": 3408.182
+        },
+        {
+          "exec_us": 1182.299,
+          "five_us": 3247.508
+        },
+        {
+          "exec_us": 1332.423,
+          "five_us": 3703.739
+        },
+        {
+          "exec_us": 1401.393,
+          "five_us": 3208.087
+        },
+        {
+          "exec_us": 848.901,
+          "five_us": 2713.685
+        },
+        {
+          "exec_us": 866.08,
+          "five_us": 2789.317
+        },
+        {
+          "exec_us": 907.182,
+          "five_us": 2864.499
+        },
+        {
+          "exec_us": 937.473,
+          "five_us": 2812.278
+        },
+        {
+          "exec_us": 867.821,
+          "five_us": 2882.269
+        },
+        {
+          "exec_us": 1273.18,
+          "five_us": 3446.513
+        },
+        {
+          "exec_us": 1146.128,
+          "five_us": 3279.369
+        },
+        {
+          "exec_us": 1010.384,
+          "five_us": 2946.371
+        },
+        {
+          "exec_us": 1087.326,
+          "five_us": 2936.63
+        },
+        {
+          "exec_us": 982.243,
+          "five_us": 3290.26
+        },
+        {
+          "exec_us": 850.33,
+          "five_us": 2857.719
+        },
+        {
+          "exec_us": 817.69,
+          "five_us": 2880.019
+        },
+        {
+          "exec_us": 874.761,
+          "five_us": 2706.135
+        },
+        {
+          "exec_us": 895.281,
+          "five_us": 3350.381
+        },
+        {
+          "exec_us": 1032.875,
+          "five_us": 3766.69
+        },
+        {
+          "exec_us": 1062.066,
+          "five_us": 2768.906
+        },
+        {
+          "exec_us": 1036.025,
+          "five_us": 2852.439
+        },
+        {
+          "exec_us": 1352.023,
+          "five_us": 3906.884
+        },
+        {
+          "exec_us": 1344.002,
+          "five_us": 3113.915
+        },
+        {
+          "exec_us": 1666.74,
+          "five_us": 2704.375
+        },
+        {
+          "exec_us": 904.501,
+          "five_us": 2754.667
+        },
+        {
+          "exec_us": 892.281,
+          "five_us": 2824.248
+        },
+        {
+          "exec_us": 1274.9,
+          "five_us": 3010.922
+        },
+        {
+          "exec_us": 876.301,
+          "five_us": 2609.143
+        },
+        {
+          "exec_us": 862.461,
+          "five_us": 3561.496
+        },
+        {
+          "exec_us": 1147.618,
+          "five_us": 2706.765
+        },
+        {
+          "exec_us": 992.404,
+          "five_us": 2970.792
+        },
+        {
+          "exec_us": 1057.346,
+          "five_us": 3358.621
+        },
+        {
+          "exec_us": 1178.799,
+          "five_us": 2769.367
+        },
+        {
+          "exec_us": 1213.659,
+          "five_us": 2834.569
+        },
+        {
+          "exec_us": 983.254,
+          "five_us": 2772.686
+        },
+        {
+          "exec_us": 967.363,
+          "five_us": 2891.79
+        },
+        {
+          "exec_us": 917.642,
+          "five_us": 2587.902
+        },
+        {
+          "exec_us": 906.782,
+          "five_us": 2881.599
+        },
+        {
+          "exec_us": 912.772,
+          "five_us": 3341.41
+        },
+        {
+          "exec_us": 896.361,
+          "five_us": 2719.636
+        },
+        {
+          "exec_us": 871.951,
+          "five_us": 2754.287
+        },
+        {
+          "exec_us": 1120.557,
+          "five_us": 2743.126
+        },
+        {
+          "exec_us": 1059.305,
+          "five_us": 3277.469
+        },
+        {
+          "exec_us": 1113.487,
+          "five_us": 3656.508
+        },
+        {
+          "exec_us": 1137.288,
+          "five_us": 3416.922
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 28917.906,
+          "p95": 28917.906,
+          "maximum": 28917.906
+        },
+        "get_us": {
+          "count": 1,
+          "median": 18727.62,
+          "p95": 18727.62,
+          "maximum": 18727.62
+        }
+      },
+      "samples": [
+        {
+          "put_us": 28917.906,
+          "get_us": 18727.62,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 12062.38,
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 4708.253000000001,
+          "p95": 8356.401,
+          "maximum": 8356.401
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 87731.0,
+          "p95": 87731,
+          "maximum": 87731
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 8356.401,
+          "pss_kib": 87731
+        },
+        {
+          "rewind_to_read_us": 4535.569,
+          "pss_kib": 87731
+        },
+        {
+          "rewind_to_read_us": 4600.87,
+          "pss_kib": 87731
+        },
+        {
+          "rewind_to_read_us": 4834.397,
+          "pss_kib": 87731
+        },
+        {
+          "rewind_to_read_us": 4815.636,
+          "pss_kib": 87731
+        },
+        {
+          "rewind_to_read_us": 4577.83,
+          "pss_kib": 87731
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 17618.614,
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 79487.81349999999,
+          "p95": 84674.179,
+          "maximum": 84674.179
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 13498.5,
+          "p95": 13511,
+          "maximum": 13511
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 78012.678,
+          "pss_kib": 13450
+        },
+        {
+          "branch_to_read_us": 80380.105,
+          "pss_kib": 13498
+        },
+        {
+          "branch_to_read_us": 84674.179,
+          "pss_kib": 12308
+        },
+        {
+          "branch_to_read_us": 78595.522,
+          "pss_kib": 13499
+        },
+        {
+          "branch_to_read_us": 83989.693,
+          "pss_kib": 13500
+        },
+        {
+          "branch_to_read_us": 61621.795,
+          "pss_kib": 13511
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 88007.418,
+          "p95": 88007.418,
+          "maximum": 88007.418
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 60480.806,
+          "p95": 60480.806,
+          "maximum": 60480.806
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 192958.605,
+          "p95": 192958.605,
+          "maximum": 192958.605
+        }
+      },
+      "samples": [
+        {
+          "save_us": 88007.418,
+          "restore_to_read_us": 60480.806,
+          "power_cycle_to_verified_us": 192958.605,
+          "distinct_generations": 15,
+          "forced_after_sync": false,
+          "sqlite_wal": false,
+          "reboot_id": "e16d6512-9b27-4fa2-b24a-cdf8c4189696"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 23099.036,
+          "p95": 23099.036,
+          "maximum": 23099.036
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 300195.667,
+          "p95": 300195.667,
+          "maximum": 300195.667
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 311978.83,
+          "p95": 311978.83,
+          "maximum": 311978.83
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 48327,
+          "p95": 48327,
+          "maximum": 48327
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 23099.036,
+          "ready_us": 300195.667,
+          "verified_us": 311978.83,
+          "pss_kib": 48327,
+          "serial_bytes": 26,
+          "boot_id": "c2cb71f7-4b40-4658-8d6f-8cb70e0b82b8",
+          "release": "6.18.71"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 1432.804,
+          "p95": 1862.725,
+          "maximum": 7242.895
+        },
+        "five_us": {
+          "count": 64,
+          "median": 4290.598,
+          "p95": 6380.694,
+          "maximum": 12010.999
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 1839.024,
+          "five_us": 4515.599
+        },
+        {
+          "exec_us": 975.384,
+          "five_us": 4128.809
+        },
+        {
+          "exec_us": 1108.027,
+          "five_us": 5557.034
+        },
+        {
+          "exec_us": 1803.773,
+          "five_us": 4847.886
+        },
+        {
+          "exec_us": 1685.4,
+          "five_us": 4475.637
+        },
+        {
+          "exec_us": 1691.201,
+          "five_us": 6278.091
+        },
+        {
+          "exec_us": 1406.413,
+          "five_us": 5436.801
+        },
+        {
+          "exec_us": 1832.405,
+          "five_us": 5125.703
+        },
+        {
+          "exec_us": 1933.037,
+          "five_us": 6380.694
+        },
+        {
+          "exec_us": 1719.972,
+          "five_us": 5408.77
+        },
+        {
+          "exec_us": 1152.237,
+          "five_us": 3863.833
+        },
+        {
+          "exec_us": 1450.315,
+          "five_us": 4318.134
+        },
+        {
+          "exec_us": 1187.508,
+          "five_us": 4501.909
+        },
+        {
+          "exec_us": 1644.82,
+          "five_us": 4053.888
+        },
+        {
+          "exec_us": 1232.31,
+          "five_us": 5012.261
+        },
+        {
+          "exec_us": 1823.294,
+          "five_us": 12010.999
+        },
+        {
+          "exec_us": 1862.725,
+          "five_us": 7339.647
+        },
+        {
+          "exec_us": 1603.349,
+          "five_us": 5890.362
+        },
+        {
+          "exec_us": 2457.59,
+          "five_us": 6743.632
+        },
+        {
+          "exec_us": 1437.444,
+          "five_us": 4909.308
+        },
+        {
+          "exec_us": 1443.714,
+          "five_us": 6023.145
+        },
+        {
+          "exec_us": 1846.415,
+          "five_us": 4521.209
+        },
+        {
+          "exec_us": 1441.144,
+          "five_us": 3521.444
+        },
+        {
+          "exec_us": 1085.586,
+          "five_us": 4870.347
+        },
+        {
+          "exec_us": 1438.295,
+          "five_us": 3909.944
+        },
+        {
+          "exec_us": 1192.05,
+          "five_us": 3664.269
+        },
+        {
+          "exec_us": 1155.168,
+          "five_us": 3435.073
+        },
+        {
+          "exec_us": 1363.583,
+          "five_us": 4249.063
+        },
+        {
+          "exec_us": 1068.476,
+          "five_us": 3942.495
+        },
+        {
+          "exec_us": 1621.629,
+          "five_us": 3805.31
+        },
+        {
+          "exec_us": 1448.815,
+          "five_us": 4613.341
+        },
+        {
+          "exec_us": 1268.63,
+          "five_us": 3872.544
+        },
+        {
+          "exec_us": 1097.546,
+          "five_us": 3820.132
+        },
+        {
+          "exec_us": 1076.086,
+          "five_us": 4087.887
+        },
+        {
+          "exec_us": 1469.486,
+          "five_us": 4004.256
+        },
+        {
+          "exec_us": 1140.988,
+          "five_us": 4129.109
+        },
+        {
+          "exec_us": 1259.839,
+          "five_us": 4159.61
+        },
+        {
+          "exec_us": 1079.817,
+          "five_us": 3389.752
+        },
+        {
+          "exec_us": 1075.986,
+          "five_us": 4442.178
+        },
+        {
+          "exec_us": 1518.465,
+          "five_us": 4444.997
+        },
+        {
+          "exec_us": 1476.535,
+          "five_us": 3795.563
+        },
+        {
+          "exec_us": 1100.617,
+          "five_us": 4423.796
+        },
+        {
+          "exec_us": 1366.872,
+          "five_us": 4333.515
+        },
+        {
+          "exec_us": 1646.759,
+          "five_us": 5176.586
+        },
+        {
+          "exec_us": 1428.164,
+          "five_us": 4990.69
+        },
+        {
+          "exec_us": 7242.895,
+          "five_us": 5317.678
+        },
+        {
+          "exec_us": 1574.898,
+          "five_us": 4263.062
+        },
+        {
+          "exec_us": 1632.929,
+          "five_us": 3922.665
+        },
+        {
+          "exec_us": 1237.58,
+          "five_us": 3812.572
+        },
+        {
+          "exec_us": 1232.769,
+          "five_us": 3640.428
+        },
+        {
+          "exec_us": 1217.759,
+          "five_us": 3683.029
+        },
+        {
+          "exec_us": 1134.809,
+          "five_us": 3584.076
+        },
+        {
+          "exec_us": 1055.386,
+          "five_us": 3536.656
+        },
+        {
+          "exec_us": 1248.279,
+          "five_us": 4419.646
+        },
+        {
+          "exec_us": 1175.378,
+          "five_us": 4191.871
+        },
+        {
+          "exec_us": 1723.671,
+          "five_us": 4064.277
+        },
+        {
+          "exec_us": 1398.402,
+          "five_us": 4655.033
+        },
+        {
+          "exec_us": 1513.837,
+          "five_us": 4568.4
+        },
+        {
+          "exec_us": 1236.3,
+          "five_us": 3681.609
+        },
+        {
+          "exec_us": 1258.43,
+          "five_us": 3969.145
+        },
+        {
+          "exec_us": 1655.71,
+          "five_us": 4597.431
+        },
+        {
+          "exec_us": 1681.1,
+          "five_us": 4232.971
+        },
+        {
+          "exec_us": 1567.307,
+          "five_us": 3760.501
+        },
+        {
+          "exec_us": 1311.092,
+          "five_us": 4012.817
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 30764.122,
+          "p95": 30764.122,
+          "maximum": 30764.122
+        },
+        "get_us": {
+          "count": 1,
+          "median": 36549.529,
+          "p95": 36549.529,
+          "maximum": 36549.529
+        }
+      },
+      "samples": [
+        {
+          "put_us": 30764.122,
+          "get_us": 36549.529,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 12600.352,
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 6053.706,
+          "p95": 7845.949,
+          "maximum": 7845.949
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 104003.0,
+          "p95": 104003,
+          "maximum": 104003
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 7845.949,
+          "pss_kib": 104003
+        },
+        {
+          "rewind_to_read_us": 6227.279,
+          "pss_kib": 104003
+        },
+        {
+          "rewind_to_read_us": 6100.877,
+          "pss_kib": 104003
+        },
+        {
+          "rewind_to_read_us": 5627.576,
+          "pss_kib": 104003
+        },
+        {
+          "rewind_to_read_us": 5297.577,
+          "pss_kib": 104003
+        },
+        {
+          "rewind_to_read_us": 6006.535,
+          "pss_kib": 103985
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 21402.036,
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 77794.3125,
+          "p95": 132064.74,
+          "maximum": 132064.74
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 16361.5,
+          "p95": 16660,
+          "maximum": 16660
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 132064.74,
+          "pss_kib": 16511
+        },
+        {
+          "branch_to_read_us": 87726.731,
+          "pss_kib": 16391
+        },
+        {
+          "branch_to_read_us": 96096.683,
+          "pss_kib": 16660
+        },
+        {
+          "branch_to_read_us": 67861.894,
+          "pss_kib": 16332
+        },
+        {
+          "branch_to_read_us": 63681.234,
+          "pss_kib": 16264
+        },
+        {
+          "branch_to_read_us": 60997.45,
+          "pss_kib": 16261
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "memory": 256,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 72988.197,
+          "p95": 72988.197,
+          "maximum": 72988.197
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 65762.563,
+          "p95": 65762.563,
+          "maximum": 65762.563
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 297739.607,
+          "p95": 297739.607,
+          "maximum": 297739.607
+        }
+      },
+      "samples": [
+        {
+          "save_us": 72988.197,
+          "restore_to_read_us": 65762.563,
+          "power_cycle_to_verified_us": 297739.607,
+          "distinct_generations": 15,
+          "forced_after_sync": false,
+          "sqlite_wal": false,
+          "reboot_id": "71519872-9ee5-4315-a9a0-f136fd66ac33"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 19776.406,
+          "p95": 19776.406,
+          "maximum": 19776.406
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 5075371.313,
+          "p95": 5075371.313,
+          "maximum": 5075371.313
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 5431352.542,
+          "p95": 5431352.542,
+          "maximum": 5431352.542
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 262747,
+          "p95": 262747,
+          "maximum": 262747
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 19776.406,
+          "ready_us": 5075371.313,
+          "verified_us": 5431352.542,
+          "pss_kib": 262747,
+          "serial_bytes": 677,
+          "boot_id": "3903526b-cbe7-42a0-86fd-8c7937e8270f",
+          "release": "7.0.0-56-generic"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 2553.4965,
+          "p95": 3511.615,
+          "maximum": 3773.26
+        },
+        "five_us": {
+          "count": 64,
+          "median": 10011.6865,
+          "p95": 12111.111,
+          "maximum": 13157.057
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 3773.26,
+          "five_us": 11322.283
+        },
+        {
+          "exec_us": 2902.31,
+          "five_us": 12111.111
+        },
+        {
+          "exec_us": 2866.789,
+          "five_us": 10912.293
+        },
+        {
+          "exec_us": 2797.188,
+          "five_us": 10998.795
+        },
+        {
+          "exec_us": 2769.637,
+          "five_us": 8905.885
+        },
+        {
+          "exec_us": 2612.563,
+          "five_us": 8921.805
+        },
+        {
+          "exec_us": 2385.237,
+          "five_us": 9493.519
+        },
+        {
+          "exec_us": 2350.166,
+          "five_us": 9770.856
+        },
+        {
+          "exec_us": 2134.341,
+          "five_us": 10805.15
+        },
+        {
+          "exec_us": 2552.462,
+          "five_us": 10196.375
+        },
+        {
+          "exec_us": 2440.138,
+          "five_us": 10508.583
+        },
+        {
+          "exec_us": 2677.064,
+          "five_us": 11167.499
+        },
+        {
+          "exec_us": 2538.431,
+          "five_us": 9643.002
+        },
+        {
+          "exec_us": 2353.486,
+          "five_us": 10015.562
+        },
+        {
+          "exec_us": 2421.149,
+          "five_us": 9812.006
+        },
+        {
+          "exec_us": 2657.934,
+          "five_us": 9386.276
+        },
+        {
+          "exec_us": 2095.08,
+          "five_us": 8526.005
+        },
+        {
+          "exec_us": 2716.726,
+          "five_us": 9819.986
+        },
+        {
+          "exec_us": 2353.406,
+          "five_us": 10088.343
+        },
+        {
+          "exec_us": 3617.267,
+          "five_us": 10626.986
+        },
+        {
+          "exec_us": 2602.582,
+          "five_us": 8784.362
+        },
+        {
+          "exec_us": 2139.611,
+          "five_us": 8975.126
+        },
+        {
+          "exec_us": 2667.605,
+          "five_us": 10789.209
+        },
+        {
+          "exec_us": 2393.467,
+          "five_us": 8637.228
+        },
+        {
+          "exec_us": 2391.628,
+          "five_us": 8641.348
+        },
+        {
+          "exec_us": 2034.339,
+          "five_us": 8757.691
+        },
+        {
+          "exec_us": 2184.512,
+          "five_us": 8534.915
+        },
+        {
+          "exec_us": 2278.545,
+          "five_us": 8982.726
+        },
+        {
+          "exec_us": 2278.665,
+          "five_us": 10059.142
+        },
+        {
+          "exec_us": 2359.446,
+          "five_us": 9015.977
+        },
+        {
+          "exec_us": 3664.959,
+          "five_us": 10638.346
+        },
+        {
+          "exec_us": 2757.096,
+          "five_us": 9588.96
+        },
+        {
+          "exec_us": 2430.239,
+          "five_us": 9622.072
+        },
+        {
+          "exec_us": 2225.334,
+          "five_us": 9085.719
+        },
+        {
+          "exec_us": 2191.993,
+          "five_us": 9097.439
+        },
+        {
+          "exec_us": 2178.603,
+          "five_us": 9819.306
+        },
+        {
+          "exec_us": 2540.791,
+          "five_us": 10384.589
+        },
+        {
+          "exec_us": 3143.706,
+          "five_us": 10878.512
+        },
+        {
+          "exec_us": 2388.397,
+          "five_us": 10336.759
+        },
+        {
+          "exec_us": 3344.17,
+          "five_us": 10642.727
+        },
+        {
+          "exec_us": 2715.886,
+          "five_us": 9840.367
+        },
+        {
+          "exec_us": 2653.564,
+          "five_us": 9903.379
+        },
+        {
+          "exec_us": 2643.163,
+          "five_us": 10399.81
+        },
+        {
+          "exec_us": 2554.531,
+          "five_us": 12221.914
+        },
+        {
+          "exec_us": 2756.556,
+          "five_us": 10520.163
+        },
+        {
+          "exec_us": 2715.796,
+          "five_us": 10007.811
+        },
+        {
+          "exec_us": 2548.441,
+          "five_us": 12851.09
+        },
+        {
+          "exec_us": 3511.615,
+          "five_us": 10937.374
+        },
+        {
+          "exec_us": 2692.405,
+          "five_us": 13157.057
+        },
+        {
+          "exec_us": 2911.13,
+          "five_us": 10592.555
+        },
+        {
+          "exec_us": 3185.947,
+          "five_us": 10599.566
+        },
+        {
+          "exec_us": 2721.695,
+          "five_us": 10033.472
+        },
+        {
+          "exec_us": 2756.406,
+          "five_us": 10289.287
+        },
+        {
+          "exec_us": 2774.687,
+          "five_us": 9538.77
+        },
+        {
+          "exec_us": 2360.887,
+          "five_us": 9321.695
+        },
+        {
+          "exec_us": 2472.37,
+          "five_us": 10269.217
+        },
+        {
+          "exec_us": 2136.741,
+          "five_us": 9426.477
+        },
+        {
+          "exec_us": 2211.243,
+          "five_us": 10252.196
+        },
+        {
+          "exec_us": 2931.211,
+          "five_us": 11037.026
+        },
+        {
+          "exec_us": 2565.151,
+          "five_us": 11104.677
+        },
+        {
+          "exec_us": 2762.367,
+          "five_us": 8905.245
+        },
+        {
+          "exec_us": 2049.48,
+          "five_us": 8199.587
+        },
+        {
+          "exec_us": 1982.098,
+          "five_us": 8875.874
+        },
+        {
+          "exec_us": 2227.834,
+          "five_us": 9131.69
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 43072.737,
+          "p95": 43072.737,
+          "maximum": 43072.737
+        },
+        "get_us": {
+          "count": 1,
+          "median": 16539.479,
+          "p95": 16539.479,
+          "maximum": 16539.479
+        }
+      },
+      "samples": [
+        {
+          "put_us": 43072.737,
+          "get_us": 16539.479,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 55486.376,
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 31153.79,
+          "p95": 59632.275,
+          "maximum": 59632.275
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 398987.0,
+          "p95": 398987,
+          "maximum": 398987
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 59632.275,
+          "pss_kib": 398987
+        },
+        {
+          "rewind_to_read_us": 30302.48,
+          "pss_kib": 398987
+        },
+        {
+          "rewind_to_read_us": 30724.78,
+          "pss_kib": 398987
+        },
+        {
+          "rewind_to_read_us": 30913.804,
+          "pss_kib": 398987
+        },
+        {
+          "rewind_to_read_us": 31393.776,
+          "pss_kib": 398987
+        },
+        {
+          "rewind_to_read_us": 34634.544,
+          "pss_kib": 398987
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 114187.499,
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 236446.447,
+          "p95": 266628.837,
+          "maximum": 266628.837
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 35156.0,
+          "p95": 36454,
+          "maximum": 36454
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 259550.559,
+          "pss_kib": 35047
+        },
+        {
+          "branch_to_read_us": 171510.668,
+          "pss_kib": 35239
+        },
+        {
+          "branch_to_read_us": 238946.772,
+          "pss_kib": 36454
+        },
+        {
+          "branch_to_read_us": 187309.799,
+          "pss_kib": 35087
+        },
+        {
+          "branch_to_read_us": 233946.122,
+          "pss_kib": 35079
+        },
+        {
+          "branch_to_read_us": 266628.837,
+          "pss_kib": 35225
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 171772.236,
+          "p95": 171772.236,
+          "maximum": 171772.236
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 126389.952,
+          "p95": 126389.952,
+          "maximum": 126389.952
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 4462571.97,
+          "p95": 4462571.97,
+          "maximum": 4462571.97
+        }
+      },
+      "samples": [
+        {
+          "save_us": 171772.236,
+          "restore_to_read_us": 126389.952,
+          "power_cycle_to_verified_us": 4462571.97,
+          "distinct_generations": 15,
+          "forced_after_sync": false,
+          "sqlite_wal": false,
+          "reboot_id": "f3d5342d-76d0-45ad-a4e7-48d3575d3525"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 41923.869,
+          "p95": 41923.869,
+          "maximum": 41923.869
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 3723204.231,
+          "p95": 3723204.231,
+          "maximum": 3723204.231
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 3926726.641,
+          "p95": 3926726.641,
+          "maximum": 3926726.641
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 277139,
+          "p95": 277139,
+          "maximum": 277139
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 41923.869,
+          "ready_us": 3723204.231,
+          "verified_us": 3926726.641,
+          "pss_kib": 277139,
+          "serial_bytes": 679,
+          "boot_id": "1aecce83-c7e2-48f2-a2ba-cea3c5292962",
+          "release": "7.0.0-56-generic"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 3521.34,
+          "p95": 5045.301,
+          "maximum": 15025.54
+        },
+        "five_us": {
+          "count": 64,
+          "median": 13863.349,
+          "p95": 18069.115,
+          "maximum": 60758.322
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 4827.165,
+          "five_us": 15387.75
+        },
+        {
+          "exec_us": 3326.6,
+          "five_us": 17358.968
+        },
+        {
+          "exec_us": 6600.248,
+          "five_us": 18077.044
+        },
+        {
+          "exec_us": 2977.032,
+          "five_us": 12294.246
+        },
+        {
+          "exec_us": 3017.702,
+          "five_us": 13880.525
+        },
+        {
+          "exec_us": 2548.72,
+          "five_us": 12627.774
+        },
+        {
+          "exec_us": 3781.91,
+          "five_us": 15805.032
+        },
+        {
+          "exec_us": 3630.138,
+          "five_us": 14256.344
+        },
+        {
+          "exec_us": 3012.653,
+          "five_us": 13267.81
+        },
+        {
+          "exec_us": 3008.233,
+          "five_us": 12653.035
+        },
+        {
+          "exec_us": 3026.502,
+          "five_us": 13336.661
+        },
+        {
+          "exec_us": 2850.018,
+          "five_us": 13347.901
+        },
+        {
+          "exec_us": 15025.54,
+          "five_us": 15218.826
+        },
+        {
+          "exec_us": 3539.206,
+          "five_us": 13100.255
+        },
+        {
+          "exec_us": 2875.25,
+          "five_us": 13267.319
+        },
+        {
+          "exec_us": 3905.084,
+          "five_us": 13163.557
+        },
+        {
+          "exec_us": 2641.744,
+          "five_us": 12768.828
+        },
+        {
+          "exec_us": 3252.419,
+          "five_us": 13768.391
+        },
+        {
+          "exec_us": 3600.607,
+          "five_us": 16114.748
+        },
+        {
+          "exec_us": 3805.501,
+          "five_us": 15151.065
+        },
+        {
+          "exec_us": 4462.407,
+          "five_us": 11011.076
+        },
+        {
+          "exec_us": 3326.48,
+          "five_us": 12100.052
+        },
+        {
+          "exec_us": 3560.106,
+          "five_us": 13273.91
+        },
+        {
+          "exec_us": 5461.482,
+          "five_us": 18069.115
+        },
+        {
+          "exec_us": 4032.097,
+          "five_us": 14152.071
+        },
+        {
+          "exec_us": 3341.121,
+          "five_us": 15036.082
+        },
+        {
+          "exec_us": 3911.604,
+          "five_us": 17230.565
+        },
+        {
+          "exec_us": 4767.565,
+          "five_us": 15827.191
+        },
+        {
+          "exec_us": 3814.952,
+          "five_us": 15957.684
+        },
+        {
+          "exec_us": 3265.569,
+          "five_us": 13624.898
+        },
+        {
+          "exec_us": 3123.766,
+          "five_us": 13666.299
+        },
+        {
+          "exec_us": 3814.661,
+          "five_us": 13529.576
+        },
+        {
+          "exec_us": 3670.219,
+          "five_us": 14853.427
+        },
+        {
+          "exec_us": 4396.436,
+          "five_us": 14191.102
+        },
+        {
+          "exec_us": 4769.715,
+          "five_us": 15454.392
+        },
+        {
+          "exec_us": 3593.356,
+          "five_us": 17998.653
+        },
+        {
+          "exec_us": 3705.449,
+          "five_us": 14935.67
+        },
+        {
+          "exec_us": 2970.931,
+          "five_us": 13693.0
+        },
+        {
+          "exec_us": 3464.393,
+          "five_us": 16014.325
+        },
+        {
+          "exec_us": 3370.511,
+          "five_us": 14088.299
+        },
+        {
+          "exec_us": 3345.811,
+          "five_us": 13745.931
+        },
+        {
+          "exec_us": 3947.515,
+          "five_us": 15290.498
+        },
+        {
+          "exec_us": 3219.928,
+          "five_us": 15648.696
+        },
+        {
+          "exec_us": 2823.958,
+          "five_us": 13987.126
+        },
+        {
+          "exec_us": 3595.376,
+          "five_us": 12350.348
+        },
+        {
+          "exec_us": 3022.283,
+          "five_us": 20024.812
+        },
+        {
+          "exec_us": 3172.486,
+          "five_us": 13781.011
+        },
+        {
+          "exec_us": 3101.855,
+          "five_us": 12986.303
+        },
+        {
+          "exec_us": 3162.276,
+          "five_us": 12624.494
+        },
+        {
+          "exec_us": 4189.241,
+          "five_us": 13150.797
+        },
+        {
+          "exec_us": 3074.494,
+          "five_us": 12023.059
+        },
+        {
+          "exec_us": 3024.693,
+          "five_us": 12179.493
+        },
+        {
+          "exec_us": 3503.474,
+          "five_us": 11622.61
+        },
+        {
+          "exec_us": 2645.164,
+          "five_us": 12556.773
+        },
+        {
+          "exec_us": 2801.698,
+          "five_us": 12505.951
+        },
+        {
+          "exec_us": 2910.051,
+          "five_us": 13313.49
+        },
+        {
+          "exec_us": 4359.785,
+          "five_us": 13846.173
+        },
+        {
+          "exec_us": 3822.852,
+          "five_us": 13432.043
+        },
+        {
+          "exec_us": 3410.002,
+          "five_us": 60758.322
+        },
+        {
+          "exec_us": 5045.301,
+          "five_us": 17937.711
+        },
+        {
+          "exec_us": 4998.83,
+          "five_us": 16774.283
+        },
+        {
+          "exec_us": 4328.054,
+          "five_us": 17803.409
+        },
+        {
+          "exec_us": 3686.059,
+          "five_us": 15027.972
+        },
+        {
+          "exec_us": 4365.636,
+          "five_us": 16303.162
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 81061.882,
+          "p95": 81061.882,
+          "maximum": 81061.882
+        },
+        "get_us": {
+          "count": 1,
+          "median": 20816.111,
+          "p95": 20816.111,
+          "maximum": 20816.111
+        }
+      },
+      "samples": [
+        {
+          "put_us": 81061.882,
+          "get_us": 20816.111,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 76164.014,
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 38303.977,
+          "p95": 60441.845,
+          "maximum": 60441.845
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 446071.0,
+          "p95": 446072,
+          "maximum": 446072
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 60441.845,
+          "pss_kib": 446072
+        },
+        {
+          "rewind_to_read_us": 40695.3,
+          "pss_kib": 446072
+        },
+        {
+          "rewind_to_read_us": 38874.146,
+          "pss_kib": 446072
+        },
+        {
+          "rewind_to_read_us": 37733.808,
+          "pss_kib": 446070
+        },
+        {
+          "rewind_to_read_us": 33785.954,
+          "pss_kib": 446070
+        },
+        {
+          "rewind_to_read_us": 37608.917,
+          "pss_kib": 446070
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 162653.076,
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 98660.6,
+          "p95": 145255.177,
+          "maximum": 145255.177
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 37539.0,
+          "p95": 37923,
+          "maximum": 37923
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 145255.177,
+          "pss_kib": 37693
+        },
+        {
+          "branch_to_read_us": 137524.03,
+          "pss_kib": 37923
+        },
+        {
+          "branch_to_read_us": 95332.845,
+          "pss_kib": 37385
+        },
+        {
+          "branch_to_read_us": 78230.124,
+          "pss_kib": 37378
+        },
+        {
+          "branch_to_read_us": 94836.463,
+          "pss_kib": 37379
+        },
+        {
+          "branch_to_read_us": 101988.355,
+          "pss_kib": 37897
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "memory": 768,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 214116.285,
+          "p95": 214116.285,
+          "maximum": 214116.285
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 109934.856,
+          "p95": 109934.856,
+          "maximum": 109934.856
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 3770139.43,
+          "p95": 3770139.43,
+          "maximum": 3770139.43
+        }
+      },
+      "samples": [
+        {
+          "save_us": 214116.285,
+          "restore_to_read_us": 109934.856,
+          "power_cycle_to_verified_us": 3770139.43,
+          "distinct_generations": 15,
+          "forced_after_sync": false,
+          "sqlite_wal": false,
+          "reboot_id": "3de0afee-90d0-42ba-a72e-22c57e07edfc"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 120216.324,
+          "p95": 120216.324,
+          "maximum": 120216.324
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 15728482.8,
+          "p95": 15728482.8,
+          "maximum": 15728482.8
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 17256087.195,
+          "p95": 17256087.195,
+          "maximum": 17256087.195
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 437114,
+          "p95": 437114,
+          "maximum": 437114
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 120216.324,
+          "ready_us": 15728482.8,
+          "verified_us": 17256087.195,
+          "pss_kib": 437114,
+          "serial_bytes": 2142,
+          "boot_id": "27e5b544-693d-4354-bf1d-e214011b9035",
+          "release": "6.12.122+deb13-cloud-amd64"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 2616.108,
+          "p95": 3287.93,
+          "maximum": 5300.688
+        },
+        "five_us": {
+          "count": 64,
+          "median": 10429.632,
+          "p95": 13322.381,
+          "maximum": 71874.95
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 3521.955,
+          "five_us": 11273.942
+        },
+        {
+          "exec_us": 3024.953,
+          "five_us": 11419.644
+        },
+        {
+          "exec_us": 2923.85,
+          "five_us": 11376.633
+        },
+        {
+          "exec_us": 2590.871,
+          "five_us": 10823.81
+        },
+        {
+          "exec_us": 2625.272,
+          "five_us": 10403.871
+        },
+        {
+          "exec_us": 2506.709,
+          "five_us": 11193.559
+        },
+        {
+          "exec_us": 2502.319,
+          "five_us": 10603.165
+        },
+        {
+          "exec_us": 2803.658,
+          "five_us": 10318.609
+        },
+        {
+          "exec_us": 3275.467,
+          "five_us": 11466.606
+        },
+        {
+          "exec_us": 2759.617,
+          "five_us": 11265.842
+        },
+        {
+          "exec_us": 2733.176,
+          "five_us": 11130.178
+        },
+        {
+          "exec_us": 2842.249,
+          "five_us": 11235.311
+        },
+        {
+          "exec_us": 2799.978,
+          "five_us": 11128.868
+        },
+        {
+          "exec_us": 2916.222,
+          "five_us": 11256.401
+        },
+        {
+          "exec_us": 2886.52,
+          "five_us": 11445.175
+        },
+        {
+          "exec_us": 2845.957,
+          "five_us": 11324.324
+        },
+        {
+          "exec_us": 2719.826,
+          "five_us": 11462.546
+        },
+        {
+          "exec_us": 2782.707,
+          "five_us": 11519.637
+        },
+        {
+          "exec_us": 2689.515,
+          "five_us": 10723.95
+        },
+        {
+          "exec_us": 2641.203,
+          "five_us": 10501.073
+        },
+        {
+          "exec_us": 2918.64,
+          "five_us": 10805.35
+        },
+        {
+          "exec_us": 2653.114,
+          "five_us": 13322.381
+        },
+        {
+          "exec_us": 3224.208,
+          "five_us": 16125.659
+        },
+        {
+          "exec_us": 3662.759,
+          "five_us": 11572.958
+        },
+        {
+          "exec_us": 2753.746,
+          "five_us": 11438.715
+        },
+        {
+          "exec_us": 2960.111,
+          "five_us": 11035.017
+        },
+        {
+          "exec_us": 2427.418,
+          "five_us": 9931.919
+        },
+        {
+          "exec_us": 2954.0,
+          "five_us": 10065.072
+        },
+        {
+          "exec_us": 2361.836,
+          "five_us": 10522.872
+        },
+        {
+          "exec_us": 2698.445,
+          "five_us": 11147.768
+        },
+        {
+          "exec_us": 2350.527,
+          "five_us": 9755.964
+        },
+        {
+          "exec_us": 2109.901,
+          "five_us": 8691.149
+        },
+        {
+          "exec_us": 2540.641,
+          "five_us": 9781.995
+        },
+        {
+          "exec_us": 2485.508,
+          "five_us": 10153.824
+        },
+        {
+          "exec_us": 2538.731,
+          "five_us": 10817.989
+        },
+        {
+          "exec_us": 2531.89,
+          "five_us": 9652.623
+        },
+        {
+          "exec_us": 2152.562,
+          "five_us": 8600.988
+        },
+        {
+          "exec_us": 2376.517,
+          "five_us": 9984.84
+        },
+        {
+          "exec_us": 2458.049,
+          "five_us": 9091.07
+        },
+        {
+          "exec_us": 2214.783,
+          "five_us": 9055.057
+        },
+        {
+          "exec_us": 2186.973,
+          "five_us": 71874.95
+        },
+        {
+          "exec_us": 3287.93,
+          "five_us": 12922.472
+        },
+        {
+          "exec_us": 2579.102,
+          "five_us": 17808.278
+        },
+        {
+          "exec_us": 5300.688,
+          "five_us": 10949.913
+        },
+        {
+          "exec_us": 2555.91,
+          "five_us": 10248.518
+        },
+        {
+          "exec_us": 2575.302,
+          "five_us": 10455.393
+        },
+        {
+          "exec_us": 2528.89,
+          "five_us": 9145.651
+        },
+        {
+          "exec_us": 2296.125,
+          "five_us": 9354.186
+        },
+        {
+          "exec_us": 2145.832,
+          "five_us": 9165.611
+        },
+        {
+          "exec_us": 2147.722,
+          "five_us": 9284.023
+        },
+        {
+          "exec_us": 2688.215,
+          "five_us": 9351.726
+        },
+        {
+          "exec_us": 2613.343,
+          "five_us": 10363.819
+        },
+        {
+          "exec_us": 2388.488,
+          "five_us": 10344.779
+        },
+        {
+          "exec_us": 2593.222,
+          "five_us": 10296.577
+        },
+        {
+          "exec_us": 2751.226,
+          "five_us": 10056.104
+        },
+        {
+          "exec_us": 2161.981,
+          "five_us": 9069.08
+        },
+        {
+          "exec_us": 2618.873,
+          "five_us": 9133.39
+        },
+        {
+          "exec_us": 2256.814,
+          "five_us": 8573.677
+        },
+        {
+          "exec_us": 2030.038,
+          "five_us": 9690.944
+        },
+        {
+          "exec_us": 2376.748,
+          "five_us": 9939.178
+        },
+        {
+          "exec_us": 2464.139,
+          "five_us": 9230.241
+        },
+        {
+          "exec_us": 2478.078,
+          "five_us": 10227.665
+        },
+        {
+          "exec_us": 3000.293,
+          "five_us": 10252.058
+        },
+        {
+          "exec_us": 2876.199,
+          "five_us": 9708.524
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 49426.68,
+          "p95": 49426.68,
+          "maximum": 49426.68
+        },
+        "get_us": {
+          "count": 1,
+          "median": 19775.156,
+          "p95": 19775.156,
+          "maximum": 19775.156
+        }
+      },
+      "samples": [
+        {
+          "put_us": 49426.68,
+          "get_us": 19775.156,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 225949.91,
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 114044.29999999999,
+          "p95": 248473.533,
+          "maximum": 248473.533
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 598000.0,
+          "p95": 598029,
+          "maximum": 598029
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 248473.533,
+          "pss_kib": 598000
+        },
+        {
+          "rewind_to_read_us": 105194.053,
+          "pss_kib": 598000
+        },
+        {
+          "rewind_to_read_us": 105984.762,
+          "pss_kib": 598000
+        },
+        {
+          "rewind_to_read_us": 107637.521,
+          "pss_kib": 598000
+        },
+        {
+          "rewind_to_read_us": 120498.551,
+          "pss_kib": 598029
+        },
+        {
+          "rewind_to_read_us": 120451.079,
+          "pss_kib": 598029
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 336541.681,
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 181679.229,
+          "p95": 212810.174,
+          "maximum": 212810.174
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 46156.0,
+          "p95": 47717,
+          "maximum": 47717
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 139973.739,
+          "pss_kib": 46371
+        },
+        {
+          "branch_to_read_us": 163086.965,
+          "pss_kib": 46076
+        },
+        {
+          "branch_to_read_us": 190560.108,
+          "pss_kib": 46012
+        },
+        {
+          "branch_to_read_us": 172798.35,
+          "pss_kib": 47717
+        },
+        {
+          "branch_to_read_us": 212810.174,
+          "pss_kib": 46236
+        },
+        {
+          "branch_to_read_us": 197649.458,
+          "pss_kib": 46013
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 334155.043,
+          "p95": 334155.043,
+          "maximum": 334155.043
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 246180.646,
+          "p95": 246180.646,
+          "maximum": 246180.646
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 11186545.36,
+          "p95": 11186545.36,
+          "maximum": 11186545.36
+        }
+      },
+      "samples": [
+        {
+          "save_us": 334155.043,
+          "restore_to_read_us": 246180.646,
+          "power_cycle_to_verified_us": 11186545.36,
+          "distinct_generations": 15,
+          "forced_after_sync": true,
+          "sqlite_wal": true,
+          "reboot_id": "1e544df3-84d5-45fe-9afd-805379185518"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 671663.77,
+          "p95": 671663.77,
+          "maximum": 671663.77
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 10544617.467,
+          "p95": 10544617.467,
+          "maximum": 10544617.467
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 12428303.225,
+          "p95": 12428303.225,
+          "maximum": 12428303.225
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 471009,
+          "p95": 471009,
+          "maximum": 471009
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 671663.77,
+          "ready_us": 10544617.467,
+          "verified_us": 12428303.225,
+          "pss_kib": 471009,
+          "serial_bytes": 2139,
+          "boot_id": "c16c2fe2-23fa-4eda-a05d-0480b2b02647",
+          "release": "6.12.122+deb13-cloud-amd64"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 3544.5649999999996,
+          "p95": 4517.16,
+          "maximum": 4898.958
+        },
+        "five_us": {
+          "count": 64,
+          "median": 14657.262999999999,
+          "p95": 17696.817,
+          "maximum": 21992.15
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 3710.67,
+          "five_us": 17696.817
+        },
+        {
+          "exec_us": 3635.676,
+          "five_us": 13802.332
+        },
+        {
+          "exec_us": 3288.599,
+          "five_us": 16919.868
+        },
+        {
+          "exec_us": 3543.874,
+          "five_us": 16167.25
+        },
+        {
+          "exec_us": 3545.256,
+          "five_us": 13189.457
+        },
+        {
+          "exec_us": 3394.143,
+          "five_us": 14581.821
+        },
+        {
+          "exec_us": 3992.866,
+          "five_us": 14902.719
+        },
+        {
+          "exec_us": 3641.039,
+          "five_us": 13677.938
+        },
+        {
+          "exec_us": 3351.921,
+          "five_us": 14066.728
+        },
+        {
+          "exec_us": 3561.516,
+          "five_us": 17665.156
+        },
+        {
+          "exec_us": 3591.816,
+          "five_us": 15928.533
+        },
+        {
+          "exec_us": 3470.393,
+          "five_us": 17478.202
+        },
+        {
+          "exec_us": 3240.248,
+          "five_us": 14095.579
+        },
+        {
+          "exec_us": 3098.484,
+          "five_us": 16928.679
+        },
+        {
+          "exec_us": 3370.601,
+          "five_us": 16541.799
+        },
+        {
+          "exec_us": 4663.693,
+          "five_us": 16141.089
+        },
+        {
+          "exec_us": 4867.508,
+          "five_us": 17820.618
+        },
+        {
+          "exec_us": 3910.225,
+          "five_us": 16503.577
+        },
+        {
+          "exec_us": 3979.816,
+          "five_us": 14957.3
+        },
+        {
+          "exec_us": 3465.804,
+          "five_us": 14384.256
+        },
+        {
+          "exec_us": 3673.829,
+          "five_us": 21992.15
+        },
+        {
+          "exec_us": 4395.196,
+          "five_us": 14150.63
+        },
+        {
+          "exec_us": 3079.514,
+          "five_us": 13377.622
+        },
+        {
+          "exec_us": 3822.782,
+          "five_us": 14136.221
+        },
+        {
+          "exec_us": 3488.215,
+          "five_us": 14436.267
+        },
+        {
+          "exec_us": 4254.873,
+          "five_us": 15724.118
+        },
+        {
+          "exec_us": 4517.16,
+          "five_us": 15445.972
+        },
+        {
+          "exec_us": 3574.106,
+          "five_us": 13216.558
+        },
+        {
+          "exec_us": 3618.537,
+          "five_us": 14472.019
+        },
+        {
+          "exec_us": 3196.087,
+          "five_us": 17784.169
+        },
+        {
+          "exec_us": 4509.569,
+          "five_us": 14998.601
+        },
+        {
+          "exec_us": 3430.763,
+          "five_us": 13181.838
+        },
+        {
+          "exec_us": 3364.662,
+          "five_us": 13223.979
+        },
+        {
+          "exec_us": 3525.484,
+          "five_us": 15702.458
+        },
+        {
+          "exec_us": 4286.703,
+          "five_us": 15679.778
+        },
+        {
+          "exec_us": 3512.356,
+          "five_us": 11945.838
+        },
+        {
+          "exec_us": 2780.816,
+          "five_us": 14488.609
+        },
+        {
+          "exec_us": 3375.792,
+          "five_us": 13888.005
+        },
+        {
+          "exec_us": 3541.565,
+          "five_us": 13224.479
+        },
+        {
+          "exec_us": 2849.998,
+          "five_us": 13619.438
+        },
+        {
+          "exec_us": 3448.554,
+          "five_us": 14300.135
+        },
+        {
+          "exec_us": 4068.298,
+          "five_us": 15973.484
+        },
+        {
+          "exec_us": 4357.074,
+          "five_us": 13856.903
+        },
+        {
+          "exec_us": 4333.125,
+          "five_us": 14821.778
+        },
+        {
+          "exec_us": 3493.435,
+          "five_us": 16824.054
+        },
+        {
+          "exec_us": 4485.957,
+          "five_us": 14636.722
+        },
+        {
+          "exec_us": 2921.661,
+          "five_us": 14975.829
+        },
+        {
+          "exec_us": 3588.817,
+          "five_us": 15336.95
+        },
+        {
+          "exec_us": 4227.723,
+          "five_us": 13369.061
+        },
+        {
+          "exec_us": 3563.865,
+          "five_us": 11243.17
+        },
+        {
+          "exec_us": 2357.727,
+          "five_us": 14008.729
+        },
+        {
+          "exec_us": 3944.535,
+          "five_us": 14800.547
+        },
+        {
+          "exec_us": 4016.136,
+          "five_us": 17327.417
+        },
+        {
+          "exec_us": 3247.009,
+          "five_us": 16595.159
+        },
+        {
+          "exec_us": 3866.743,
+          "five_us": 12271.345
+        },
+        {
+          "exec_us": 2305.755,
+          "five_us": 12917.861
+        },
+        {
+          "exec_us": 3437.263,
+          "five_us": 15387.992
+        },
+        {
+          "exec_us": 2944.45,
+          "five_us": 13973.566
+        },
+        {
+          "exec_us": 3400.111,
+          "five_us": 14677.804
+        },
+        {
+          "exec_us": 4005.726,
+          "five_us": 15745.339
+        },
+        {
+          "exec_us": 4898.958,
+          "five_us": 13678.819
+        },
+        {
+          "exec_us": 3287.529,
+          "five_us": 12816.589
+        },
+        {
+          "exec_us": 2585.761,
+          "five_us": 14248.444
+        },
+        {
+          "exec_us": 3093.504,
+          "five_us": 16262.462
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 37195.296,
+          "p95": 37195.296,
+          "maximum": 37195.296
+        },
+        "get_us": {
+          "count": 1,
+          "median": 13000.273,
+          "p95": 13000.273,
+          "maximum": 13000.273
+        }
+      },
+      "samples": [
+        {
+          "put_us": 37195.296,
+          "get_us": 13000.273,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 215675.163,
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 109006.07949999999,
+          "p95": 179825.148,
+          "maximum": 179825.148
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 667540.5,
+          "p95": 667544,
+          "maximum": 667544
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 179825.148,
+          "pss_kib": 667544
+        },
+        {
+          "rewind_to_read_us": 104218.189,
+          "pss_kib": 667540
+        },
+        {
+          "rewind_to_read_us": 109716.672,
+          "pss_kib": 667510
+        },
+        {
+          "rewind_to_read_us": 103315.578,
+          "pss_kib": 667541
+        },
+        {
+          "rewind_to_read_us": 113517.183,
+          "pss_kib": 667542
+        },
+        {
+          "rewind_to_read_us": 108295.487,
+          "pss_kib": 667538
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 380724.046,
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 121937.21549999999,
+          "p95": 152455.05,
+          "maximum": 152455.05
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 42944.0,
+          "p95": 43234,
+          "maximum": 43234
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 128915.553,
+          "pss_kib": 43040
+        },
+        {
+          "branch_to_read_us": 152455.05,
+          "pss_kib": 43234
+        },
+        {
+          "branch_to_read_us": 131263.44,
+          "pss_kib": 42848
+        },
+        {
+          "branch_to_read_us": 112402.606,
+          "pss_kib": 42765
+        },
+        {
+          "branch_to_read_us": 114958.878,
+          "pss_kib": 42696
+        },
+        {
+          "branch_to_read_us": 114144.668,
+          "pss_kib": 43079
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "debian13-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 575880.012,
+          "p95": 575880.012,
+          "maximum": 575880.012
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 256108.875,
+          "p95": 256108.875,
+          "maximum": 256108.875
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 7255868.245,
+          "p95": 7255868.245,
+          "maximum": 7255868.245
+        }
+      },
+      "samples": [
+        {
+          "save_us": 575880.012,
+          "restore_to_read_us": 256108.875,
+          "power_cycle_to_verified_us": 7255868.245,
+          "distinct_generations": 15,
+          "forced_after_sync": true,
+          "sqlite_wal": true,
+          "reboot_id": "b4b1198d-26f1-4951-b3da-651af549af5e"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 201321.386,
+          "p95": 201321.386,
+          "maximum": 201321.386
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 67335369.292,
+          "p95": 67335369.292,
+          "maximum": 67335369.292
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 68860902.129,
+          "p95": 68860902.129,
+          "maximum": 68860902.129
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 686106,
+          "p95": 686106,
+          "maximum": 686106
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 201321.386,
+          "ready_us": 67335369.292,
+          "verified_us": 68860902.129,
+          "pss_kib": 686106,
+          "serial_bytes": 5407,
+          "boot_id": "16a69e56-8cf4-456b-b5b5-2f5de7e40822",
+          "release": "6.8.0-155-generic"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 3786.0204999999996,
+          "p95": 8873.605,
+          "maximum": 12222.794
+        },
+        "five_us": {
+          "count": 64,
+          "median": 11942.7565,
+          "p95": 20343.359,
+          "maximum": 59769.007
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 3662.448,
+          "five_us": 14717.404
+        },
+        {
+          "exec_us": 3067.862,
+          "five_us": 16396.164
+        },
+        {
+          "exec_us": 2974.231,
+          "five_us": 10518.024
+        },
+        {
+          "exec_us": 6369.403,
+          "five_us": 13568.396
+        },
+        {
+          "exec_us": 12222.794,
+          "five_us": 37190.135
+        },
+        {
+          "exec_us": 3185.028,
+          "five_us": 11483.847
+        },
+        {
+          "exec_us": 4611.302,
+          "five_us": 10265.118
+        },
+        {
+          "exec_us": 5819.459,
+          "five_us": 13202.028
+        },
+        {
+          "exec_us": 5809.019,
+          "five_us": 14035.337
+        },
+        {
+          "exec_us": 2999.202,
+          "five_us": 14221.062
+        },
+        {
+          "exec_us": 2864.849,
+          "five_us": 10552.114
+        },
+        {
+          "exec_us": 2451.91,
+          "five_us": 10884.642
+        },
+        {
+          "exec_us": 5718.607,
+          "five_us": 12022.079
+        },
+        {
+          "exec_us": 5537.794,
+          "five_us": 11649.33
+        },
+        {
+          "exec_us": 8873.605,
+          "five_us": 16028.524
+        },
+        {
+          "exec_us": 3557.726,
+          "five_us": 14742.043
+        },
+        {
+          "exec_us": 3263.118,
+          "five_us": 10546.094
+        },
+        {
+          "exec_us": 2494.37,
+          "five_us": 10243.057
+        },
+        {
+          "exec_us": 6441.985,
+          "five_us": 15096.193
+        },
+        {
+          "exec_us": 6596.809,
+          "five_us": 10609.935
+        },
+        {
+          "exec_us": 5943.743,
+          "five_us": 10026.782
+        },
+        {
+          "exec_us": 3302.05,
+          "five_us": 15401.741
+        },
+        {
+          "exec_us": 2857.167,
+          "five_us": 11226.519
+        },
+        {
+          "exec_us": 4506.937,
+          "five_us": 10353.379
+        },
+        {
+          "exec_us": 6614.589,
+          "five_us": 12217.945
+        },
+        {
+          "exec_us": 5986.894,
+          "five_us": 15424.121
+        },
+        {
+          "exec_us": 3222.278,
+          "five_us": 12097.161
+        },
+        {
+          "exec_us": 8986.856,
+          "five_us": 19453.497
+        },
+        {
+          "exec_us": 2941.042,
+          "five_us": 11082.946
+        },
+        {
+          "exec_us": 2905.089,
+          "five_us": 11373.634
+        },
+        {
+          "exec_us": 5383.519,
+          "five_us": 59769.007
+        },
+        {
+          "exec_us": 6484.696,
+          "five_us": 10851.32
+        },
+        {
+          "exec_us": 2586.532,
+          "five_us": 14620.321
+        },
+        {
+          "exec_us": 2611.663,
+          "five_us": 13182.517
+        },
+        {
+          "exec_us": 3009.162,
+          "five_us": 13391.171
+        },
+        {
+          "exec_us": 2433.678,
+          "five_us": 13868.694
+        },
+        {
+          "exec_us": 3909.593,
+          "five_us": 14448.799
+        },
+        {
+          "exec_us": 3239.777,
+          "five_us": 11233.42
+        },
+        {
+          "exec_us": 7239.844,
+          "five_us": 11386.754
+        },
+        {
+          "exec_us": 2859.018,
+          "five_us": 13284.649
+        },
+        {
+          "exec_us": 6528.197,
+          "five_us": 20343.359
+        },
+        {
+          "exec_us": 4043.158,
+          "five_us": 15167.515
+        },
+        {
+          "exec_us": 6125.317,
+          "five_us": 34772.295
+        },
+        {
+          "exec_us": 9438.627,
+          "five_us": 15406.8
+        },
+        {
+          "exec_us": 5944.233,
+          "five_us": 11627.629
+        },
+        {
+          "exec_us": 2724.205,
+          "five_us": 10356.828
+        },
+        {
+          "exec_us": 2461.57,
+          "five_us": 15278.037
+        },
+        {
+          "exec_us": 4425.967,
+          "five_us": 11863.434
+        },
+        {
+          "exec_us": 5319.279,
+          "five_us": 13820.603
+        },
+        {
+          "exec_us": 2491.969,
+          "five_us": 15565.076
+        },
+        {
+          "exec_us": 8763.9,
+          "five_us": 11023.945
+        },
+        {
+          "exec_us": 2481.991,
+          "five_us": 10455.261
+        },
+        {
+          "exec_us": 2697.224,
+          "five_us": 10742.898
+        },
+        {
+          "exec_us": 2812.299,
+          "five_us": 10560.124
+        },
+        {
+          "exec_us": 2708.775,
+          "five_us": 10394.37
+        },
+        {
+          "exec_us": 2999.921,
+          "five_us": 10483.982
+        },
+        {
+          "exec_us": 5830.98,
+          "five_us": 12768.507
+        },
+        {
+          "exec_us": 2730.705,
+          "five_us": 10769.718
+        },
+        {
+          "exec_us": 6672.819,
+          "five_us": 13719.609
+        },
+        {
+          "exec_us": 5772.198,
+          "five_us": 10458.402
+        },
+        {
+          "exec_us": 5243.855,
+          "five_us": 11794.945
+        },
+        {
+          "exec_us": 2838.548,
+          "five_us": 11610.38
+        },
+        {
+          "exec_us": 2776.406,
+          "five_us": 9682.294
+        },
+        {
+          "exec_us": 4028.817,
+          "five_us": 9292.484
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 46480.867,
+          "p95": 46480.867,
+          "maximum": 46480.867
+        },
+        "get_us": {
+          "count": 1,
+          "median": 20492.202,
+          "p95": 20492.202,
+          "maximum": 20492.202
+        }
+      },
+      "samples": [
+        {
+          "put_us": 46480.867,
+          "get_us": 20492.202,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 152913.466,
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 80860.299,
+          "p95": 180959.471,
+          "maximum": 180959.471
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 887266.0,
+          "p95": 887266,
+          "maximum": 887266
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 180959.471,
+          "pss_kib": 887266
+        },
+        {
+          "rewind_to_read_us": 92101.244,
+          "pss_kib": 887266
+        },
+        {
+          "rewind_to_read_us": 84781.018,
+          "pss_kib": 887266
+        },
+        {
+          "rewind_to_read_us": 76939.58,
+          "pss_kib": 887265
+        },
+        {
+          "rewind_to_read_us": 74681.036,
+          "pss_kib": 887266
+        },
+        {
+          "rewind_to_read_us": 76658.403,
+          "pss_kib": 887266
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 426205.376,
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 122099.0155,
+          "p95": 135227.83,
+          "maximum": 135227.83
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 62314.5,
+          "p95": 66816,
+          "maximum": 66816
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 118794.706,
+          "pss_kib": 57016
+        },
+        {
+          "branch_to_read_us": 116606.133,
+          "pss_kib": 66816
+        },
+        {
+          "branch_to_read_us": 135227.83,
+          "pss_kib": 66368
+        },
+        {
+          "branch_to_read_us": 123353.976,
+          "pss_kib": 60821
+        },
+        {
+          "branch_to_read_us": 120844.055,
+          "pss_kib": 57144
+        },
+        {
+          "branch_to_read_us": 124302.037,
+          "pss_kib": 63808
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 1,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 444505.167,
+          "p95": 444505.167,
+          "maximum": 444505.167
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 217337.494,
+          "p95": 217337.494,
+          "maximum": 217337.494
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 21275956.082,
+          "p95": 21275956.082,
+          "maximum": 21275956.082
+        }
+      },
+      "samples": [
+        {
+          "save_us": 444505.167,
+          "restore_to_read_us": 217337.494,
+          "power_cycle_to_verified_us": 21275956.082,
+          "distinct_generations": 15,
+          "forced_after_sync": true,
+          "sqlite_wal": true,
+          "reboot_id": "cf25a813-6178-4996-87a9-7dfef38ba9bb"
+        }
+      ]
+    },
+    {
+      "name": "system-agent-boot",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "prepare_us": {
+          "count": 1,
+          "median": 114080.071,
+          "p95": 114080.071,
+          "maximum": 114080.071
+        },
+        "ready_us": {
+          "count": 1,
+          "median": 17902097.999,
+          "p95": 17902097.999,
+          "maximum": 17902097.999
+        },
+        "verified_us": {
+          "count": 1,
+          "median": 19741313.686,
+          "p95": 19741313.686,
+          "maximum": 19741313.686
+        },
+        "pss_kib": {
+          "count": 1,
+          "median": 729788,
+          "p95": 729788,
+          "maximum": 729788
+        }
+      },
+      "samples": [
+        {
+          "prepare_us": 114080.071,
+          "ready_us": 17902097.999,
+          "verified_us": 19741313.686,
+          "pss_kib": 729788,
+          "serial_bytes": 5351,
+          "boot_id": "52967a64-adf6-44e7-8a85-8affeac24911",
+          "release": "6.8.0-155-generic"
+        }
+      ]
+    },
+    {
+      "name": "system-tools",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "exec_us": {
+          "count": 64,
+          "median": 3250.014,
+          "p95": 3984.926,
+          "maximum": 4957.128
+        },
+        "five_us": {
+          "count": 64,
+          "median": 13477.3485,
+          "p95": 15625.975,
+          "maximum": 21004.495
+        }
+      },
+      "samples": [
+        {
+          "exec_us": 3461.133,
+          "five_us": 12392.018
+        },
+        {
+          "exec_us": 4066.839,
+          "five_us": 13734.01
+        },
+        {
+          "exec_us": 3021.832,
+          "five_us": 14726.944
+        },
+        {
+          "exec_us": 3396.193,
+          "five_us": 13307.16
+        },
+        {
+          "exec_us": 3255.42,
+          "five_us": 14620.711
+        },
+        {
+          "exec_us": 3167.316,
+          "five_us": 14643.141
+        },
+        {
+          "exec_us": 3683.908,
+          "five_us": 13733.69
+        },
+        {
+          "exec_us": 2957.541,
+          "five_us": 14476.748
+        },
+        {
+          "exec_us": 3984.926,
+          "five_us": 15622.826
+        },
+        {
+          "exec_us": 3545.626,
+          "five_us": 15493.933
+        },
+        {
+          "exec_us": 3413.612,
+          "five_us": 13636.848
+        },
+        {
+          "exec_us": 3031.873,
+          "five_us": 16118.757
+        },
+        {
+          "exec_us": 3141.355,
+          "five_us": 14939.519
+        },
+        {
+          "exec_us": 2912.939,
+          "five_us": 12378.388
+        },
+        {
+          "exec_us": 3087.375,
+          "five_us": 12017.708
+        },
+        {
+          "exec_us": 3378.98,
+          "five_us": 13276.529
+        },
+        {
+          "exec_us": 2628.973,
+          "five_us": 11893.686
+        },
+        {
+          "exec_us": 3079.174,
+          "five_us": 12223.284
+        },
+        {
+          "exec_us": 2336.648,
+          "five_us": 11484.145
+        },
+        {
+          "exec_us": 3006.792,
+          "five_us": 13434.683
+        },
+        {
+          "exec_us": 3059.254,
+          "five_us": 12589.202
+        },
+        {
+          "exec_us": 3804.861,
+          "five_us": 13756.96
+        },
+        {
+          "exec_us": 3016.953,
+          "five_us": 11979.798
+        },
+        {
+          "exec_us": 3649.146,
+          "five_us": 14608.9
+        },
+        {
+          "exec_us": 3244.608,
+          "five_us": 13199.046
+        },
+        {
+          "exec_us": 2490.639,
+          "five_us": 15129.633
+        },
+        {
+          "exec_us": 3541.246,
+          "five_us": 13315.91
+        },
+        {
+          "exec_us": 3783.48,
+          "five_us": 13606.807
+        },
+        {
+          "exec_us": 3513.685,
+          "five_us": 12266.284
+        },
+        {
+          "exec_us": 2986.662,
+          "five_us": 12019.649
+        },
+        {
+          "exec_us": 2964.421,
+          "five_us": 11568.697
+        },
+        {
+          "exec_us": 4957.128,
+          "five_us": 10902.073
+        },
+        {
+          "exec_us": 3058.385,
+          "five_us": 11544.297
+        },
+        {
+          "exec_us": 2673.083,
+          "five_us": 12101.96
+        },
+        {
+          "exec_us": 3570.017,
+          "five_us": 12702.256
+        },
+        {
+          "exec_us": 2934.891,
+          "five_us": 21004.495
+        },
+        {
+          "exec_us": 3816.602,
+          "five_us": 14357.936
+        },
+        {
+          "exec_us": 3649.019,
+          "five_us": 13158.197
+        },
+        {
+          "exec_us": 3427.153,
+          "five_us": 12199.725
+        },
+        {
+          "exec_us": 2717.277,
+          "five_us": 13402.042
+        },
+        {
+          "exec_us": 2963.501,
+          "five_us": 11440.607
+        },
+        {
+          "exec_us": 2605.563,
+          "five_us": 13407.212
+        },
+        {
+          "exec_us": 2764.316,
+          "five_us": 13153.516
+        },
+        {
+          "exec_us": 3868.743,
+          "five_us": 11561.158
+        },
+        {
+          "exec_us": 4012.208,
+          "five_us": 13705.53
+        },
+        {
+          "exec_us": 3241.209,
+          "five_us": 14067.538
+        },
+        {
+          "exec_us": 3064.024,
+          "five_us": 13001.433
+        },
+        {
+          "exec_us": 3611.676,
+          "five_us": 14082.209
+        },
+        {
+          "exec_us": 3155.165,
+          "five_us": 13738.081
+        },
+        {
+          "exec_us": 3463.803,
+          "five_us": 13915.755
+        },
+        {
+          "exec_us": 3386.152,
+          "five_us": 13961.586
+        },
+        {
+          "exec_us": 3243.478,
+          "five_us": 12203.742
+        },
+        {
+          "exec_us": 2734.445,
+          "five_us": 14509.109
+        },
+        {
+          "exec_us": 3335.99,
+          "five_us": 15179.445
+        },
+        {
+          "exec_us": 3839.261,
+          "five_us": 14944.279
+        },
+        {
+          "exec_us": 3081.333,
+          "five_us": 14902.85
+        },
+        {
+          "exec_us": 3456.453,
+          "five_us": 13355.541
+        },
+        {
+          "exec_us": 3628.227,
+          "five_us": 13520.014
+        },
+        {
+          "exec_us": 3755.7,
+          "five_us": 12900.08
+        },
+        {
+          "exec_us": 3274.558,
+          "five_us": 12624.012
+        },
+        {
+          "exec_us": 2656.664,
+          "five_us": 14489.708
+        },
+        {
+          "exec_us": 3572.296,
+          "five_us": 13843.644
+        },
+        {
+          "exec_us": 3303.811,
+          "five_us": 15625.975
+        },
+        {
+          "exec_us": 2989.182,
+          "five_us": 16642.21
+        }
+      ]
+    },
+    {
+      "name": "system-file",
+      "options": {
+        "bytes": 2097155,
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "put_us": {
+          "count": 1,
+          "median": 40677.278,
+          "p95": 40677.278,
+          "maximum": 40677.278
+        },
+        "get_us": {
+          "count": 1,
+          "median": 18175.877,
+          "p95": 18175.877,
+          "maximum": 18175.877
+        }
+      },
+      "samples": [
+        {
+          "put_us": 40677.278,
+          "get_us": 18175.877,
+          "sha256": "c6e67b7da6dfb241c04bff3211b82684ef4f304ab00d4b534ba87d444eb9b392"
+        }
+      ]
+    },
+    {
+      "name": "system-rewind",
+      "options": {
+        "mark_us": 221779.762,
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "rewind_to_read_us": {
+          "count": 6,
+          "median": 94632.0205,
+          "p95": 183098.513,
+          "maximum": 183098.513
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 988303.0,
+          "p95": 988303,
+          "maximum": 988303
+        }
+      },
+      "samples": [
+        {
+          "rewind_to_read_us": 183098.513,
+          "pss_kib": 988303
+        },
+        {
+          "rewind_to_read_us": 90115.137,
+          "pss_kib": 988303
+        },
+        {
+          "rewind_to_read_us": 77323.919,
+          "pss_kib": 988303
+        },
+        {
+          "rewind_to_read_us": 102977.506,
+          "pss_kib": 988303
+        },
+        {
+          "rewind_to_read_us": 74139.793,
+          "pss_kib": 988303
+        },
+        {
+          "rewind_to_read_us": 99148.904,
+          "pss_kib": 988303
+        }
+      ]
+    },
+    {
+      "name": "system-template",
+      "options": {
+        "capture_us": 555999.727,
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "branch_to_read_us": {
+          "count": 6,
+          "median": 111536.562,
+          "p95": 146802.158,
+          "maximum": 146802.158
+        },
+        "pss_kib": {
+          "count": 6,
+          "median": 37721.0,
+          "p95": 53804,
+          "maximum": 53804
+        }
+      },
+      "samples": [
+        {
+          "branch_to_read_us": 125031.437,
+          "pss_kib": 53804
+        },
+        {
+          "branch_to_read_us": 92633.717,
+          "pss_kib": 37501
+        },
+        {
+          "branch_to_read_us": 146802.158,
+          "pss_kib": 37605
+        },
+        {
+          "branch_to_read_us": 113507.569,
+          "pss_kib": 48444
+        },
+        {
+          "branch_to_read_us": 109565.555,
+          "pss_kib": 37837
+        },
+        {
+          "branch_to_read_us": 88378.315,
+          "pss_kib": 37443
+        }
+      ]
+    },
+    {
+      "name": "system-snapshot",
+      "options": {
+        "image": "ubuntu2404-cloud",
+        "cpus": 4,
+        "memory": 1024,
+        "console": "hvc0"
+      },
+      "summary": {
+        "save_us": {
+          "count": 1,
+          "median": 587023.862,
+          "p95": 587023.862,
+          "maximum": 587023.862
+        },
+        "restore_to_read_us": {
+          "count": 1,
+          "median": 134250.227,
+          "p95": 134250.227,
+          "maximum": 134250.227
+        },
+        "power_cycle_to_verified_us": {
+          "count": 1,
+          "median": 12420218.543,
+          "p95": 12420218.543,
+          "maximum": 12420218.543
+        }
+      },
+      "samples": [
+        {
+          "save_us": 587023.862,
+          "restore_to_read_us": 134250.227,
+          "power_cycle_to_verified_us": 12420218.543,
+          "distinct_generations": 15,
+          "forced_after_sync": true,
+          "sqlite_wal": true,
+          "reboot_id": "ebcdceaf-1d87-495f-b88d-d459525ea408"
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/cloud.py": "ea01e5bad879b748f2fa130f005cda6febabb6ceb5efe3c0f331e32ef0239ff2",
+    "../bench/system_tools.py": "058b131258776a37526e8482f62311036e76893113254b44094eb9c75c1d4235",
+    "../bloodbox.py": "08114c6000fb16d97f2ad38a093c2fdd5183bff3611820a500115e9772a643e7",
+    "../scripts/bloodbox-agent.service": "a604da58174990faa1de22ee062bd398ef95a7fb31e1d60508ac1845b01bd324",
+    "../sdk/nocloud.py": "aae98e7a1c6d6b170d999a69f175ef04ed4ae79e1e15b8d0a9eb1a21789a39ae",
+    "../sdk/processes.py": "911ccca71914ff8a1d98b08ff5d9592c671a2aae58c1254ebf3f342e2f9ed120",
+    "../sdk/serial.py": "f201eea5c30eae358b3d74bd60e110247b145d0be09e23282892be463e4ed2f2",
+    "../sdk/storage.py": "ab763d95b49d26f331027f97bab2863288595656284a4b0e211f6a5854f0707c",
+    "bloodbox": "97a21e4248f90f3dd944ef619f5458916d0ef10795640b7f7d15062e644057a8",
+    "bloodbox-agent": "d3bc54d86761b823640ab8ed8043df5ff77e5b29c13713a93b6208f04474b855",
+    "initrd": "351da9e73188872ee956a377f783a25c07f2809cf72b027d9e0e623f9bcb6848",
+    "kernels/debian13-cloud/boot-initrd": "e14dfeb7e16857e7a567b24445470a4877e6370e589ec5b9c174d6ff0ba948b9",
+    "kernels/debian13-cloud/vmlinuz": "bedb91c1e9d46402fd5fff6831533429c4861b66918eb201eb2bd9c63bba47b4",
+    "kernels/ubuntu/initrd": "512195822d4981e470568673905b736a77aab295e2263429770db1146990b803",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "kernels/ubuntu2404-cloud/boot-initrd": "0b16dcd0caa974e76c0cf3db6f8a0e94bcc3a68bd2f1f7672b52e249a706800a",
+    "kernels/ubuntu2404-cloud/vmgenid.ko": "70152d6d08adb868d790c2c9a3fd409068fd31cb1818ea5669f0457a52cf9ef0",
+    "kernels/ubuntu2404-cloud/vmlinuz": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "systems/alpine.ext4": "d44516a8014a1990bb2811b43245616f86a9270bd29729075fdeb94829a69a58",
+    "systems/debian13-cloud.raw": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+    "systems/ubuntu.ext4": "30683734c356dada96688cab3e0c809eaf3d470f029df0ce83f2e67ff7bfbc1d",
+    "systems/ubuntu2404-cloud.raw": "da738e39e4bc8a9635a40514a7fc31b5143eed6eacbcb14914bc6a9d4e209a5c",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-system": "ec2129c0095498a527b169386e364f0a66974b8f93f8de0e2cd789925a5f602c"
+  },
+  "finished_utc": "2026-12-29T19:19:36.671613+00:00"
+}

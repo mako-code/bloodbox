@@ -1,0 +1,17 @@
+[Unit]
+Description=Bloodbox local Virtio tool service
+After=basic.target
+ConditionKernelCommandLine=bloodbox.agent=1
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/bloodbox-agent
+Delegate=yes
+TasksMax=160
+KillMode=control-group
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStopSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# sha256  file  url   (hashes pinned after checking the publishers' OpenPGP signatures, see README)
+d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536 linux-6.18.71.tar.xz https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.71.tar.xz
+fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b e2fsprogs-1.47.4.tar.xz https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz
+dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3 make-4.4.1.tar.gz https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz
+6e226b732e1cd739464ad6862bd1a1aba42d7982922da7a53519631d24975181 sed-4.9.tar.xz https://ftp.gnu.org/gnu/sed/sed-4.9.tar.xz
+ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964 alpine-minirootfs-3.25.1-aarch64.tar.gz https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.1-aarch64.tar.gz
+5a1906794ced63a71a8119c3f211ef5f0bbe0a243001b4bbd41fdf80c5b219fd ubuntu-base-26.04.1-base-arm64.tar.gz https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-arm64.tar.gz

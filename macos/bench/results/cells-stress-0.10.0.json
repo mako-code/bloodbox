@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-29",
+ "version": "bloodbox 0.10.0 macos/arm64",
+ "seconds": 45.0,
+ "seed": 2612451846,
+ "vms_at_a_time": "alpine, ubuntu, python, node, each with 1 and 4 vCPU",
+ "vms": 264,
+ "cells": 7753,
+ "timed_out": 217,
+ "forked": 1856,
+ "checks": 17216,
+ "groups": 2580,
+ "group_steps": 5636,
+ "rolled_back": 1413,
+ "rewinds": 546,
+ "trials": 1716,
+ "killed": 74,
+ "refused": 435,
+ "snapshots": 343,
+ "differences": 0,
+ "files_left": []
+}

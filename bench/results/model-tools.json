@@ -1,0 +1,6865 @@
+{
+  "started_utc": "2026-12-29T19:43:28.304528+00:00",
+  "description": "Verify MCP catalog selection, request bytes and end-to-end file and process calls.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "mcp-read-eight",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 1640.8635,
+          "p95": 2555.59,
+          "maximum": 3233.078
+        }
+      },
+      "samples": [
+        {
+          "total_us": 2010.709,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1634
+        },
+        {
+          "total_us": 2570.532,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 2347.958,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1633.569,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1634
+        },
+        {
+          "total_us": 1634.279,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 1902.505,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2118.561,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1494.436,
+          "calls": 8,
+          "request_bytes": 830,
+          "reply_bytes": 1638
+        },
+        {
+          "total_us": 1959.327,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1448.275,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1314.69,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1372.644,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1605.848,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1469.796,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1662.539,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1752.293,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2104.13,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1500.535,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2243.435,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2360.567,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1729.652,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1224.328,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1365.623,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1458.425,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1459.595,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1288.161,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1450.864,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1338.843,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2374.148,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2165.082,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1742.492,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1635.67,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1704.441,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1498.896,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1714.852,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1624.05,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1648.539,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1341.414,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2725.774,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1687.551,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1786.822,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2729.087,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1644
+        },
+        {
+          "total_us": 1894.876,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1560.917,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2137.341,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2067.94,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1282.4,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2208.384,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 1609.247,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1498.996,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1375.372,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1402.653,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1546.557,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1390.914,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2484.949,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2555.59,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1607.137,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1499.187,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2121.742,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1702.012,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1612.999,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1410.154,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1618.94,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1919.258,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1701.979,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1492.916,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2017.469,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2632.323,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2186.802,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 1655.44,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1673.271,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1376.953,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1641.138,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1630.8,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1239.851,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1334.062,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1277.84,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1603.478,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1650.6,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1597.648,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1628.359,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1690.502,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1841.644,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1838.173,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1501.575,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1730.463,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1808.955,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1376.204,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1718.931,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1542.706,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1585.907,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1573.878,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1538.167,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1584.918,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1653.0,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1381.384,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1757.503,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1818.314,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1476.155,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2161.542,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1650
+        },
+        {
+          "total_us": 1727.692,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1667.149,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2578.022,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2175.952,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1590.678,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1815.694,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1758.272,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1650
+        },
+        {
+          "total_us": 1773.733,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1716.312,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1611.899,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1503.826,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1640.589,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1630.159,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1216.61,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1353.402,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1572.237,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1795.203,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1815.253,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1478.466,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1420.984,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2050.991,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1354.852,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1465.165,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1367.894,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2072.76,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1768.304,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 3233.078,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1779.713,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-many",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 332.563,
+          "p95": 527.683,
+          "maximum": 801.758
+        }
+      },
+      "samples": [
+        {
+          "total_us": 669.237,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 295.748,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 408.56,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 281.846,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 404.019,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 323.238,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 408.41,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 316.719,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 319.787,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 295.996,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 324.239,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 477.642,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 332.358,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 277.806,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 437.14,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 285.386,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 583.934,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 241.215,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 412.709,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 349.018,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 339.298,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 429.942,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 243.336,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 245.957,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 292.696,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 289.616,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 324.037,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 247.676,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 388.059,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 425.97,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 489.823,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 307.149,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 370.98,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 452.25,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 575.784,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 285.597,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 387.74,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 272.467,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 533.751,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 332.768,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 440.561,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 361.898,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 408.641,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 322.197,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 387.81,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 388.721,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 301.518,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 301.957,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 356.838,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 273.255,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 371.128,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 252.905,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 352.159,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 313.768,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 387.219,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 300.568,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 408.189,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 231.535,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 498.732,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 279.397,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 337.008,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 391.259,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 355.357,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 356.178,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 291.837,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 302.677,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 404.308,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 416.541,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 444.919,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 327.377,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 322.269,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 264.236,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 355.799,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 279.127,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 304.826,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 270.236,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 276.386,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 313.029,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 367.908,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 301.887,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 359.119,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 573.464,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 341.258,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 360.508,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 363.358,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 315.136,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 352.419,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 261.196,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 301.356,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 269.907,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 315.429,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 461.882,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 415.42,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 224.135,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 319.687,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 274.286,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 333.808,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 360.54,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 272.647,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 413.819,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 327.008,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 321.078,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 801.758,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 485.262,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 277.287,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 417.121,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 515.733,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 345.077,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 430.979,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 245.185,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 343.208,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 255.356,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 470.331,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 240.797,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 329.688,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 300.877,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 482.671,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 333.088,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 320.898,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 283.057,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 527.683,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 307.436,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 376.219,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 261.726,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 381.24,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 270.497,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 328.357,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 313.397,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        }
+      ]
+    },
+    {
+      "name": "mcp-exec",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 731.5575,
+          "p95": 1101.037,
+          "maximum": 2807.736
+        }
+      },
+      "samples": [
+        {
+          "total_us": 738.839,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 998.024,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 652.916,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 700.857,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 691.916,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 722.367,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 1285.05,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 143
+        },
+        {
+          "total_us": 955.562,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 760.909,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 711.107,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 683.147,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 732.077,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 628.855,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 662.676,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 774.948,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 734.968,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 764.117,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 688.876,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 667.787,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 798.379,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 611.784,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 554.384,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 579.433,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 529.992,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 710.307,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 670.825,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 582.694,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 671.507,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 717.358,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 813.96,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 681.995,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 912.871,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 872.812,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 893.771,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 941.623,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 733.268,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 662.936,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 586.734,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 848.22,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 985.454,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1331.251,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 867.48,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 781.729,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 743.697,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1383.652,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 2807.736,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 732.038,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 720.369,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 723.199,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 581.824,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 687.976,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 674.566,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 737.977,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 643.185,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 698.297,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 992.354,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 798.191,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 556.604,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 771.098,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 950.183,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 647.475,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 839.141,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 655.204,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 792.95,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 696.666,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 646.367,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 667.456,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1054.556,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 911.093,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1000.864,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 752.428,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 587.005,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 681.696,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 589.974,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 637.066,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 567.943,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 620.985,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 603.673,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 672.376,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 724.556,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 763.398,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1052.366,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 656.917,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 856.892,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 675.407,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 845.52,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 727.108,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 776.139,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 755.079,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 731.077,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 696.627,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 874.762,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 827.271,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 872.63,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 721.927,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 590.074,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 720.578,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 756.368,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 642.646,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 785.608,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 789.08,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 648.886,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 935.472,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 765.818,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 632.005,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 819.648,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 711.267,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1101.037,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 840.33,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 810.719,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1254.701,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 659.247,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 835.63,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 605.264,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 862.42,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 585.644,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 703.768,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1001.643,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 651.036,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 639.336,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1398.403,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 759.237,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 727.068,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 627.916,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 781.638,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 754.998,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 758.698,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 943.603,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 145
+        }
+      ]
+    },
+    {
+      "name": "mcp-atomic-five",
+      "options": {
+        "image": "alpine"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 6547.1630000000005,
+          "p95": 7798.447,
+          "maximum": 35847.652
+        }
+      },
+      "samples": [
+        {
+          "total_us": 6625.83,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6996.808,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6530.557,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6949.428,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6362.102,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6377.713,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 7798.447,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 427
+        },
+        {
+          "total_us": 6726.852,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6460.126,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6486.895,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6216.72,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5896.551,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6001.455,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6375.923,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6082.186,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 9797.556,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6022.175,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7062.72,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6835.954,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6629.11,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7120.922,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5942.914,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5948.274,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6165.257,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6058.844,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6645.05,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6248.26,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6383.845,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6098.768,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 10255.137,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6949.668,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7274.095,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7108.15,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7084.982,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6854.935,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6596.228,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6211.879,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6688.579,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6918.515,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7657.904,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6751.234,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6967.416,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7870.458,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6692.63,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6102.267,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7081.97,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 35847.652,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7143.243,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6621.799,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6258.231,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6307.822,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7027.32,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6187.948,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6252.91,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6033.255,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6454.315,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6528.717,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6659.85,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6750.723,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6486.966,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5953.484,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6184.428,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5904.732,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6635.76,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5995.904,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6209.758,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6167.937,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6785.013,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6434.254,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6590.668,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6598.74,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6477.405,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7196.682,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6441.044,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6505.826,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6424.315,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6054.426,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6928.886,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6383.504,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6755.013,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 5794.56,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7036.428,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6540.848,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7213.243,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 7253.043,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6598.377,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6291.141,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6759.763,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6934.826,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 428
+        },
+        {
+          "total_us": 6748.002,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 8028.993,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6687.85,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6173.928,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 8682.229,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5877.721,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5638.805,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5927.992,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6027.425,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5546.183,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7162.932,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5944.773,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5459.02,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5976.454,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5995.255,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5616.224,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6942.718,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6198.429,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6636.071,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6153.929,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6553.478,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6965.868,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6640.42,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6138.678,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5847.701,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 5667.417,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6877.265,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6039.877,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7696.035,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6315.563,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6694.95,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6511.185,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 7315.536,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6805.803,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6736.522,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6785.292,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6708.271,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6334.073,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        },
+        {
+          "total_us": 6575.118,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 429
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "all"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 115152.6415,
+          "p95": 172013.102,
+          "maximum": 172013.102
+        },
+        "list_us": {
+          "count": 12,
+          "median": 498.11699999999996,
+          "p95": 675.237,
+          "maximum": 675.237
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 85383.562,
+          "list_us": 491.352,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 78971.268,
+          "list_us": 489.652,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 76850.577,
+          "list_us": 585.114,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 123911.068,
+          "list_us": 533.433,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 112082.483,
+          "list_us": 577.304,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 135257.28,
+          "list_us": 504.882,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 172013.102,
+          "list_us": 675.237,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 127887.113,
+          "list_us": 666.416,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 124117.863,
+          "list_us": 472.361,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 118222.8,
+          "list_us": 473.463,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 73093.117,
+          "list_us": 382.449,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 83425.155,
+          "list_us": 427.48,
+          "tools": 37,
+          "reply_bytes": 18215
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "edit"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 119718.69750000001,
+          "p95": 137594.127,
+          "maximum": 137594.127
+        },
+        "list_us": {
+          "count": 12,
+          "median": 227.7055,
+          "p95": 281.757,
+          "maximum": 281.757
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 82190.436,
+          "list_us": 281.757,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 86896.158,
+          "list_us": 170.583,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 80893.124,
+          "list_us": 235.536,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 116875.229,
+          "list_us": 230.845,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 132686.609,
+          "list_us": 224.566,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 127675.068,
+          "list_us": 231.916,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 122562.166,
+          "list_us": 264.136,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 137594.127,
+          "list_us": 274.357,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 127864.401,
+          "list_us": 203.024,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 123006.966,
+          "list_us": 161.784,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 71400.847,
+          "list_us": 205.415,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 81002.397,
+          "list_us": 222.006,
+          "tools": 8,
+          "reply_bytes": 5461
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "alpine",
+        "selection": "inspect"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 102855.37700000001,
+          "p95": 132423.293,
+          "maximum": 132423.293
+        },
+        "list_us": {
+          "count": 12,
+          "median": 201.0805,
+          "p95": 239.156,
+          "maximum": 239.156
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 81166.659,
+          "list_us": 206.695,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 84610.323,
+          "list_us": 206.876,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 132423.293,
+          "list_us": 233.415,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 121690.954,
+          "list_us": 158.424,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 88444.706,
+          "list_us": 239.156,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 117266.048,
+          "list_us": 217.455,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 121126.42,
+          "list_us": 216.384,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 124988.633,
+          "list_us": 195.466,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 122523.215,
+          "list_us": 138.023,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 78278.67,
+          "list_us": 172.124,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 79860.249,
+          "list_us": 126.003,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 81372.526,
+          "list_us": 164.555,
+          "tools": 4,
+          "reply_bytes": 2564
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-eight",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 1872.5900000000001,
+          "p95": 2843.708,
+          "maximum": 3578.576
+        }
+      },
+      "samples": [
+        {
+          "total_us": 1372.693,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 1363.153,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 1943.977,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 1780.553,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1632
+        },
+        {
+          "total_us": 2290.205,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 2172.413,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1633
+        },
+        {
+          "total_us": 2545.191,
+          "calls": 8,
+          "request_bytes": 824,
+          "reply_bytes": 1634
+        },
+        {
+          "total_us": 1798.603,
+          "calls": 8,
+          "request_bytes": 830,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2132.931,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1600.349,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1540.897,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1586.328,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1521.407,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1383.143,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1773.583,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1546.967,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 3018.003,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2689.614,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 1805.064,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1800.773,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1904.195,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1485.865,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1531.987,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1936.667,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1920.546,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2457.749,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1820.203,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1417.995,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2434.198,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1789.173,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2843.708,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 1985.058,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1862.925,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1829.144,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2001.938,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1597.518,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1702.071,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1517.206,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2832.578,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2335.476,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 1783.993,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2136.252,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2027.908,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1525.066,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2433.848,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2334.106,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1767.452,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1758.772,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2131.971,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2380.197,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2320.706,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1904.816,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 3578.576,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 2168.383,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2429.288,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1396.344,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1822.973,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1702.151,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2138.851,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1876.635,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1693.42,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1417.764,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2057.379,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2224.884,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1642
+        },
+        {
+          "total_us": 2206.873,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2033.839,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1868.545,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2260.375,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 2157.832,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1737.791,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1844.044,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1581.468,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1826.044,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1693.871,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1862.735,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1740.622,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 2011.019,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 3560.425,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1643
+        },
+        {
+          "total_us": 2005.3,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1909.195,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2157.4,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1954.707,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 1968.588,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1858.494,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 3152.426,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1720.66,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1640
+        },
+        {
+          "total_us": 2517.98,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1654.469,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1342.543,
+          "calls": 8,
+          "request_bytes": 832,
+          "reply_bytes": 1641
+        },
+        {
+          "total_us": 1473.776,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1473.286,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2059.181,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1650
+        },
+        {
+          "total_us": 1409.504,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1590.249,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1732.882,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1733.472,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2476.79,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1712.531,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2388.676,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2059.658,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2079.561,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1780.003,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2112.94,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1589.079,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1396.574,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1638.018,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2202.862,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2260.844,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1639.94,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1721.152,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1889.986,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2606.533,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 3102.705,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1653
+        },
+        {
+          "total_us": 2474.829,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1919.486,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1700.152,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2942.201,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 2216.294,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1650
+        },
+        {
+          "total_us": 2023.388,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        },
+        {
+          "total_us": 1794.592,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1650
+        },
+        {
+          "total_us": 1554.297,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1424.324,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1521.927,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1408.335,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 1775.174,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2061.26,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2087.939,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1648
+        },
+        {
+          "total_us": 2479.308,
+          "calls": 8,
+          "request_bytes": 840,
+          "reply_bytes": 1649
+        }
+      ]
+    },
+    {
+      "name": "mcp-read-many",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 368.35400000000004,
+          "p95": 659.646,
+          "maximum": 1241.019
+        }
+      },
+      "samples": [
+        {
+          "total_us": 448.841,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 244.756,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1133
+        },
+        {
+          "total_us": 382.179,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 319.858,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 502.102,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 377.699,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 321.268,
+          "calls": 1,
+          "request_bytes": 174,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 296.777,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 659.646,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 365.518,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 343.798,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 240.666,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 523.062,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 338.618,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 427.46,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 299.117,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 410.52,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 402.86,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 350.668,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 310.088,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 407.479,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 275.616,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 326.868,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 278.566,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 495.622,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 612.365,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 487.561,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 315.467,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 500.742,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 353.458,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 431.02,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 310.228,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 327.378,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 338.899,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 420.48,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 330.108,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 447.72,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 283.697,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 631.435,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 368.899,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 425.141,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 331.448,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 443.71,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 284.257,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 621.105,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 1241.019,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 374.709,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 274.317,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 526.503,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 324.518,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 383.009,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 424.19,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 879.701,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 354.678,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 464.711,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 238.406,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 406.29,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 331.218,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 470.892,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 335.768,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 301.678,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 404.769,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 494.481,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 344.668,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 418.07,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 336.158,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 561.354,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 751.848,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 384.639,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 429.851,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 397.129,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 261.106,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 478.982,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 279.397,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 561.454,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 220.595,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 540.823,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 442.06,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 407.021,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 287.277,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 351.429,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 451.222,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 701.107,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 377.299,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 558.552,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 307.918,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 596.624,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 309.949,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1134
+        },
+        {
+          "total_us": 325.598,
+          "calls": 1,
+          "request_bytes": 175,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 273.297,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 339.068,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 321.848,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 316.137,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 291.907,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 406.721,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 332.957,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 414.381,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 367.74,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 663.356,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 321.839,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 430.27,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 315.019,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 358.288,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 317.207,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 367.809,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 304.177,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 367.048,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 269.997,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 427.17,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 308.016,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 384.298,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 387.389,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 527.753,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 284.887,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 395.629,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 308.627,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 1039.385,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 272.595,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1135
+        },
+        {
+          "total_us": 307.819,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 323.088,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 466.302,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 241.026,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 348.678,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 418.24,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 491.931,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 301.757,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 624.826,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        },
+        {
+          "total_us": 446.261,
+          "calls": 1,
+          "request_bytes": 176,
+          "reply_bytes": 1136
+        }
+      ]
+    },
+    {
+      "name": "mcp-exec",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 1665.29,
+          "p95": 2278.725,
+          "maximum": 7894.98
+        }
+      },
+      "samples": [
+        {
+          "total_us": 1470.966,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1374.253,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1575.428,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1626.869,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1786.983,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 2173.622,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1366.563,
+          "calls": 1,
+          "request_bytes": 108,
+          "reply_bytes": 144
+        },
+        {
+          "total_us": 1718.221,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1422.394,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1557.597,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1315.672,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1350.653,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1728.961,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1838.074,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1784.903,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 7894.98,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1765.642,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1992.318,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1630.31,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1318.182,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1638.619,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1335.902,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1784.163,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1734.582,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1995.798,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2288.355,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1565.327,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1995.318,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1620.749,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1912.705,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1823.234,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1689.69,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1431.084,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1450.155,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1619.179,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2189.723,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1968.777,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1553.308,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1702.561,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1739.542,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1772.672,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1773.472,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1981.857,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1444.325,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1858.774,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2101.51,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1527.137,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1600.858,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2504.65,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2119.121,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1724.172,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2020.448,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1742.972,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2196.073,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1941.317,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1683.79,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1613.449,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1719.261,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1665.39,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1527.607,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1552.507,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1717.781,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2154.532,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1674.951,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1938.596,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1733.262,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1622.859,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2018.298,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1665.19,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1329.342,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 2120.121,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1493.895,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1830.254,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1485.205,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1563.557,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1814.184,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1868.525,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1940.316,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1432.794,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1326.032,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1443.125,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1586.198,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1804.364,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1623.319,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1614.709,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1872.054,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1609.849,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1700.091,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1375.023,
+          "calls": 1,
+          "request_bytes": 109,
+          "reply_bytes": 145
+        },
+        {
+          "total_us": 1258.65,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1363.401,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1494.827,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1244.239,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1481.456,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1326.692,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1409.213,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2412.588,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2057.239,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1535.855,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1780.253,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1816.543,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1638.299,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1500.696,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1630.101,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1447.305,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1459.064,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1551.717,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1885.836,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1455.795,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1413.063,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1500.876,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1942.167,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1432.125,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1588.228,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2340.126,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1663.391,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1846.745,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2856.079,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1702.721,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1775.742,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2219.333,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1524.466,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1625.479,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1499.716,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2278.725,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1615.469,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 1535.937,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        },
+        {
+          "total_us": 2097.361,
+          "calls": 1,
+          "request_bytes": 110,
+          "reply_bytes": 146
+        }
+      ]
+    },
+    {
+      "name": "mcp-atomic-five",
+      "options": {
+        "image": "ubuntu"
+      },
+      "summary": {
+        "total_us": {
+          "count": 128,
+          "median": 11817.235,
+          "p95": 13601.197,
+          "maximum": 19653.912
+        }
+      },
+      "samples": [
+        {
+          "total_us": 11346.583,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 11027.705,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 11030.515,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 13519.395,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12685.315,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 12329.307,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 10987.604,
+          "calls": 1,
+          "request_bytes": 200,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 11037.735,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10385.46,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 432
+        },
+        {
+          "total_us": 11798.684,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10716.358,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10667.456,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12234.074,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12167.382,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12090.15,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12471.97,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12326.926,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12163.632,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11757.242,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11478.376,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11158.558,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 433
+        },
+        {
+          "total_us": 11203.14,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10798.71,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12869.6,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11839.444,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11761.113,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11136.208,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12770.186,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12328.936,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12813.898,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13219.598,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11716.731,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11305.131,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11691.211,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12154.252,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11572.978,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11533.777,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11341.052,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10839.13,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12571.842,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12476.689,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11462.195,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11480.966,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10966.034,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11824.904,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12494.301,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11586.319,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11821.965,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11785.533,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12966.232,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12724.466,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12899.64,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12940.241,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12272.705,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11911.816,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 14132.29,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11734.453,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11974.678,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12282.645,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11542.458,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12436.249,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11569.618,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12006.318,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 14227.342,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13614.958,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12383.478,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11966.328,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12802.397,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11479.836,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11495.036,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11436.694,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 10845.16,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11364.314,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12037.329,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11463.985,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12779.687,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12766.497,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12462.38,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12623.264,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11704.711,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12193.533,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11680.981,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13298.029,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13601.197,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12360.937,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13180.368,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 12451.808,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 13103.245,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11760.853,
+          "calls": 1,
+          "request_bytes": 201,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11668.191,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11830.576,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10824.47,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11482.617,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11367.962,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10989.084,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10985.384,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11661.49,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 19653.912,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11807.524,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11449.735,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11395.892,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11491.908,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12070.101,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10614.875,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 434
+        },
+        {
+          "total_us": 11130.248,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10941.823,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11474.896,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12231.374,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11016.035,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11812.505,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11955.836,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12578.231,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 13341.469,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11908.945,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11978.888,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11451.755,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12942.082,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12767.277,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 14041.017,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 12300.225,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11896.627,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11674.461,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11014.674,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10708.937,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 10257.547,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 432
+        },
+        {
+          "total_us": 13664.069,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11297.072,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        },
+        {
+          "total_us": 11559.129,
+          "calls": 1,
+          "request_bytes": 202,
+          "reply_bytes": 435
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "all"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 87933.353,
+          "p95": 145782.362,
+          "maximum": 145782.362
+        },
+        "list_us": {
+          "count": 12,
+          "median": 550.829,
+          "p95": 741.807,
+          "maximum": 741.807
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 96387.425,
+          "list_us": 665.635,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 76714.004,
+          "list_us": 467.321,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 74533.511,
+          "list_us": 533.092,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 96660.452,
+          "list_us": 567.835,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 78882.107,
+          "list_us": 741.807,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 145782.362,
+          "list_us": 639.007,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 88545.397,
+          "list_us": 664.056,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 94716.556,
+          "list_us": 479.472,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 90611.288,
+          "list_us": 446.08,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 80873.993,
+          "list_us": 533.823,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 79522.301,
+          "list_us": 607.715,
+          "tools": 37,
+          "reply_bytes": 18215
+        },
+        {
+          "through_catalog_us": 87321.309,
+          "list_us": 454.611,
+          "tools": 37,
+          "reply_bytes": 18215
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "edit"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 85476.394,
+          "p95": 154310.759,
+          "maximum": 154310.759
+        },
+        "list_us": {
+          "count": 12,
+          "median": 258.5665,
+          "p95": 347.378,
+          "maximum": 347.378
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 76337.575,
+          "list_us": 203.444,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 84472.74,
+          "list_us": 204.365,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 80655.588,
+          "list_us": 224.867,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 83630.708,
+          "list_us": 267.356,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 81649.722,
+          "list_us": 229.656,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 150659.971,
+          "list_us": 185.735,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 87732.128,
+          "list_us": 299.238,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 86480.048,
+          "list_us": 282.917,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 93867.946,
+          "list_us": 347.378,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 77566.354,
+          "list_us": 261.357,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 101272.963,
+          "list_us": 270.947,
+          "tools": 8,
+          "reply_bytes": 5461
+        },
+        {
+          "through_catalog_us": 154310.759,
+          "list_us": 255.776,
+          "tools": 8,
+          "reply_bytes": 5461
+        }
+      ]
+    },
+    {
+      "name": "mcp-catalog",
+      "options": {
+        "image": "ubuntu",
+        "selection": "inspect"
+      },
+      "summary": {
+        "through_catalog_us": {
+          "count": 12,
+          "median": 88059.62599999999,
+          "p95": 150522.387,
+          "maximum": 150522.387
+        },
+        "list_us": {
+          "count": 12,
+          "median": 183.3745,
+          "p95": 275.357,
+          "maximum": 275.357
+        }
+      },
+      "samples": [
+        {
+          "through_catalog_us": 79533.001,
+          "list_us": 171.794,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 73574.368,
+          "list_us": 168.063,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 84124.701,
+          "list_us": 167.383,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 88626.5,
+          "list_us": 175.974,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 88893.456,
+          "list_us": 275.357,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 112649.847,
+          "list_us": 157.694,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 150522.387,
+          "list_us": 221.395,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 84442.969,
+          "list_us": 186.254,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 90526.465,
+          "list_us": 231.286,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 138962.709,
+          "list_us": 180.495,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 86619.472,
+          "list_us": 249.366,
+          "tools": 4,
+          "reply_bytes": 2564
+        },
+        {
+          "through_catalog_us": 87492.752,
+          "list_us": 192.974,
+          "tools": 4,
+          "reply_bytes": 2564
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/model_tools.py": "bf0bbb919e5969f2aa036723ba450a8c461a1a1d0bcb8ea6cb21a0ea737ccf7f",
+    "../bloodbox": "eb9c22f0028f190a11589d5e5d6279486d4fcd504a9741b6062686d5033742d6",
+    "../host/mcp.blood": "1aed7ec12a22659df2354dfc91cbb95f1846bf86f9bcd299b81cbfc5246f6c8c",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "f7e954e9cae1846804517191472a7bc47dc1b9f46bb41828b224f72aecb09824",
+    "initrd": "351da9e73188872ee956a377f783a25c07f2809cf72b027d9e0e623f9bcb6848",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028"
+  },
+  "finished_utc": "2026-12-29T19:43:41.175389+00:00"
+}

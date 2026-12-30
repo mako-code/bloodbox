@@ -1,0 +1,1243 @@
+{
+  "started_utc": "2026-12-29T14:30:10.164526+00:00",
+  "host": "7.3.0-23-generic",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "python": "3.14.4",
+  "boots": 20,
+  "calls": 200,
+  "blocks": 4,
+  "tools": [
+    "bloodbox",
+    "microsandbox",
+    "firecracker",
+    "qemu",
+    "cloud-hypervisor",
+    "libkrun",
+    "boxlite",
+    "smolvm",
+    "bubblewrap",
+    "crun",
+    "runc",
+    "gvisor"
+  ],
+  "images": [
+    "alpine",
+    "ubuntu"
+  ],
+  "sha256": {
+    "../.tools/boxlite/lib/python3.13/site-packages/boxlite/boxlite.cpython-313-x86_64-linux-gnu.so": "55f4ddb1c0c212298d06b3578664e7d5d6c9c141c66bde489749a9e35f511d89",
+    "../.tools/ch/v55.0": "ce7133bf535ed5a4e2a63ea1f26025445a5b1241f73ddfb81ff2fbcb2e803a59",
+    "../.tools/gvisor/runsc": "c12f4c793e97c233615403860f6cfba168fdcba5f1876bf4a1e8381380eb210e",
+    "../.tools/libkrun/target/release/libkrun.so": "7947de0de9596454ec2561145a11d957ca5f790f66891ebda5d3e14daf149d50",
+    "../.tools/smolvm/release.tar.gz": "4e252cf0950edb6aecf8015f02f0b7b513ca631b2a490722a677cb59dd09af3d",
+    "../.tools/smolvm/smolvm-1.46.2-linux-x86_64/lib/libkrun.so": "2f458ea5b605f20357077ff3bfbffa3d635cfc702e0c0a4858ef0e7a2b25b1f1",
+    "../.tools/smolvm/smolvm-1.46.2-linux-x86_64/lib/libkrunfw.so": "26678b5a5163927a2e5909b318c8e1e4b18042a5d66d72c5e79d50be15eaa8c6",
+    "../.tools/smolvm/smolvm-1.46.2-linux-x86_64/smolvm": "b67b25f363403e19deceb6897e5a4d94be30a079f8cb751372782f17fc99003a",
+    "../.tools/smolvm/smolvm-1.46.2-linux-x86_64/smolvm-bin": "c69c8fb33cb2021045e5cdfce003b649282d878e6473208c321d2ebaaf226db4",
+    "../bench/agent_image.py": "8f2044844f2bb164ece2e5193121da74c6761a459f377c470de2c1fa77e5e316",
+    "../bench/agent_vms.py": "829dfc278b33bc090eccfe9ea7af435343064dcc566d927fb212e9303a5198cd",
+    "../bench/boxlite.lock": "3618e2456a35265d7a8d9ae67bc219ab6b90965c0696e46b1f8c2e1cc848bc6c",
+    "../bench/checkpoints.py": "ff98e67597a82b07dd00c097a3962f8dc5e600e155f7069dc2bf8a0f282ec2bd",
+    "../bench/firecracker_bench.py": "5d951d0782bac515deb20f3b4c9d319d5f714b4d0bba1553643691617d6fe756",
+    "../bench/firecracker_init.c": "2eb3159910cbc86d127beb310d655a66a02376e711e8c30ce0709a25a257a889",
+    "../bench/matrix.py": "452f8b8288c4f68c8b4f165d22573943e322dc21a096233e4bfa2360a9e164be",
+    "../bench/microsandbox_bench.py": "fbbf9e954f5b644e23cbeea1e9d40732a69c15860530a516b1b1a50a7cfb6ab8",
+    "../bench/run.py": "26df9fd27ce360340183f1b46ee01e63af2c78e9beaa4967d4bdd36aee6f37b3",
+    "../bench/smolvm.sh": "af55ae0ff97d2969ae39e7b877b38f816eac9f0d3417fb3ee8b7c7127cb9508d",
+    "../bench/workload.py": "ef34585c39172a57463609457d675b5b41d1b4d2f9f82adec32e096212ee855a",
+    "../bloodbox.py": "44fd88c03f943c2152a180e2be231e4fea6e74db8c0d09fc8bd7d0054e816796",
+    "../sdk/__init__.py": "64aec6558a21781b921f909e413d1efd59a4d0a31a180b7a20ab5b2131d7b4fd",
+    "../sdk/asynchronous.py": "3fa895bc52d4fde6010cfa212cc295cfe0b56574765104853cf4854cf1d5a79c",
+    "../sdk/changes.py": "0e7584ffb1f7752b3b8a6bec936c4cb3b1b235b1b5f0724f718aa6f7759cddc5",
+    "../sdk/channel.py": "34c1e3fa2b16e559b987ba85d06a57ab4c2092c1b94134e517b3b0fa55ab7389",
+    "../sdk/commit.py": "893560debb74198e9f43b956d9b405f6d90f1fe36505045bfdf6c42eb7ea9114",
+    "../sdk/containers.py": "fcd649a8c6a4aef083fcf78f7c4c12da502f19aa2d354969f7e93024a1602f1c",
+    "../sdk/jobs.py": "3f98182918b65775b865307fc64737f5cf5d7412a2f15d7eea22f9ef88c1a9c2",
+    "../sdk/link.py": "4d2d08c6e247f83aebe26438e22e73fd11b589f63f8a4a4aa80cf706ce1d4e24",
+    "../sdk/lsp.py": "b6750288471e6a3ac5ce899dfbf9c6364633e6ffb423234392e578f312c1b15e",
+    "../sdk/pools.py": "136636017ed63f7d1b72ded1db3a27af409741b7b3840d1ee39164eef3c97683",
+    "../sdk/processes.py": "911ccca71914ff8a1d98b08ff5d9592c671a2aae58c1254ebf3f342e2f9ed120",
+    "../sdk/rollouts.py": "b862404467211956c238913d50814b9e62301cc11de5932715a0225f061ba04c",
+    "../sdk/serial.py": "98bf32629ba1ce83b9f19c0c8e5ac5d3ba4eb45b1e37cf7acbbbbbf435026bf9",
+    "../sdk/storage.py": "be1b23f4b295bbd7cf492a228f1a5816aac138bda8dcc1d8154826e39c806761",
+    "../sdk/streams.py": "4038e4ad20ebb23521f7d95e17a4bead0b1254f7e69a63c565d938f9e0396564",
+    "agent-images/alpine.tar": "8f48b944d41b23d2647a007eb36255cb2cd806a3e6c9f756ab3f6e42d0fb19ca",
+    "agent-images/alpine/blobs/sha256/a404ee59cbdf8f0293e8aad556fb98ee82c3a9c99c63639055eeb1b762b9eab6": "a404ee59cbdf8f0293e8aad556fb98ee82c3a9c99c63639055eeb1b762b9eab6",
+    "agent-images/alpine/blobs/sha256/b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53": "b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53",
+    "agent-images/alpine/blobs/sha256/f225e903afeba17b9e23bea2a1c4fe4f30c6fba31d554f366909ec33c3c8bd45": "f225e903afeba17b9e23bea2a1c4fe4f30c6fba31d554f366909ec33c3c8bd45",
+    "agent-images/alpine/index.json": "1254c95cc86892d486579dadd52a02c2c0b966c1817361964288f61fbfb86ad9",
+    "agent-images/alpine/oci-layout": "561356159fc692da9a55978e206a495b7835abcc4778fa9d13138a0530304878",
+    "agent-images/ubuntu.tar": "121ae727d361d6ef5e0718747e0285240806018bbe4ce90d77d60e44111f7302",
+    "agent-images/ubuntu/blobs/sha256/3b07c2e66e2a1d24d8350f84523a5bb242873e2686f25d606c81a964738a8163": "3b07c2e66e2a1d24d8350f84523a5bb242873e2686f25d606c81a964738a8163",
+    "agent-images/ubuntu/blobs/sha256/975727dcf5a60f720292316faae430e33a371f032168e5e7fce0b2784cebbea2": "975727dcf5a60f720292316faae430e33a371f032168e5e7fce0b2784cebbea2",
+    "agent-images/ubuntu/blobs/sha256/e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86": "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86",
+    "agent-images/ubuntu/index.json": "05275ded03185dc98502d3f0bdccee500f4663d133cbc3c99847087ecae744b6",
+    "agent-images/ubuntu/oci-layout": "561356159fc692da9a55978e206a495b7835abcc4778fa9d13138a0530304878",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bb-krun": "89404b6296c79f119de1fa6003695e7ef069e8998be467c9e12a298817f4e551",
+    "bloodbox": "2f65603b54e74c32c02ac6595360da086678019c939125690d5207181efcc80b",
+    "initrd": "9f8a27ca4ab572888b94a0d85426a07bad03f2888859952979fcf2e5c7478131",
+    "kernel-text": "9eee74a64f8ef0e29152570b06023f2bd2de1a16650fb04a677f6d6b621e1bbb",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-pci": "bdb7f13f37d1319f22d5d973dee6dfc0ed37355aea87c578d8ad3d0ff02f8e70"
+  },
+  "order": [
+    {
+      "block": 1,
+      "tool": "bloodbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:30:10.165447+00:00",
+      "load": [
+        5.09228515625,
+        7.2431640625,
+        8.04345703125
+      ],
+      "seconds": 3.534
+    },
+    {
+      "block": 1,
+      "tool": "bloodbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:30:13.700365+00:00",
+      "load": [
+        6.0458984375,
+        7.4052734375,
+        8.091796875
+      ],
+      "seconds": 3.919
+    },
+    {
+      "block": 1,
+      "tool": "microsandbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:30:17.620253+00:00",
+      "load": [
+        5.6416015625,
+        7.298828125,
+        8.05322265625
+      ],
+      "seconds": 24.942
+    },
+    {
+      "block": 1,
+      "tool": "microsandbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:30:42.563034+00:00",
+      "load": [
+        4.5576171875,
+        6.9052734375,
+        7.90185546875
+      ],
+      "seconds": 24.521
+    },
+    {
+      "block": 1,
+      "tool": "firecracker",
+      "image": "alpine",
+      "utc": "2026-12-29T14:31:07.085646+00:00",
+      "load": [
+        7.5849609375,
+        7.48486328125,
+        8.0732421875
+      ],
+      "seconds": 6.667
+    },
+    {
+      "block": 1,
+      "tool": "firecracker",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:31:13.754139+00:00",
+      "load": [
+        7.3671875,
+        7.43701171875,
+        8.05126953125
+      ],
+      "seconds": 7.587
+    },
+    {
+      "block": 1,
+      "tool": "qemu",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:31:21.342895+00:00",
+      "load": [
+        7.09716796875,
+        7.3798828125,
+        8.029296875
+      ],
+      "seconds": 6.374
+    },
+    {
+      "block": 1,
+      "tool": "qemu",
+      "image": "alpine",
+      "utc": "2026-12-29T14:31:27.717906+00:00",
+      "load": [
+        6.681640625,
+        7.2841796875,
+        7.99072265625
+      ],
+      "seconds": 5.588
+    },
+    {
+      "block": 1,
+      "tool": "cloud-hypervisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:31:33.306814+00:00",
+      "load": [
+        6.78759765625,
+        7.29638671875,
+        7.9912109375
+      ],
+      "seconds": 4.045
+    },
+    {
+      "block": 1,
+      "tool": "cloud-hypervisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:31:37.353615+00:00",
+      "load": [
+        6.40380859375,
+        7.2080078125,
+        7.958984375
+      ],
+      "seconds": 4.442
+    },
+    {
+      "block": 1,
+      "tool": "libkrun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:31:41.797196+00:00",
+      "load": [
+        6.40380859375,
+        7.2080078125,
+        7.958984375
+      ],
+      "seconds": 3.836
+    },
+    {
+      "block": 1,
+      "tool": "libkrun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:31:45.633852+00:00",
+      "load": [
+        5.890625,
+        7.087890625,
+        7.916015625
+      ],
+      "seconds": 3.583
+    },
+    {
+      "block": 1,
+      "tool": "boxlite",
+      "image": "alpine",
+      "utc": "2026-12-29T14:31:49.217832+00:00",
+      "load": [
+        6.1396484375,
+        7.1201171875,
+        7.921875
+      ],
+      "seconds": 19.174
+    },
+    {
+      "block": 1,
+      "tool": "boxlite",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:32:08.392612+00:00",
+      "load": [
+        7.5224609375,
+        7.3974609375,
+        7.9970703125
+      ],
+      "seconds": 25.663
+    },
+    {
+      "block": 1,
+      "tool": "smolvm",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:32:34.056857+00:00",
+      "load": [
+        8.87158203125,
+        7.69482421875,
+        8.07763671875
+      ],
+      "seconds": 49.382
+    },
+    {
+      "block": 1,
+      "tool": "smolvm",
+      "image": "alpine",
+      "utc": "2026-12-29T14:33:23.440279+00:00",
+      "load": [
+        8.46337890625,
+        7.88037109375,
+        8.12744140625
+      ],
+      "seconds": 34.3
+    },
+    {
+      "block": 1,
+      "tool": "bubblewrap",
+      "image": "alpine",
+      "utc": "2026-12-29T14:33:57.742625+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 0.428
+    },
+    {
+      "block": 1,
+      "tool": "bubblewrap",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:33:58.172140+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 0.881
+    },
+    {
+      "block": 1,
+      "tool": "crun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:33:59.054667+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 0.826
+    },
+    {
+      "block": 1,
+      "tool": "crun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:33:59.881631+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 0.389
+    },
+    {
+      "block": 1,
+      "tool": "runc",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:00.272572+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 0.781
+    },
+    {
+      "block": 1,
+      "tool": "runc",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:01.055315+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 1.191
+    },
+    {
+      "block": 1,
+      "tool": "gvisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:02.247265+00:00",
+      "load": [
+        7.7021484375,
+        7.8017578125,
+        8.0947265625
+      ],
+      "seconds": 3.307
+    },
+    {
+      "block": 1,
+      "tool": "gvisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:05.554952+00:00",
+      "load": [
+        7.4853515625,
+        7.7548828125,
+        8.07763671875
+      ],
+      "seconds": 1.973
+    },
+    {
+      "block": 2,
+      "tool": "gvisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:07.530153+00:00",
+      "load": [
+        7.3662109375,
+        7.7255859375,
+        8.06640625
+      ],
+      "seconds": 2.15
+    },
+    {
+      "block": 2,
+      "tool": "gvisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:09.681330+00:00",
+      "load": [
+        7.3662109375,
+        7.7255859375,
+        8.06640625
+      ],
+      "seconds": 3.124
+    },
+    {
+      "block": 2,
+      "tool": "runc",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:12.808407+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 1.094
+    },
+    {
+      "block": 2,
+      "tool": "runc",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:13.903676+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 0.567
+    },
+    {
+      "block": 2,
+      "tool": "crun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:14.471430+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 0.376
+    },
+    {
+      "block": 2,
+      "tool": "crun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:14.847973+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 0.793
+    },
+    {
+      "block": 2,
+      "tool": "bubblewrap",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:15.641928+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 0.812
+    },
+    {
+      "block": 2,
+      "tool": "bubblewrap",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:16.454617+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 0.365
+    },
+    {
+      "block": 2,
+      "tool": "smolvm",
+      "image": "alpine",
+      "utc": "2026-12-29T14:34:16.820705+00:00",
+      "load": [
+        7.8974609375,
+        7.830078125,
+        8.0986328125
+      ],
+      "seconds": 35.321
+    },
+    {
+      "block": 2,
+      "tool": "smolvm",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:34:52.142784+00:00",
+      "load": [
+        8.52197265625,
+        7.92724609375,
+        8.11767578125
+      ],
+      "seconds": 47.33
+    },
+    {
+      "block": 2,
+      "tool": "boxlite",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:35:39.474630+00:00",
+      "load": [
+        6.7978515625,
+        7.56396484375,
+        7.9833984375
+      ],
+      "seconds": 26.062
+    },
+    {
+      "block": 2,
+      "tool": "boxlite",
+      "image": "alpine",
+      "utc": "2026-12-29T14:36:05.538541+00:00",
+      "load": [
+        7.20654296875,
+        7.5986328125,
+        7.98388671875
+      ],
+      "seconds": 18.452
+    },
+    {
+      "block": 2,
+      "tool": "libkrun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:36:23.991823+00:00",
+      "load": [
+        7.666015625,
+        7.67431640625,
+        8.00048828125
+      ],
+      "seconds": 3.93
+    },
+    {
+      "block": 2,
+      "tool": "libkrun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:36:27.923683+00:00",
+      "load": [
+        7.3720703125,
+        7.61328125,
+        7.978515625
+      ],
+      "seconds": 3.918
+    },
+    {
+      "block": 2,
+      "tool": "cloud-hypervisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:36:31.842928+00:00",
+      "load": [
+        7.3720703125,
+        7.61328125,
+        7.978515625
+      ],
+      "seconds": 4.796
+    },
+    {
+      "block": 2,
+      "tool": "cloud-hypervisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:36:36.641081+00:00",
+      "load": [
+        7.021484375,
+        7.53662109375,
+        7.95166015625
+      ],
+      "seconds": 4.261
+    },
+    {
+      "block": 2,
+      "tool": "qemu",
+      "image": "alpine",
+      "utc": "2026-12-29T14:36:40.903593+00:00",
+      "load": [
+        6.779296875,
+        7.4775390625,
+        7.93017578125
+      ],
+      "seconds": 5.583
+    },
+    {
+      "block": 2,
+      "tool": "qemu",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:36:46.487347+00:00",
+      "load": [
+        6.556640625,
+        7.41943359375,
+        7.90869140625
+      ],
+      "seconds": 6.172
+    },
+    {
+      "block": 2,
+      "tool": "firecracker",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:36:52.660972+00:00",
+      "load": [
+        6.60546875,
+        7.40478515625,
+        7.89892578125
+      ],
+      "seconds": 7.303
+    },
+    {
+      "block": 2,
+      "tool": "firecracker",
+      "image": "alpine",
+      "utc": "2026-12-29T14:36:59.965309+00:00",
+      "load": [
+        6.4765625,
+        7.36474609375,
+        7.88330078125
+      ],
+      "seconds": 6.64
+    },
+    {
+      "block": 2,
+      "tool": "microsandbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:37:06.607462+00:00",
+      "load": [
+        6.19775390625,
+        7.2919921875,
+        7.85693359375
+      ],
+      "seconds": 23.68
+    },
+    {
+      "block": 2,
+      "tool": "microsandbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:37:30.288668+00:00",
+      "load": [
+        5.58251953125,
+        7.05908203125,
+        7.763671875
+      ],
+      "seconds": 23.397
+    },
+    {
+      "block": 2,
+      "tool": "bloodbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:37:53.687205+00:00",
+      "load": [
+        5.63525390625,
+        6.943359375,
+        7.70556640625
+      ],
+      "seconds": 4.005
+    },
+    {
+      "block": 2,
+      "tool": "bloodbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:37:57.694190+00:00",
+      "load": [
+        5.583984375,
+        6.91064453125,
+        7.69091796875
+      ],
+      "seconds": 3.518
+    },
+    {
+      "block": 3,
+      "tool": "qemu",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:38:01.213460+00:00",
+      "load": [
+        5.583984375,
+        6.91064453125,
+        7.69091796875
+      ],
+      "seconds": 6.436
+    },
+    {
+      "block": 3,
+      "tool": "qemu",
+      "image": "alpine",
+      "utc": "2026-12-29T14:38:07.650854+00:00",
+      "load": [
+        5.728515625,
+        6.8974609375,
+        7.677734375
+      ],
+      "seconds": 5.647
+    },
+    {
+      "block": 3,
+      "tool": "cloud-hypervisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:38:13.299167+00:00",
+      "load": [
+        6.15087890625,
+        6.9658203125,
+        7.69580078125
+      ],
+      "seconds": 4.269
+    },
+    {
+      "block": 3,
+      "tool": "cloud-hypervisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:38:17.569215+00:00",
+      "load": [
+        5.8984375,
+        6.89990234375,
+        7.67041015625
+      ],
+      "seconds": 4.609
+    },
+    {
+      "block": 3,
+      "tool": "libkrun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:38:22.179580+00:00",
+      "load": [
+        5.8984375,
+        6.89990234375,
+        7.67041015625
+      ],
+      "seconds": 3.78
+    },
+    {
+      "block": 3,
+      "tool": "libkrun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:38:25.960795+00:00",
+      "load": [
+        5.90673828125,
+        6.884765625,
+        7.6611328125
+      ],
+      "seconds": 3.669
+    },
+    {
+      "block": 3,
+      "tool": "boxlite",
+      "image": "alpine",
+      "utc": "2026-12-29T14:38:29.631311+00:00",
+      "load": [
+        5.75390625,
+        6.83642578125,
+        7.64111328125
+      ],
+      "seconds": 18.261
+    },
+    {
+      "block": 3,
+      "tool": "boxlite",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:38:47.894011+00:00",
+      "load": [
+        5.52685546875,
+        6.716796875,
+        7.583984375
+      ],
+      "seconds": 25.047
+    },
+    {
+      "block": 3,
+      "tool": "smolvm",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:39:12.942108+00:00",
+      "load": [
+        6.0908203125,
+        6.78076171875,
+        7.58349609375
+      ],
+      "seconds": 50.895
+    },
+    {
+      "block": 3,
+      "tool": "smolvm",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:03.839316+00:00",
+      "load": [
+        8.052734375,
+        7.09130859375,
+        7.6396484375
+      ],
+      "seconds": 39.151
+    },
+    {
+      "block": 3,
+      "tool": "bubblewrap",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:42.992278+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 0.392
+    },
+    {
+      "block": 3,
+      "tool": "bubblewrap",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:40:43.385489+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 0.864
+    },
+    {
+      "block": 3,
+      "tool": "crun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:40:44.251605+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 0.882
+    },
+    {
+      "block": 3,
+      "tool": "crun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:45.135190+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 0.42
+    },
+    {
+      "block": 3,
+      "tool": "runc",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:45.556110+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 0.677
+    },
+    {
+      "block": 3,
+      "tool": "runc",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:40:46.234643+00:00",
+      "load": [
+        13.50439453125,
+        8.630859375,
+        8.1357421875
+      ],
+      "seconds": 1.378
+    },
+    {
+      "block": 3,
+      "tool": "gvisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:40:47.613540+00:00",
+      "load": [
+        12.9033203125,
+        8.5869140625,
+        8.1240234375
+      ],
+      "seconds": 3.331
+    },
+    {
+      "block": 3,
+      "tool": "gvisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:50.945463+00:00",
+      "load": [
+        12.9033203125,
+        8.5869140625,
+        8.1240234375
+      ],
+      "seconds": 2.275
+    },
+    {
+      "block": 3,
+      "tool": "bloodbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:40:53.223602+00:00",
+      "load": [
+        14.6728515625,
+        9.02587890625,
+        8.2685546875
+      ],
+      "seconds": 3.834
+    },
+    {
+      "block": 3,
+      "tool": "bloodbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:40:57.059833+00:00",
+      "load": [
+        14.6728515625,
+        9.02587890625,
+        8.2685546875
+      ],
+      "seconds": 4.097
+    },
+    {
+      "block": 3,
+      "tool": "microsandbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:41:01.158963+00:00",
+      "load": [
+        14.05810546875,
+        8.9921875,
+        8.26171875
+      ],
+      "seconds": 29.309
+    },
+    {
+      "block": 3,
+      "tool": "microsandbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:41:30.469593+00:00",
+      "load": [
+        14.78564453125,
+        9.69970703125,
+        8.52392578125
+      ],
+      "seconds": 26.599
+    },
+    {
+      "block": 3,
+      "tool": "firecracker",
+      "image": "alpine",
+      "utc": "2026-12-29T14:41:57.069543+00:00",
+      "load": [
+        16.59765625,
+        10.54248046875,
+        8.83544921875
+      ],
+      "seconds": 7.648
+    },
+    {
+      "block": 3,
+      "tool": "firecracker",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:42:04.719440+00:00",
+      "load": [
+        16.5185546875,
+        10.72314453125,
+        8.91259765625
+      ],
+      "seconds": 8.603
+    },
+    {
+      "block": 4,
+      "tool": "firecracker",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:42:13.323609+00:00",
+      "load": [
+        16.19775390625,
+        10.84765625,
+        8.97265625
+      ],
+      "seconds": 8.063
+    },
+    {
+      "block": 4,
+      "tool": "firecracker",
+      "image": "alpine",
+      "utc": "2026-12-29T14:42:21.388238+00:00",
+      "load": [
+        16.42236328125,
+        10.9833984375,
+        9.02685546875
+      ],
+      "seconds": 7.514
+    },
+    {
+      "block": 4,
+      "tool": "microsandbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:42:28.903995+00:00",
+      "load": [
+        16.9208984375,
+        11.2783203125,
+        9.14453125
+      ],
+      "seconds": 26.761
+    },
+    {
+      "block": 4,
+      "tool": "microsandbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:42:55.666705+00:00",
+      "load": [
+        18.1376953125,
+        12.02490234375,
+        9.44921875
+      ],
+      "seconds": 25.886
+    },
+    {
+      "block": 4,
+      "tool": "bloodbox",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:43:21.555232+00:00",
+      "load": [
+        15.04345703125,
+        11.78271484375,
+        9.43798828125
+      ],
+      "seconds": 4.249
+    },
+    {
+      "block": 4,
+      "tool": "bloodbox",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:25.806219+00:00",
+      "load": [
+        14.39892578125,
+        11.703125,
+        9.4248046875
+      ],
+      "seconds": 3.595
+    },
+    {
+      "block": 4,
+      "tool": "gvisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:29.403177+00:00",
+      "load": [
+        13.72607421875,
+        11.6083984375,
+        9.40625
+      ],
+      "seconds": 2.182
+    },
+    {
+      "block": 4,
+      "tool": "gvisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:43:31.586814+00:00",
+      "load": [
+        13.72607421875,
+        11.6083984375,
+        9.40625
+      ],
+      "seconds": 3.188
+    },
+    {
+      "block": 4,
+      "tool": "runc",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:43:34.776832+00:00",
+      "load": [
+        12.78662109375,
+        11.44873046875,
+        9.3662109375
+      ],
+      "seconds": 1.119
+    },
+    {
+      "block": 4,
+      "tool": "runc",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:35.897309+00:00",
+      "load": [
+        12.78662109375,
+        11.44873046875,
+        9.3662109375
+      ],
+      "seconds": 0.647
+    },
+    {
+      "block": 4,
+      "tool": "crun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:36.545958+00:00",
+      "load": [
+        12.78662109375,
+        11.44873046875,
+        9.3662109375
+      ],
+      "seconds": 0.417
+    },
+    {
+      "block": 4,
+      "tool": "crun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:43:36.965666+00:00",
+      "load": [
+        12.78662109375,
+        11.44873046875,
+        9.3662109375
+      ],
+      "seconds": 0.826
+    },
+    {
+      "block": 4,
+      "tool": "bubblewrap",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:43:37.794000+00:00",
+      "load": [
+        12.32275390625,
+        11.37451171875,
+        9.35302734375
+      ],
+      "seconds": 0.856
+    },
+    {
+      "block": 4,
+      "tool": "bubblewrap",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:38.651897+00:00",
+      "load": [
+        12.32275390625,
+        11.37451171875,
+        9.35302734375
+      ],
+      "seconds": 0.372
+    },
+    {
+      "block": 4,
+      "tool": "smolvm",
+      "image": "alpine",
+      "utc": "2026-12-29T14:43:39.024914+00:00",
+      "load": [
+        12.32275390625,
+        11.37451171875,
+        9.35302734375
+      ],
+      "seconds": 37.985
+    },
+    {
+      "block": 4,
+      "tool": "smolvm",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:44:17.012556+00:00",
+      "load": [
+        13.2919921875,
+        11.765625,
+        9.56201171875
+      ],
+      "seconds": 48.752
+    },
+    {
+      "block": 4,
+      "tool": "boxlite",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:45:05.766658+00:00",
+      "load": [
+        12.52587890625,
+        11.6484375,
+        9.62939453125
+      ],
+      "seconds": 26.804
+    },
+    {
+      "block": 4,
+      "tool": "boxlite",
+      "image": "alpine",
+      "utc": "2026-12-29T14:45:32.572680+00:00",
+      "load": [
+        11.87841796875,
+        11.53173828125,
+        9.65380859375
+      ],
+      "seconds": 20.49
+    },
+    {
+      "block": 4,
+      "tool": "libkrun",
+      "image": "alpine",
+      "utc": "2026-12-29T14:45:53.064226+00:00",
+      "load": [
+        11.77490234375,
+        11.5419921875,
+        9.69873046875
+      ],
+      "seconds": 3.704
+    },
+    {
+      "block": 4,
+      "tool": "libkrun",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:45:56.770739+00:00",
+      "load": [
+        11.77490234375,
+        11.5419921875,
+        9.69873046875
+      ],
+      "seconds": 4.026
+    },
+    {
+      "block": 4,
+      "tool": "cloud-hypervisor",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:46:00.798111+00:00",
+      "load": [
+        11.15185546875,
+        11.41650390625,
+        9.66796875
+      ],
+      "seconds": 4.721
+    },
+    {
+      "block": 4,
+      "tool": "cloud-hypervisor",
+      "image": "alpine",
+      "utc": "2026-12-29T14:46:05.520647+00:00",
+      "load": [
+        10.7392578125,
+        11.326171875,
+        9.64794921875
+      ],
+      "seconds": 4.346
+    },
+    {
+      "block": 4,
+      "tool": "qemu",
+      "image": "alpine",
+      "utc": "2026-12-29T14:46:09.868262+00:00",
+      "load": [
+        10.279296875,
+        11.220703125,
+        9.62255859375
+      ],
+      "seconds": 5.628
+    },
+    {
+      "block": 4,
+      "tool": "qemu",
+      "image": "ubuntu",
+      "utc": "2026-12-29T14:46:15.497296+00:00",
+      "load": [
+        9.8564453125,
+        11.1171875,
+        9.59765625
+      ],
+      "seconds": 6.164
+    }
+  ],
+  "finished_utc": "2026-12-29T14:46:22.474570+00:00",
+  "complete": true
+}

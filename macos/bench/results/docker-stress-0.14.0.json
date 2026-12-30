@@ -1,0 +1,21 @@
+{
+ "seconds": 45.2,
+ "workers": 6,
+ "differences": 0,
+ "files_left": 0,
+ "VMs": 411,
+ "branches": 326,
+ "build": 175,
+ "checks": 1367,
+ "exit": 167,
+ "killed": 208,
+ "own": 185,
+ "parallel": 174,
+ "releases": 41,
+ "remove": 180,
+ "rollbacks": 162,
+ "run": 157,
+ "savepoints": 270,
+ "trials": 190,
+ "volume": 150
+}

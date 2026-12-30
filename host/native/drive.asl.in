@@ -1,0 +1,13 @@
+DefinitionBlock ("", "SSDT", 2, "BBX   ", "BBXDISK@INDEX@", 1) {
+    Scope (\_SB) {
+        Device (DSK@INDEX@) {
+            Name (_HID, "LNRO0005")
+            Name (_UID, @INDEX@)
+            Name (_CCA, One)
+            Name (_CRS, ResourceTemplate () {
+                Memory32Fixed (ReadWrite, @ADDRESS@, 0x1000)
+                Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive) { @IRQ@ }
+            })
+        }
+    }
+}

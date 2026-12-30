@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible problem with a VM, SDK or tool.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. [Report security concerns privately](https://github.com/mako-code/bloodbox/security/advisories/new).
+        Use synthetic data. Remove credentials, hostnames, usernames and private paths.
+        Keep snapshots, disks, memory dumps and environment listings off this form.
+  - type: input
+    id: revision
+    attributes:
+      label: Release tag or commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: platform
+    attributes:
+      label: Host and guest
+      description: Include the host OS, CPU architecture, guest image, vCPUs, memory and client.
+      placeholder: Linux x86-64, Alpine, 1 vCPU, 64 MiB, Python SDK
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Give the commands or API calls in order, starting with a fresh VM.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: Include only the sanitized output needed to understand the difference.
+    validations:
+      required: true

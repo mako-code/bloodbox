@@ -1,0 +1,509 @@
+{
+ "version": "bloodbox 0.5.0 macos/arm64",
+ "date": "2026-12-29",
+ "seconds": 90.0,
+ "load_average": 8.6,
+ "leftover_files": [],
+ "jobs": {
+  "mixed 1 vCPU alpine": {
+   "passed": true,
+   "image": "alpine",
+   "options": [],
+   "vcpus": 1,
+   "seed": 1,
+   "operations": {
+    "write": 2026,
+    "group": 841,
+    "group keep": 295,
+    "group dry": 144,
+    "read": 1300,
+    "edit": 1318,
+    "read_many": 556,
+    "append": 672,
+    "group late": 135,
+    "verify": 510,
+    "group fail": 122,
+    "rm": 163,
+    "mark": 138,
+    "cpu": 176,
+    "rewind": 220,
+    "io": 51,
+    "group loose": 145,
+    "snapshot": 24,
+    "branch": 20,
+    "branch VMs": 60,
+    "restore": 51
+   },
+   "at_the_end_mib": {
+    "host_footprint_bytes": 42.1,
+    "disk_blocks_bytes": 143.4,
+    "disk_file_bytes": 182.8,
+    "disk_files": 2
+   },
+   "request_ms": {
+    "delete": {
+     "n": 23,
+     "p50": 1.562,
+     "p99": 5.63,
+     "max": 5.6
+    },
+    "edit": {
+     "n": 1318,
+     "p50": 0.16,
+     "p99": 3.166,
+     "max": 6.6
+    },
+    "exec": {
+     "n": 1156,
+     "p50": 19.355,
+     "p99": 211.878,
+     "max": 512.0
+    },
+    "exec_many": {
+     "n": 841,
+     "p50": 5.375,
+     "p99": 315.164,
+     "max": 325.5
+    },
+    "info": {
+     "n": 1,
+     "p50": 0.119,
+     "p99": 0.119,
+     "max": 0.1
+    },
+    "mark": {
+     "n": 138,
+     "p50": 0.457,
+     "p99": 4.232,
+     "max": 5.5
+    },
+    "read": {
+     "n": 1300,
+     "p50": 0.082,
+     "p99": 3.045,
+     "max": 7.7
+    },
+    "read_many": {
+     "n": 556,
+     "p50": 1.458,
+     "p99": 7.798,
+     "max": 16.5
+    },
+    "restore": {
+     "n": 51,
+     "p50": 3.54,
+     "p99": 5.693,
+     "max": 5.7
+    },
+    "rewind": {
+     "n": 220,
+     "p50": 2.683,
+     "p99": 5.571,
+     "max": 7.3
+    },
+    "snapshot": {
+     "n": 24,
+     "p50": 39.551,
+     "p99": 182.66,
+     "max": 182.7
+    },
+    "unmark": {
+     "n": 135,
+     "p50": 0.184,
+     "p99": 4.621,
+     "max": 4.6
+    },
+    "write": {
+     "n": 4016,
+     "p50": 0.207,
+     "p99": 10.186,
+     "max": 38.7
+    }
+   }
+  },
+  "mixed 4 vCPU ubuntu": {
+   "passed": true,
+   "image": "ubuntu",
+   "options": [
+    "--cpus",
+    "4",
+    "--mem",
+    "512"
+   ],
+   "vcpus": 4,
+   "seed": 2,
+   "operations": {
+    "group": 688,
+    "group keep": 233,
+    "group late": 97,
+    "write": 1769,
+    "mark": 114,
+    "read_many": 460,
+    "append": 566,
+    "io": 57,
+    "edit": 1087,
+    "rm": 183,
+    "read": 1192,
+    "group dry": 126,
+    "rewind": 176,
+    "verify": 462,
+    "group fail": 117,
+    "cpu": 169,
+    "snapshot": 21,
+    "restore": 48,
+    "branch": 36,
+    "branch VMs": 108,
+    "group loose": 115
+   },
+   "at_the_end_mib": {
+    "host_footprint_bytes": 78.2,
+    "disk_blocks_bytes": 104.7,
+    "disk_file_bytes": 187.0,
+    "disk_files": 2
+   },
+   "request_ms": {
+    "delete": {
+     "n": 20,
+     "p50": 2.055,
+     "p99": 8.307,
+     "max": 8.3
+    },
+    "edit": {
+     "n": 1087,
+     "p50": 0.175,
+     "p99": 3.127,
+     "max": 5.4
+    },
+    "exec": {
+     "n": 1062,
+     "p50": 20.023,
+     "p99": 179.188,
+     "max": 283.1
+    },
+    "exec_many": {
+     "n": 688,
+     "p50": 15.126,
+     "p99": 317.49,
+     "max": 327.1
+    },
+    "info": {
+     "n": 1,
+     "p50": 0.077,
+     "p99": 0.077,
+     "max": 0.1
+    },
+    "mark": {
+     "n": 114,
+     "p50": 1.278,
+     "p99": 5.084,
+     "max": 5.2
+    },
+    "read": {
+     "n": 1192,
+     "p50": 0.095,
+     "p99": 3.592,
+     "max": 5.1
+    },
+    "read_many": {
+     "n": 460,
+     "p50": 1.588,
+     "p99": 6.808,
+     "max": 15.2
+    },
+    "restore": {
+     "n": 48,
+     "p50": 4.347,
+     "p99": 9.71,
+     "max": 9.7
+    },
+    "rewind": {
+     "n": 176,
+     "p50": 3.622,
+     "p99": 7.351,
+     "max": 25.8
+    },
+    "snapshot": {
+     "n": 21,
+     "p50": 60.578,
+     "p99": 99.723,
+     "max": 99.7
+    },
+    "unmark": {
+     "n": 111,
+     "p50": 0.488,
+     "p99": 4.738,
+     "max": 6.5
+    },
+    "write": {
+     "n": 3422,
+     "p50": 0.215,
+     "p99": 10.359,
+     "max": 45.2
+    }
+   }
+  },
+  "mixed 8 vCPU alpine": {
+   "passed": true,
+   "image": "alpine",
+   "options": [
+    "--cpus",
+    "8",
+    "--mem",
+    "1024"
+   ],
+   "vcpus": 8,
+   "seed": 3,
+   "operations": {
+    "write": 1941,
+    "read": 1296,
+    "group": 802,
+    "group fail": 135,
+    "edit": 1288,
+    "verify": 528,
+    "read_many": 537,
+    "append": 645,
+    "mark": 130,
+    "rm": 197,
+    "cpu": 197,
+    "group keep": 265,
+    "io": 70,
+    "rewind": 212,
+    "group late": 123,
+    "group loose": 122,
+    "group dry": 157,
+    "snapshot": 22,
+    "branch": 31,
+    "branch VMs": 93,
+    "restore": 55
+   },
+   "at_the_end_mib": {
+    "host_footprint_bytes": 62.9,
+    "disk_blocks_bytes": 170.0,
+    "disk_file_bytes": 174.3,
+    "disk_files": 4
+   },
+   "request_ms": {
+    "delete": {
+     "n": 21,
+     "p50": 1.373,
+     "p99": 7.405,
+     "max": 7.4
+    },
+    "edit": {
+     "n": 1288,
+     "p50": 0.173,
+     "p99": 2.428,
+     "max": 8.1
+    },
+    "exec": {
+     "n": 1227,
+     "p50": 12.891,
+     "p99": 212.395,
+     "max": 318.8
+    },
+    "exec_many": {
+     "n": 802,
+     "p50": 8.623,
+     "p99": 317.316,
+     "max": 328.6
+    },
+    "info": {
+     "n": 1,
+     "p50": 0.138,
+     "p99": 0.138,
+     "max": 0.1
+    },
+    "mark": {
+     "n": 130,
+     "p50": 1.033,
+     "p99": 4.98,
+     "max": 5.8
+    },
+    "read": {
+     "n": 1296,
+     "p50": 0.093,
+     "p99": 3.008,
+     "max": 5.5
+    },
+    "read_many": {
+     "n": 537,
+     "p50": 1.477,
+     "p99": 7.029,
+     "max": 10.4
+    },
+    "restore": {
+     "n": 55,
+     "p50": 4.87,
+     "p99": 9.773,
+     "max": 9.8
+    },
+    "rewind": {
+     "n": 212,
+     "p50": 4.009,
+     "p99": 7.478,
+     "max": 44.0
+    },
+    "snapshot": {
+     "n": 22,
+     "p50": 51.244,
+     "p99": 130.011,
+     "max": 130.0
+    },
+    "unmark": {
+     "n": 127,
+     "p50": 0.374,
+     "p99": 6.471,
+     "max": 7.0
+    },
+    "write": {
+     "n": 3874,
+     "p50": 0.212,
+     "p99": 9.879,
+     "max": 22.1
+    }
+   }
+  },
+  "mixed 1 vCPU ubuntu, from template": {
+   "passed": true,
+   "image": "ubuntu",
+   "options": [
+    "--snapshot"
+   ],
+   "vcpus": 1,
+   "seed": 4,
+   "operations": {
+    "write": 1841,
+    "read_many": 471,
+    "edit": 1135,
+    "verify": 456,
+    "read": 1110,
+    "append": 582,
+    "group": 746,
+    "group dry": 143,
+    "group fail": 116,
+    "cpu": 168,
+    "rm": 165,
+    "group keep": 223,
+    "group loose": 128,
+    "snapshot": 28,
+    "io": 42,
+    "group late": 136,
+    "mark": 124,
+    "rewind": 165,
+    "restore": 45,
+    "branch": 25,
+    "branch VMs": 75
+   },
+   "at_the_end_mib": {
+    "host_footprint_bytes": 34.0,
+    "disk_blocks_bytes": 208.4,
+    "disk_file_bytes": 376.5,
+    "disk_files": 9
+   },
+   "request_ms": {
+    "delete": {
+     "n": 27,
+     "p50": 1.139,
+     "p99": 3.755,
+     "max": 3.8
+    },
+    "edit": {
+     "n": 1135,
+     "p50": 0.161,
+     "p99": 3.08,
+     "max": 5.5
+    },
+    "exec": {
+     "n": 1050,
+     "p50": 17.621,
+     "p99": 184.281,
+     "max": 438.6
+    },
+    "exec_many": {
+     "n": 746,
+     "p50": 11.034,
+     "p99": 316.155,
+     "max": 322.0
+    },
+    "info": {
+     "n": 1,
+     "p50": 0.123,
+     "p99": 0.123,
+     "max": 0.1
+    },
+    "mark": {
+     "n": 124,
+     "p50": 0.608,
+     "p99": 3.943,
+     "max": 6.5
+    },
+    "read": {
+     "n": 1110,
+     "p50": 0.081,
+     "p99": 3.069,
+     "max": 4.7
+    },
+    "read_many": {
+     "n": 471,
+     "p50": 1.299,
+     "p99": 8.717,
+     "max": 74.4
+    },
+    "restore": {
+     "n": 45,
+     "p50": 3.673,
+     "p99": 5.704,
+     "max": 5.7
+    },
+    "rewind": {
+     "n": 165,
+     "p50": 2.697,
+     "p99": 5.934,
+     "max": 6.0
+    },
+    "snapshot": {
+     "n": 28,
+     "p50": 36.127,
+     "p99": 96.529,
+     "max": 96.5
+    },
+    "unmark": {
+     "n": 121,
+     "p50": 0.254,
+     "p99": 4.251,
+     "max": 4.3
+    },
+    "write": {
+     "n": 3558,
+     "p50": 0.207,
+     "p99": 10.157,
+     "max": 18.9
+    }
+   }
+  },
+  "disk 1 vCPU alpine": {
+   "passed": true,
+   "image": "alpine",
+   "vcpus": 1,
+   "seed": 5,
+   "vm_lifetimes": {
+    "killed after sync": 541,
+    "clean exits": 985
+   },
+   "files": 60,
+   "e2fsck": "clean"
+  },
+  "disk 4 vCPU ubuntu": {
+   "passed": true,
+   "image": "ubuntu",
+   "vcpus": 4,
+   "seed": 6,
+   "vm_lifetimes": {
+    "clean exits": 811,
+    "killed after sync": 408
+   },
+   "files": 60,
+   "e2fsck": "clean"
+  }
+ }
+}

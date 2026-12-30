@@ -1,0 +1,10 @@
+{
+  "hosts": ["unix:///run/docker.sock"],
+  "group": "1000",
+  "log-level": "warn",
+  "ip6tables": false,
+  "dns-opts": ["timeout:1", "attempts:1"],
+  "shutdown-timeout": 10,
+  "log-driver": "json-file",
+  "log-opts": {"max-size": "10m", "max-file": "2"}
+}

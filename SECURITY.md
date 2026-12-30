@@ -1,0 +1,26 @@
+# Security and experimental status
+
+> [!WARNING]
+> Bloodbox is experimental. The VMM has no independent security audit. The test results describe functional behavior and performance. They cannot establish resistance to guest escapes, denial of service or side channels.
+
+## Where to run it
+
+Use a private development host with a trusted operator, toolchain and images. Keep tenants on separate hosts. Run the Linux controller as an unprivileged user and set host CPU, memory, process and storage limits. Keep the controller and its stdio channels private.
+
+## What a branch inherits
+
+A checkpoint can contain plaintext credentials, private files, running services, unread output and application state. Keep branches, templates and reused sessions within one trust domain. Load only snapshots and disk images whose provenance you trust. Rewinding a VM cannot undo an external request or retract exported data.
+
+## What to expose to an agent
+
+- Give the agent the smallest [MCP tool set](docs/agents.md#model-context-protocol) its task needs. A shell, interpreter or edit check can run arbitrary guest code.
+- Keep host lifecycle operations, snapshot publication, storage imports and the full system console under operator control. The optional Docker socket grants root-equivalent access inside its guest.
+- Review generated patches and files before applying them to a host. Treat terminal output, logs, filenames and service responses as untrusted.
+
+See the [Linux trust boundaries](docs/design.md#trust-boundaries) and [macOS isolation model](macos/README.md#isolation) for backend details.
+
+## Reporting a concern
+
+Use [GitHub's private reporting form](https://github.com/mako-code/bloodbox/security/advisories/new) for suspected security issues. Include the commit ID, platform, guest profile, expected behavior and observed impact. If the form is unavailable, contact the maintainer privately. Keep sensitive details out of public issues and pull requests.
+
+Remove credentials, account names, hostnames, private addresses and identifying paths from diagnostics. Never attach live snapshots, memory dumps, guest disks, workspace archives or complete environment listings.

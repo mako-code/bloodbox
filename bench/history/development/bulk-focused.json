@@ -1,0 +1,6946 @@
+{
+  "started_utc": "2026-12-30T01:47:03.830833+00:00",
+  "description": "Transfer bytes through the compact mailbox or stock Virtio control path.\n\nAlternate candidate and baseline VMMs. In each fresh VM, test the first\nwrite and sealed download. Then reuse the same artifact to replace the\nfile and fetch a new independent copy. Verify every byte after each pass.\nThe host input is random and identical across a pair of trials.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 256,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 72688.344,
+          "p95": 95896.815,
+          "maximum": 95896.815
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 9252.888500000001,
+          "p95": 18251.231,
+          "maximum": 18251.231
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 1621.2335,
+          "p95": 3036.163,
+          "maximum": 3036.163
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 10755.035,
+          "p95": 21092.399,
+          "maximum": 21092.399
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 9966.0,
+          "p95": 20085,
+          "maximum": 20085
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 788.7995000000001,
+          "p95": 1392.914,
+          "maximum": 1392.914
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 552.659,
+          "p95": 644.286,
+          "maximum": 644.286
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 1304.8315,
+          "p95": 2025.501,
+          "maximum": 2025.501
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 1186.5,
+          "p95": 1954.6666666666667,
+          "maximum": 1954.6666666666667
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 17514.0,
+          "p95": 17528,
+          "maximum": 17528
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 95896.815,
+          "initial_upload_us": 18251.231,
+          "initial_download_us": 2571.843,
+          "initial_total_us": 20823.074,
+          "initial_cpu_us": 19490,
+          "warm_upload_us": 1392.914,
+          "warm_download_us": 632.587,
+          "warm_total_us": 2025.501,
+          "warm_cpu_us": 1954.6666666666667,
+          "pss_kib": 17506,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50768652,
+            "MemAvailable": 116227368,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5657,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 3173.897,
+              "get": 915.822
+            },
+            {
+              "put": 1392.914,
+              "get": 632.587
+            },
+            {
+              "put": 617.145,
+              "get": 620.876
+            }
+          ],
+          "initial_counters": {
+            "exits": 29,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 19,
+            "irq_injections": 2,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 17,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 5,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 94874.52,
+          "initial_upload_us": 8972.026,
+          "initial_download_us": 1388.453,
+          "initial_total_us": 10360.479,
+          "initial_cpu_us": 9624,
+          "warm_upload_us": 794.84,
+          "warm_download_us": 486.012,
+          "warm_total_us": 1280.852,
+          "warm_cpu_us": 1002.6666666666666,
+          "pss_kib": 17527,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50885024,
+            "MemAvailable": 116345632,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5625,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1166.108,
+              "get": 581.724
+            },
+            {
+              "put": 794.84,
+              "get": 486.012
+            },
+            {
+              "put": 429.69,
+              "get": 459.7
+            }
+          ],
+          "initial_counters": {
+            "exits": 20,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 9,
+            "irq_injections": 2,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 14,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 76170.33,
+          "initial_upload_us": 18056.236,
+          "initial_download_us": 3036.163,
+          "initial_total_us": 21092.399,
+          "initial_cpu_us": 20085,
+          "warm_upload_us": 911.552,
+          "warm_download_us": 644.286,
+          "warm_total_us": 1438.934,
+          "warm_cpu_us": 1495.3333333333333,
+          "pss_kib": 17464,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50718228,
+            "MemAvailable": 116178892,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5616,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2090.821,
+              "get": 644.286
+            },
+            {
+              "put": 911.552,
+              "get": 527.382
+            },
+            {
+              "put": 639.296,
+              "get": 665.326
+            }
+          ],
+          "initial_counters": {
+            "exits": 28,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 16,
+            "irq_injections": 3,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 13,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 0,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 57854.017,
+          "initial_upload_us": 10154.645,
+          "initial_download_us": 1625.688,
+          "initial_total_us": 11780.333,
+          "initial_cpu_us": 10976,
+          "warm_upload_us": 782.759,
+          "warm_download_us": 541.624,
+          "warm_total_us": 1301.8310000000001,
+          "warm_cpu_us": 1313.3333333333333,
+          "pss_kib": 17516,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50795556,
+            "MemAvailable": 116256228,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5589,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1793.323,
+              "get": 548.884
+            },
+            {
+              "put": 782.759,
+              "get": 519.072
+            },
+            {
+              "put": 594.475,
+              "get": 541.624
+            }
+          ],
+          "initial_counters": {
+            "exits": 12,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 8,
+            "irq_injections": 0,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 13,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 62517.699,
+          "initial_upload_us": 7795.928,
+          "initial_download_us": 1277.771,
+          "initial_total_us": 9073.699,
+          "initial_cpu_us": 8292,
+          "warm_upload_us": 1041.505,
+          "warm_download_us": 563.694,
+          "warm_total_us": 1605.199,
+          "warm_cpu_us": 1306.0,
+          "pss_kib": 17513,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50800660,
+            "MemAvailable": 116261328,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5583,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1041.505,
+              "get": 563.694
+            },
+            {
+              "put": 1121.997,
+              "get": 488.062
+            },
+            {
+              "put": 792.009,
+              "get": 569.534
+            }
+          ],
+          "initial_counters": {
+            "exits": 9,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 5,
+            "irq_injections": 0,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 75983.514,
+          "initial_upload_us": 7500.461,
+          "initial_download_us": 2009.268,
+          "initial_total_us": 9509.729,
+          "initial_cpu_us": 8677,
+          "warm_upload_us": 633.266,
+          "warm_download_us": 472.621,
+          "warm_total_us": 1105.887,
+          "warm_cpu_us": 951.0,
+          "pss_kib": 17528,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50667960,
+            "MemAvailable": 116128644,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5560,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1026.964,
+              "get": 509.003
+            },
+            {
+              "put": 633.266,
+              "get": 472.621
+            },
+            {
+              "put": 469.951,
+              "get": 445.291
+            }
+          ],
+          "initial_counters": {
+            "exits": 11,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 5,
+            "irq_injections": 1,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 11,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 0,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 69393.174,
+          "initial_upload_us": 9472.699,
+          "initial_download_us": 1387.514,
+          "initial_total_us": 10860.213,
+          "initial_cpu_us": 10148,
+          "warm_upload_us": 692.287,
+          "warm_download_us": 488.032,
+          "warm_total_us": 1180.319,
+          "warm_cpu_us": 1011.0,
+          "pss_kib": 17515,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50889348,
+            "MemAvailable": 116350032,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5580,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1077.026,
+              "get": 556.063
+            },
+            {
+              "put": 692.287,
+              "get": 488.032
+            },
+            {
+              "put": 380.939,
+              "get": 439.111
+            }
+          ],
+          "initial_counters": {
+            "exits": 13,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 7,
+            "irq_injections": 1,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 11,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 0,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 69236.421,
+          "initial_upload_us": 9033.078,
+          "initial_download_us": 1616.779,
+          "initial_total_us": 10649.857,
+          "initial_cpu_us": 9784,
+          "warm_upload_us": 722.468,
+          "warm_download_us": 585.364,
+          "warm_total_us": 1307.8319999999999,
+          "warm_cpu_us": 1067.0,
+          "pss_kib": 17502,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50676368,
+            "MemAvailable": 116137052,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5564,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1534.367,
+              "get": 597.715
+            },
+            {
+              "put": 722.468,
+              "get": 585.364
+            },
+            {
+              "put": 523.623,
+              "get": 530.532
+            }
+          ],
+          "initial_counters": {
+            "exits": 13,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 7,
+            "irq_injections": 1,
+            "pf_fixed": 1,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 12,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 0,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 256,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 71001.663,
+          "p95": 78275.649,
+          "maximum": 78275.649
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 19808.8375,
+          "p95": 24526.692,
+          "maximum": 24526.692
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 7522.5465,
+          "p95": 10640.277,
+          "maximum": 10640.277
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 27879.8015,
+          "p95": 35166.969,
+          "maximum": 35166.969
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 26759.0,
+          "p95": 33922,
+          "maximum": 33922
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 1018.474,
+          "p95": 1276.51,
+          "maximum": 1276.51
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 651.0505,
+          "p95": 766.198,
+          "maximum": 766.198
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 1665.595,
+          "p95": 2363.027,
+          "maximum": 2363.027
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 1648.6666666666665,
+          "p95": 1942.0,
+          "maximum": 1942.0
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 17512.0,
+          "p95": 17526,
+          "maximum": 17526
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 78275.649,
+          "initial_upload_us": 15521.204,
+          "initial_download_us": 8242.82,
+          "initial_total_us": 23764.023999999998,
+          "initial_cpu_us": 22626,
+          "warm_upload_us": 1037.444,
+          "warm_download_us": 724.359,
+          "warm_total_us": 1761.8029999999999,
+          "warm_cpu_us": 1803.6666666666667,
+          "pss_kib": 17494,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50711304,
+            "MemAvailable": 116170988,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5643,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 3036.743,
+              "get": 648.865
+            },
+            {
+              "put": 659.506,
+              "get": 877.392
+            },
+            {
+              "put": 1037.444,
+              "get": 724.359
+            }
+          ],
+          "initial_counters": {
+            "exits": 157,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 17,
+            "irq_injections": 3,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 16,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 4,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 69472.436,
+          "initial_upload_us": 9989.312,
+          "initial_download_us": 5103.854,
+          "initial_total_us": 15093.166000000001,
+          "initial_cpu_us": 14459,
+          "warm_upload_us": 680.486,
+          "warm_download_us": 461.64,
+          "warm_total_us": 1172.368,
+          "warm_cpu_us": 1096.3333333333333,
+          "pss_kib": 17504,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50703504,
+            "MemAvailable": 116164116,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5634,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1430.044,
+              "get": 461.64
+            },
+            {
+              "put": 680.486,
+              "get": 491.882
+            },
+            {
+              "put": 400.84,
+              "get": 427.26
+            }
+          ],
+          "initial_counters": {
+            "exits": 144,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 10,
+            "irq_injections": 1,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 17,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 76630.489,
+          "initial_upload_us": 22318.098,
+          "initial_download_us": 6345.102,
+          "initial_total_us": 28663.2,
+          "initial_cpu_us": 27482,
+          "warm_upload_us": 1015.214,
+          "warm_download_us": 713.577,
+          "warm_total_us": 1591.408,
+          "warm_cpu_us": 1489.6666666666667,
+          "pss_kib": 17516,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50664488,
+            "MemAvailable": 116125160,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5606,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2321.876,
+              "get": 806.469
+            },
+            {
+              "put": 1015.214,
+              "get": 576.194
+            },
+            {
+              "put": 588.674,
+              "get": 713.577
+            }
+          ],
+          "initial_counters": {
+            "exits": 164,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 24,
+            "irq_injections": 3,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 16,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 4,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 63206.554,
+          "initial_upload_us": 9909.349,
+          "initial_download_us": 4770.174,
+          "initial_total_us": 14679.523000000001,
+          "initial_cpu_us": 13866,
+          "warm_upload_us": 762.218,
+          "warm_download_us": 500.582,
+          "warm_total_us": 1252.15,
+          "warm_cpu_us": 1012.3333333333334,
+          "pss_kib": 17508,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50661376,
+            "MemAvailable": 116122048,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5598,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 1037.335,
+              "get": 503.503
+            },
+            {
+              "put": 762.218,
+              "get": 489.932
+            },
+            {
+              "put": 471.34,
+              "get": 500.582
+            }
+          ],
+          "initial_counters": {
+            "exits": 144,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 10,
+            "irq_injections": 1,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 76553.347,
+          "initial_upload_us": 20817.562,
+          "initial_download_us": 7855.75,
+          "initial_total_us": 28673.312,
+          "initial_cpu_us": 27501,
+          "warm_upload_us": 938.353,
+          "warm_download_us": 766.198,
+          "warm_total_us": 2363.027,
+          "warm_cpu_us": 1942.0,
+          "pss_kib": 17526,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50677636,
+            "MemAvailable": 116138304,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5575,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2051.26,
+              "get": 766.198
+            },
+            {
+              "put": 684.116,
+              "get": 1678.911
+            },
+            {
+              "put": 938.353,
+              "get": 614.205
+            }
+          ],
+          "initial_counters": {
+            "exits": 160,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 20,
+            "irq_injections": 3,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 68274.318,
+          "initial_upload_us": 19907.06,
+          "initial_download_us": 7189.343,
+          "initial_total_us": 27096.403000000002,
+          "initial_cpu_us": 26036,
+          "warm_upload_us": 1021.734,
+          "warm_download_us": 538.433,
+          "warm_total_us": 1560.167,
+          "warm_cpu_us": 1671.3333333333333,
+          "pss_kib": 17520,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50672840,
+            "MemAvailable": 116133524,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5568,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2657.744,
+              "get": 564.454
+            },
+            {
+              "put": 1021.734,
+              "get": 538.433
+            },
+            {
+              "put": 632.345,
+              "get": 478.772
+            }
+          ],
+          "initial_counters": {
+            "exits": 164,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 24,
+            "irq_injections": 3,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 64997.498,
+          "initial_upload_us": 24526.692,
+          "initial_download_us": 10640.277,
+          "initial_total_us": 35166.969,
+          "initial_cpu_us": 33922,
+          "warm_upload_us": 1276.51,
+          "warm_download_us": 634.425,
+          "warm_total_us": 1910.935,
+          "warm_cpu_us": 1794.0,
+          "pss_kib": 17507,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50736088,
+            "MemAvailable": 116196768,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5577,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2669.084,
+              "get": 688.847
+            },
+            {
+              "put": 1276.51,
+              "get": 634.425
+            },
+            {
+              "put": 557.314,
+              "get": 607.014
+            }
+          ],
+          "initial_counters": {
+            "exits": 167,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 25,
+            "irq_injections": 4,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 3
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 72530.89,
+          "initial_upload_us": 19710.615,
+          "initial_download_us": 9323.585,
+          "initial_total_us": 29034.2,
+          "initial_cpu_us": 27911,
+          "warm_upload_us": 1166.928,
+          "warm_download_us": 667.676,
+          "warm_total_us": 1739.7820000000002,
+          "warm_cpu_us": 1626.0,
+          "pss_kib": 17519,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50674760,
+            "MemAvailable": 116135440,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5572,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 2191.753,
+              "get": 667.676
+            },
+            {
+              "put": 1166.928,
+              "get": 572.854
+            },
+            {
+              "put": 659.026,
+              "get": 981.153
+            }
+          ],
+          "initial_counters": {
+            "exits": 164,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 22,
+            "irq_injections": 5,
+            "pf_fixed": 129,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 3
+          },
+          "warm_counters": {
+            "exits": 14,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 1,
+            "pf_fixed": 2,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 4096,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 70900.73550000001,
+          "p95": 82835.659,
+          "maximum": 82835.659
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 64241.244999999995,
+          "p95": 79667.993,
+          "maximum": 79667.993
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 6762.523499999999,
+          "p95": 9767.016,
+          "maximum": 9767.016
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 70583.45749999999,
+          "p95": 88626.569,
+          "maximum": 88626.569
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 65732.5,
+          "p95": 80194,
+          "maximum": 80194
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 4287.3935,
+          "p95": 4754.306,
+          "maximum": 4754.306
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 5074.857,
+          "p95": 5739.918,
+          "maximum": 5739.918
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 9401.777,
+          "p95": 10494.223999999998,
+          "maximum": 10494.223999999998
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 17751.0,
+          "p95": 18642.0,
+          "maximum": 18642.0
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 25284.5,
+          "p95": 25320,
+          "maximum": 25320
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 67785.076,
+          "initial_upload_us": 57119.159,
+          "initial_download_us": 7541.622,
+          "initial_total_us": 64660.781,
+          "initial_cpu_us": 59349,
+          "warm_upload_us": 4113.509,
+          "warm_download_us": 5587.715,
+          "warm_total_us": 9701.224,
+          "warm_cpu_us": 17427.333333333332,
+          "pss_kib": 25262,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50813660,
+            "MemAvailable": 116274344,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5560,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 29579.484,
+              "get": 5922.593
+            },
+            {
+              "put": 3880.313,
+              "get": 4770.405
+            },
+            {
+              "put": 4113.509,
+              "get": 5587.715
+            }
+          ],
+          "initial_counters": {
+            "exits": 499,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 31,
+            "irq_injections": 6,
+            "pf_fixed": 419,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "warm_counters": {
+            "exits": 276,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 31,
+            "irq_injections": 6,
+            "pf_fixed": 134,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 74229.612,
+          "initial_upload_us": 67296.184,
+          "initial_download_us": 7190.053,
+          "initial_total_us": 74486.237,
+          "initial_cpu_us": 69709,
+          "warm_upload_us": 4754.306,
+          "warm_download_us": 5739.918,
+          "warm_total_us": 10494.223999999998,
+          "warm_cpu_us": 18074.666666666668,
+          "pss_kib": 25316,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50960620,
+            "MemAvailable": 116342300,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5527,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 29993.284,
+              "get": 5436.08
+            },
+            {
+              "put": 4754.306,
+              "get": 5739.918
+            },
+            {
+              "put": 3922.174,
+              "get": 6159.379
+            }
+          ],
+          "initial_counters": {
+            "exits": 520,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 48,
+            "irq_injections": 8,
+            "pf_fixed": 420,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 7
+          },
+          "warm_counters": {
+            "exits": 278,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 29,
+            "irq_injections": 5,
+            "pf_fixed": 138,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 82835.659,
+          "initial_upload_us": 79667.993,
+          "initial_download_us": 5732.33,
+          "initial_total_us": 85400.323,
+          "initial_cpu_us": 80194,
+          "warm_upload_us": 4429.827,
+          "warm_download_us": 4558.811,
+          "warm_total_us": 8988.637999999999,
+          "warm_cpu_us": 18392.666666666668,
+          "pss_kib": 25293,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50719332,
+            "MemAvailable": 116111248,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5513,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 35078.056,
+              "get": 4473.938
+            },
+            {
+              "put": 4429.827,
+              "get": 4558.811
+            },
+            {
+              "put": 3400.932,
+              "get": 5172.346
+            }
+          ],
+          "initial_counters": {
+            "exits": 527,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 57,
+            "irq_injections": 8,
+            "pf_fixed": 418,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 7
+          },
+          "warm_counters": {
+            "exits": 287,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 38,
+            "irq_injections": 6,
+            "pf_fixed": 136,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 69262.52,
+          "initial_upload_us": 58923.612,
+          "initial_download_us": 5985.785,
+          "initial_total_us": 64909.397,
+          "initial_cpu_us": 61094,
+          "warm_upload_us": 3780.491,
+          "warm_download_us": 4551.089,
+          "warm_total_us": 8331.58,
+          "warm_cpu_us": 16620.666666666668,
+          "pss_kib": 25276,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50719076,
+            "MemAvailable": 116108420,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5488,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 30229.8,
+              "get": 4233.702
+            },
+            {
+              "put": 3780.491,
+              "get": 4551.089
+            },
+            {
+              "put": 3333.691,
+              "get": 4981.251
+            }
+          ],
+          "initial_counters": {
+            "exits": 515,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 49,
+            "irq_injections": 7,
+            "pf_fixed": 417,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 279,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 32,
+            "irq_injections": 5,
+            "pf_fixed": 136,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 63972.514,
+          "initial_upload_us": 59049.854,
+          "initial_download_us": 6720.933,
+          "initial_total_us": 65770.787,
+          "initial_cpu_us": 61756,
+          "warm_upload_us": 4144.96,
+          "warm_download_us": 4758.306,
+          "warm_total_us": 8903.266,
+          "warm_cpu_us": 16745.666666666668,
+          "pss_kib": 25296,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50921128,
+            "MemAvailable": 116319712,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5479,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 30562.688,
+              "get": 4255.802
+            },
+            {
+              "put": 4144.96,
+              "get": 4758.306
+            },
+            {
+              "put": 3716.64,
+              "get": 4943.899
+            }
+          ],
+          "initial_counters": {
+            "exits": 505,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 38,
+            "irq_injections": 7,
+            "pf_fixed": 418,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 278,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 29,
+            "irq_injections": 5,
+            "pf_fixed": 137,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 69305.622,
+          "initial_upload_us": 61186.306,
+          "initial_download_us": 5494.372,
+          "initial_total_us": 66680.678,
+          "initial_cpu_us": 60990,
+          "warm_upload_us": 4468.548,
+          "warm_download_us": 5184.045,
+          "warm_total_us": 9652.593,
+          "warm_cpu_us": 16509.0,
+          "pss_kib": 25269,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50941316,
+            "MemAvailable": 116333252,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5455,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 27411.142,
+              "get": 4630.522
+            },
+            {
+              "put": 4468.548,
+              "get": 5184.045
+            },
+            {
+              "put": 3809.482,
+              "get": 5482.633
+            }
+          ],
+          "initial_counters": {
+            "exits": 516,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 48,
+            "irq_injections": 6,
+            "pf_fixed": 419,
+            "tlb_flush": 4,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "warm_counters": {
+            "exits": 275,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 28,
+            "irq_injections": 5,
+            "pf_fixed": 136,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 72495.849,
+          "initial_upload_us": 78859.553,
+          "initial_download_us": 9767.016,
+          "initial_total_us": 88626.569,
+          "initial_cpu_us": 79465,
+          "warm_upload_us": 3271.399,
+          "warm_download_us": 5718.638,
+          "warm_total_us": 9150.961,
+          "warm_cpu_us": 18353.0,
+          "pss_kib": 25253,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50694000,
+            "MemAvailable": 116095156,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5449,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 33668.372,
+              "get": 4846.587
+            },
+            {
+              "put": 3271.399,
+              "get": 5879.562
+            },
+            {
+              "put": 3157.626,
+              "get": 5718.638
+            }
+          ],
+          "initial_counters": {
+            "exits": 538,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 65,
+            "irq_injections": 9,
+            "pf_fixed": 418,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 276,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 35,
+            "irq_injections": 5,
+            "pf_fixed": 132,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 73751.679,
+          "initial_upload_us": 68113.944,
+          "initial_download_us": 6804.114,
+          "initial_total_us": 74918.058,
+          "initial_cpu_us": 70986,
+          "warm_upload_us": 4603.02,
+          "warm_download_us": 4965.669,
+          "warm_total_us": 9821.196,
+          "warm_cpu_us": 18642.0,
+          "pss_kib": 25320,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50736784,
+            "MemAvailable": 116134764,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5431,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 33984.13,
+              "get": 4822.846
+            },
+            {
+              "put": 4603.02,
+              "get": 5218.176
+            },
+            {
+              "put": 3792.921,
+              "get": 4965.669
+            }
+          ],
+          "initial_counters": {
+            "exits": 517,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 45,
+            "irq_injections": 8,
+            "pf_fixed": 419,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 7
+          },
+          "warm_counters": {
+            "exits": 278,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 30,
+            "irq_injections": 5,
+            "pf_fixed": 137,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 4096,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 68472.72750000001,
+          "p95": 76902.096,
+          "maximum": 76902.096
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 95818.37299999999,
+          "p95": 114577.184,
+          "maximum": 114577.184
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 10367.8155,
+          "p95": 13247.15,
+          "maximum": 13247.15
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 105305.4225,
+          "p95": 127209.181,
+          "maximum": 127209.181
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 100296.0,
+          "p95": 121652,
+          "maximum": 121652
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 4297.5935,
+          "p95": 5085.823,
+          "maximum": 5085.823
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 5326.093,
+          "p95": 7951.512,
+          "maximum": 7951.512
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 9850.7265,
+          "p95": 13037.335,
+          "maximum": 13037.335
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 33663.83333333333,
+          "p95": 35627.666666666664,
+          "maximum": 35627.666666666664
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 24664.0,
+          "p95": 24680,
+          "maximum": 24680
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 69741.823,
+          "initial_upload_us": 68075.433,
+          "initial_download_us": 8775.722,
+          "initial_total_us": 76851.155,
+          "initial_cpu_us": 72954,
+          "warm_upload_us": 5085.823,
+          "warm_download_us": 7951.512,
+          "warm_total_us": 13037.335,
+          "warm_cpu_us": 34771.666666666664,
+          "pss_kib": 24659,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50847032,
+            "MemAvailable": 116307748,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5549,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 74189.561,
+              "get": 9109.56
+            },
+            {
+              "put": 3783.121,
+              "get": 6202.119
+            },
+            {
+              "put": 5085.823,
+              "get": 7951.512
+            }
+          ],
+          "initial_counters": {
+            "exits": 925,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 62,
+            "irq_injections": 8,
+            "pf_fixed": 812,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 7
+          },
+          "warm_counters": {
+            "exits": 780,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 65,
+            "irq_injections": 10,
+            "pf_fixed": 597,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 66934.255,
+          "initial_upload_us": 114577.184,
+          "initial_download_us": 11923.888,
+          "initial_total_us": 126501.072,
+          "initial_cpu_us": 120362,
+          "warm_upload_us": 4573.03,
+          "warm_download_us": 5315.708,
+          "warm_total_us": 11280.952,
+          "warm_cpu_us": 34275.666666666664,
+          "pss_kib": 24656,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50668312,
+            "MemAvailable": 116126568,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5536,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 79658.413,
+              "get": 4422.906
+            },
+            {
+              "put": 4573.03,
+              "get": 6707.922
+            },
+            {
+              "put": 3877.503,
+              "get": 5315.708
+            }
+          ],
+          "initial_counters": {
+            "exits": 950,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 78,
+            "irq_injections": 13,
+            "pf_fixed": 812,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "warm_counters": {
+            "exits": 779,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 65,
+            "irq_injections": 10,
+            "pf_fixed": 596,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 70596.433,
+          "initial_upload_us": 86565.96,
+          "initial_download_us": 8720.791,
+          "initial_total_us": 95286.751,
+          "initial_cpu_us": 91372,
+          "warm_upload_us": 4118.969,
+          "warm_download_us": 5403.08,
+          "warm_total_us": 9821.075,
+          "warm_cpu_us": 31824.333333333332,
+          "pss_kib": 24680,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50709196,
+            "MemAvailable": 116109316,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5505,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 73273.248,
+              "get": 5403.08
+            },
+            {
+              "put": 4118.969,
+              "get": 5702.106
+            },
+            {
+              "put": 3703.428,
+              "get": 5307.558
+            }
+          ],
+          "initial_counters": {
+            "exits": 925,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 61,
+            "irq_injections": 9,
+            "pf_fixed": 811,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 784,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 68,
+            "irq_injections": 10,
+            "pf_fixed": 598,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 73107.435,
+          "initial_upload_us": 113962.031,
+          "initial_download_us": 13247.15,
+          "initial_total_us": 127209.181,
+          "initial_cpu_us": 121652,
+          "warm_upload_us": 4476.218,
+          "warm_download_us": 5576.264,
+          "warm_total_us": 10052.482,
+          "warm_cpu_us": 35627.666666666664,
+          "pss_kib": 24664,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50802228,
+            "MemAvailable": 116179792,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5497,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 84755.335,
+              "get": 4557.31
+            },
+            {
+              "put": 4476.218,
+              "get": 5576.264
+            },
+            {
+              "put": 3845.373,
+              "get": 5660.726
+            }
+          ],
+          "initial_counters": {
+            "exits": 955,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 81,
+            "irq_injections": 13,
+            "pf_fixed": 813,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "warm_counters": {
+            "exits": 787,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 71,
+            "irq_injections": 11,
+            "pf_fixed": 596,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 11
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 57982.749,
+          "initial_upload_us": 105070.786,
+          "initial_download_us": 10253.308,
+          "initial_total_us": 115324.094,
+          "initial_cpu_us": 109220,
+          "warm_upload_us": 3823.064,
+          "warm_download_us": 4695.502,
+          "warm_total_us": 8518.566,
+          "warm_cpu_us": 33052.0,
+          "pss_kib": 24668,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50725044,
+            "MemAvailable": 116129772,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5464,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 79622.712,
+              "get": 4138.399
+            },
+            {
+              "put": 3823.064,
+              "get": 4695.502
+            },
+            {
+              "put": 3008.832,
+              "get": 5365.25
+            }
+          ],
+          "initial_counters": {
+            "exits": 960,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 89,
+            "irq_injections": 12,
+            "pf_fixed": 812,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 11
+          },
+          "warm_counters": {
+            "exits": 778,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 63,
+            "irq_injections": 10,
+            "pf_fixed": 597,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 76902.096,
+          "initial_upload_us": 82026.58,
+          "initial_download_us": 10482.323,
+          "initial_total_us": 92508.903,
+          "initial_cpu_us": 88432,
+          "warm_upload_us": 4115.829,
+          "warm_download_us": 4534.27,
+          "warm_total_us": 8519.115,
+          "warm_cpu_us": 29744.0,
+          "pss_kib": 24672,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50766552,
+            "MemAvailable": 116148240,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5462,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 69384.214,
+              "get": 4664.093
+            },
+            {
+              "put": 3365.031,
+              "get": 4534.27
+            },
+            {
+              "put": 4115.829,
+              "get": 4403.286
+            }
+          ],
+          "initial_counters": {
+            "exits": 926,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 61,
+            "irq_injections": 9,
+            "pf_fixed": 812,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 767,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 56,
+            "irq_injections": 9,
+            "pf_fixed": 595,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 67203.632,
+          "initial_upload_us": 85462.052,
+          "initial_download_us": 8786.802,
+          "initial_total_us": 94248.85399999999,
+          "initial_cpu_us": 90238,
+          "warm_upload_us": 3776.001,
+          "warm_download_us": 4081.269,
+          "warm_total_us": 7857.27,
+          "warm_cpu_us": 30348.333333333332,
+          "pss_kib": 24656,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50696612,
+            "MemAvailable": 116071488,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5437,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 72652.963,
+              "get": 4060.298
+            },
+            {
+              "put": 3130.135,
+              "get": 4585.551
+            },
+            {
+              "put": 3776.001,
+              "get": 4081.269
+            }
+          ],
+          "initial_counters": {
+            "exits": 929,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 61,
+            "irq_injections": 10,
+            "pf_fixed": 813,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "warm_counters": {
+            "exits": 768,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 56,
+            "irq_injections": 9,
+            "pf_fixed": 596,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 65703.816,
+          "initial_upload_us": 109118.573,
+          "initial_download_us": 12230.305,
+          "initial_total_us": 121348.878,
+          "initial_cpu_us": 117061,
+          "warm_upload_us": 4543.9,
+          "warm_download_us": 5336.478,
+          "warm_total_us": 9880.378,
+          "warm_cpu_us": 34467.333333333336,
+          "pss_kib": 24664,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50874620,
+            "MemAvailable": 116262348,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5441,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 80561.964,
+              "get": 5176.795
+            },
+            {
+              "put": 4543.9,
+              "get": 5336.478
+            },
+            {
+              "put": 3707.779,
+              "get": 5527.514
+            }
+          ],
+          "initial_counters": {
+            "exits": 964,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 89,
+            "irq_injections": 13,
+            "pf_fixed": 813,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "warm_counters": {
+            "exits": 788,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 74,
+            "irq_injections": 10,
+            "pf_fixed": 596,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 32768,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 74607.9755,
+          "p95": 84456.219,
+          "maximum": 84456.219
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 214964.418,
+          "p95": 279337.901,
+          "maximum": 279337.901
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 39129.094,
+          "p95": 46760.309,
+          "maximum": 46760.309
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 253890.312,
+          "p95": 316217.281,
+          "maximum": 316217.281
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 220879.5,
+          "p95": 280470,
+          "maximum": 280470
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 30927.4405,
+          "p95": 35570.068,
+          "maximum": 35570.068
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 40188.415,
+          "p95": 44569.146,
+          "maximum": 44569.146
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 73892.332,
+          "p95": 80715.758,
+          "maximum": 80715.758
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 89915.16666666666,
+          "p95": 95729.33333333333,
+          "maximum": 95729.33333333333
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 89764.0,
+          "p95": 90600,
+          "maximum": 90600
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 288.0,
+          "p95": 288,
+          "maximum": 288
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 70822.238,
+          "initial_upload_us": 216333.491,
+          "initial_download_us": 39384.42,
+          "initial_total_us": 255717.91100000002,
+          "initial_cpu_us": 219847,
+          "warm_upload_us": 27135.444,
+          "warm_download_us": 43318.176,
+          "warm_total_us": 75755.77799999999,
+          "warm_cpu_us": 88485.0,
+          "pss_kib": 90595,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50847004,
+            "MemAvailable": 116221944,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5429,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 83320.031,
+              "get": 38449.168
+            },
+            {
+              "put": 24942.792,
+              "get": 50812.986
+            },
+            {
+              "put": 27135.444,
+              "get": 43318.176
+            }
+          ],
+          "initial_counters": {
+            "exits": 1237,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 149,
+            "irq_injections": 27,
+            "pf_fixed": 778,
+            "tlb_flush": 4,
+            "hypercalls": 0,
+            "insn_emulation": 21
+          },
+          "warm_counters": {
+            "exits": 975,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 122,
+            "irq_injections": 27,
+            "pf_fixed": 27,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 27
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 73630.266,
+          "initial_upload_us": 186399.749,
+          "initial_download_us": 46760.309,
+          "initial_total_us": 233160.05800000002,
+          "initial_cpu_us": 198477,
+          "warm_upload_us": 31865.329,
+          "warm_download_us": 44569.146,
+          "warm_total_us": 74010.466,
+          "warm_cpu_us": 91345.33333333333,
+          "pss_kib": 88964,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50697260,
+            "MemAvailable": 116099916,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5399,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 86308.653,
+              "get": 45414.746
+            },
+            {
+              "put": 31865.329,
+              "get": 42145.137
+            },
+            {
+              "put": 26369.576,
+              "get": 44569.146
+            }
+          ],
+          "initial_counters": {
+            "exits": 1224,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 145,
+            "irq_injections": 26,
+            "pf_fixed": 775,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 20
+          },
+          "warm_counters": {
+            "exits": 1005,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 133,
+            "irq_injections": 27,
+            "pf_fixed": 45,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 27
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 75462.451,
+          "initial_upload_us": 228198.108,
+          "initial_download_us": 44790.281,
+          "initial_total_us": 272988.389,
+          "initial_cpu_us": 229347,
+          "warm_upload_us": 27818.303,
+          "warm_download_us": 38628.202,
+          "warm_total_us": 67268.775,
+          "warm_cpu_us": 77861.66666666667,
+          "pss_kib": 88952,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50545784,
+            "MemAvailable": 115950152,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5400,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 70909.932,
+              "get": 34193.135
+            },
+            {
+              "put": 27818.303,
+              "get": 39450.472
+            },
+            {
+              "put": 24904.281,
+              "get": 38628.202
+            }
+          ],
+          "initial_counters": {
+            "exits": 1241,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 155,
+            "irq_injections": 28,
+            "pf_fixed": 777,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 22
+          },
+          "warm_counters": {
+            "exits": 985,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 119,
+            "irq_injections": 23,
+            "pf_fixed": 45,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 23
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 76633.1,
+          "initial_upload_us": 203806.337,
+          "initial_download_us": 41336.767,
+          "initial_total_us": 245143.104,
+          "initial_cpu_us": 211653,
+          "warm_upload_us": 29849.33,
+          "warm_download_us": 38515.03,
+          "warm_total_us": 66522.786,
+          "warm_cpu_us": 83130.33333333333,
+          "pss_kib": 90564,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50782924,
+            "MemAvailable": 116181756,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5356,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 78435.973,
+              "get": 41313.358
+            },
+            {
+              "put": 28007.756,
+              "get": 38515.03
+            },
+            {
+              "put": 29849.33,
+              "get": 36628.794
+            }
+          ],
+          "initial_counters": {
+            "exits": 1216,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 148,
+            "irq_injections": 27,
+            "pf_fixed": 761,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 21
+          },
+          "warm_counters": {
+            "exits": 957,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 117,
+            "irq_injections": 25,
+            "pf_fixed": 18,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 25
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 72416.448,
+          "initial_upload_us": 230332.398,
+          "initial_download_us": 38873.768,
+          "initial_total_us": 269206.16599999997,
+          "initial_cpu_us": 235727,
+          "warm_upload_us": 31897.8,
+          "warm_download_us": 39325.689,
+          "warm_total_us": 71223.489,
+          "warm_cpu_us": 82419.33333333333,
+          "pss_kib": 90588,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50680512,
+            "MemAvailable": 116077804,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5316,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 70420.28,
+              "get": 38881.078
+            },
+            {
+              "put": 31897.8,
+              "get": 39325.689
+            },
+            {
+              "put": 26306.925,
+              "get": 43391.247
+            }
+          ],
+          "initial_counters": {
+            "exits": 1235,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 150,
+            "irq_injections": 29,
+            "pf_fixed": 774,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 23
+          },
+          "warm_counters": {
+            "exits": 948,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 111,
+            "irq_injections": 24,
+            "pf_fixed": 17,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 77649.943,
+          "initial_upload_us": 213595.345,
+          "initial_download_us": 38467.368,
+          "initial_total_us": 252062.713,
+          "initial_cpu_us": 221912,
+          "warm_upload_us": 35313.682,
+          "warm_download_us": 41443.7,
+          "warm_total_us": 80715.758,
+          "warm_cpu_us": 94683.0,
+          "pss_kib": 88949,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50588332,
+            "MemAvailable": 115972800,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5320,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 97147.713,
+              "get": 39754.719
+            },
+            {
+              "put": 35313.682,
+              "get": 45402.076
+            },
+            {
+              "put": 27913.424,
+              "get": 41443.7
+            }
+          ],
+          "initial_counters": {
+            "exits": 1233,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 145,
+            "irq_injections": 28,
+            "pf_fixed": 777,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 22
+          },
+          "warm_counters": {
+            "exits": 1021,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 143,
+            "irq_injections": 28,
+            "pf_fixed": 47,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 28
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 84456.219,
+          "initial_upload_us": 279337.901,
+          "initial_download_us": 36879.38,
+          "initial_total_us": 316217.281,
+          "initial_cpu_us": 280470,
+          "warm_upload_us": 35570.068,
+          "warm_download_us": 41051.141,
+          "warm_total_us": 76621.209,
+          "warm_cpu_us": 95729.33333333333,
+          "pss_kib": 88956,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50600628,
+            "MemAvailable": 115976900,
+            "AnonHugePages": 5562368,
+            "largest_zone_free_2mib_blocks": 5312,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 102086.124,
+              "get": 40524.728
+            },
+            {
+              "put": 35570.068,
+              "get": 41051.141
+            },
+            {
+              "put": 26661.734,
+              "get": 44313.33
+            }
+          ],
+          "initial_counters": {
+            "exits": 1269,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 169,
+            "irq_injections": 33,
+            "pf_fixed": 778,
+            "tlb_flush": 4,
+            "hypercalls": 0,
+            "insn_emulation": 27
+          },
+          "warm_counters": {
+            "exits": 1029,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 153,
+            "irq_injections": 28,
+            "pf_fixed": 48,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 28
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 73753.5,
+          "initial_upload_us": 198991.362,
+          "initial_download_us": 36344.928,
+          "initial_total_us": 235336.28999999998,
+          "initial_cpu_us": 196403,
+          "warm_upload_us": 29989.552,
+          "warm_download_us": 39273.378,
+          "warm_total_us": 73774.198,
+          "warm_cpu_us": 95069.0,
+          "pss_kib": 90600,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50312972,
+            "MemAvailable": 115720112,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5255,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 111018.28,
+              "get": 39273.378
+            },
+            {
+              "put": 27066.293,
+              "get": 36981.913
+            },
+            {
+              "put": 29989.552,
+              "get": 43784.646
+            }
+          ],
+          "initial_counters": {
+            "exits": 1174,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 108,
+            "irq_injections": 25,
+            "pf_fixed": 763,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 19
+          },
+          "warm_counters": {
+            "exits": 961,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 115,
+            "irq_injections": 29,
+            "pf_fixed": 17,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 29
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 32768,
+        "repeat": 3,
+        "policy": "auto"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 76872.551,
+          "p95": 84371.386,
+          "maximum": 84371.386
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 273859.019,
+          "p95": 338216.632,
+          "maximum": 338216.632
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 43707.029,
+          "p95": 50129.23,
+          "maximum": 50129.23
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 317566.048,
+          "p95": 388345.86199999996,
+          "maximum": 388345.86199999996
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 282125.0,
+          "p95": 353322,
+          "maximum": 353322
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 30591.218,
+          "p95": 32694.719,
+          "maximum": 32694.719
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 40433.9115,
+          "p95": 44350.42,
+          "maximum": 44350.42
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 73452.98300000001,
+          "p95": 79965.299,
+          "maximum": 79965.299
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 85469.66666666667,
+          "p95": 98561.66666666667,
+          "maximum": 98561.66666666667
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 88053.0,
+          "p95": 88070,
+          "maximum": 88070
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 288.0,
+          "p95": 288,
+          "maximum": 288
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 77480.521,
+          "initial_upload_us": 278426.949,
+          "initial_download_us": 45551.419,
+          "initial_total_us": 323978.368,
+          "initial_cpu_us": 286439,
+          "warm_upload_us": 28081.497,
+          "warm_download_us": 42966.107,
+          "warm_total_us": 74614.77,
+          "warm_cpu_us": 84900.66666666667,
+          "pss_kib": 88040,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50593540,
+            "MemAvailable": 115997212,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5392,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 76954.188,
+              "get": 42966.107
+            },
+            {
+              "put": 25840.402,
+              "get": 37487.105
+            },
+            {
+              "put": 28081.497,
+              "get": 46533.273
+            }
+          ],
+          "initial_counters": {
+            "exits": 2380,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 208,
+            "irq_injections": 34,
+            "pf_fixed": 1851,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 28
+          },
+          "warm_counters": {
+            "exits": 990,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 121,
+            "irq_injections": 25,
+            "pf_fixed": 49,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 25
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 79021.166,
+          "initial_upload_us": 269291.089,
+          "initial_download_us": 41862.639,
+          "initial_total_us": 311153.728,
+          "initial_cpu_us": 277811,
+          "warm_upload_us": 30534.807,
+          "warm_download_us": 39995.736,
+          "warm_total_us": 71524.377,
+          "warm_cpu_us": 82761.0,
+          "pss_kib": 88052,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50570320,
+            "MemAvailable": 115940708,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5366,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 71947.416,
+              "get": 36849.349
+            },
+            {
+              "put": 30534.807,
+              "get": 39995.736
+            },
+            {
+              "put": 24337.688,
+              "get": 47186.689
+            }
+          ],
+          "initial_counters": {
+            "exits": 2347,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 176,
+            "irq_injections": 34,
+            "pf_fixed": 1852,
+            "tlb_flush": 2,
+            "hypercalls": 0,
+            "insn_emulation": 28
+          },
+          "warm_counters": {
+            "exits": 985,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 118,
+            "irq_injections": 24,
+            "pf_fixed": 49,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 76264.581,
+          "initial_upload_us": 259015.121,
+          "initial_download_us": 41813.089,
+          "initial_total_us": 300828.21,
+          "initial_cpu_us": 264360,
+          "warm_upload_us": 28343.183,
+          "warm_download_us": 37782.471,
+          "warm_total_us": 65717.636,
+          "warm_cpu_us": 78582.0,
+          "pss_kib": 88060,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50409652,
+            "MemAvailable": 115808428,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5366,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 70172.443,
+              "get": 37920.145
+            },
+            {
+              "put": 27046.064,
+              "get": 37782.471
+            },
+            {
+              "put": 28343.183,
+              "get": 37374.453
+            }
+          ],
+          "initial_counters": {
+            "exits": 2346,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 178,
+            "irq_injections": 32,
+            "pf_fixed": 1853,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "warm_counters": {
+            "exits": 987,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 122,
+            "irq_injections": 23,
+            "pf_fixed": 49,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 23
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 67072.368,
+          "initial_upload_us": 265033.445,
+          "initial_download_us": 39894.223,
+          "initial_total_us": 304927.668,
+          "initial_cpu_us": 270724,
+          "warm_upload_us": 30647.629,
+          "warm_download_us": 42893.896,
+          "warm_total_us": 72291.196,
+          "warm_cpu_us": 86038.66666666667,
+          "pss_kib": 88024,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50643556,
+            "MemAvailable": 116046996,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5379,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 74822.555,
+              "get": 43355.435
+            },
+            {
+              "put": 30647.629,
+              "get": 39995.785
+            },
+            {
+              "put": 29397.3,
+              "get": 42893.896
+            }
+          ],
+          "initial_counters": {
+            "exits": 2345,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 172,
+            "irq_injections": 33,
+            "pf_fixed": 1853,
+            "tlb_flush": 4,
+            "hypercalls": 0,
+            "insn_emulation": 27
+          },
+          "warm_counters": {
+            "exits": 1002,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 128,
+            "irq_injections": 26,
+            "pf_fixed": 51,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 69292.811,
+          "initial_upload_us": 314140.602,
+          "initial_download_us": 49222.028,
+          "initial_total_us": 363362.63,
+          "initial_cpu_us": 329020,
+          "warm_upload_us": 32694.719,
+          "warm_download_us": 39310.129,
+          "warm_total_us": 74753.525,
+          "warm_cpu_us": 88372.66666666667,
+          "pss_kib": 88055,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50746576,
+            "MemAvailable": 116136192,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5342,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 89079.55,
+              "get": 39310.129
+            },
+            {
+              "put": 32694.719,
+              "get": 42058.806
+            },
+            {
+              "put": 25845.163,
+              "get": 38829.267
+            }
+          ],
+          "initial_counters": {
+            "exits": 2427,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 239,
+            "irq_injections": 39,
+            "pf_fixed": 1857,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 33
+          },
+          "warm_counters": {
+            "exits": 991,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 119,
+            "irq_injections": 26,
+            "pf_fixed": 51,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 75475.4,
+          "initial_upload_us": 316550.938,
+          "initial_download_us": 45705.554,
+          "initial_total_us": 362256.492,
+          "initial_cpu_us": 323080,
+          "warm_upload_us": 32091.885,
+          "warm_download_us": 44350.42,
+          "warm_total_us": 76854.245,
+          "warm_cpu_us": 98561.66666666667,
+          "pss_kib": 88015,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50518776,
+            "MemAvailable": 115908848,
+            "AnonHugePages": 5535744,
+            "largest_zone_free_2mib_blocks": 5311,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 111017.168,
+              "get": 40866.196
+            },
+            {
+              "put": 32091.885,
+              "get": 44762.36
+            },
+            {
+              "put": 27606.237,
+              "get": 44350.42
+            }
+          ],
+          "initial_counters": {
+            "exits": 2393,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 213,
+            "irq_injections": 38,
+            "pf_fixed": 1852,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 32
+          },
+          "warm_counters": {
+            "exits": 1038,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 157,
+            "irq_injections": 30,
+            "pf_fixed": 51,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 30
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 84371.386,
+          "initial_upload_us": 338216.632,
+          "initial_download_us": 50129.23,
+          "initial_total_us": 388345.86199999996,
+          "initial_cpu_us": 353322,
+          "warm_upload_us": 27733.288,
+          "warm_download_us": 40872.087,
+          "warm_total_us": 70283.034,
+          "warm_cpu_us": 87446.33333333333,
+          "pss_kib": 88054,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50526844,
+            "MemAvailable": 115924628,
+            "AnonHugePages": 5562368,
+            "largest_zone_free_2mib_blocks": 5268,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 90590.878,
+              "get": 38401.017
+            },
+            {
+              "put": 27733.288,
+              "get": 42549.746
+            },
+            {
+              "put": 24568.364,
+              "get": 40872.087
+            }
+          ],
+          "initial_counters": {
+            "exits": 2414,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 224,
+            "irq_injections": 41,
+            "pf_fixed": 1855,
+            "tlb_flush": 3,
+            "hypercalls": 0,
+            "insn_emulation": 35
+          },
+          "warm_counters": {
+            "exits": 993,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 122,
+            "irq_injections": 26,
+            "pf_fixed": 50,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 78262.769,
+          "initial_upload_us": 232400.599,
+          "initial_download_us": 40649.482,
+          "initial_total_us": 273050.081,
+          "initial_cpu_us": 238269,
+          "warm_upload_us": 31509.991,
+          "warm_download_us": 35002.615,
+          "warm_total_us": 79965.299,
+          "warm_cpu_us": 80157.33333333333,
+          "pss_kib": 88070,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50328168,
+            "MemAvailable": 115710724,
+            "AnonHugePages": 5550080,
+            "largest_zone_free_2mib_blocks": 5259,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "huge",
+          "transfers": [
+            {
+              "put": 67381.895,
+              "get": 35002.615
+            },
+            {
+              "put": 26289.554,
+              "get": 34374.52
+            },
+            {
+              "put": 31509.991,
+              "get": 48455.308
+            }
+          ],
+          "initial_counters": {
+            "exits": 2331,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 161,
+            "irq_injections": 30,
+            "pf_fixed": 1855,
+            "tlb_flush": 5,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "warm_counters": {
+            "exits": 990,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 126,
+            "irq_injections": 24,
+            "pf_fixed": 48,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 256,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 140577.53749999998,
+          "p95": 168417.035,
+          "maximum": 168417.035
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 3191.2615,
+          "p95": 4801.867,
+          "maximum": 4801.867
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 2046.1754999999998,
+          "p95": 2173.463,
+          "maximum": 2173.463
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 5099.6475,
+          "p95": 6921.0470000000005,
+          "maximum": 6921.0470000000005
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 4308.5,
+          "p95": 6006,
+          "maximum": 6006
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 542.818,
+          "p95": 925.072,
+          "maximum": 925.072
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 590.8845,
+          "p95": 795.429,
+          "maximum": 795.429
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 1062.7465,
+          "p95": 1860.225,
+          "maximum": 1860.225
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 899.0,
+          "p95": 2228.3333333333335,
+          "maximum": 2228.3333333333335
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 17953.0,
+          "p95": 17992,
+          "maximum": 17992
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 139308.582,
+          "initial_upload_us": 2051.37,
+          "initial_download_us": 1245.99,
+          "initial_total_us": 3297.3599999999997,
+          "initial_cpu_us": 2778,
+          "warm_upload_us": 403.36,
+          "warm_download_us": 599.094,
+          "warm_total_us": 997.5540000000001,
+          "warm_cpu_us": 2228.3333333333335,
+          "pss_kib": 17954,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50351932,
+            "MemAvailable": 115791840,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5252,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 398.46,
+              "get": 599.094
+            },
+            {
+              "put": 476.541,
+              "get": 493.062
+            },
+            {
+              "put": 403.36,
+              "get": 4864.557
+            }
+          ],
+          "initial_counters": {
+            "exits": 4,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 9,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 110812.824,
+          "initial_upload_us": 3530.365,
+          "initial_download_us": 1741.091,
+          "initial_total_us": 5271.456,
+          "initial_cpu_us": 4309,
+          "warm_upload_us": 925.072,
+          "warm_download_us": 795.429,
+          "warm_total_us": 1860.225,
+          "warm_cpu_us": 1095.6666666666667,
+          "pss_kib": 17970,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50547224,
+            "MemAvailable": 115987152,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5289,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 925.072,
+              "get": 935.153
+            },
+            {
+              "put": 1395.894,
+              "get": 795.429
+            },
+            {
+              "put": 742.198,
+              "get": 756.549
+            }
+          ],
+          "initial_counters": {
+            "exits": 7,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 12,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 110900.947,
+          "initial_upload_us": 2613.323,
+          "initial_download_us": 1558.758,
+          "initial_total_us": 4172.081,
+          "initial_cpu_us": 3329,
+          "warm_upload_us": 640.886,
+          "warm_download_us": 642.456,
+          "warm_total_us": 1295.531,
+          "warm_cpu_us": 1006.6666666666666,
+          "pss_kib": 17992,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50523228,
+            "MemAvailable": 115971348,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5289,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 703.527,
+              "get": 592.004
+            },
+            {
+              "put": 640.886,
+              "get": 751.188
+            },
+            {
+              "put": 540.193,
+              "get": 642.456
+            }
+          ],
+          "initial_counters": {
+            "exits": 4,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 11,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 141846.493,
+          "initial_upload_us": 3430.243,
+          "initial_download_us": 2173.463,
+          "initial_total_us": 5603.706,
+          "initial_cpu_us": 4822,
+          "warm_upload_us": 553.623,
+          "warm_download_us": 559.823,
+          "warm_total_us": 1058.316,
+          "warm_cpu_us": 839.6666666666666,
+          "pss_kib": 17941,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50386000,
+            "MemAvailable": 115834120,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5304,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 553.623,
+              "get": 699.397
+            },
+            {
+              "put": 565.074,
+              "get": 493.242
+            },
+            {
+              "put": 469.581,
+              "get": 559.823
+            }
+          ],
+          "initial_counters": {
+            "exits": 8,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 4,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 11,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 147651.503,
+          "initial_upload_us": 3469.732,
+          "initial_download_us": 2132.872,
+          "initial_total_us": 5602.603999999999,
+          "initial_cpu_us": 5002,
+          "warm_upload_us": 532.013,
+          "warm_download_us": 539.633,
+          "warm_total_us": 1030.655,
+          "warm_cpu_us": 790.0,
+          "pss_kib": 17952,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50389672,
+            "MemAvailable": 115837796,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5304,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 532.013,
+              "get": 498.642
+            },
+            {
+              "put": 588.783,
+              "get": 553.694
+            },
+            {
+              "put": 480.34,
+              "get": 539.633
+            }
+          ],
+          "initial_counters": {
+            "exits": 10,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 7,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 168417.035,
+          "initial_upload_us": 2952.28,
+          "initial_download_us": 1975.559,
+          "initial_total_us": 4927.839,
+          "initial_cpu_us": 4308,
+          "warm_upload_us": 484.502,
+          "warm_download_us": 582.675,
+          "warm_total_us": 1067.177,
+          "warm_cpu_us": 906.6666666666666,
+          "pss_kib": 17980,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50568692,
+            "MemAvailable": 116016832,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 484.502,
+              "get": 582.675
+            },
+            {
+              "put": 579.024,
+              "get": 744.959
+            },
+            {
+              "put": 450.222,
+              "get": 564.804
+            }
+          ],
+          "initial_counters": {
+            "exits": 5,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "warm_counters": {
+            "exits": 8,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 119789.781,
+          "initial_upload_us": 2745.896,
+          "initial_download_us": 2116.792,
+          "initial_total_us": 4862.688,
+          "initial_cpu_us": 3954,
+          "warm_upload_us": 430.531,
+          "warm_download_us": 493.172,
+          "warm_total_us": 923.703,
+          "warm_cpu_us": 778.0,
+          "pss_kib": 17944,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50568872,
+            "MemAvailable": 116018036,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 615.215,
+              "get": 529.904
+            },
+            {
+              "put": 430.531,
+              "get": 493.172
+            },
+            {
+              "put": 400.59,
+              "get": 475.491
+            }
+          ],
+          "initial_counters": {
+            "exits": 7,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 3,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 6,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 150053.801,
+          "initial_upload_us": 4801.867,
+          "initial_download_us": 2119.18,
+          "initial_total_us": 6921.0470000000005,
+          "initial_cpu_us": 6006,
+          "warm_upload_us": 587.525,
+          "warm_download_us": 635.876,
+          "warm_total_us": 1223.4009999999998,
+          "warm_cpu_us": 891.3333333333334,
+          "pss_kib": 17942,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50256916,
+            "MemAvailable": 115706084,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 587.525,
+              "get": 635.876
+            },
+            {
+              "put": 647.055,
+              "get": 666.966
+            },
+            {
+              "put": 514.671,
+              "get": 613.204
+            }
+          ],
+          "initial_counters": {
+            "exits": 14,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 5,
+            "irq_injections": 2,
+            "pf_fixed": 0,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 6,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 256,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 118425.3535,
+          "p95": 166250.282,
+          "maximum": 166250.282
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 6067.261,
+          "p95": 11636.951,
+          "maximum": 11636.951
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 6463.3615,
+          "p95": 11099.408,
+          "maximum": 11099.408
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 12083.611,
+          "p95": 22736.358999999997,
+          "maximum": 22736.358999999997
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 11185.0,
+          "p95": 21237,
+          "maximum": 21237
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 624.606,
+          "p95": 672.825,
+          "maximum": 672.825
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 620.23,
+          "p95": 716.717,
+          "maximum": 716.717
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 1204.3045,
+          "p95": 1373.813,
+          "maximum": 1373.813
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 970.3333333333333,
+          "p95": 2522.0,
+          "maximum": 2522.0
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 17992.0,
+          "p95": 18003,
+          "maximum": 18003
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 110840.445,
+          "initial_upload_us": 5507.543,
+          "initial_download_us": 5045.392,
+          "initial_total_us": 10552.935,
+          "initial_cpu_us": 9550,
+          "warm_upload_us": 555.274,
+          "warm_download_us": 645.335,
+          "warm_total_us": 1256.331,
+          "warm_cpu_us": 986.6666666666666,
+          "pss_kib": 18003,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50408260,
+            "MemAvailable": 115848200,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5255,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 555.274,
+              "get": 580.524
+            },
+            {
+              "put": 518.983,
+              "get": 737.348
+            },
+            {
+              "put": 1318.692,
+              "get": 645.335
+            }
+          ],
+          "initial_counters": {
+            "exits": 138,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 6,
+            "irq_injections": 1,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 15,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 2,
+            "irq_injections": 3,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 117954.127,
+          "initial_upload_us": 5270.258,
+          "initial_download_us": 6178.419,
+          "initial_total_us": 11448.677,
+          "initial_cpu_us": 10763,
+          "warm_upload_us": 603.344,
+          "warm_download_us": 636.326,
+          "warm_total_us": 1132.588,
+          "warm_cpu_us": 924.0,
+          "pss_kib": 17996,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50505644,
+            "MemAvailable": 115945580,
+            "AnonHugePages": 5572608,
+            "largest_zone_free_2mib_blocks": 5255,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 624.375,
+              "get": 644.845
+            },
+            {
+              "put": 603.344,
+              "get": 499.602
+            },
+            {
+              "put": 496.262,
+              "get": 636.326
+            }
+          ],
+          "initial_counters": {
+            "exits": 138,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 6,
+            "irq_injections": 1,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 13,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 2,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 114472.143,
+          "initial_upload_us": 6062.536,
+          "initial_download_us": 5339.619,
+          "initial_total_us": 11402.154999999999,
+          "initial_cpu_us": 9994,
+          "warm_upload_us": 617.465,
+          "warm_download_us": 575.434,
+          "warm_total_us": 1192.899,
+          "warm_cpu_us": 2522.0,
+          "pss_kib": 17983,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50503004,
+            "MemAvailable": 115951124,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5287,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 5752.779,
+              "get": 730.388
+            },
+            {
+              "put": 617.465,
+              "get": 575.434
+            },
+            {
+              "put": 408.67,
+              "get": 518.192
+            }
+          ],
+          "initial_counters": {
+            "exits": 138,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 6,
+            "irq_injections": 1,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 20,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 8,
+            "irq_injections": 2,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 118896.58,
+          "initial_upload_us": 5542.444,
+          "initial_download_us": 6844.265,
+          "initial_total_us": 12386.709,
+          "initial_cpu_us": 11418,
+          "warm_upload_us": 637.026,
+          "warm_download_us": 602.245,
+          "warm_total_us": 1215.71,
+          "warm_cpu_us": 917.6666666666666,
+          "pss_kib": 17972,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50556368,
+            "MemAvailable": 116004488,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5304,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 743.408,
+              "get": 756.789
+            },
+            {
+              "put": 609.705,
+              "get": 602.245
+            },
+            {
+              "put": 637.026,
+              "get": 578.684
+            }
+          ],
+          "initial_counters": {
+            "exits": 140,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 8,
+            "irq_injections": 1,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 10,
+            "io_exits": 10,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 141365.162,
+          "initial_upload_us": 6071.986,
+          "initial_download_us": 5708.527,
+          "initial_total_us": 11780.512999999999,
+          "initial_cpu_us": 10952,
+          "warm_upload_us": 535.072,
+          "warm_download_us": 549.965,
+          "warm_total_us": 1093.836,
+          "warm_cpu_us": 768.3333333333334,
+          "pss_kib": 17996,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50543404,
+            "MemAvailable": 115992028,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5304,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 635.135,
+              "get": 549.965
+            },
+            {
+              "put": 535.072,
+              "get": 558.764
+            },
+            {
+              "put": 492.321,
+              "get": 487.292
+            }
+          ],
+          "initial_counters": {
+            "exits": 145,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 7,
+            "irq_injections": 2,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 8,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 166250.282,
+          "initial_upload_us": 11636.951,
+          "initial_download_us": 11099.408,
+          "initial_total_us": 22736.358999999997,
+          "initial_cpu_us": 21237,
+          "warm_upload_us": 657.096,
+          "warm_download_us": 716.717,
+          "warm_total_us": 1373.813,
+          "warm_cpu_us": 991.6666666666666,
+          "pss_kib": 17992,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50551508,
+            "MemAvailable": 115999640,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5304,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 834.129,
+              "get": 741.418
+            },
+            {
+              "put": 657.096,
+              "get": 716.717
+            },
+            {
+              "put": 578.394,
+              "get": 616.934
+            }
+          ],
+          "initial_counters": {
+            "exits": 147,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 13,
+            "irq_injections": 2,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 9,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 98879.487,
+          "initial_upload_us": 7232.473,
+          "initial_download_us": 6748.304,
+          "initial_total_us": 13980.777,
+          "initial_cpu_us": 12615,
+          "warm_upload_us": 631.747,
+          "warm_download_us": 673.107,
+          "warm_total_us": 1159.298,
+          "warm_cpu_us": 954.0,
+          "pss_kib": 17992,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50514188,
+            "MemAvailable": 115963348,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 856.359,
+              "get": 701.417
+            },
+            {
+              "put": 631.747,
+              "get": 527.551
+            },
+            {
+              "put": 471.291,
+              "get": 673.107
+            }
+          ],
+          "initial_counters": {
+            "exits": 142,
+            "io_exits": 2,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 10,
+            "irq_injections": 1,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "warm_counters": {
+            "exits": 6,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 0,
+            "irq_injections": 0,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 0
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 121988.584,
+          "initial_upload_us": 10026.192,
+          "initial_download_us": 10435.843,
+          "initial_total_us": 20462.035,
+          "initial_cpu_us": 18958,
+          "warm_upload_us": 672.825,
+          "warm_download_us": 604.134,
+          "warm_total_us": 1274.2890000000002,
+          "warm_cpu_us": 1005.0,
+          "pss_kib": 17945,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50356996,
+            "MemAvailable": 115806160,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 672.825,
+              "get": 601.464
+            },
+            {
+              "put": 631.246,
+              "get": 604.134
+            },
+            {
+              "put": 742.987,
+              "get": 659.766
+            }
+          ],
+          "initial_counters": {
+            "exits": 152,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 12,
+            "irq_injections": 3,
+            "pf_fixed": 128,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 2
+          },
+          "warm_counters": {
+            "exits": 9,
+            "io_exits": 6,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 1,
+            "irq_injections": 1,
+            "pf_fixed": 0,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 1
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 4096,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 113644.043,
+          "p95": 154321.104,
+          "maximum": 154321.104
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 63099.243,
+          "p95": 70471.941,
+          "maximum": 70471.941
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 6175.279,
+          "p95": 7288.815,
+          "maximum": 7288.815
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 68931.448,
+          "p95": 76647.6,
+          "maximum": 76647.6
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 64245.5,
+          "p95": 72103,
+          "maximum": 72103
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 4448.9225,
+          "p95": 5141.194,
+          "maximum": 5141.194
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 5679.335999999999,
+          "p95": 7759.987,
+          "maximum": 7759.987
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 10469.1575,
+          "p95": 13930.486,
+          "maximum": 13930.486
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 30358.833333333336,
+          "p95": 35899.333333333336,
+          "maximum": 35899.333333333336
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 25330.0,
+          "p95": 25357,
+          "maximum": 25357
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 111010.25,
+          "initial_upload_us": 62447.397,
+          "initial_download_us": 6119.467,
+          "initial_total_us": 68566.864,
+          "initial_cpu_us": 64309,
+          "warm_upload_us": 4043.808,
+          "warm_download_us": 5233.116,
+          "warm_total_us": 9162.622,
+          "warm_cpu_us": 28671.666666666668,
+          "pss_kib": 25299,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50309516,
+            "MemAvailable": 115758788,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5320,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 63504.202,
+              "get": 5986.024
+            },
+            {
+              "put": 4043.808,
+              "get": 5118.814
+            },
+            {
+              "put": 3830.882,
+              "get": 5233.116
+            }
+          ],
+          "initial_counters": {
+            "exits": 500,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 33,
+            "irq_injections": 7,
+            "pf_fixed": 418,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 743,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 60,
+            "irq_injections": 9,
+            "pf_fixed": 566,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 102585.056,
+          "initial_upload_us": 60751.866,
+          "initial_download_us": 6833.495,
+          "initial_total_us": 67585.361,
+          "initial_cpu_us": 63234,
+          "warm_upload_us": 5141.194,
+          "warm_download_us": 7759.987,
+          "warm_total_us": 13930.486,
+          "warm_cpu_us": 31397.0,
+          "pss_kib": 25328,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50464704,
+            "MemAvailable": 115926304,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5326,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 62131.269,
+              "get": 7632.904
+            },
+            {
+              "put": 5141.194,
+              "get": 7759.987
+            },
+            {
+              "put": 4818.196,
+              "get": 9112.29
+            }
+          ],
+          "initial_counters": {
+            "exits": 498,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 31,
+            "irq_injections": 7,
+            "pf_fixed": 418,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 745,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 60,
+            "irq_injections": 10,
+            "pf_fixed": 566,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 127629.39,
+          "initial_upload_us": 67842.978,
+          "initial_download_us": 6174.899,
+          "initial_total_us": 74017.87700000001,
+          "initial_cpu_us": 69251,
+          "warm_upload_us": 4471.548,
+          "warm_download_us": 5409.171,
+          "warm_total_us": 9880.719000000001,
+          "warm_cpu_us": 29327.333333333332,
+          "pss_kib": 25292,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50220340,
+            "MemAvailable": 115681948,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5326,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 65247.705,
+              "get": 5247.157
+            },
+            {
+              "put": 4471.548,
+              "get": 5409.171
+            },
+            {
+              "put": 4282.763,
+              "get": 5413.461
+            }
+          ],
+          "initial_counters": {
+            "exits": 511,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 43,
+            "irq_injections": 7,
+            "pf_fixed": 418,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 739,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 54,
+            "irq_injections": 9,
+            "pf_fixed": 568,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 126889.852,
+          "initial_upload_us": 63751.089,
+          "initial_download_us": 5544.943,
+          "initial_total_us": 69296.032,
+          "initial_cpu_us": 64182,
+          "warm_upload_us": 4109.67,
+          "warm_download_us": 5741.548,
+          "warm_total_us": 10356.889,
+          "warm_cpu_us": 31137.0,
+          "pss_kib": 25305,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50301260,
+            "MemAvailable": 115762864,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5329,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 69778.693,
+              "get": 5741.548
+            },
+            {
+              "put": 4109.67,
+              "get": 6247.219
+            },
+            {
+              "put": 3925.855,
+              "get": 4808.667
+            }
+          ],
+          "initial_counters": {
+            "exits": 516,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 48,
+            "irq_injections": 7,
+            "pf_fixed": 419,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 748,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 61,
+            "irq_injections": 9,
+            "pf_fixed": 570,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 110370.154,
+          "initial_upload_us": 70471.941,
+          "initial_download_us": 6175.659,
+          "initial_total_us": 76647.6,
+          "initial_cpu_us": 72103,
+          "warm_upload_us": 4606.741,
+          "warm_download_us": 5023.152,
+          "warm_total_us": 10704.989,
+          "warm_cpu_us": 29580.666666666668,
+          "pss_kib": 25357,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50276396,
+            "MemAvailable": 115738004,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5329,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 65227.504,
+              "get": 5023.152
+            },
+            {
+              "put": 4351.276,
+              "get": 6353.713
+            },
+            {
+              "put": 4606.741,
+              "get": 4787.266
+            }
+          ],
+          "initial_counters": {
+            "exits": 512,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 43,
+            "irq_injections": 8,
+            "pf_fixed": 417,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 7
+          },
+          "warm_counters": {
+            "exits": 734,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 51,
+            "irq_injections": 9,
+            "pf_fixed": 566,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 116277.836,
+          "initial_upload_us": 66098.105,
+          "initial_download_us": 7288.815,
+          "initial_total_us": 73386.92,
+          "initial_cpu_us": 67327,
+          "warm_upload_us": 4426.297,
+          "warm_download_us": 5617.124,
+          "warm_total_us": 9480.268,
+          "warm_cpu_us": 28297.666666666668,
+          "pss_kib": 25332,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50595288,
+            "MemAvailable": 116056896,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5358,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 61830.452,
+              "get": 5960.494
+            },
+            {
+              "put": 4426.297,
+              "get": 4885.768
+            },
+            {
+              "put": 3863.144,
+              "get": 5617.124
+            }
+          ],
+          "initial_counters": {
+            "exits": 509,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 43,
+            "irq_injections": 7,
+            "pf_fixed": 417,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 734,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 55,
+            "irq_injections": 8,
+            "pf_fixed": 564,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 98289.092,
+          "initial_upload_us": 58509.212,
+          "initial_download_us": 5769.93,
+          "initial_total_us": 64279.142,
+          "initial_cpu_us": 59311,
+          "warm_upload_us": 4337.055,
+          "warm_download_us": 6188.28,
+          "warm_total_us": 10676.018,
+          "warm_cpu_us": 35899.333333333336,
+          "pss_kib": 25332,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50578972,
+            "MemAvailable": 116040576,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5358,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 82772.138,
+              "get": 5808.109
+            },
+            {
+              "put": 3914.886,
+              "get": 6188.28
+            },
+            {
+              "put": 4337.055,
+              "get": 6338.963
+            }
+          ],
+          "initial_counters": {
+            "exits": 496,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 29,
+            "irq_injections": 7,
+            "pf_fixed": 418,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 764,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 77,
+            "irq_injections": 11,
+            "pf_fixed": 566,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 11
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 154321.104,
+          "initial_upload_us": 52932.737,
+          "initial_download_us": 6374.654,
+          "initial_total_us": 59307.391,
+          "initial_cpu_us": 54486,
+          "warm_upload_us": 4664.823,
+          "warm_download_us": 5949.514,
+          "warm_total_us": 10581.426,
+          "warm_cpu_us": 35860.666666666664,
+          "pss_kib": 25340,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50358680,
+            "MemAvailable": 115820288,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5381,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 81687.552,
+              "get": 6920.387
+            },
+            {
+              "put": 4664.823,
+              "get": 5525.403
+            },
+            {
+              "put": 4631.912,
+              "get": 5949.514
+            }
+          ],
+          "initial_counters": {
+            "exits": 504,
+            "io_exits": 37,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 39,
+            "irq_injections": 6,
+            "pf_fixed": 418,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 5
+          },
+          "warm_counters": {
+            "exits": 752,
+            "io_exits": 99,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 62,
+            "irq_injections": 11,
+            "pf_fixed": 568,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 11
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 4096,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 127336.8885,
+          "p95": 148724.379,
+          "maximum": 148724.379
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 74508.628,
+          "p95": 112862.853,
+          "maximum": 112862.853
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 10263.278,
+          "p95": 12373.619,
+          "maximum": 12373.619
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 84088.60999999999,
+          "p95": 123914.789,
+          "maximum": 123914.789
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 78864.0,
+          "p95": 118420,
+          "maximum": 118420
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 3814.0325000000003,
+          "p95": 4495.369,
+          "maximum": 4495.369
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 5104.3385,
+          "p95": 6202.929,
+          "maximum": 6202.929
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 9157.760999999999,
+          "p95": 10710.659,
+          "maximum": 10710.659
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 46906.16666666667,
+          "p95": 60403.0,
+          "maximum": 60403.0
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 24820.0,
+          "p95": 24852,
+          "maximum": 24852
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 128.0,
+          "p95": 128,
+          "maximum": 128
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 117999.238,
+          "initial_upload_us": 85952.643,
+          "initial_download_us": 10755.929,
+          "initial_total_us": 96708.572,
+          "initial_cpu_us": 91139,
+          "warm_upload_us": 3669.817,
+          "warm_download_us": 4545.6,
+          "warm_total_us": 8215.417000000001,
+          "warm_cpu_us": 46436.333333333336,
+          "pss_kib": 24814,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50349192,
+            "MemAvailable": 115799524,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5320,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 120374.235,
+              "get": 4579.9
+            },
+            {
+              "put": 3669.817,
+              "get": 4545.6
+            },
+            {
+              "put": 3557.426,
+              "get": 4498.05
+            }
+          ],
+          "initial_counters": {
+            "exits": 935,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 69,
+            "irq_injections": 10,
+            "pf_fixed": 811,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 9
+          },
+          "warm_counters": {
+            "exits": 1257,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 105,
+            "irq_injections": 14,
+            "pf_fixed": 1028,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 14
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 130795.746,
+          "initial_upload_us": 111568.993,
+          "initial_download_us": 12292.667,
+          "initial_total_us": 123861.66,
+          "initial_cpu_us": 118379,
+          "warm_upload_us": 4495.369,
+          "warm_download_us": 6202.929,
+          "warm_total_us": 10710.659,
+          "warm_cpu_us": 60403.0,
+          "pss_kib": 24764,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50433576,
+            "MemAvailable": 115895176,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5320,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 156882.426,
+              "get": 6016.365
+            },
+            {
+              "put": 4374.485,
+              "get": 6202.929
+            },
+            {
+              "put": 4495.369,
+              "get": 6215.29
+            }
+          ],
+          "initial_counters": {
+            "exits": 948,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 77,
+            "irq_injections": 13,
+            "pf_fixed": 810,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "warm_counters": {
+            "exits": 1286,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 128,
+            "irq_injections": 18,
+            "pf_fixed": 1026,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 18
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 119510.074,
+          "initial_upload_us": 70848.189,
+          "initial_download_us": 9389.337,
+          "initial_total_us": 80237.526,
+          "initial_cpu_us": 74616,
+          "warm_upload_us": 3763.451,
+          "warm_download_us": 4489.799,
+          "warm_total_us": 8253.25,
+          "warm_cpu_us": 39169.0,
+          "pss_kib": 24836,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50514080,
+            "MemAvailable": 115975684,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5329,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 98451.936,
+              "get": 4636.181
+            },
+            {
+              "put": 3763.451,
+              "get": 4489.799
+            },
+            {
+              "put": 3226.648,
+              "get": 4457.698
+            }
+          ],
+          "initial_counters": {
+            "exits": 921,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 58,
+            "irq_injections": 9,
+            "pf_fixed": 811,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 1235,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 87,
+            "irq_injections": 12,
+            "pf_fixed": 1028,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 128423.239,
+          "initial_upload_us": 66954.056,
+          "initial_download_us": 12373.619,
+          "initial_total_us": 79327.675,
+          "initial_cpu_us": 74545,
+          "warm_upload_us": 3864.614,
+          "warm_download_us": 5597.665,
+          "warm_total_us": 9572.662,
+          "warm_cpu_us": 50151.666666666664,
+          "pss_kib": 24852,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50506532,
+            "MemAvailable": 115968136,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5329,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 127885.027,
+              "get": 5034.73
+            },
+            {
+              "put": 3864.614,
+              "get": 5708.048
+            },
+            {
+              "put": 3775.821,
+              "get": 5597.665
+            }
+          ],
+          "initial_counters": {
+            "exits": 914,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 50,
+            "irq_injections": 9,
+            "pf_fixed": 812,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 1269,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 116,
+            "irq_injections": 15,
+            "pf_fixed": 1026,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 15
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 126250.538,
+          "initial_upload_us": 54437.173,
+          "initial_download_us": 7388.848,
+          "initial_total_us": 61826.021,
+          "initial_cpu_us": 57927,
+          "warm_upload_us": 3502.374,
+          "warm_download_us": 5018.161,
+          "warm_total_us": 9163.482,
+          "warm_cpu_us": 35447.666666666664,
+          "pss_kib": 24820,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50474728,
+            "MemAvailable": 115936332,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5331,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 85329.588,
+              "get": 5018.161
+            },
+            {
+              "put": 3502.374,
+              "get": 4803.065
+            },
+            {
+              "put": 3240.318,
+              "get": 5923.164
+            }
+          ],
+          "initial_counters": {
+            "exits": 905,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 45,
+            "irq_injections": 7,
+            "pf_fixed": 812,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 6
+          },
+          "warm_counters": {
+            "exits": 1215,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 73,
+            "irq_injections": 10,
+            "pf_fixed": 1026,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 143359.401,
+          "initial_upload_us": 78169.067,
+          "initial_download_us": 9770.627,
+          "initial_total_us": 87939.69399999999,
+          "initial_cpu_us": 83112,
+          "warm_upload_us": 4144.21,
+          "warm_download_us": 5190.516,
+          "warm_total_us": 9152.039999999999,
+          "warm_cpu_us": 47376.0,
+          "pss_kib": 24808,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50254468,
+            "MemAvailable": 115716072,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5331,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 120114.41,
+              "get": 5210.286
+            },
+            {
+              "put": 4144.21,
+              "get": 4984.2
+            },
+            {
+              "put": 3961.524,
+              "get": 5190.516
+            }
+          ],
+          "initial_counters": {
+            "exits": 925,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 62,
+            "irq_injections": 9,
+            "pf_fixed": 810,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 1237,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 87,
+            "irq_injections": 14,
+            "pf_fixed": 1026,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 14
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 148724.379,
+          "initial_upload_us": 69400.865,
+          "initial_download_us": 7780.867,
+          "initial_total_us": 77181.732,
+          "initial_cpu_us": 72561,
+          "warm_upload_us": 3745.77,
+          "warm_download_us": 4721.894,
+          "warm_total_us": 8489.845,
+          "warm_cpu_us": 34270.333333333336,
+          "pss_kib": 24840,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50392052,
+            "MemAvailable": 115853660,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5380,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 83773.852,
+              "get": 4721.894
+            },
+            {
+              "put": 3745.77,
+              "get": 4744.075
+            },
+            {
+              "put": 3250.528,
+              "get": 4212.782
+            }
+          ],
+          "initial_counters": {
+            "exits": 915,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 51,
+            "irq_injections": 9,
+            "pf_fixed": 811,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 8
+          },
+          "warm_counters": {
+            "exits": 1232,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 88,
+            "irq_injections": 10,
+            "pf_fixed": 1028,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 10
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 103703.193,
+          "initial_upload_us": 112862.853,
+          "initial_download_us": 11051.936,
+          "initial_total_us": 123914.789,
+          "initial_cpu_us": 118420,
+          "warm_upload_us": 4043.267,
+          "warm_download_us": 5303.918,
+          "warm_total_us": 10100.774,
+          "warm_cpu_us": 53434.0,
+          "pss_kib": 24820,
+          "memory_mib": 128,
+          "host": {
+            "MemFree": 50501268,
+            "MemAvailable": 115962872,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5381,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 137755.405,
+              "get": 5301.558
+            },
+            {
+              "put": 4011.627,
+              "get": 6089.147
+            },
+            {
+              "put": 4043.267,
+              "get": 5303.918
+            }
+          ],
+          "initial_counters": {
+            "exits": 952,
+            "io_exits": 36,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 81,
+            "irq_injections": 13,
+            "pf_fixed": 811,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 12
+          },
+          "warm_counters": {
+            "exits": 1273,
+            "io_exits": 96,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 118,
+            "irq_injections": 16,
+            "pf_fixed": 1026,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 16
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox",
+        "kib": 32768,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 231347.473,
+          "p95": 236656.671,
+          "maximum": 236656.671
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 268952.20550000004,
+          "p95": 301328.843,
+          "maximum": 301328.843
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 38530.905,
+          "p95": 42607.957,
+          "maximum": 42607.957
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 305817.25,
+          "p95": 340599.15,
+          "maximum": 340599.15
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 269029.0,
+          "p95": 302753,
+          "maximum": 302753
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 42249.864,
+          "p95": 52851.995,
+          "maximum": 52851.995
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 42807.563,
+          "p95": 68086.283,
+          "maximum": 68086.283
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 85558.244,
+          "p95": 169438.75900000002,
+          "maximum": 169438.75900000002
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 151625.6666666667,
+          "p95": 180670.33333333334,
+          "maximum": 180670.33333333334
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 90911.0,
+          "p95": 90928,
+          "maximum": 90928
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 288.0,
+          "p95": 288,
+          "maximum": 288
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 236656.671,
+          "initial_upload_us": 251352.806,
+          "initial_download_us": 34628.756,
+          "initial_total_us": 285981.56200000003,
+          "initial_cpu_us": 252544,
+          "warm_upload_us": 52851.995,
+          "warm_download_us": 60150.651,
+          "warm_total_us": 113002.64600000001,
+          "warm_cpu_us": 167726.33333333334,
+          "pss_kib": 90909,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50693692,
+            "MemAvailable": 116155292,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5416,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 214426.305,
+              "get": 111341.517
+            },
+            {
+              "put": 52851.995,
+              "get": 60150.651
+            },
+            {
+              "put": 27267.378,
+              "get": 41983.124
+            }
+          ],
+          "initial_counters": {
+            "exits": 1970,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 165,
+            "irq_injections": 24,
+            "pf_fixed": 1496,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 23
+          },
+          "warm_counters": {
+            "exits": 2063,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 212,
+            "irq_injections": 45,
+            "pf_fixed": 990,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 45
+          },
+          "round": 0,
+          "order": 0
+        },
+        {
+          "ready_us": 234799.707,
+          "initial_upload_us": 269233.617,
+          "initial_download_us": 37682.599,
+          "initial_total_us": 306916.216,
+          "initial_cpu_us": 269688,
+          "warm_upload_us": 36578.783,
+          "warm_download_us": 41694.706,
+          "warm_total_us": 78273.489,
+          "warm_cpu_us": 148885.0,
+          "pss_kib": 90916,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50309968,
+            "MemAvailable": 115772036,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5444,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 256740.095,
+              "get": 46345.518
+            },
+            {
+              "put": 36578.783,
+              "get": 41694.706
+            },
+            {
+              "put": 28971.669,
+              "get": 39443.722
+            }
+          ],
+          "initial_counters": {
+            "exits": 1847,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 168,
+            "irq_injections": 25,
+            "pf_fixed": 1368,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "warm_counters": {
+            "exits": 2026,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 248,
+            "irq_injections": 40,
+            "pf_fixed": 926,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 40
+          },
+          "round": 1,
+          "order": 1
+        },
+        {
+          "ready_us": 236064.617,
+          "initial_upload_us": 268670.794,
+          "initial_download_us": 36047.49,
+          "initial_total_us": 304718.284,
+          "initial_cpu_us": 268370,
+          "warm_upload_us": 50572.8,
+          "warm_download_us": 68086.283,
+          "warm_total_us": 169438.75900000002,
+          "warm_cpu_us": 180670.33333333334,
+          "pss_kib": 90912,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50403540,
+            "MemAvailable": 115865616,
+            "AnonHugePages": 5576704,
+            "largest_zone_free_2mib_blocks": 5449,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 238920.546,
+              "get": 68086.283
+            },
+            {
+              "put": 50572.8,
+              "get": 118865.959
+            },
+            {
+              "put": 30622.078,
+              "get": 38154.291
+            }
+          ],
+          "initial_counters": {
+            "exits": 1807,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 179,
+            "irq_injections": 25,
+            "pf_fixed": 1318,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "warm_counters": {
+            "exits": 1993,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 247,
+            "irq_injections": 49,
+            "pf_fixed": 877,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 49
+          },
+          "round": 2,
+          "order": 0
+        },
+        {
+          "ready_us": 221231.049,
+          "initial_upload_us": 301328.843,
+          "initial_download_us": 39270.307,
+          "initial_total_us": 340599.15,
+          "initial_cpu_us": 302753,
+          "warm_upload_us": 40821.975,
+          "warm_download_us": 42526.826,
+          "warm_total_us": 83348.801,
+          "warm_cpu_us": 143696.0,
+          "pss_kib": 90908,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50517040,
+            "MemAvailable": 115919996,
+            "AnonHugePages": 5560320,
+            "largest_zone_free_2mib_blocks": 5441,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 238895.215,
+              "get": 35709.552
+            },
+            {
+              "put": 40821.975,
+              "get": 42526.826
+            },
+            {
+              "put": 30780.633,
+              "get": 45191.77
+            }
+          ],
+          "initial_counters": {
+            "exits": 1629,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 203,
+            "irq_injections": 27,
+            "pf_fixed": 1112,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "warm_counters": {
+            "exits": 2005,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 226,
+            "irq_injections": 39,
+            "pf_fixed": 926,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 39
+          },
+          "round": 3,
+          "order": 1
+        },
+        {
+          "ready_us": 231624.56,
+          "initial_upload_us": 243029.796,
+          "initial_download_us": 42276.08,
+          "initial_total_us": 285305.876,
+          "initial_cpu_us": 247299,
+          "warm_upload_us": 43677.753,
+          "warm_download_us": 43088.3,
+          "warm_total_us": 87767.687,
+          "warm_cpu_us": 157157.33333333334,
+          "pss_kib": 90928,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50265720,
+            "MemAvailable": 115650864,
+            "AnonHugePages": 5558272,
+            "largest_zone_free_2mib_blocks": 5440,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 271432.89,
+              "get": 43088.3
+            },
+            {
+              "put": 43677.753,
+              "get": 44089.934
+            },
+            {
+              "put": 35219.32,
+              "get": 36460.141
+            }
+          ],
+          "initial_counters": {
+            "exits": 1269,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 146,
+            "irq_injections": 23,
+            "pf_fixed": 816,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 22
+          },
+          "warm_counters": {
+            "exits": 2137,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 266,
+            "irq_injections": 42,
+            "pf_fixed": 1014,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 42
+          },
+          "round": 4,
+          "order": 0
+        },
+        {
+          "ready_us": 228038.753,
+          "initial_upload_us": 293704.659,
+          "initial_download_us": 42607.957,
+          "initial_total_us": 336312.616,
+          "initial_cpu_us": 299591,
+          "warm_upload_us": 46812.53,
+          "warm_download_us": 45190.831,
+          "warm_total_us": 91347.16399999999,
+          "warm_cpu_us": 154060.33333333334,
+          "pss_kib": 90894,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50647476,
+            "MemAvailable": 116053892,
+            "AnonHugePages": 5537792,
+            "largest_zone_free_2mib_blocks": 5446,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 247186.486,
+              "get": 45190.831
+            },
+            {
+              "put": 46812.53,
+              "get": 44534.634
+            },
+            {
+              "put": 30585.128,
+              "get": 54302.9
+            }
+          ],
+          "initial_counters": {
+            "exits": 1924,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 177,
+            "irq_injections": 27,
+            "pf_fixed": 1432,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 26
+          },
+          "warm_counters": {
+            "exits": 2245,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 239,
+            "irq_injections": 42,
+            "pf_fixed": 1150,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 42
+          },
+          "round": 5,
+          "order": 1
+        },
+        {
+          "ready_us": 231070.386,
+          "initial_upload_us": 270802.385,
+          "initial_download_us": 42145.167,
+          "initial_total_us": 312947.552,
+          "initial_cpu_us": 276389,
+          "warm_upload_us": 39665.939,
+          "warm_download_us": 39794.141,
+          "warm_total_us": 78148.447,
+          "warm_cpu_us": 149191.0,
+          "pss_kib": 90918,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50858808,
+            "MemAvailable": 116251924,
+            "AnonHugePages": 5537792,
+            "largest_zone_free_2mib_blocks": 5448,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 259373.979,
+              "get": 39794.141
+            },
+            {
+              "put": 39665.939,
+              "get": 38482.508
+            },
+            {
+              "put": 32387.331,
+              "get": 40975.719
+            }
+          ],
+          "initial_counters": {
+            "exits": 1250,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 172,
+            "irq_injections": 26,
+            "pf_fixed": 767,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 24
+          },
+          "warm_counters": {
+            "exits": 1888,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 232,
+            "irq_injections": 39,
+            "pf_fixed": 805,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 39
+          },
+          "round": 6,
+          "order": 0
+        },
+        {
+          "ready_us": 172213.585,
+          "initial_upload_us": 228390.083,
+          "initial_download_us": 37791.503,
+          "initial_total_us": 266181.586,
+          "initial_cpu_us": 233618,
+          "warm_upload_us": 37991.987,
+          "warm_download_us": 37958.006,
+          "warm_total_us": 75949.993,
+          "warm_cpu_us": 122592.0,
+          "pss_kib": 90910,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50809148,
+            "MemAvailable": 116217076,
+            "AnonHugePages": 5586944,
+            "largest_zone_free_2mib_blocks": 5471,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 192448.274,
+              "get": 38529.05
+            },
+            {
+              "put": 37991.987,
+              "get": 37958.006
+            },
+            {
+              "put": 27640.448,
+              "get": 35906.787
+            }
+          ],
+          "initial_counters": {
+            "exits": 1988,
+            "io_exits": 261,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 126,
+            "irq_injections": 21,
+            "pf_fixed": 1560,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 20
+          },
+          "warm_counters": {
+            "exits": 2400,
+            "io_exits": 771,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 178,
+            "irq_injections": 33,
+            "pf_fixed": 1384,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 33
+          },
+          "round": 7,
+          "order": 1
+        }
+      ]
+    },
+    {
+      "name": "bulk",
+      "options": {
+        "kernel": "fast",
+        "cpus": 1,
+        "binary": "bloodbox-direct",
+        "kib": 32768,
+        "repeat": 3,
+        "policy": "small"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 8,
+          "median": 223746.02000000002,
+          "p95": 267887.865,
+          "maximum": 267887.865
+        },
+        "initial_upload_us": {
+          "count": 8,
+          "median": 897225.8674999999,
+          "p95": 1090059.485,
+          "maximum": 1090059.485
+        },
+        "initial_download_us": {
+          "count": 8,
+          "median": 45572.8295,
+          "p95": 111740.627,
+          "maximum": 111740.627
+        },
+        "initial_total_us": {
+          "count": 8,
+          "median": 943189.5615,
+          "p95": 1201800.1120000002,
+          "maximum": 1201800.1120000002
+        },
+        "initial_cpu_us": {
+          "count": 8,
+          "median": 905235.5,
+          "p95": 1166923,
+          "maximum": 1166923
+        },
+        "warm_upload_us": {
+          "count": 8,
+          "median": 75906.792,
+          "p95": 82833.537,
+          "maximum": 82833.537
+        },
+        "warm_download_us": {
+          "count": 8,
+          "median": 39080.083,
+          "p95": 92491.332,
+          "maximum": 92491.332
+        },
+        "warm_total_us": {
+          "count": 8,
+          "median": 116591.58799999999,
+          "p95": 187140.366,
+          "maximum": 187140.366
+        },
+        "warm_cpu_us": {
+          "count": 8,
+          "median": 373210.8333333333,
+          "p95": 465306.3333333333,
+          "maximum": 465306.3333333333
+        },
+        "pss_kib": {
+          "count": 8,
+          "median": 88750.0,
+          "p95": 88764,
+          "maximum": 88764
+        },
+        "memory_mib": {
+          "count": 8,
+          "median": 288.0,
+          "p95": 288,
+          "maximum": 288
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 220072.47,
+          "initial_upload_us": 914957.741,
+          "initial_download_us": 47333.102,
+          "initial_total_us": 962290.843,
+          "initial_cpu_us": 925751,
+          "warm_upload_us": 62065.307,
+          "warm_download_us": 58674.456,
+          "warm_total_us": 142565.131,
+          "warm_cpu_us": 394401.6666666667,
+          "pss_kib": 88734,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50668364,
+            "MemAvailable": 116130028,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5439,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 873898.989,
+              "get": 58674.456
+            },
+            {
+              "put": 62065.307,
+              "get": 48751.656
+            },
+            {
+              "put": 23687.982,
+              "get": 118877.149
+            }
+          ],
+          "initial_counters": {
+            "exits": 9041,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 692,
+            "irq_injections": 94,
+            "pf_fixed": 7901,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 93
+          },
+          "warm_counters": {
+            "exits": 10409,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 739,
+            "irq_injections": 118,
+            "pf_fixed": 8666,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 118
+          },
+          "round": 0,
+          "order": 1
+        },
+        {
+          "ready_us": 224268.323,
+          "initial_upload_us": 846095.778,
+          "initial_download_us": 39570.515,
+          "initial_total_us": 885666.2930000001,
+          "initial_cpu_us": 853363,
+          "warm_upload_us": 75203.685,
+          "warm_download_us": 37684.259,
+          "warm_total_us": 109713.518,
+          "warm_cpu_us": 361623.3333333333,
+          "pss_kib": 88752,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50332884,
+            "MemAvailable": 115794624,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5439,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 842693.516,
+              "get": 72068.529
+            },
+            {
+              "put": 75203.685,
+              "get": 34509.833
+            },
+            {
+              "put": 25811.993,
+              "get": 37684.259
+            }
+          ],
+          "initial_counters": {
+            "exits": 8934,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 601,
+            "irq_injections": 86,
+            "pf_fixed": 7901,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "warm_counters": {
+            "exits": 10360,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 705,
+            "irq_injections": 108,
+            "pf_fixed": 8666,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 108
+          },
+          "round": 1,
+          "order": 0
+        },
+        {
+          "ready_us": 187651.068,
+          "initial_upload_us": 1090059.485,
+          "initial_download_us": 111740.627,
+          "initial_total_us": 1201800.1120000002,
+          "initial_cpu_us": 1166923,
+          "warm_upload_us": 82493.06,
+          "warm_download_us": 35461.676,
+          "warm_total_us": 117780.31099999999,
+          "warm_cpu_us": 400855.6666666667,
+          "pss_kib": 88748,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50303608,
+            "MemAvailable": 115765696,
+            "AnonHugePages": 5576704,
+            "largest_zone_free_2mib_blocks": 5449,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 968809.49,
+              "get": 57374.295
+            },
+            {
+              "put": 82493.06,
+              "get": 35287.251
+            },
+            {
+              "put": 25939.787,
+              "get": 35461.676
+            }
+          ],
+          "initial_counters": {
+            "exits": 9230,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 832,
+            "irq_injections": 120,
+            "pf_fixed": 7901,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 117
+          },
+          "warm_counters": {
+            "exits": 10461,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 786,
+            "irq_injections": 120,
+            "pf_fixed": 8666,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 120
+          },
+          "round": 2,
+          "order": 1
+        },
+        {
+          "ready_us": 267887.865,
+          "initial_upload_us": 879493.994,
+          "initial_download_us": 44594.286,
+          "initial_total_us": 924088.2799999999,
+          "initial_cpu_us": 884720,
+          "warm_upload_us": 82833.537,
+          "warm_download_us": 44273.487,
+          "warm_total_us": 127107.024,
+          "warm_cpu_us": 381531.3333333333,
+          "pss_kib": 88764,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50131048,
+            "MemAvailable": 115593216,
+            "AnonHugePages": 5539840,
+            "largest_zone_free_2mib_blocks": 5450,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 909409.958,
+              "get": 37304.731
+            },
+            {
+              "put": 82833.537,
+              "get": 44273.487
+            },
+            {
+              "put": 27003.772,
+              "get": 46337.908
+            }
+          ],
+          "initial_counters": {
+            "exits": 8963,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 624,
+            "irq_injections": 89,
+            "pf_fixed": 7902,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "warm_counters": {
+            "exits": 10404,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 742,
+            "irq_injections": 114,
+            "pf_fixed": 8665,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 114
+          },
+          "round": 3,
+          "order": 0
+        },
+        {
+          "ready_us": 224550.279,
+          "initial_upload_us": 1047165.683,
+          "initial_download_us": 50440.638,
+          "initial_total_us": 1097606.321,
+          "initial_cpu_us": 1058017,
+          "warm_upload_us": 77580.482,
+          "warm_download_us": 92491.332,
+          "warm_total_us": 187140.366,
+          "warm_cpu_us": 465306.3333333333,
+          "pss_kib": 88744,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50424292,
+            "MemAvailable": 115820760,
+            "AnonHugePages": 5574656,
+            "largest_zone_free_2mib_blocks": 5432,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 1056633.61,
+              "get": 36113.882
+            },
+            {
+              "put": 77580.482,
+              "get": 109559.884
+            },
+            {
+              "put": 26719.034,
+              "get": 92491.332
+            }
+          ],
+          "initial_counters": {
+            "exits": 9153,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 780,
+            "irq_injections": 106,
+            "pf_fixed": 7901,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 105
+          },
+          "warm_counters": {
+            "exits": 10532,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 818,
+            "irq_injections": 139,
+            "pf_fixed": 8666,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 139
+          },
+          "round": 4,
+          "order": 1
+        },
+        {
+          "ready_us": 224335.144,
+          "initial_upload_us": 990342.96,
+          "initial_download_us": 44808.091,
+          "initial_total_us": 1035151.051,
+          "initial_cpu_us": 1000746,
+          "warm_upload_us": 76609.899,
+          "warm_download_us": 38979.321,
+          "warm_total_us": 115402.865,
+          "warm_cpu_us": 364890.3333333333,
+          "pss_kib": 88754,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50090012,
+            "MemAvailable": 115479968,
+            "AnonHugePages": 5566464,
+            "largest_zone_free_2mib_blocks": 5433,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 871205.955,
+              "get": 44282.158
+            },
+            {
+              "put": 76609.899,
+              "get": 38792.966
+            },
+            {
+              "put": 27948.745,
+              "get": 38979.321
+            }
+          ],
+          "initial_counters": {
+            "exits": 9039,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 676,
+            "irq_injections": 101,
+            "pf_fixed": 7902,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 100
+          },
+          "warm_counters": {
+            "exits": 10376,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 725,
+            "irq_injections": 109,
+            "pf_fixed": 8665,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 109
+          },
+          "round": 5,
+          "order": 0
+        },
+        {
+          "ready_us": 218892.913,
+          "initial_upload_us": 841586.93,
+          "initial_download_us": 46337.568,
+          "initial_total_us": 887924.498,
+          "initial_cpu_us": 851008,
+          "warm_upload_us": 73291.159,
+          "warm_download_us": 37599.487,
+          "warm_total_us": 110890.64600000001,
+          "warm_cpu_us": 343618.6666666667,
+          "pss_kib": 88742,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 50774584,
+            "MemAvailable": 116180520,
+            "AnonHugePages": 5537792,
+            "largest_zone_free_2mib_blocks": 5453,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 817726.294,
+              "get": 43049.569
+            },
+            {
+              "put": 73291.159,
+              "get": 37599.487
+            },
+            {
+              "put": 28356.495,
+              "get": 34966.354
+            }
+          ],
+          "initial_counters": {
+            "exits": 8904,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 573,
+            "irq_injections": 86,
+            "pf_fixed": 7900,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "warm_counters": {
+            "exits": 10317,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 674,
+            "irq_injections": 103,
+            "pf_fixed": 8667,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 103
+          },
+          "round": 6,
+          "order": 1
+        },
+        {
+          "ready_us": 223223.717,
+          "initial_upload_us": 794155.006,
+          "initial_download_us": 37398.533,
+          "initial_total_us": 831553.5390000001,
+          "initial_cpu_us": 796040,
+          "warm_upload_us": 64791.114,
+          "warm_download_us": 39180.845,
+          "warm_total_us": 103971.959,
+          "warm_cpu_us": 295180.0,
+          "pss_kib": 88762,
+          "memory_mib": 288,
+          "host": {
+            "MemFree": 51027808,
+            "MemAvailable": 116419200,
+            "AnonHugePages": 5533696,
+            "largest_zone_free_2mib_blocks": 5492,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "policy": "small",
+          "transfers": [
+            {
+              "put": 681230.512,
+              "get": 39296.858
+            },
+            {
+              "put": 64791.114,
+              "get": 39180.845
+            },
+            {
+              "put": 26730.946,
+              "get": 37036.144
+            }
+          ],
+          "initial_counters": {
+            "exits": 8909,
+            "io_exits": 260,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 586,
+            "irq_injections": 81,
+            "pf_fixed": 7902,
+            "tlb_flush": 1,
+            "hypercalls": 0,
+            "insn_emulation": 80
+          },
+          "warm_counters": {
+            "exits": 10247,
+            "io_exits": 768,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 636,
+            "irq_injections": 88,
+            "pf_fixed": 8665,
+            "tlb_flush": 0,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "round": 7,
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/bulk.py": "aafc78b7dc89acc3ed69fdc10c31a5cdc47fe70b758d30e7874581008e6f6d5c",
+    "../bloodbox.py": "8674695a883d0cdb1f375aa37fd84455d541add1bf7d12904aaa2da3fafe43c8",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "d1c13d411dda09237b8f377c7a2c9a7453915b167f616220d9d6f2833309510d",
+    "bloodbox-direct": "7037e21e595cb962454cfde1fa793040de313dd31fe73b1e6a333c86f61103bb",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7"
+  },
+  "finished_utc": "2026-12-30T01:48:07.614710+00:00"
+}

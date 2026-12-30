@@ -1,0 +1,17 @@
+Package {
+    name: "bloodbox"
+    version: "0.1.0"
+    entry: "bloodbox.main"
+    toolchain: "0.0.26"
+    ffi: Ffi {
+        symbols: ["bb_*"]
+        linux: Link {
+            c_sources: ["native/kvm.c", "native/boot.c", "native/snapshot.c", "native/guard.c",
+                        "native/template.c", "native/transfer.c", "native/cpu.c", "native/workers.c",
+                        "native/prefetch.c", "native/volume.c", "native/rpc.c", "native/virtio.c",
+                        "native/memory.c", "native/console.c", "native/hvc.c", "native/link.c", "native/acpi.c",
+                        "native/balloon.c", "native/clock.c", "native/stats.c", "native/port.c"]
+            libs: ["seccomp", "pthread"]
+        }
+    }
+}

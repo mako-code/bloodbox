@@ -1,0 +1,84 @@
+--- a/guest/device.c
++++ b/guest/device.c
+@@ -23,6 +23,7 @@
+ };
+ static struct bb_image root, project;
+ static bool wide;
++static struct bb_gate *gate;
+
+ static int __init wide_memory(char *arg)
+ {
+@@ -227,8 +228,6 @@
+ // handoff. No process may run between publishing the reply and accepting
+ // the next request. The host can always stop the vCPU independently.
+ #ifndef CONFIG_SMP
+-static struct bb_gate *gate;
+-
+ static bool handoff(void)
+ {
+     unsigned long flags;
+@@ -289,6 +288,16 @@
+ #endif
+         outb(1, BB_PORT);
+     }
++#ifdef CONFIG_EXT4_FS
++    // A file clone can invalidate writable mappings for an entire
++    // volume. Reissue hints on demand even for previously hot ranges.
++    // This advisory cache has no bearing on the data or its ordering.
++    if (gate && read_heat && READ_ONCE(gate->volume_changed)) {
++        WRITE_ONCE(gate->volume_changed, 0);
++        for (size_t i = 0; i < 2 * windows; ++i)
++            WRITE_ONCE(read_heat[i], 0);
++    }
++#endif
+ #ifdef CONFIG_SMP
+     return set_cpus_allowed_ptr(current, cpu_online_mask);
+ #else
+@@ -384,7 +393,7 @@
+     // Register the mailbox only after all requested disks are present.
+     free_bitmap = memremap(BB_BOX + BB_MAIL_SIZE - BB_REPORT_SIZE,
+                            BB_REPORT_SIZE, MEMREMAP_WB);
+-#ifndef CONFIG_SMP
++#if !defined(CONFIG_SMP) || defined(CONFIG_EXT4_FS)
+     gate = memremap(BB_BOX + BB_GATE_OFFSET, PAGE_SIZE, MEMREMAP_WB);
+ #endif
+     return misc_register(&mailbox);
+--- a/host/native/layout.h
++++ b/host/native/layout.h
+@@ -27,5 +27,5 @@
+ #define BB_GATE_OFFSET (1024u * 1024u)
+ #define BB_GATE_MAX_US 128
+ enum { BB_PARKED, BB_POSTED, BB_REPLY };
+-struct bb_gate { unsigned int state, us; };
++struct bb_gate { unsigned int state, us, volume_changed; };
+ #endif
+--- a/host/native/volume.c
++++ b/host/native/volume.c
+@@ -258,9 +258,18 @@
+     return 0;
+ }
+
++static void reset_hints(struct machine *m) {
++    if (!m->compat && !m->system && m->prefetch && m->box)
++        BB_GATE(m->box)->volume_changed = 1;
++}
++
+ static int copy_drive(struct machine *m, struct bb_drive *d, int destination, off_t offset) {
+     size_t bytes = d->size;
+-    if (d->fd >= 0) return copy_disk(d->fd, 0, destination, offset, bytes);
++    if (d->fd >= 0) {
++        int cloned = copy_disk(d->fd, 0, destination, offset, bytes);
++        if (cloned == 1) reset_hints(m);
++        return cloned;
++    }
+     uint64_t *map = bb_private_pages(d->data, bytes);
+     if (!map) return -1;
+     int rc = d->origin >= 0 ? copy_disk(d->origin, d->origin_offset, destination, offset, bytes)
+@@ -442,6 +451,7 @@
+ }
+
+ int bb_volume_reset(struct machine *m, const struct disk_mark *mark) {
++    if (m->drive_count) reset_hints(m);
+     for (unsigned i = 0; i < m->drive_count; i++)
+         if (reset_drive(m, m->drive + i, mark ? mark + i : NULL)) return -1;
+     return 0;

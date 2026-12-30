@@ -1,0 +1,4 @@
+# Keep the raw samples stable across checkouts and folded in GitHub diffs.
+bench/results/*.json text eol=lf linguist-generated=true
+bench/history/**/*.json text eol=lf linguist-generated=true
+macos/bench/results/*.json text eol=lf linguist-generated=true

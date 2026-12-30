@@ -1,0 +1,1872 @@
+{
+  "started_utc": "2026-12-30T01:26:10.987789+00:00",
+  "description": "Check nested VM state against a host reference across random edits and forks.\n\nA guest Python process owns a page array, a revision counter and a workspace\nfile. Every update changes a run of whole pages. Compare both ends of all\npages after every action and the complete contents periodically. Force the\ndepth boundary, stale tickets and a final return to the outer public mark.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 28664053.494,
+          "p95": 28664053.494,
+          "maximum": 28664053.494
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 140776,
+          "p95": 140776,
+          "maximum": 140776
+        }
+      },
+      "samples": [
+        {
+          "pushes": 236,
+          "edits": 357,
+          "pages_written": 119134,
+          "validated": 1063,
+          "rollbacks": 135,
+          "heap_checks": 41,
+          "trials": 101,
+          "releases": 101,
+          "invalid_order": 82,
+          "branches": 33,
+          "elapsed_us": 28664053.494,
+          "max_observed_pss_kib": 140776,
+          "seed": 391003,
+          "descriptors": 8
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 27754616.674,
+          "p95": 27754616.674,
+          "maximum": 27754616.674
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 137948,
+          "p95": 137948,
+          "maximum": 137948
+        }
+      },
+      "samples": [
+        {
+          "pushes": 237,
+          "edits": 348,
+          "pages_written": 122040,
+          "validated": 1065,
+          "heap_checks": 41,
+          "releases": 115,
+          "invalid_order": 74,
+          "rollbacks": 122,
+          "trials": 118,
+          "branches": 33,
+          "elapsed_us": 27754616.674,
+          "max_observed_pss_kib": 137948,
+          "seed": 391004,
+          "descriptors": 8
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 18338525.581,
+          "p95": 18338525.581,
+          "maximum": 18338525.581
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 104362,
+          "p95": 104362,
+          "maximum": 104362
+        }
+      },
+      "samples": [
+        {
+          "pushes": 236,
+          "edits": 381,
+          "pages_written": 150598,
+          "validated": 1054,
+          "heap_checks": 41,
+          "releases": 108,
+          "invalid_order": 83,
+          "rollbacks": 128,
+          "trials": 87,
+          "branches": 23,
+          "elapsed_us": 18338525.581,
+          "max_observed_pss_kib": 104362,
+          "seed": 391005,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 24100564.68,
+          "p95": 24100564.68,
+          "maximum": 24100564.68
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 168870,
+          "p95": 168870,
+          "maximum": 168870
+        }
+      },
+      "samples": [
+        {
+          "pushes": 237,
+          "edits": 353,
+          "pages_written": 121670,
+          "validated": 1058,
+          "rollbacks": 129,
+          "heap_checks": 41,
+          "invalid_order": 88,
+          "releases": 108,
+          "trials": 106,
+          "branches": 26,
+          "elapsed_us": 24100564.68,
+          "max_observed_pss_kib": 168870,
+          "seed": 391006,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 16061893.948,
+          "p95": 16061893.948,
+          "maximum": 16061893.948
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 133374,
+          "p95": 133374,
+          "maximum": 133374
+        }
+      },
+      "samples": [
+        {
+          "pushes": 245,
+          "edits": 367,
+          "pages_written": 130847,
+          "validated": 1050,
+          "trials": 99,
+          "heap_checks": 41,
+          "rollbacks": 119,
+          "releases": 126,
+          "branches": 22,
+          "invalid_order": 65,
+          "elapsed_us": 16061893.948,
+          "max_observed_pss_kib": 133374,
+          "seed": 391007,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 15373301.296,
+          "p95": 15373301.296,
+          "maximum": 15373301.296
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 169886,
+          "p95": 169886,
+          "maximum": 169886
+        }
+      },
+      "samples": [
+        {
+          "pushes": 238,
+          "edits": 383,
+          "pages_written": 117616,
+          "validated": 1063,
+          "heap_checks": 41,
+          "trials": 91,
+          "releases": 119,
+          "rollbacks": 119,
+          "invalid_order": 66,
+          "branches": 31,
+          "elapsed_us": 15373301.296,
+          "max_observed_pss_kib": 169886,
+          "seed": 391008,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 13510197.71,
+          "p95": 13510197.71,
+          "maximum": 13510197.71
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 121717,
+          "p95": 121717,
+          "maximum": 121717
+        }
+      },
+      "samples": [
+        {
+          "pushes": 240,
+          "edits": 374,
+          "pages_written": 139038,
+          "validated": 1058,
+          "heap_checks": 41,
+          "branches": 26,
+          "rollbacks": 140,
+          "trials": 107,
+          "releases": 100,
+          "invalid_order": 60,
+          "elapsed_us": 13510197.71,
+          "max_observed_pss_kib": 121717,
+          "seed": 391009,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 22408525.28,
+          "p95": 22408525.28,
+          "maximum": 22408525.28
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 146879,
+          "p95": 146879,
+          "maximum": 146879
+        }
+      },
+      "samples": [
+        {
+          "pushes": 239,
+          "edits": 385,
+          "pages_written": 127925,
+          "validated": 1059,
+          "heap_checks": 41,
+          "rollbacks": 138,
+          "releases": 101,
+          "trials": 99,
+          "invalid_order": 54,
+          "branches": 29,
+          "elapsed_us": 22408525.28,
+          "max_observed_pss_kib": 146879,
+          "seed": 391010,
+          "descriptors": 11
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 18738894.122,
+          "p95": 18738894.122,
+          "maximum": 18738894.122
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 153249,
+          "p95": 153249,
+          "maximum": 153249
+        }
+      },
+      "samples": [
+        {
+          "pushes": 246,
+          "edits": 376,
+          "pages_written": 185442,
+          "validated": 1048,
+          "trials": 82,
+          "heap_checks": 41,
+          "rollbacks": 121,
+          "releases": 125,
+          "invalid_order": 73,
+          "branches": 20,
+          "elapsed_us": 18738894.122,
+          "max_observed_pss_kib": 153249,
+          "seed": 391011,
+          "descriptors": 11
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 25240932.53,
+          "p95": 25240932.53,
+          "maximum": 25240932.53
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 106621,
+          "p95": 106621,
+          "maximum": 106621
+        }
+      },
+      "samples": [
+        {
+          "pushes": 246,
+          "edits": 355,
+          "pages_written": 104363,
+          "validated": 1054,
+          "releases": 117,
+          "heap_checks": 41,
+          "rollbacks": 129,
+          "trials": 97,
+          "invalid_order": 63,
+          "branches": 31,
+          "elapsed_us": 25240932.53,
+          "max_observed_pss_kib": 106621,
+          "seed": 391012,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 34750724.953,
+          "p95": 34750724.953,
+          "maximum": 34750724.953
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 180065,
+          "p95": 180065,
+          "maximum": 180065
+        }
+      },
+      "samples": [
+        {
+          "pushes": 245,
+          "edits": 366,
+          "pages_written": 194113,
+          "validated": 1069,
+          "trials": 84,
+          "heap_checks": 41,
+          "releases": 110,
+          "branches": 38,
+          "rollbacks": 135,
+          "invalid_order": 68,
+          "elapsed_us": 34750724.953,
+          "max_observed_pss_kib": 180065,
+          "seed": 391013,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 18974722.83,
+          "p95": 18974722.83,
+          "maximum": 18974722.83
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 150182,
+          "p95": 150182,
+          "maximum": 150182
+        }
+      },
+      "samples": [
+        {
+          "pushes": 231,
+          "edits": 373,
+          "pages_written": 127246,
+          "validated": 1058,
+          "invalid_order": 65,
+          "heap_checks": 41,
+          "rollbacks": 121,
+          "trials": 115,
+          "releases": 110,
+          "branches": 29,
+          "elapsed_us": 18974722.83,
+          "max_observed_pss_kib": 150182,
+          "seed": 391014,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 17437123.985,
+          "p95": 17437123.985,
+          "maximum": 17437123.985
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 168379,
+          "p95": 168379,
+          "maximum": 168379
+        }
+      },
+      "samples": [
+        {
+          "pushes": 242,
+          "edits": 352,
+          "pages_written": 105857,
+          "validated": 1060,
+          "rollbacks": 130,
+          "heap_checks": 41,
+          "trials": 108,
+          "releases": 112,
+          "invalid_order": 73,
+          "branches": 29,
+          "elapsed_us": 17437123.985,
+          "max_observed_pss_kib": 168379,
+          "seed": 391015,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 16651042.232,
+          "p95": 16651042.232,
+          "maximum": 16651042.232
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 130041,
+          "p95": 130041,
+          "maximum": 130041
+        }
+      },
+      "samples": [
+        {
+          "pushes": 233,
+          "edits": 373,
+          "pages_written": 136016,
+          "validated": 1060,
+          "releases": 114,
+          "heap_checks": 41,
+          "trials": 105,
+          "rollbacks": 119,
+          "invalid_order": 73,
+          "branches": 29,
+          "elapsed_us": 16651042.232,
+          "max_observed_pss_kib": 130041,
+          "seed": 391016,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 33679903.459,
+          "p95": 33679903.459,
+          "maximum": 33679903.459
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 170722,
+          "p95": 170722,
+          "maximum": 170722
+        }
+      },
+      "samples": [
+        {
+          "pushes": 233,
+          "edits": 374,
+          "pages_written": 133263,
+          "validated": 1066,
+          "heap_checks": 41,
+          "rollbacks": 107,
+          "releases": 126,
+          "trials": 99,
+          "invalid_order": 72,
+          "branches": 35,
+          "elapsed_us": 33679903.459,
+          "max_observed_pss_kib": 170722,
+          "seed": 391017,
+          "descriptors": 23
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 31004857.103,
+          "p95": 31004857.103,
+          "maximum": 31004857.103
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 168198,
+          "p95": 168198,
+          "maximum": 168198
+        }
+      },
+      "samples": [
+        {
+          "pushes": 232,
+          "edits": 375,
+          "pages_written": 108230,
+          "validated": 1063,
+          "rollbacks": 118,
+          "heap_checks": 41,
+          "releases": 114,
+          "trials": 114,
+          "branches": 31,
+          "invalid_order": 63,
+          "elapsed_us": 31004857.103,
+          "max_observed_pss_kib": 168198,
+          "seed": 391018,
+          "descriptors": 23
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 30574539.482,
+          "p95": 30574539.482,
+          "maximum": 30574539.482
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 111692,
+          "p95": 111692,
+          "maximum": 111692
+        }
+      },
+      "samples": [
+        {
+          "pushes": 259,
+          "edits": 347,
+          "pages_written": 123620,
+          "validated": 1060,
+          "rollbacks": 146,
+          "heap_checks": 41,
+          "releases": 113,
+          "trials": 97,
+          "invalid_order": 57,
+          "branches": 28,
+          "elapsed_us": 30574539.482,
+          "max_observed_pss_kib": 111692,
+          "seed": 391019,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 40794857.854,
+          "p95": 40794857.854,
+          "maximum": 40794857.854
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 187270,
+          "p95": 187270,
+          "maximum": 187270
+        }
+      },
+      "samples": [
+        {
+          "pushes": 244,
+          "edits": 347,
+          "pages_written": 116872,
+          "validated": 1069,
+          "releases": 115,
+          "heap_checks": 41,
+          "trials": 100,
+          "rollbacks": 129,
+          "invalid_order": 71,
+          "branches": 39,
+          "elapsed_us": 40794857.854,
+          "max_observed_pss_kib": 187270,
+          "seed": 391020,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 27714015.623,
+          "p95": 27714015.623,
+          "maximum": 27714015.623
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 167167,
+          "p95": 167167,
+          "maximum": 167167
+        }
+      },
+      "samples": [
+        {
+          "pushes": 229,
+          "edits": 387,
+          "pages_written": 152881,
+          "validated": 1063,
+          "rollbacks": 112,
+          "heap_checks": 41,
+          "releases": 117,
+          "invalid_order": 67,
+          "trials": 96,
+          "branches": 35,
+          "elapsed_us": 27714015.623,
+          "max_observed_pss_kib": 167167,
+          "seed": 391021,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 25765109.416,
+          "p95": 25765109.416,
+          "maximum": 25765109.416
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 189362,
+          "p95": 189362,
+          "maximum": 189362
+        }
+      },
+      "samples": [
+        {
+          "pushes": 240,
+          "edits": 334,
+          "pages_written": 140651,
+          "validated": 1069,
+          "rollbacks": 132,
+          "heap_checks": 41,
+          "trials": 125,
+          "invalid_order": 71,
+          "releases": 108,
+          "branches": 37,
+          "elapsed_us": 25765109.416,
+          "max_observed_pss_kib": 189362,
+          "seed": 391022,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "fast",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 24664532.865,
+          "p95": 24664532.865,
+          "maximum": 24664532.865
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 136467,
+          "p95": 136467,
+          "maximum": 136467
+        }
+      },
+      "samples": [
+        {
+          "pushes": 241,
+          "edits": 355,
+          "pages_written": 135966,
+          "validated": 1069,
+          "heap_checks": 41,
+          "releases": 112,
+          "invalid_order": 73,
+          "branches": 40,
+          "rollbacks": 129,
+          "trials": 94,
+          "elapsed_us": 24664532.865,
+          "max_observed_pss_kib": 136467,
+          "seed": 391023,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 38989770.548,
+          "p95": 38989770.548,
+          "maximum": 38989770.548
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 335706,
+          "p95": 335706,
+          "maximum": 335706
+        }
+      },
+      "samples": [
+        {
+          "pushes": 227,
+          "edits": 397,
+          "pages_written": 177578,
+          "validated": 1058,
+          "heap_checks": 41,
+          "releases": 96,
+          "trials": 103,
+          "invalid_order": 63,
+          "rollbacks": 131,
+          "branches": 28,
+          "elapsed_us": 38989770.548,
+          "max_observed_pss_kib": 335706,
+          "seed": 391024,
+          "descriptors": 8
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 43955340.751,
+          "p95": 43955340.751,
+          "maximum": 43955340.751
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 364267,
+          "p95": 364267,
+          "maximum": 364267
+        }
+      },
+      "samples": [
+        {
+          "pushes": 238,
+          "edits": 357,
+          "pages_written": 145459,
+          "validated": 1071,
+          "rollbacks": 134,
+          "heap_checks": 41,
+          "releases": 104,
+          "trials": 109,
+          "branches": 38,
+          "invalid_order": 68,
+          "elapsed_us": 43955340.751,
+          "max_observed_pss_kib": 364267,
+          "seed": 391025,
+          "descriptors": 8
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 35011603.375,
+          "p95": 35011603.375,
+          "maximum": 35011603.375
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 244761,
+          "p95": 244761,
+          "maximum": 244761
+        }
+      },
+      "samples": [
+        {
+          "pushes": 241,
+          "edits": 363,
+          "pages_written": 131056,
+          "validated": 1059,
+          "heap_checks": 41,
+          "trials": 104,
+          "rollbacks": 131,
+          "branches": 30,
+          "releases": 110,
+          "invalid_order": 65,
+          "elapsed_us": 35011603.375,
+          "max_observed_pss_kib": 244761,
+          "seed": 391026,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 34399613.633,
+          "p95": 34399613.633,
+          "maximum": 34399613.633
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 249683,
+          "p95": 249683,
+          "maximum": 249683
+        }
+      },
+      "samples": [
+        {
+          "pushes": 237,
+          "edits": 368,
+          "pages_written": 148451,
+          "validated": 1058,
+          "rollbacks": 142,
+          "heap_checks": 41,
+          "invalid_order": 75,
+          "trials": 96,
+          "branches": 30,
+          "releases": 95,
+          "elapsed_us": 34399613.633,
+          "max_observed_pss_kib": 249683,
+          "seed": 391027,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 31524284.01,
+          "p95": 31524284.01,
+          "maximum": 31524284.01
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 310117,
+          "p95": 310117,
+          "maximum": 310117
+        }
+      },
+      "samples": [
+        {
+          "pushes": 251,
+          "edits": 363,
+          "pages_written": 111370,
+          "validated": 1064,
+          "rollbacks": 124,
+          "heap_checks": 41,
+          "branches": 33,
+          "releases": 127,
+          "trials": 75,
+          "invalid_order": 73,
+          "elapsed_us": 31524284.01,
+          "max_observed_pss_kib": 310117,
+          "seed": 391028,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 24384222.951,
+          "p95": 24384222.951,
+          "maximum": 24384222.951
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 258533,
+          "p95": 258533,
+          "maximum": 258533
+        }
+      },
+      "samples": [
+        {
+          "pushes": 238,
+          "edits": 366,
+          "pages_written": 136147,
+          "validated": 1058,
+          "invalid_order": 73,
+          "heap_checks": 41,
+          "trials": 106,
+          "releases": 114,
+          "branches": 26,
+          "rollbacks": 124,
+          "elapsed_us": 24384222.951,
+          "max_observed_pss_kib": 258533,
+          "seed": 391029,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 1,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 26651950.387,
+          "p95": 26651950.387,
+          "maximum": 26651950.387
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 221569,
+          "p95": 221569,
+          "maximum": 221569
+        }
+      },
+      "samples": [
+        {
+          "pushes": 232,
+          "edits": 375,
+          "pages_written": 132526,
+          "validated": 1052,
+          "heap_checks": 41,
+          "releases": 105,
+          "branches": 27,
+          "invalid_order": 66,
+          "trials": 108,
+          "rollbacks": 127,
+          "elapsed_us": 26651950.387,
+          "max_observed_pss_kib": 221569,
+          "seed": 391030,
+          "descriptors": 9
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 37395922.219,
+          "p95": 37395922.219,
+          "maximum": 37395922.219
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 357870,
+          "p95": 357870,
+          "maximum": 357870
+        }
+      },
+      "samples": [
+        {
+          "pushes": 229,
+          "edits": 369,
+          "pages_written": 131322,
+          "validated": 1054,
+          "heap_checks": 41,
+          "rollbacks": 136,
+          "invalid_order": 73,
+          "releases": 93,
+          "trials": 115,
+          "branches": 27,
+          "elapsed_us": 37395922.219,
+          "max_observed_pss_kib": 357870,
+          "seed": 391031,
+          "descriptors": 11
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 41389244.619,
+          "p95": 41389244.619,
+          "maximum": 41389244.619
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 367831,
+          "p95": 367831,
+          "maximum": 367831
+        }
+      },
+      "samples": [
+        {
+          "pushes": 227,
+          "edits": 381,
+          "pages_written": 140986,
+          "validated": 1062,
+          "invalid_order": 73,
+          "heap_checks": 41,
+          "rollbacks": 124,
+          "releases": 103,
+          "branches": 30,
+          "trials": 109,
+          "elapsed_us": 41389244.619,
+          "max_observed_pss_kib": 367831,
+          "seed": 391032,
+          "descriptors": 11
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 34496503.658,
+          "p95": 34496503.658,
+          "maximum": 34496503.658
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 281090,
+          "p95": 281090,
+          "maximum": 281090
+        }
+      },
+      "samples": [
+        {
+          "pushes": 245,
+          "edits": 360,
+          "pages_written": 111454,
+          "validated": 1057,
+          "releases": 128,
+          "heap_checks": 41,
+          "trials": 101,
+          "rollbacks": 117,
+          "invalid_order": 73,
+          "branches": 24,
+          "elapsed_us": 34496503.658,
+          "max_observed_pss_kib": 281090,
+          "seed": 391033,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 45228423.031,
+          "p95": 45228423.031,
+          "maximum": 45228423.031
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 407733,
+          "p95": 407733,
+          "maximum": 407733
+        }
+      },
+      "samples": [
+        {
+          "pushes": 235,
+          "edits": 387,
+          "pages_written": 155652,
+          "validated": 1062,
+          "rollbacks": 132,
+          "heap_checks": 41,
+          "releases": 103,
+          "trials": 102,
+          "invalid_order": 60,
+          "branches": 29,
+          "elapsed_us": 45228423.031,
+          "max_observed_pss_kib": 407733,
+          "seed": 391034,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 35284198.227,
+          "p95": 35284198.227,
+          "maximum": 35284198.227
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 378306,
+          "p95": 378306,
+          "maximum": 378306
+        }
+      },
+      "samples": [
+        {
+          "pushes": 239,
+          "edits": 351,
+          "pages_written": 106186,
+          "validated": 1061,
+          "heap_checks": 41,
+          "trials": 106,
+          "releases": 119,
+          "rollbacks": 120,
+          "invalid_order": 79,
+          "branches": 31,
+          "elapsed_us": 35284198.227,
+          "max_observed_pss_kib": 378306,
+          "seed": 391035,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 30020340.297,
+          "p95": 30020340.297,
+          "maximum": 30020340.297
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 313673,
+          "p95": 313673,
+          "maximum": 313673
+        }
+      },
+      "samples": [
+        {
+          "pushes": 240,
+          "edits": 365,
+          "pages_written": 103322,
+          "validated": 1064,
+          "trials": 105,
+          "heap_checks": 41,
+          "branches": 31,
+          "rollbacks": 133,
+          "releases": 107,
+          "invalid_order": 67,
+          "elapsed_us": 30020340.297,
+          "max_observed_pss_kib": 313673,
+          "seed": 391036,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 4,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 25550210.898,
+          "p95": 25550210.898,
+          "maximum": 25550210.898
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 207569,
+          "p95": 207569,
+          "maximum": 207569
+        }
+      },
+      "samples": [
+        {
+          "pushes": 246,
+          "edits": 355,
+          "pages_written": 171438,
+          "validated": 1057,
+          "heap_checks": 41,
+          "invalid_order": 79,
+          "releases": 110,
+          "rollbacks": 136,
+          "trials": 98,
+          "branches": 24,
+          "elapsed_us": 25550210.898,
+          "max_observed_pss_kib": 207569,
+          "seed": 391037,
+          "descriptors": 12
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 37979992.035,
+          "p95": 37979992.035,
+          "maximum": 37979992.035
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 395461,
+          "p95": 395461,
+          "maximum": 395461
+        }
+      },
+      "samples": [
+        {
+          "pushes": 247,
+          "edits": 369,
+          "pages_written": 131345,
+          "validated": 1057,
+          "trials": 98,
+          "heap_checks": 41,
+          "rollbacks": 126,
+          "releases": 121,
+          "branches": 24,
+          "invalid_order": 63,
+          "elapsed_us": 37979992.035,
+          "max_observed_pss_kib": 395461,
+          "seed": 391038,
+          "descriptors": 23
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "fresh",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 30633427.952,
+          "p95": 30633427.952,
+          "maximum": 30633427.952
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 395110,
+          "p95": 395110,
+          "maximum": 395110
+        }
+      },
+      "samples": [
+        {
+          "pushes": 237,
+          "edits": 372,
+          "pages_written": 138799,
+          "validated": 1050,
+          "rollbacks": 127,
+          "heap_checks": 41,
+          "trials": 105,
+          "invalid_order": 70,
+          "releases": 110,
+          "branches": 22,
+          "elapsed_us": 30633427.952,
+          "max_observed_pss_kib": 395110,
+          "seed": 391039,
+          "descriptors": 23
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": true,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 41706591.918,
+          "p95": 41706591.918,
+          "maximum": 41706591.918
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 227412,
+          "p95": 227412,
+          "maximum": 227412
+        }
+      },
+      "samples": [
+        {
+          "pushes": 242,
+          "edits": 345,
+          "pages_written": 122361,
+          "validated": 1062,
+          "heap_checks": 41,
+          "rollbacks": 129,
+          "releases": 113,
+          "branches": 30,
+          "trials": 120,
+          "invalid_order": 68,
+          "elapsed_us": 41706591.918,
+          "max_observed_pss_kib": 227412,
+          "seed": 391040,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "template",
+        "sparse": false,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 42716414.178,
+          "p95": 42716414.178,
+          "maximum": 42716414.178
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 257149,
+          "p95": 257149,
+          "maximum": 257149
+        }
+      },
+      "samples": [
+        {
+          "pushes": 233,
+          "edits": 374,
+          "pages_written": 160623,
+          "validated": 1063,
+          "releases": 100,
+          "heap_checks": 41,
+          "rollbacks": 133,
+          "trials": 104,
+          "invalid_order": 70,
+          "branches": 32,
+          "elapsed_us": 42716414.178,
+          "max_observed_pss_kib": 257149,
+          "seed": 391041,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "seedable",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 33702010.685,
+          "p95": 33702010.685,
+          "maximum": 33702010.685
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 365225,
+          "p95": 365225,
+          "maximum": 365225
+        }
+      },
+      "samples": [
+        {
+          "pushes": 234,
+          "edits": 377,
+          "pages_written": 146193,
+          "validated": 1064,
+          "invalid_order": 80,
+          "heap_checks": 41,
+          "rollbacks": 128,
+          "branches": 32,
+          "releases": 106,
+          "trials": 90,
+          "elapsed_us": 33702010.685,
+          "max_observed_pss_kib": 365225,
+          "seed": 391042,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-source",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 32646360.819,
+          "p95": 32646360.819,
+          "maximum": 32646360.819
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 264131,
+          "p95": 264131,
+          "maximum": 264131
+        }
+      },
+      "samples": [
+        {
+          "pushes": 236,
+          "edits": 371,
+          "pages_written": 136143,
+          "validated": 1061,
+          "heap_checks": 41,
+          "trials": 97,
+          "releases": 110,
+          "rollbacks": 126,
+          "invalid_order": 72,
+          "branches": 32,
+          "elapsed_us": 32646360.819,
+          "max_observed_pss_kib": 264131,
+          "seed": 391043,
+          "descriptors": 24
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "options": {
+        "origin": "sealed-branch",
+        "sparse": null,
+        "kernel": "ubuntu",
+        "cpus": 16,
+        "levels": 16,
+        "operations": 1000,
+        "heap_mib": 20
+      },
+      "summary": {
+        "elapsed_us": {
+          "count": 1,
+          "median": 36787210.02,
+          "p95": 36787210.02,
+          "maximum": 36787210.02
+        },
+        "max_observed_pss_kib": {
+          "count": 1,
+          "median": 319663,
+          "p95": 319663,
+          "maximum": 319663
+        }
+      },
+      "samples": [
+        {
+          "pushes": 239,
+          "edits": 377,
+          "pages_written": 144811,
+          "validated": 1063,
+          "rollbacks": 129,
+          "heap_checks": 41,
+          "branches": 32,
+          "trials": 90,
+          "releases": 110,
+          "invalid_order": 69,
+          "elapsed_us": 36787210.02,
+          "max_observed_pss_kib": 319663,
+          "seed": 391044,
+          "descriptors": 24
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/savepoint_stress.py": "ac8a3e3f6ea26c30f520570ed65be49f3725c11e31e652d7e157523b50d4bd27",
+    "../bloodbox.py": "a9370ae5a8f0b0a4c92834f6ac7a01d41f2fabf793cddd125ba722958060492a",
+    "bloodbox": "173acc92a913c3fde7a0c4bc60a4679fd194a31f51c53455b869d006f49c6483",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "kernels/ubuntu/initrd": "c3b3394ada3124caa308188f1dfafed6e0a02a9d72eda739bd4656f2d365b240",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "python-ready.sqfs": "daacf8d95ebd89542a813ab297d8d25136eeb158abc93eafb4aee7e3a636acb2",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e"
+  },
+  "finished_utc": "2026-12-30T01:47:58.016739+00:00"
+}

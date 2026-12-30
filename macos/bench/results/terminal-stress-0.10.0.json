@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-29",
+ "version": "bloodbox 0.10.0 macos/arm64",
+ "seconds": 45.0,
+ "seed": 1798581323,
+ "differences": 0,
+ "files_left": 0,
+ "branches": 3148,
+ "bytes_in": 72493760,
+ "bytes_out": 185445594,
+ "checks": 10106,
+ "closed": 5558,
+ "ended": 3424,
+ "killed": 219,
+ "marks": 2621,
+ "opened": 9352,
+ "refused": 5687,
+ "requests": 47665,
+ "rewinds": 3725,
+ "vms": 731
+}

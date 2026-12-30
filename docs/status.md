@@ -1,0 +1,65 @@
+# Bloodbox engineering report
+
+30 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
+
+Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair faster on both distributions. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
+
+## What runs
+
+- The [Blood controller](../host/main.blood) handles Linux sessions, protocol validation, tool dispatch, edits and the [41-tool MCP catalog](../host/mcp.blood). The [native VMM](../host/native/kvm.c) drives KVM and our virtual devices. The [compact Linux guest](../guest/init.c) runs a static PID 1. Competing runtimes are used for benchmarking.
+- [Linux profiles](machines.md) cover Alpine, Ubuntu, OCI filesystems, full root disks, multiple drives, private Ethernet and in-guest Docker. [Cloud images](cloud.md) include Ubuntu and Debian. The operator can give a full OS guest the command and file service without handing the agent the system console.
+- [Agent clients](agents.md) include Python, asyncio, Node, Bun and TypeScript. Agents can group edits, test and roll back changes, use persistent interpreters, control jobs and PTYs, exchange binary files and query language servers. Linux can pass a sealed file between VMs without materializing another client-side copy.
+- [Checkpoints](checkpoints.md) include memory and devices, disk state, live processes and pending I/O. There are durable snapshots, in-memory marks, 16 nested savepoints, copy-on-write branches, disposable trials and reusable workers. An operator can also clone an isolated group of connected guests.
+- The [native Mac implementation](../macos/README.md) has separate arm64 guest kernels, an optional Docker profile, jobs, interpreter cells, terminals, guest TCP, snapshots, templates and savepoints. Rebuild prepared images after upgrading to enable jobs. Native grouped workspace mutations remain outside this version. Some Linux features still lack Mac equivalents.
+
+## Linux measurements
+
+The first public release is v0.1.0. Earlier runs record development build identifiers for each backend. Those identifiers are preserved in the benchmark data.
+
+The [December 29 comparison](../bench/results/overview.md) ran on a single nested AMD EPYC 7763 host. Its [manifest](../bench/results/matrix.json) covers eight VM runtimes and four other isolation models. For each of two images and 12 runtimes it used 20 fresh starts, 20 five-command coding loops and 200 samples per warm operation across four rotating blocks. This comparison predates later SDK and savepoint changes. Its historical manifest has artifact hashes but lacks the newer output digests.
+
+All entries below are medians, with Alpine first and Ubuntu second. Images were already present. Launch and live restore run through the first checked shell output. PSS is the measured process tree's proportional share of resident memory. It excludes some host and kernel costs.
+
+| VM | Launch ms | Idle PSS MiB | Five-call repair ms | Live restore ms |
+| --- | ---: | ---: | ---: | ---: |
+| Bloodbox | 74.52 / 81.64 | 15.27 / 16.21 | 5.44 / 14.18 | 32.26 / 36.15 |
+| Cloud Hypervisor | 152.89 / 167.95 | 34.05 / 34.06 | 5.21 / 12.33 | 56.27 / 62.16 |
+| QEMU | 181.01 / 208.84 | 65.51 / 65.54 | 6.07 / 14.82 | 81.59 / 86.55 |
+| libkrun | 382.12 / 389.81 | 20.88 / 21.24 | 8.21 / 15.19 | — |
+| Firecracker | 419.70 / 453.68 | 21.94 / 22.16 | 6.76 / 16.18 | 48.55 / 58.85 |
+| BoxLite | 1,231.52 / 1,273.26 | 102.09 / 103.38 | 26.62 / 35.46 | — |
+| microsandbox | 2,084.28 / 2,033.12 | 69.97 / 70.16 | 87.35 / 105.45 | 488.98 / 483.03 |
+| SmolVM | 2,117.24 / 2,143.80 | 108.18 / 108.85 | 11.59 / 21.62 | 570.49 / 896.05 |
+
+Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot faster, while Bloodbox completed the separately timed sync sooner. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
+
+[Developer tasks](../bench/results/developer.md) matched the executable digest across runtimes and verified actual output. The direct-access Bloodbox profile delivered the first Python, Node and GCC results in 143, 311 and 314 ms respectively. The ordinary profile often ran faster after startup. Cloud Hypervisor led the warm Node task, and Firecracker led warm GCC and used less memory for that workload. The GCC direct-access first-task p95 was 1,191 ms, so the median understates slow launches.
+
+[Node](../bench/history/development/js-channel-node.json) and [Bun](../bench/history/development/js-channel-bun.json) also ran a separate four-round transport experiment. In Node, opt-in shared memory with 128 µs of client polling and 64 µs of guest polling gave a 6 µs median ping and 15 µs median read. A ping checks the channel, whereas a fresh shell has to run another process. Ping p95 rose from 260 to 299 µs versus pipes. The default uses pipes. See the [reproduction commands](testing.md).
+
+## Verification
+
+The [Linux checks](testing.md#start-with-the-small-suite) covered a fresh checkout and a build with the optional guest profiles installed. The suites overlap. The base build booted Alpine and Ubuntu without any prebuilt local assets.
+
+| Linux build | Python | Node | Bun |
+| --- | --- | --- | --- |
+| Default | 256 passed, 174 skipped | 64 passed, 14 skipped | 64 passed, 14 skipped |
+| Extended | 428 passed, 2 skipped | 79 passed | 79 passed |
+
+Both builds passed the Blood tests, lint, C syntax checks and TypeScript checks. The two remaining Python tests require native macOS. The [Linux quick start](../README.md#start-a-vm), Python fork and MCP examples ran against real guests. Both Linux comparison reports matched their saved samples.
+
+### Workload results
+
+- [Compact Linux](../bench/results/os-compact.json) and [Ubuntu kernel](../bench/results/os-ubuntu.json) completed 97 stages each across 1 to 32 vCPUs. Each included 128 concurrent branches and a 100,000-call soak. [Test details](testing.md) cover stress-ng, sysbench, SQLite, fio, interprocess communication and the historical timeout and stack issues.
+- [Docker](../bench/results/docker.json) ran 512 containers in 64 waves, with builds, limits, persistent guest data, 16 live rewinds and 16 branches. It runs offline inside the guest. Access to the Docker socket confers guest-root authority.
+- [Randomized savepoints](../bench/results/savepoint-stress.json) passed 42,000 actions across 42 configurations. [Memory testing](../bench/results/savepoints.json) checked 2,448 complete heaps. The [ext4 test](../bench/results/volume-levels.json) checked 1,728 whole-file digests. With 16 levels and one changed field per 4 KiB page of a 32 MiB heap, median additional PSS fell from 523.9 to 42.5 MiB. Fully unrelated replacement pages still took 526.7 MiB.
+- A [live Linux build](../bench/results/selfhost-sealed.json) used a 16-vCPU, 16 GiB guest. Sealing the running VM took 792 ms in this run. The original and resumed builds produced byte-identical 14,092,960-byte kernels. The harness verified 24 boots. This single capture time excludes preparation and branch startup.
+- The [M5 Max jobs run](../macos/bench/results/jobs-stress-0.15.0.json) covered 1,960 VMs, 5,090 jobs, 1,644 branches and 913 rollbacks with zero reported output differences or leftover files. The [native test notes](../macos/bench/results/README.md#version-0150) describe a multi-vCPU interrupt ordering fix and the prior failures. Mac tests covered Python and Node. Bun and the TypeScript compiler were unavailable there. The last SDK adjustments to job status and `keep_running` were rerun on Linux only.
+
+## Limits and next tests
+
+Use vetted images with a trusted operator. The VMM has no independent security audit. Keep tenants separated at host level and read the [trust boundaries](design.md#trust-boundaries). RAM, disk and live connections in a checkpoint may contain secrets. Guest rollback cannot undo an effect on an external system.
+
+Before publishing performance claims, rerun the [matrix](../bench/README.md) on the final binaries, add independent bare-metal hosts and rerun the [developer workloads](../bench/results/developer.md). Prioritize warm process creation, GCC tail latency and full file-backed disk rewrites. The [mount experiment](../bench/history/development/exec-mounts.json) showed mixed results. The [bulk upload prototype](../bench/history/development/bulk-focused.json) and disk hint experiment remain separate from the integrated runtime.
+
+The [disk experiment](../bench/history/development/volume-hints.json) lets the guest request fresh mappings for hot regions after a disk clone. With the same experimental storage kernel on both sides, four alternating pairs of full 32 MiB rewrites over eight savepoints took a median 8.36 seconds on the prior VMM and 5.40 seconds with the signal enabled. All 480 direct-I/O checks across sizes and workloads passed. This run used one vCPU, one kernel profile and eight levels. Compare it only to its own baseline. The [prototype patch](../bench/history/development/volume-hints.patch) is saved for extended testing.

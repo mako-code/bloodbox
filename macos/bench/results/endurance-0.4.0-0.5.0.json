@@ -1,0 +1,697 @@
+{
+ "date": "2026-12-29",
+ "load_average": 4.4,
+ "versions": {
+  "0.4.0": "bloodbox 0.4.0 macos/arm64",
+  "0.5.0": "bloodbox 0.5.0 macos/arm64"
+ },
+ "disk_mib_per_s_median": {
+  "write 256 MiB, flushed": {
+   "0.4.0": 1559,
+   "0.5.0": 1605
+  },
+  "read 256 MiB": {
+   "0.4.0": 10371,
+   "0.5.0": 10125
+  },
+  "overwrite 256 MiB, flushed": {
+   "0.4.0": 4909,
+   "0.5.0": 3518
+  },
+  "overwrite 2000 random 4 KiB blocks, flushed": {
+   "0.4.0": 310,
+   "0.5.0": 307
+  },
+  "read again": {
+   "0.4.0": 10435,
+   "0.5.0": 10499
+  }
+ },
+ "96 MiB overlay": {
+  "0.4.0": {
+   "ms": {
+    "snapshot": {
+     "n": 12,
+     "p50": 33.73,
+     "p95": 53.59,
+     "p99": 53.59,
+     "max": 53.6,
+     "over_200_ms": 0
+    },
+    "8 flushed writes after it": {
+     "n": 12,
+     "p50": 125.69,
+     "p95": 128.82,
+     "p99": 128.82,
+     "max": 128.8,
+     "over_200_ms": 0
+    },
+    "new branch to first result": {
+     "n": 12,
+     "p50": 14.69,
+     "p95": 15.16,
+     "p99": 15.16,
+     "max": 15.2,
+     "over_200_ms": 0
+    },
+    "8 flushed writes in a new branch": {
+     "n": 12,
+     "p50": 259.58,
+     "p95": 265.08,
+     "p99": 265.08,
+     "max": 265.1,
+     "over_200_ms": 12
+    },
+    "restore": {
+     "n": 12,
+     "p50": 8.51,
+     "p95": 9.16,
+     "p99": 9.16,
+     "max": 9.2,
+     "over_200_ms": 0
+    }
+   },
+   "disk_blocks_bytes": 101097472,
+   "disk_file_bytes": 109989888,
+   "disk_files": 5
+  },
+  "0.5.0": {
+   "ms": {
+    "snapshot": {
+     "n": 12,
+     "p50": 34.68,
+     "p95": 56.5,
+     "p99": 56.5,
+     "max": 56.5,
+     "over_200_ms": 0
+    },
+    "8 flushed writes after it": {
+     "n": 12,
+     "p50": 126.13,
+     "p95": 128.71,
+     "p99": 128.71,
+     "max": 128.7,
+     "over_200_ms": 0
+    },
+    "new branch to first result": {
+     "n": 12,
+     "p50": 12.45,
+     "p95": 14.87,
+     "p99": 14.87,
+     "max": 14.9,
+     "over_200_ms": 0
+    },
+    "8 flushed writes in a new branch": {
+     "n": 12,
+     "p50": 258.78,
+     "p95": 265.27,
+     "p99": 265.27,
+     "max": 265.3,
+     "over_200_ms": 12
+    },
+    "restore": {
+     "n": 12,
+     "p50": 8.55,
+     "p95": 9.33,
+     "p99": 9.33,
+     "max": 9.3,
+     "over_200_ms": 0
+    }
+   },
+   "disk_blocks_bytes": 101097472,
+   "disk_file_bytes": 109989888,
+   "disk_files": 5
+  }
+ },
+ "2000 rewinds, alpine 1 vCPU": {
+  "0.4.0": {
+   "cycles_per_second": 46.5,
+   "ms": {
+    "mark": {
+     "n": 2000,
+     "p50": 2.15,
+     "p95": 2.42,
+     "p99": 2.58,
+     "max": 3.1,
+     "over_200_ms": 0
+    },
+    "work": {
+     "n": 2000,
+     "p50": 6.32,
+     "p95": 7.0,
+     "p99": 7.75,
+     "max": 16.3,
+     "over_200_ms": 0
+    },
+    "rewind": {
+     "n": 2000,
+     "p50": 2.23,
+     "p95": 2.57,
+     "p99": 2.85,
+     "max": 8.4,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 2000,
+     "p50": 10.4,
+     "p95": 11.42,
+     "p99": 11.97,
+     "max": 13.6,
+     "over_200_ms": 0
+    },
+    "unmark": {
+     "n": 2000,
+     "p50": 0.08,
+     "p95": 0.11,
+     "p99": 0.16,
+     "max": 2.4,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 18.3,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 16.3,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 19.0,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 22.7,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 1000,
+     "footprint_mib": 30.0,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 2000,
+     "footprint_mib": 36.5,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    }
+   ]
+  },
+  "0.5.0": {
+   "cycles_per_second": 52.4,
+   "ms": {
+    "mark": {
+     "n": 2000,
+     "p50": 0.21,
+     "p95": 0.3,
+     "p99": 0.38,
+     "max": 0.6,
+     "over_200_ms": 0
+    },
+    "work": {
+     "n": 2000,
+     "p50": 6.13,
+     "p95": 6.72,
+     "p99": 7.09,
+     "max": 15.6,
+     "over_200_ms": 0
+    },
+    "rewind": {
+     "n": 2000,
+     "p50": 2.1,
+     "p95": 2.41,
+     "p99": 2.64,
+     "max": 3.3,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 2000,
+     "p50": 10.3,
+     "p95": 11.25,
+     "p99": 11.76,
+     "max": 15.3,
+     "over_200_ms": 0
+    },
+    "unmark": {
+     "n": 2000,
+     "p50": 0.09,
+     "p95": 0.11,
+     "p99": 0.13,
+     "max": 0.3,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 18.9,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 15.1,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 16.8,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 19.8,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 1000,
+     "footprint_mib": 28.4,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 2000,
+     "footprint_mib": 36.4,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    }
+   ]
+  }
+ },
+ "500 rewinds, ubuntu 4 vCPU 512 MiB": {
+  "0.4.0": {
+   "cycles_per_second": 39.1,
+   "ms": {
+    "mark": {
+     "n": 500,
+     "p50": 2.56,
+     "p95": 2.99,
+     "p99": 3.44,
+     "max": 4.6,
+     "over_200_ms": 0
+    },
+    "work": {
+     "n": 500,
+     "p50": 8.28,
+     "p95": 9.74,
+     "p99": 10.87,
+     "max": 15.5,
+     "over_200_ms": 0
+    },
+    "rewind": {
+     "n": 500,
+     "p50": 3.05,
+     "p95": 3.72,
+     "p99": 4.3,
+     "max": 12.0,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 500,
+     "p50": 10.97,
+     "p95": 12.33,
+     "p99": 13.62,
+     "max": 21.0,
+     "over_200_ms": 0
+    },
+    "unmark": {
+     "n": 500,
+     "p50": 0.25,
+     "p95": 0.35,
+     "p99": 0.44,
+     "max": 0.5,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 61.3,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 29.0,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 35.0,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 46.3,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 500,
+     "footprint_mib": 52.8,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    }
+   ]
+  },
+  "0.5.0": {
+   "cycles_per_second": 45.0,
+   "ms": {
+    "mark": {
+     "n": 500,
+     "p50": 0.59,
+     "p95": 0.87,
+     "p99": 1.16,
+     "max": 4.2,
+     "over_200_ms": 0
+    },
+    "work": {
+     "n": 500,
+     "p50": 7.72,
+     "p95": 8.42,
+     "p99": 8.99,
+     "max": 11.1,
+     "over_200_ms": 0
+    },
+    "rewind": {
+     "n": 500,
+     "p50": 2.85,
+     "p95": 3.11,
+     "p99": 3.32,
+     "max": 4.0,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 500,
+     "p50": 10.71,
+     "p95": 11.31,
+     "p99": 11.97,
+     "max": 12.6,
+     "over_200_ms": 0
+    },
+    "unmark": {
+     "n": 500,
+     "p50": 0.23,
+     "p95": 0.3,
+     "p99": 0.36,
+     "max": 0.4,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 60.3,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 27.4,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 34.9,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 44.5,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 500,
+     "footprint_mib": 50.8,
+     "disk_file_mib": 4.9,
+     "disk_files": 1
+    }
+   ]
+  }
+ },
+ "500 restores, alpine 1 vCPU": {
+  "0.4.0": {
+   "cycles_per_second": 58.8,
+   "ms": {
+    "work": {
+     "n": 500,
+     "p50": 4.63,
+     "p95": 4.84,
+     "p99": 4.99,
+     "max": 6.3,
+     "over_200_ms": 0
+    },
+    "restore": {
+     "n": 500,
+     "p50": 2.26,
+     "p95": 2.43,
+     "p99": 2.52,
+     "max": 3.1,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 500,
+     "p50": 10.05,
+     "p95": 10.33,
+     "p99": 10.79,
+     "max": 11.6,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 26.1,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 10.6,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 12.1,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 15.0,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 500,
+     "footprint_mib": 17.5,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    }
+   ]
+  },
+  "0.5.0": {
+   "cycles_per_second": 57.9,
+   "ms": {
+    "work": {
+     "n": 500,
+     "p50": 4.53,
+     "p95": 4.78,
+     "p99": 5.23,
+     "max": 5.7,
+     "over_200_ms": 0
+    },
+    "restore": {
+     "n": 500,
+     "p50": 2.24,
+     "p95": 2.42,
+     "p99": 2.91,
+     "max": 3.0,
+     "over_200_ms": 0
+    },
+    "verify": {
+     "n": 500,
+     "p50": 10.4,
+     "p95": 10.82,
+     "p99": 11.21,
+     "max": 12.6,
+     "over_200_ms": 0
+    }
+   },
+   "memory": [
+    {
+     "cycle": 0,
+     "footprint_mib": 26.2,
+     "disk_file_mib": 2.9,
+     "disk_files": 1
+    },
+    {
+     "cycle": 10,
+     "footprint_mib": 11.5,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 100,
+     "footprint_mib": 13.1,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 300,
+     "footprint_mib": 16.5,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    },
+    {
+     "cycle": 500,
+     "footprint_mib": 19.0,
+     "disk_file_mib": 6.8,
+     "disk_files": 2
+    }
+   ]
+  }
+ },
+ "8000 bare rewinds": {
+  "0.4.0": {
+   "ms": {
+    "rewind": {
+     "n": 8001,
+     "p50": 1.74,
+     "p95": 1.84,
+     "p99": 1.94,
+     "max": 2.7,
+     "over_200_ms": 0
+    }
+   },
+   "footprint_mib_after": {
+    "0": 8.4,
+    "1": 8.1,
+    "100": 9.8,
+    "300": 12.7,
+    "666": 17.3,
+    "1332": 23.7,
+    "1998": 28.6,
+    "2664": 31.8,
+    "3330": 34.2,
+    "3996": 35.9,
+    "4662": 37.2,
+    "5328": 38.1,
+    "5994": 38.9,
+    "6660": 39.3,
+    "7326": 39.7,
+    "7992": 39.9
+   }
+  },
+  "0.5.0": {
+   "ms": {
+    "rewind": {
+     "n": 8001,
+     "p50": 1.75,
+     "p95": 1.91,
+     "p99": 2.04,
+     "max": 2.6,
+     "over_200_ms": 0
+    }
+   },
+   "footprint_mib_after": {
+    "0": 7.3,
+    "1": 6.8,
+    "100": 8.6,
+    "300": 11.5,
+    "666": 16.3,
+    "1332": 23.0,
+    "1998": 27.6,
+    "2664": 31.2,
+    "3330": 33.6,
+    "3996": 35.5,
+    "4662": 36.8,
+    "5328": 37.5,
+    "5994": 38.0,
+    "6660": 38.5,
+    "7326": 38.9,
+    "7992": 39.2
+   }
+  }
+ },
+ "2000 atomic groups of 3, ubuntu 1 vCPU": {
+  "0.5.0": {
+   "groups_per_second": 171.4,
+   "ms": {
+    "kept": {
+     "n": 1000,
+     "p50": 4.61,
+     "p95": 5.24,
+     "p99": 5.65,
+     "max": 12.7,
+     "over_200_ms": 0
+    },
+    "undone": {
+     "n": 1000,
+     "p50": 6.66,
+     "p95": 7.72,
+     "p99": 11.17,
+     "max": 19.6,
+     "over_200_ms": 0
+    }
+   },
+   "footprint_and_disk_file_mib_after": {
+    "1": [
+     7.6,
+     0.4
+    ],
+    "100": [
+     16.1,
+     8.8
+    ],
+    "300": [
+     18.6,
+     15.4
+    ],
+    "333": [
+     10.6,
+     16.6
+    ],
+    "666": [
+     21.9,
+     27.9
+    ],
+    "999": [
+     17.2,
+     39.6
+    ],
+    "1332": [
+     26.4,
+     42.3
+    ],
+    "1665": [
+     19.7,
+     43.9
+    ],
+    "1998": [
+     30.4,
+     45.3
+    ]
+   }
+  }
+ }
+}

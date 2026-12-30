@@ -1,0 +1,4124 @@
+{
+  "started_utc": "2026-12-29T16:31:55.922479+00:00",
+  "description": "Fresh agent VM boots on small and transparent huge pages.\n\nForce 4 KiB pages to exercise the fragmented-host path without inducing\nmemory pressure. Also record the automatic or requested huge-page policy.\nA request for huge pages does not guarantee their allocation. Every boot\nuses the same Alpine userspace and verifies one command plus a readback.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "fast",
+        "memory_mib": 64,
+        "mode": "before",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 128920.447,
+          "p95": 140326.337,
+          "maximum": 140326.337
+        },
+        "first_us": {
+          "count": 12,
+          "median": 147328.8015,
+          "p95": 161822.276,
+          "maximum": 161822.276
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 16268.0,
+          "p95": 16285,
+          "maximum": 16285
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 31032.0,
+          "p95": 31048,
+          "maximum": 31048
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 17833.0,
+          "p95": 22211,
+          "maximum": 22211
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 145468.5,
+          "p95": 160263,
+          "maximum": 160263
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 136132.657,
+          "first_us": 154205.683,
+          "mode": "small",
+          "pss_kib": 16277,
+          "peak_rss_kib": 31048,
+          "hint_us": 17932,
+          "cpu_us": 152276,
+          "host_before": {
+            "MemFree": 10778904,
+            "MemAvailable": 75717200,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 737,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1388,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 111,
+            "irq_injections": 10,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 134954.988,
+          "first_us": 155292.378,
+          "mode": "small",
+          "pss_kib": 16270,
+          "peak_rss_kib": 31036,
+          "hint_us": 21392,
+          "cpu_us": 152608,
+          "host_before": {
+            "MemFree": 10623664,
+            "MemAvailable": 75561964,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1371,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 96,
+            "irq_injections": 9,
+            "pf_fixed": 586,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 586
+        },
+        {
+          "ready_us": 125544.36,
+          "first_us": 142785.506,
+          "mode": "small",
+          "pss_kib": 16264,
+          "peak_rss_kib": 31028,
+          "hint_us": 16641,
+          "cpu_us": 140106,
+          "host_before": {
+            "MemFree": 10565452,
+            "MemAvailable": 75503752,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1373,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 100,
+            "irq_injections": 9,
+            "pf_fixed": 585,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 585
+        },
+        {
+          "ready_us": 128213.965,
+          "first_us": 145644.326,
+          "mode": "small",
+          "pss_kib": 16269,
+          "peak_rss_kib": 30640,
+          "hint_us": 16001,
+          "cpu_us": 143709,
+          "host_before": {
+            "MemFree": 10543916,
+            "MemAvailable": 75482264,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1370,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 97,
+            "irq_injections": 9,
+            "pf_fixed": 585,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 585
+        },
+        {
+          "ready_us": 123629.404,
+          "first_us": 142026.718,
+          "mode": "small",
+          "pss_kib": 16267,
+          "peak_rss_kib": 31040,
+          "hint_us": 15386,
+          "cpu_us": 140098,
+          "host_before": {
+            "MemFree": 10450612,
+            "MemAvailable": 75388960,
+            "AnonHugePages": 33257472,
+            "largest_zone_free_2mib_blocks": 694,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1374,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 101,
+            "irq_injections": 9,
+            "pf_fixed": 585,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 585
+        },
+        {
+          "ready_us": 127503.938,
+          "first_us": 146897.597,
+          "mode": "small",
+          "pss_kib": 16253,
+          "peak_rss_kib": 31020,
+          "hint_us": 17734,
+          "cpu_us": 145698,
+          "host_before": {
+            "MemFree": 10511656,
+            "MemAvailable": 75450028,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 737,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1380,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 107,
+            "irq_injections": 9,
+            "pf_fixed": 585,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 585
+        },
+        {
+          "ready_us": 129626.929,
+          "first_us": 147760.006,
+          "mode": "small",
+          "pss_kib": 16257,
+          "peak_rss_kib": 31024,
+          "hint_us": 17613,
+          "cpu_us": 145025,
+          "host_before": {
+            "MemFree": 10500888,
+            "MemAvailable": 75439260,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1372,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 96,
+            "irq_injections": 9,
+            "pf_fixed": 586,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 586
+        },
+        {
+          "ready_us": 126623.475,
+          "first_us": 146598.317,
+          "mode": "small",
+          "pss_kib": 16277,
+          "peak_rss_kib": 31048,
+          "hint_us": 16401,
+          "cpu_us": 145239,
+          "host_before": {
+            "MemFree": 10476960,
+            "MemAvailable": 75415360,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1379,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 102,
+            "irq_injections": 9,
+            "pf_fixed": 586,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 586
+        },
+        {
+          "ready_us": 129955.347,
+          "first_us": 147849.48,
+          "mode": "small",
+          "pss_kib": 16249,
+          "peak_rss_kib": 31012,
+          "hint_us": 18132,
+          "cpu_us": 145903,
+          "host_before": {
+            "MemFree": 10475476,
+            "MemAvailable": 75413896,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1377,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 102,
+            "irq_injections": 9,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 127681.021,
+          "first_us": 145582.124,
+          "mode": "small",
+          "pss_kib": 16277,
+          "peak_rss_kib": 31048,
+          "hint_us": 18121,
+          "cpu_us": 142467,
+          "host_before": {
+            "MemFree": 10389984,
+            "MemAvailable": 75328416,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1367,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 94,
+            "irq_injections": 9,
+            "pf_fixed": 585,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 585
+        },
+        {
+          "ready_us": 135436.72,
+          "first_us": 153315.841,
+          "mode": "small",
+          "pss_kib": 16285,
+          "peak_rss_kib": 31044,
+          "hint_us": 22211,
+          "cpu_us": 151510,
+          "host_before": {
+            "MemFree": 10362052,
+            "MemAvailable": 75300480,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1372,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 96,
+            "irq_injections": 9,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 140326.337,
+          "first_us": 161822.276,
+          "mode": "small",
+          "pss_kib": 16257,
+          "peak_rss_kib": 31028,
+          "hint_us": 21706,
+          "cpu_us": 160263,
+          "host_before": {
+            "MemFree": 10458780,
+            "MemAvailable": 75397268,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1391,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 116,
+            "irq_injections": 10,
+            "pf_fixed": 584,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 584
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "fast",
+        "memory_mib": 64,
+        "mode": "after",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 99649.595,
+          "p95": 117867.584,
+          "maximum": 117867.584
+        },
+        "first_us": {
+          "count": 12,
+          "median": 113620.2525,
+          "p95": 139763.784,
+          "maximum": 139763.784
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 16281.5,
+          "p95": 16305,
+          "maximum": 16305
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 32826.0,
+          "p95": 32840,
+          "maximum": 32840
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 20965.5,
+          "p95": 26828,
+          "maximum": 26828
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 112191.0,
+          "p95": 138388,
+          "maximum": 138388
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 100941.636,
+          "first_us": 115287.033,
+          "mode": "small",
+          "pss_kib": 16285,
+          "peak_rss_kib": 32484,
+          "hint_us": 21031,
+          "cpu_us": 113065,
+          "host_before": {
+            "MemFree": 10694388,
+            "MemAvailable": 75632684,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 757,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 76,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 98357.554,
+          "first_us": 111789.578,
+          "mode": "small",
+          "pss_kib": 16261,
+          "peak_rss_kib": 32804,
+          "hint_us": 20482,
+          "cpu_us": 110068,
+          "host_before": {
+            "MemFree": 10638980,
+            "MemAvailable": 75576768,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 753,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 72,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 114081.294,
+          "first_us": 127026.397,
+          "mode": "small",
+          "pss_kib": 16285,
+          "peak_rss_kib": 32836,
+          "hint_us": 26828,
+          "cpu_us": 125688,
+          "host_before": {
+            "MemFree": 10571116,
+            "MemAvailable": 75509420,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 760,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 80,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 95994.568,
+          "first_us": 110254.512,
+          "mode": "small",
+          "pss_kib": 16270,
+          "peak_rss_kib": 32800,
+          "hint_us": 20900,
+          "cpu_us": 108259,
+          "host_before": {
+            "MemFree": 10561540,
+            "MemAvailable": 75499856,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 750,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 70,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 105982.859,
+          "first_us": 119286.72,
+          "mode": "small",
+          "pss_kib": 16278,
+          "peak_rss_kib": 32828,
+          "hint_us": 24825,
+          "cpu_us": 118126,
+          "host_before": {
+            "MemFree": 10547028,
+            "MemAvailable": 75485380,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 737,
+            "cpu_pressure": 0.28,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 757,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 76,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 96420.167,
+          "first_us": 110913.577,
+          "mode": "small",
+          "pss_kib": 16297,
+          "peak_rss_kib": 32832,
+          "hint_us": 19778,
+          "cpu_us": 109500,
+          "host_before": {
+            "MemFree": 10512328,
+            "MemAvailable": 75450688,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 737,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 750,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 70,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 101585.952,
+          "first_us": 114223.497,
+          "mode": "small",
+          "pss_kib": 16305,
+          "peak_rss_kib": 32840,
+          "hint_us": 25831,
+          "cpu_us": 112883,
+          "host_before": {
+            "MemFree": 10510268,
+            "MemAvailable": 75448656,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 749,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 69,
+            "irq_injections": 4,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 84
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 94712.367,
+          "first_us": 108229.184,
+          "mode": "small",
+          "pss_kib": 16285,
+          "peak_rss_kib": 32828,
+          "hint_us": 20145,
+          "cpu_us": 106965,
+          "host_before": {
+            "MemFree": 10477212,
+            "MemAvailable": 75415616,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 752,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 72,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 97600.506,
+          "first_us": 113017.008,
+          "mode": "small",
+          "pss_kib": 16249,
+          "peak_rss_kib": 32796,
+          "hint_us": 20562,
+          "cpu_us": 111499,
+          "host_before": {
+            "MemFree": 10456072,
+            "MemAvailable": 75394492,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 758,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 77,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 117867.584,
+          "first_us": 139763.784,
+          "mode": "small",
+          "pss_kib": 16273,
+          "peak_rss_kib": 32824,
+          "hint_us": 26274,
+          "cpu_us": 138388,
+          "host_before": {
+            "MemFree": 10468228,
+            "MemAvailable": 75406652,
+            "AnonHugePages": 33173504,
+            "largest_zone_free_2mib_blocks": 738,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 784,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 102,
+            "irq_injections": 6,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 86
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 91969.649,
+          "first_us": 105132.826,
+          "mode": "small",
+          "pss_kib": 16269,
+          "peak_rss_kib": 32812,
+          "hint_us": 19167,
+          "cpu_us": 103581,
+          "host_before": {
+            "MemFree": 10331524,
+            "MemAvailable": 75269952,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 743,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 63,
+            "irq_injections": 4,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 84
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 103492.348,
+          "first_us": 116646.336,
+          "mode": "small",
+          "pss_kib": 16289,
+          "peak_rss_kib": 32836,
+          "hint_us": 22663,
+          "cpu_us": 115769,
+          "host_before": {
+            "MemFree": 10423104,
+            "MemAvailable": 75361532,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.23,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 746,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 67,
+            "irq_injections": 4,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 84
+          },
+          "faults": 3
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "fast",
+        "memory_mib": 128,
+        "mode": "before",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 136326.766,
+          "p95": 157402.29,
+          "maximum": 157402.29
+        },
+        "first_us": {
+          "count": 12,
+          "median": 154893.8445,
+          "p95": 176883.03,
+          "maximum": 176883.03
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 17334.5,
+          "p95": 17369,
+          "maximum": 17369
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 31018.0,
+          "p95": 31048,
+          "maximum": 31048
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 19170.5,
+          "p95": 22887,
+          "maximum": 22887
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 152995.0,
+          "p95": 172960,
+          "maximum": 172960
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 151936.318,
+          "first_us": 171740.026,
+          "mode": "small",
+          "pss_kib": 17332,
+          "peak_rss_kib": 31024,
+          "hint_us": 21143,
+          "cpu_us": 169719,
+          "host_before": {
+            "MemFree": 10444632,
+            "MemAvailable": 75383228,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1386,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 109,
+            "irq_injections": 10,
+            "pf_fixed": 588,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 588
+        },
+        {
+          "ready_us": 157402.29,
+          "first_us": 176883.03,
+          "mode": "small",
+          "pss_kib": 17321,
+          "peak_rss_kib": 31012,
+          "hint_us": 22887,
+          "cpu_us": 172960,
+          "host_before": {
+            "MemFree": 10319772,
+            "MemAvailable": 75258372,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1394,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 116,
+            "irq_injections": 10,
+            "pf_fixed": 589,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 589
+        },
+        {
+          "ready_us": 136733.261,
+          "first_us": 158485.626,
+          "mode": "small",
+          "pss_kib": 17328,
+          "peak_rss_kib": 31008,
+          "hint_us": 19555,
+          "cpu_us": 156505,
+          "host_before": {
+            "MemFree": 10275512,
+            "MemAvailable": 75214116,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1387,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 108,
+            "irq_injections": 10,
+            "pf_fixed": 589,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 589
+        },
+        {
+          "ready_us": 136955.486,
+          "first_us": 154452.858,
+          "mode": "small",
+          "pss_kib": 17337,
+          "peak_rss_kib": 30656,
+          "hint_us": 18014,
+          "cpu_us": 151569,
+          "host_before": {
+            "MemFree": 10226696,
+            "MemAvailable": 75165296,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1373,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 99,
+            "irq_injections": 9,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 135771.058,
+          "first_us": 154862.648,
+          "mode": "small",
+          "pss_kib": 17341,
+          "peak_rss_kib": 31028,
+          "hint_us": 19161,
+          "cpu_us": 152324,
+          "host_before": {
+            "MemFree": 10225744,
+            "MemAvailable": 75164352,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1378,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 102,
+            "irq_injections": 9,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 138762.06,
+          "first_us": 159687.676,
+          "mode": "small",
+          "pss_kib": 17325,
+          "peak_rss_kib": 31008,
+          "hint_us": 20483,
+          "cpu_us": 158745,
+          "host_before": {
+            "MemFree": 10228640,
+            "MemAvailable": 75167272,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1393,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 113,
+            "irq_injections": 10,
+            "pf_fixed": 590,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 590
+        },
+        {
+          "ready_us": 133135.143,
+          "first_us": 153507.655,
+          "mode": "small",
+          "pss_kib": 17345,
+          "peak_rss_kib": 31048,
+          "hint_us": 17656,
+          "cpu_us": 151871,
+          "host_before": {
+            "MemFree": 10204024,
+            "MemAvailable": 75142608,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1386,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 108,
+            "irq_injections": 9,
+            "pf_fixed": 589,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 589
+        },
+        {
+          "ready_us": 140640.905,
+          "first_us": 161419.537,
+          "mode": "small",
+          "pss_kib": 17317,
+          "peak_rss_kib": 31012,
+          "hint_us": 19180,
+          "cpu_us": 158669,
+          "host_before": {
+            "MemFree": 10179532,
+            "MemAvailable": 75118536,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1392,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 114,
+            "irq_injections": 10,
+            "pf_fixed": 587,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 587
+        },
+        {
+          "ready_us": 131699.43,
+          "first_us": 151371.865,
+          "mode": "small",
+          "pss_kib": 17365,
+          "peak_rss_kib": 31048,
+          "hint_us": 18141,
+          "cpu_us": 148992,
+          "host_before": {
+            "MemFree": 10236388,
+            "MemAvailable": 75175404,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1386,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 106,
+            "irq_injections": 9,
+            "pf_fixed": 591,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 591
+        },
+        {
+          "ready_us": 135920.271,
+          "first_us": 154925.041,
+          "mode": "small",
+          "pss_kib": 17369,
+          "peak_rss_kib": 31044,
+          "hint_us": 18269,
+          "cpu_us": 153666,
+          "host_before": {
+            "MemFree": 10238616,
+            "MemAvailable": 75177636,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1386,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 105,
+            "irq_injections": 10,
+            "pf_fixed": 591,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 89
+          },
+          "faults": 591
+        },
+        {
+          "ready_us": 131427.482,
+          "first_us": 151824.554,
+          "mode": "small",
+          "pss_kib": 17361,
+          "peak_rss_kib": 31044,
+          "hint_us": 18551,
+          "cpu_us": 148884,
+          "host_before": {
+            "MemFree": 10237944,
+            "MemAvailable": 75176960,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1382,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 105,
+            "irq_injections": 9,
+            "pf_fixed": 589,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 589
+        },
+        {
+          "ready_us": 133692.487,
+          "first_us": 154722.005,
+          "mode": "small",
+          "pss_kib": 17332,
+          "peak_rss_kib": 31008,
+          "hint_us": 21305,
+          "cpu_us": 151533,
+          "host_before": {
+            "MemFree": 10245704,
+            "MemAvailable": 75184724,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.12,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 1388,
+            "io_exits": 62,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 111,
+            "irq_injections": 9,
+            "pf_fixed": 589,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 88
+          },
+          "faults": 589
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "fast",
+        "memory_mib": 128,
+        "mode": "after",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 102309.869,
+          "p95": 109432.932,
+          "maximum": 109432.932
+        },
+        "first_us": {
+          "count": 12,
+          "median": 116620.05,
+          "p95": 128480.242,
+          "maximum": 128480.242
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 17371.0,
+          "p95": 17389,
+          "maximum": 17389
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 32824.0,
+          "p95": 32840,
+          "maximum": 32840
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 23332.0,
+          "p95": 27469,
+          "maximum": 27469
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 114360.0,
+          "p95": 127488,
+          "maximum": 127488
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 102478.274,
+          "first_us": 116463.731,
+          "mode": "small",
+          "pss_kib": 17365,
+          "peak_rss_kib": 32828,
+          "hint_us": 21918,
+          "cpu_us": 114194,
+          "host_before": {
+            "MemFree": 10393228,
+            "MemAvailable": 75331828,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 757,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 74,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 100565.718,
+          "first_us": 114734.41,
+          "mode": "small",
+          "pss_kib": 17369,
+          "peak_rss_kib": 32824,
+          "hint_us": 21729,
+          "cpu_us": 112674,
+          "host_before": {
+            "MemFree": 10360480,
+            "MemAvailable": 75299076,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 753,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 73,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 102480.414,
+          "first_us": 116776.369,
+          "mode": "small",
+          "pss_kib": 17381,
+          "peak_rss_kib": 32840,
+          "hint_us": 23948,
+          "cpu_us": 115118,
+          "host_before": {
+            "MemFree": 10259224,
+            "MemAvailable": 75197828,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 755,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 73,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 109432.932,
+          "first_us": 123680.466,
+          "mode": "small",
+          "pss_kib": 17352,
+          "peak_rss_kib": 32788,
+          "hint_us": 24264,
+          "cpu_us": 120944,
+          "host_before": {
+            "MemFree": 10226660,
+            "MemAvailable": 75165260,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.19,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 760,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 80,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 102239.098,
+          "first_us": 116899.171,
+          "mode": "small",
+          "pss_kib": 17369,
+          "peak_rss_kib": 32804,
+          "hint_us": 23821,
+          "cpu_us": 115146,
+          "host_before": {
+            "MemFree": 10223864,
+            "MemAvailable": 75162480,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 759,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 75,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 103309.474,
+          "first_us": 128480.242,
+          "mode": "small",
+          "pss_kib": 17369,
+          "peak_rss_kib": 32832,
+          "hint_us": 22762,
+          "cpu_us": 127488,
+          "host_before": {
+            "MemFree": 10251408,
+            "MemAvailable": 75190040,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 763,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 80,
+            "irq_injections": 6,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 86
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 102380.64,
+          "first_us": 117069.496,
+          "mode": "small",
+          "pss_kib": 17387,
+          "peak_rss_kib": 32828,
+          "hint_us": 22843,
+          "cpu_us": 114526,
+          "host_before": {
+            "MemFree": 10208368,
+            "MemAvailable": 75146952,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 760,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 79,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 103394.616,
+          "first_us": 117069.346,
+          "mode": "small",
+          "pss_kib": 17389,
+          "peak_rss_kib": 32840,
+          "hint_us": 27469,
+          "cpu_us": 115792,
+          "host_before": {
+            "MemFree": 10203340,
+            "MemAvailable": 75142352,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 751,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 68,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 91128.24,
+          "first_us": 103405.626,
+          "mode": "small",
+          "pss_kib": 17341,
+          "peak_rss_kib": 32800,
+          "hint_us": 20677,
+          "cpu_us": 101944,
+          "host_before": {
+            "MemFree": 10223180,
+            "MemAvailable": 75162196,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 738,
+            "io_exits": 54,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 63,
+            "irq_injections": 3,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 84
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 99924.682,
+          "first_us": 114242.448,
+          "mode": "small",
+          "pss_kib": 17385,
+          "peak_rss_kib": 32824,
+          "hint_us": 24068,
+          "cpu_us": 111721,
+          "host_before": {
+            "MemFree": 10240000,
+            "MemAvailable": 75179016,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.15,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 750,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 68,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 100744.271,
+          "first_us": 115399.885,
+          "mode": "small",
+          "pss_kib": 17385,
+          "peak_rss_kib": 32516,
+          "hint_us": 21665,
+          "cpu_us": 113071,
+          "host_before": {
+            "MemFree": 10213332,
+            "MemAvailable": 75152352,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.12,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 757,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 75,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        },
+        {
+          "ready_us": 100848.054,
+          "first_us": 116387.38,
+          "mode": "small",
+          "pss_kib": 17373,
+          "peak_rss_kib": 32824,
+          "hint_us": 24528,
+          "cpu_us": 113879,
+          "host_before": {
+            "MemFree": 10214292,
+            "MemAvailable": 75153308,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 730,
+            "cpu_pressure": 0.12,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 755,
+            "io_exits": 58,
+            "mmio_exits": 0,
+            "halt_exits": 0,
+            "irq_exits": 73,
+            "irq_injections": 5,
+            "pf_fixed": 3,
+            "tlb_flush": 8,
+            "hypercalls": 0,
+            "insn_emulation": 85
+          },
+          "faults": 3
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 256,
+        "mode": "before",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 3187397.521,
+          "p95": 3599092.848,
+          "maximum": 3599092.848
+        },
+        "first_us": {
+          "count": 12,
+          "median": 3204824.8615,
+          "p95": 3617425.661,
+          "maximum": 3617425.661
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 143246.0,
+          "p95": 143364,
+          "maximum": 143364
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 145212.0,
+          "p95": 145328,
+          "maximum": 145328
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 21457.5,
+          "p95": 27787,
+          "maximum": 27787
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 3201825.5,
+          "p95": 3613907,
+          "maximum": 3613907
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 3020330.408,
+          "first_us": 3036529.608,
+          "mode": "small",
+          "pss_kib": 143340,
+          "peak_rss_kib": 145308,
+          "hint_us": 20437,
+          "cpu_us": 3033748,
+          "host_before": {
+            "MemFree": 10474696,
+            "MemAvailable": 75417996,
+            "AnonHugePages": 33189888,
+            "largest_zone_free_2mib_blocks": 755,
+            "cpu_pressure": 0.67,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36070,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2803,
+            "irq_injections": 646,
+            "pf_fixed": 29112,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29112
+        },
+        {
+          "ready_us": 3221458.602,
+          "first_us": 3240715.377,
+          "mode": "small",
+          "pss_kib": 143182,
+          "peak_rss_kib": 145152,
+          "hint_us": 20891,
+          "cpu_us": 3238549,
+          "host_before": {
+            "MemFree": 11031404,
+            "MemAvailable": 75917240,
+            "AnonHugePages": 33773568,
+            "largest_zone_free_2mib_blocks": 487,
+            "cpu_pressure": 0.37,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36357,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3107,
+            "irq_injections": 652,
+            "pf_fixed": 29072,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29072
+        },
+        {
+          "ready_us": 3431813.36,
+          "first_us": 3450303.427,
+          "mode": "small",
+          "pss_kib": 143234,
+          "peak_rss_kib": 145188,
+          "hint_us": 24128,
+          "cpu_us": 3442747,
+          "host_before": {
+            "MemFree": 10720708,
+            "MemAvailable": 75606596,
+            "AnonHugePages": 34052096,
+            "largest_zone_free_2mib_blocks": 355,
+            "cpu_pressure": 0.24,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 38283,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 4674,
+            "irq_injections": 687,
+            "pf_fixed": 29321,
+            "tlb_flush": 375,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29321
+        },
+        {
+          "ready_us": 3066809.12,
+          "first_us": 3088568.195,
+          "mode": "small",
+          "pss_kib": 143246,
+          "peak_rss_kib": 145216,
+          "hint_us": 22441,
+          "cpu_us": 3086638,
+          "host_before": {
+            "MemFree": 10829468,
+            "MemAvailable": 75715644,
+            "AnonHugePages": 33718272,
+            "largest_zone_free_2mib_blocks": 625,
+            "cpu_pressure": 0.13,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36190,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2895,
+            "irq_injections": 666,
+            "pf_fixed": 29096,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29096
+        },
+        {
+          "ready_us": 3205033.507,
+          "first_us": 3222773.015,
+          "mode": "small",
+          "pss_kib": 143364,
+          "peak_rss_kib": 145328,
+          "hint_us": 21509,
+          "cpu_us": 3219983,
+          "host_before": {
+            "MemFree": 10547276,
+            "MemAvailable": 75433484,
+            "AnonHugePages": 33806336,
+            "largest_zone_free_2mib_blocks": 548,
+            "cpu_pressure": 0.09,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36390,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3094,
+            "irq_injections": 657,
+            "pf_fixed": 29118,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29118
+        },
+        {
+          "ready_us": 3390049.801,
+          "first_us": 3405951.056,
+          "mode": "small",
+          "pss_kib": 143306,
+          "peak_rss_kib": 145276,
+          "hint_us": 18653,
+          "cpu_us": 3404052,
+          "host_before": {
+            "MemFree": 9815268,
+            "MemAvailable": 74701768,
+            "AnonHugePages": 34039808,
+            "largest_zone_free_2mib_blocks": 443,
+            "cpu_pressure": 0.04,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 42384,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 6742,
+            "irq_injections": 722,
+            "pf_fixed": 30623,
+            "tlb_flush": 3861,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 30623
+        },
+        {
+          "ready_us": 3169761.535,
+          "first_us": 3186876.708,
+          "mode": "small",
+          "pss_kib": 143246,
+          "peak_rss_kib": 145204,
+          "hint_us": 21406,
+          "cpu_us": 3183668,
+          "host_before": {
+            "MemFree": 9618988,
+            "MemAvailable": 74506052,
+            "AnonHugePages": 34299904,
+            "largest_zone_free_2mib_blocks": 383,
+            "cpu_pressure": 0.03,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36350,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3063,
+            "irq_injections": 668,
+            "pf_fixed": 29087,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29087
+        },
+        {
+          "ready_us": 2850837.016,
+          "first_us": 2868531.163,
+          "mode": "small",
+          "pss_kib": 143174,
+          "peak_rss_kib": 145144,
+          "hint_us": 19567,
+          "cpu_us": 2866756,
+          "host_before": {
+            "MemFree": 9299804,
+            "MemAvailable": 74187040,
+            "AnonHugePages": 34433024,
+            "largest_zone_free_2mib_blocks": 321,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35948,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2755,
+            "irq_injections": 625,
+            "pf_fixed": 29071,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29071
+        },
+        {
+          "ready_us": 3599092.848,
+          "first_us": 3617425.661,
+          "mode": "small",
+          "pss_kib": 143235,
+          "peak_rss_kib": 145192,
+          "hint_us": 22909,
+          "cpu_us": 3613907,
+          "host_before": {
+            "MemFree": 9376132,
+            "MemAvailable": 74263372,
+            "AnonHugePages": 34437120,
+            "largest_zone_free_2mib_blocks": 325,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 45384,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 8225,
+            "irq_injections": 1121,
+            "pf_fixed": 31872,
+            "tlb_flush": 4551,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 31872
+        },
+        {
+          "ready_us": 3091138.687,
+          "first_us": 3107377.818,
+          "mode": "small",
+          "pss_kib": 143257,
+          "peak_rss_kib": 145224,
+          "hint_us": 21396,
+          "cpu_us": 3105504,
+          "host_before": {
+            "MemFree": 9049736,
+            "MemAvailable": 73936996,
+            "AnonHugePages": 34646016,
+            "largest_zone_free_2mib_blocks": 220,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36229,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2967,
+            "irq_injections": 651,
+            "pf_fixed": 29089,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29089
+        },
+        {
+          "ready_us": 2964378.047,
+          "first_us": 2982762.781,
+          "mode": "small",
+          "pss_kib": 143238,
+          "peak_rss_kib": 145208,
+          "hint_us": 24471,
+          "cpu_us": 2979969,
+          "host_before": {
+            "MemFree": 9044832,
+            "MemAvailable": 73932148,
+            "AnonHugePages": 34590720,
+            "largest_zone_free_2mib_blocks": 192,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36031,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2846,
+            "irq_injections": 614,
+            "pf_fixed": 29093,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29093
+        },
+        {
+          "ready_us": 3499947.944,
+          "first_us": 3517266.622,
+          "mode": "small",
+          "pss_kib": 143260,
+          "peak_rss_kib": 145236,
+          "hint_us": 27787,
+          "cpu_us": 3512994,
+          "host_before": {
+            "MemFree": 8455928,
+            "MemAvailable": 73343620,
+            "AnonHugePages": 34947072,
+            "largest_zone_free_2mib_blocks": 48,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36917,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3468,
+            "irq_injections": 700,
+            "pf_fixed": 29167,
+            "tlb_flush": 118,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29167
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 256,
+        "mode": "after",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 1425803.4375,
+          "p95": 1685131.636,
+          "maximum": 1685131.636
+        },
+        "first_us": {
+          "count": 12,
+          "median": 1448490.8790000002,
+          "p95": 1708036.469,
+          "maximum": 1708036.469
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 104927.0,
+          "p95": 105098,
+          "maximum": 105098
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 158678.0,
+          "p95": 166864,
+          "maximum": 166864
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 232029.5,
+          "p95": 302434,
+          "maximum": 302434
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 1446488.0,
+          "p95": 1706064,
+          "maximum": 1706064
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 1466422.288,
+          "first_us": 1493764.138,
+          "mode": "small",
+          "pss_kib": 104930,
+          "peak_rss_kib": 158668,
+          "hint_us": 234433,
+          "cpu_us": 1491604,
+          "host_before": {
+            "MemFree": 11933800,
+            "MemAvailable": 76769576,
+            "AnonHugePages": 33206272,
+            "largest_zone_free_2mib_blocks": 764,
+            "cpu_pressure": 0.45,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7071,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1673,
+            "irq_injections": 523,
+            "pf_fixed": 1489,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1489
+        },
+        {
+          "ready_us": 1418401.939,
+          "first_us": 1440517.033,
+          "mode": "small",
+          "pss_kib": 102986,
+          "peak_rss_kib": 158676,
+          "hint_us": 216285,
+          "cpu_us": 1438472,
+          "host_before": {
+            "MemFree": 11255620,
+            "MemAvailable": 76141376,
+            "AnonHugePages": 33536000,
+            "largest_zone_free_2mib_blocks": 602,
+            "cpu_pressure": 0.45,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6699,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1668,
+            "irq_injections": 534,
+            "pf_fixed": 1095,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1095
+        },
+        {
+          "ready_us": 1427923.009,
+          "first_us": 1450781.499,
+          "mode": "small",
+          "pss_kib": 104924,
+          "peak_rss_kib": 158688,
+          "hint_us": 209880,
+          "cpu_us": 1449058,
+          "host_before": {
+            "MemFree": 11780516,
+            "MemAvailable": 76664892,
+            "AnonHugePages": 33234944,
+            "largest_zone_free_2mib_blocks": 910,
+            "cpu_pressure": 0.16,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6772,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1625,
+            "irq_injections": 475,
+            "pf_fixed": 1333,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1333
+        },
+        {
+          "ready_us": 1423683.866,
+          "first_us": 1446200.259,
+          "mode": "small",
+          "pss_kib": 104918,
+          "peak_rss_kib": 158648,
+          "hint_us": 227445,
+          "cpu_us": 1443918,
+          "host_before": {
+            "MemFree": 11557920,
+            "MemAvailable": 76443956,
+            "AnonHugePages": 33241088,
+            "largest_zone_free_2mib_blocks": 868,
+            "cpu_pressure": 0.16,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6575,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1598,
+            "irq_injections": 484,
+            "pf_fixed": 1145,
+            "tlb_flush": 11,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1145
+        },
+        {
+          "ready_us": 1422104.757,
+          "first_us": 1444963.84,
+          "mode": "small",
+          "pss_kib": 104874,
+          "peak_rss_kib": 158664,
+          "hint_us": 250133,
+          "cpu_us": 1441879,
+          "host_before": {
+            "MemFree": 10282436,
+            "MemAvailable": 75168672,
+            "AnonHugePages": 33939456,
+            "largest_zone_free_2mib_blocks": 481,
+            "cpu_pressure": 0.07,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6534,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1471,
+            "irq_injections": 488,
+            "pf_fixed": 1223,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1223
+        },
+        {
+          "ready_us": 1450010.391,
+          "first_us": 1471584.512,
+          "mode": "small",
+          "pss_kib": 104901,
+          "peak_rss_kib": 166836,
+          "hint_us": 242819,
+          "cpu_us": 1468673,
+          "host_before": {
+            "MemFree": 10076688,
+            "MemAvailable": 74962944,
+            "AnonHugePages": 33941504,
+            "largest_zone_free_2mib_blocks": 490,
+            "cpu_pressure": 0.06,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6870,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1608,
+            "irq_injections": 483,
+            "pf_fixed": 1430,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1430
+        },
+        {
+          "ready_us": 1407277.739,
+          "first_us": 1429160.218,
+          "mode": "small",
+          "pss_kib": 104982,
+          "peak_rss_kib": 158676,
+          "hint_us": 231032,
+          "cpu_us": 1426847,
+          "host_before": {
+            "MemFree": 9451112,
+            "MemAvailable": 74338264,
+            "AnonHugePages": 34318336,
+            "largest_zone_free_2mib_blocks": 380,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6342,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1587,
+            "irq_injections": 480,
+            "pf_fixed": 925,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 925
+        },
+        {
+          "ready_us": 1362336.626,
+          "first_us": 1383751.643,
+          "mode": "small",
+          "pss_kib": 105098,
+          "peak_rss_kib": 158684,
+          "hint_us": 214663,
+          "cpu_us": 1380720,
+          "host_before": {
+            "MemFree": 9362068,
+            "MemAvailable": 74249304,
+            "AnonHugePages": 34430976,
+            "largest_zone_free_2mib_blocks": 321,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6831,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1523,
+            "irq_injections": 469,
+            "pf_fixed": 1507,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1507
+        },
+        {
+          "ready_us": 1401173.043,
+          "first_us": 1421557.395,
+          "mode": "small",
+          "pss_kib": 105026,
+          "peak_rss_kib": 158604,
+          "hint_us": 218647,
+          "cpu_us": 1418324,
+          "host_before": {
+            "MemFree": 9168840,
+            "MemAvailable": 74056084,
+            "AnonHugePages": 34646016,
+            "largest_zone_free_2mib_blocks": 209,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6738,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1596,
+            "irq_injections": 483,
+            "pf_fixed": 1312,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1312
+        },
+        {
+          "ready_us": 1439436.917,
+          "first_us": 1461886.819,
+          "mode": "small",
+          "pss_kib": 104870,
+          "peak_rss_kib": 166852,
+          "hint_us": 233027,
+          "cpu_us": 1459456,
+          "host_before": {
+            "MemFree": 9093944,
+            "MemAvailable": 73981196,
+            "AnonHugePages": 34646016,
+            "largest_zone_free_2mib_blocks": 216,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7001,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1645,
+            "irq_injections": 511,
+            "pf_fixed": 1473,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1473
+        },
+        {
+          "ready_us": 1658946.974,
+          "first_us": 1687208.056,
+          "mode": "small",
+          "pss_kib": 105031,
+          "peak_rss_kib": 166864,
+          "hint_us": 302434,
+          "cpu_us": 1682996,
+          "host_before": {
+            "MemFree": 8861876,
+            "MemAvailable": 73749304,
+            "AnonHugePages": 34627584,
+            "largest_zone_free_2mib_blocks": 195,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7106,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1849,
+            "irq_injections": 574,
+            "pf_fixed": 1241,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1241
+        },
+        {
+          "ready_us": 1685131.636,
+          "first_us": 1708036.469,
+          "mode": "small",
+          "pss_kib": 105045,
+          "peak_rss_kib": 158680,
+          "hint_us": 299866,
+          "cpu_us": 1706064,
+          "host_before": {
+            "MemFree": 8734064,
+            "MemAvailable": 73621544,
+            "AnonHugePages": 34779136,
+            "largest_zone_free_2mib_blocks": 127,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7205,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1898,
+            "irq_injections": 590,
+            "pf_fixed": 1264,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1264
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 384,
+        "mode": "before",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 3691131.6344999997,
+          "p95": 4005286.252,
+          "maximum": 4005286.252
+        },
+        "first_us": {
+          "count": 12,
+          "median": 3710870.066,
+          "p95": 4022848.947,
+          "maximum": 4022848.947
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 145418.0,
+          "p95": 154920,
+          "maximum": 154920
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 147378.0,
+          "p95": 156892,
+          "maximum": 156892
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 23698.5,
+          "p95": 30820,
+          "maximum": 30820
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 3708265.0,
+          "p95": 4003127,
+          "maximum": 4003127
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 3041222.363,
+          "first_us": 3062049.285,
+          "mode": "small",
+          "pss_kib": 145475,
+          "peak_rss_kib": 147448,
+          "hint_us": 21554,
+          "cpu_us": 3059007,
+          "host_before": {
+            "MemFree": 8019904,
+            "MemAvailable": 72862384,
+            "AnonHugePages": 35477504,
+            "largest_zone_free_2mib_blocks": 12,
+            "cpu_pressure": 0.09,
+            "memory_pressure": 2.26
+          },
+          "vcpu": {
+            "exits": 36709,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2878,
+            "irq_injections": 661,
+            "pf_fixed": 29644,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29644
+        },
+        {
+          "ready_us": 2880061.811,
+          "first_us": 2896565.529,
+          "mode": "small",
+          "pss_kib": 145446,
+          "peak_rss_kib": 147412,
+          "hint_us": 20571,
+          "cpu_us": 2893307,
+          "host_before": {
+            "MemFree": 12704956,
+            "MemAvailable": 77632724,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.05,
+            "memory_pressure": 1.24
+          },
+          "vcpu": {
+            "exits": 36527,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2751,
+            "irq_injections": 631,
+            "pf_fixed": 29641,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29641
+        },
+        {
+          "ready_us": 2936489.064,
+          "first_us": 2952218.623,
+          "mode": "small",
+          "pss_kib": 145353,
+          "peak_rss_kib": 147316,
+          "hint_us": 25417,
+          "cpu_us": 2949912,
+          "host_before": {
+            "MemFree": 12607804,
+            "MemAvailable": 77535684,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.03,
+            "memory_pressure": 0.83
+          },
+          "vcpu": {
+            "exits": 36526,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2778,
+            "irq_injections": 630,
+            "pf_fixed": 29619,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29619
+        },
+        {
+          "ready_us": 3178554.995,
+          "first_us": 3197393.17,
+          "mode": "small",
+          "pss_kib": 145467,
+          "peak_rss_kib": 147440,
+          "hint_us": 19235,
+          "cpu_us": 3194136,
+          "host_before": {
+            "MemFree": 11530356,
+            "MemAvailable": 76462704,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.45
+          },
+          "vcpu": {
+            "exits": 36901,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3088,
+            "irq_injections": 653,
+            "pf_fixed": 29643,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29643
+        },
+        {
+          "ready_us": 3767779.03,
+          "first_us": 3786781.158,
+          "mode": "small",
+          "pss_kib": 145390,
+          "peak_rss_kib": 147344,
+          "hint_us": 26889,
+          "cpu_us": 3784401,
+          "host_before": {
+            "MemFree": 11202088,
+            "MemAvailable": 76134836,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.37
+          },
+          "vcpu": {
+            "exits": 37619,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3625,
+            "irq_injections": 747,
+            "pf_fixed": 29635,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29635
+        },
+        {
+          "ready_us": 3734946.038,
+          "first_us": 3753951.826,
+          "mode": "small",
+          "pss_kib": 140890,
+          "peak_rss_kib": 142872,
+          "hint_us": 22036,
+          "cpu_us": 3750300,
+          "host_before": {
+            "MemFree": 10886196,
+            "MemAvailable": 75820248,
+            "AnonHugePages": 33421312,
+            "largest_zone_free_2mib_blocks": 1437,
+            "cpu_pressure": 1.06,
+            "memory_pressure": 0.16
+          },
+          "vcpu": {
+            "exits": 36279,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3565,
+            "irq_injections": 674,
+            "pf_fixed": 28500,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28500
+        },
+        {
+          "ready_us": 4005286.252,
+          "first_us": 4022848.947,
+          "mode": "small",
+          "pss_kib": 137013,
+          "peak_rss_kib": 138976,
+          "hint_us": 30820,
+          "cpu_us": 4003127,
+          "host_before": {
+            "MemFree": 11150160,
+            "MemAvailable": 76084324,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1481,
+            "cpu_pressure": 1.22,
+            "memory_pressure": 0.11
+          },
+          "vcpu": {
+            "exits": 35141,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3667,
+            "irq_injections": 532,
+            "pf_fixed": 27541,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 27541
+        },
+        {
+          "ready_us": 3969736.376,
+          "first_us": 4001314.438,
+          "mode": "small",
+          "pss_kib": 145300,
+          "peak_rss_kib": 147272,
+          "hint_us": 23310,
+          "cpu_us": 3983015,
+          "host_before": {
+            "MemFree": 10993016,
+            "MemAvailable": 75929796,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1484,
+            "cpu_pressure": 3.38,
+            "memory_pressure": 0.04
+          },
+          "vcpu": {
+            "exits": 37712,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3845,
+            "irq_injections": 697,
+            "pf_fixed": 29608,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29608
+        },
+        {
+          "ready_us": 3709914.593,
+          "first_us": 3730303.055,
+          "mode": "small",
+          "pss_kib": 154920,
+          "peak_rss_kib": 156892,
+          "hint_us": 24087,
+          "cpu_us": 3728053,
+          "host_before": {
+            "MemFree": 11583312,
+            "MemAvailable": 76520296,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1478,
+            "cpu_pressure": 4.21,
+            "memory_pressure": 0.03
+          },
+          "vcpu": {
+            "exits": 40209,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3597,
+            "irq_injections": 868,
+            "pf_fixed": 32006,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 32006
+        },
+        {
+          "ready_us": 3907628.476,
+          "first_us": 3927348.632,
+          "mode": "small",
+          "pss_kib": 145525,
+          "peak_rss_kib": 147492,
+          "hint_us": 27148,
+          "cpu_us": 3924819,
+          "host_before": {
+            "MemFree": 11832768,
+            "MemAvailable": 76844524,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1430,
+            "cpu_pressure": 2.25,
+            "memory_pressure": 0.01
+          },
+          "vcpu": {
+            "exits": 37851,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3737,
+            "irq_injections": 794,
+            "pf_fixed": 29661,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29661
+        },
+        {
+          "ready_us": 3672348.676,
+          "first_us": 3691437.077,
+          "mode": "small",
+          "pss_kib": 145498,
+          "peak_rss_kib": 147452,
+          "hint_us": 25317,
+          "cpu_us": 3688477,
+          "host_before": {
+            "MemFree": 11960460,
+            "MemAvailable": 76896160,
+            "AnonHugePages": 33298432,
+            "largest_zone_free_2mib_blocks": 1379,
+            "cpu_pressure": 1.51,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 37216,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3413,
+            "irq_injections": 642,
+            "pf_fixed": 29655,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29655
+        },
+        {
+          "ready_us": 3160263.965,
+          "first_us": 3177337.697,
+          "mode": "small",
+          "pss_kib": 145316,
+          "peak_rss_kib": 147284,
+          "hint_us": 18962,
+          "cpu_us": 3174088,
+          "host_before": {
+            "MemFree": 11675160,
+            "MemAvailable": 76612296,
+            "AnonHugePages": 33298432,
+            "largest_zone_free_2mib_blocks": 1350,
+            "cpu_pressure": 0.67,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 36861,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3057,
+            "irq_injections": 662,
+            "pf_fixed": 29609,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 29609
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 384,
+        "mode": "after",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 1679595.5584999998,
+          "p95": 2322524.754,
+          "maximum": 2322524.754
+        },
+        "first_us": {
+          "count": 12,
+          "median": 1708707.4215000002,
+          "p95": 2345774.435,
+          "maximum": 2345774.435
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 107373.5,
+          "p95": 108569,
+          "maximum": 108569
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 170832.0,
+          "p95": 183028,
+          "maximum": 183028
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 297028.0,
+          "p95": 375084,
+          "maximum": 375084
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 1704312.0,
+          "p95": 2342280,
+          "maximum": 2342280
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 1635361.796,
+          "first_us": 1660509.123,
+          "mode": "small",
+          "pss_kib": 107468,
+          "peak_rss_kib": 182932,
+          "hint_us": 298762,
+          "cpu_us": 1657031,
+          "host_before": {
+            "MemFree": 8496056,
+            "MemAvailable": 73313644,
+            "AnonHugePages": 35473408,
+            "largest_zone_free_2mib_blocks": 146,
+            "cpu_pressure": 0.08,
+            "memory_pressure": 1.85
+          },
+          "vcpu": {
+            "exits": 7516,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1818,
+            "irq_injections": 575,
+            "pf_fixed": 1676,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1676
+        },
+        {
+          "ready_us": 1539429.979,
+          "first_us": 1559292.339,
+          "mode": "small",
+          "pss_kib": 107454,
+          "peak_rss_kib": 175132,
+          "hint_us": 273246,
+          "cpu_us": 1556649,
+          "host_before": {
+            "MemFree": 8162652,
+            "MemAvailable": 73146328,
+            "AnonHugePages": 35473408,
+            "largest_zone_free_2mib_blocks": 104,
+            "cpu_pressure": 0.06,
+            "memory_pressure": 1.51
+          },
+          "vcpu": {
+            "exits": 7050,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1677,
+            "irq_injections": 502,
+            "pf_fixed": 1498,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1498
+        },
+        {
+          "ready_us": 1514501.959,
+          "first_us": 1538823.466,
+          "mode": "small",
+          "pss_kib": 107403,
+          "peak_rss_kib": 166844,
+          "hint_us": 247656,
+          "cpu_us": 1535670,
+          "host_before": {
+            "MemFree": 12572608,
+            "MemAvailable": 77500512,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.68
+          },
+          "vcpu": {
+            "exits": 7128,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1714,
+            "irq_injections": 531,
+            "pf_fixed": 1477,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1477
+        },
+        {
+          "ready_us": 1716183.106,
+          "first_us": 1740721.549,
+          "mode": "small",
+          "pss_kib": 107296,
+          "peak_rss_kib": 175136,
+          "hint_us": 305840,
+          "cpu_us": 1736838,
+          "host_before": {
+            "MemFree": 12399556,
+            "MemAvailable": 77327940,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.55
+          },
+          "vcpu": {
+            "exits": 6975,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1832,
+            "irq_injections": 499,
+            "pf_fixed": 1276,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1276
+        },
+        {
+          "ready_us": 1852418.104,
+          "first_us": 1878056.283,
+          "mode": "small",
+          "pss_kib": 107437,
+          "peak_rss_kib": 166848,
+          "hint_us": 315392,
+          "cpu_us": 1874433,
+          "host_before": {
+            "MemFree": 11089312,
+            "MemAvailable": 76022464,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.55,
+            "memory_pressure": 0.25
+          },
+          "vcpu": {
+            "exits": 7058,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2067,
+            "irq_injections": 589,
+            "pf_fixed": 942,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 942
+        },
+        {
+          "ready_us": 1837007.282,
+          "first_us": 1862527.719,
+          "mode": "small",
+          "pss_kib": 107257,
+          "peak_rss_kib": 166852,
+          "hint_us": 295294,
+          "cpu_us": 1853475,
+          "host_before": {
+            "MemFree": 11072172,
+            "MemAvailable": 76005420,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1501,
+            "cpu_pressure": 0.63,
+            "memory_pressure": 0.2
+          },
+          "vcpu": {
+            "exits": 7298,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2033,
+            "irq_injections": 575,
+            "pf_fixed": 1246,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1246
+        },
+        {
+          "ready_us": 1897439.501,
+          "first_us": 1923697.345,
+          "mode": "small",
+          "pss_kib": 107344,
+          "peak_rss_kib": 183028,
+          "hint_us": 330714,
+          "cpu_us": 1908810,
+          "host_before": {
+            "MemFree": 11125532,
+            "MemAvailable": 76062756,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1481,
+            "cpu_pressure": 1.62,
+            "memory_pressure": 0.07
+          },
+          "vcpu": {
+            "exits": 7120,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1898,
+            "irq_injections": 573,
+            "pf_fixed": 1211,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1211
+        },
+        {
+          "ready_us": 1945709.337,
+          "first_us": 1977424.633,
+          "mode": "small",
+          "pss_kib": 107205,
+          "peak_rss_kib": 174812,
+          "hint_us": 333869,
+          "cpu_us": 1938004,
+          "host_before": {
+            "MemFree": 10983128,
+            "MemAvailable": 75919844,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1482,
+            "cpu_pressure": 1.69,
+            "memory_pressure": 0.06
+          },
+          "vcpu": {
+            "exits": 7448,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2325,
+            "irq_injections": 658,
+            "pf_fixed": 928,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 928
+        },
+        {
+          "ready_us": 1643008.011,
+          "first_us": 1676693.294,
+          "mode": "small",
+          "pss_kib": 104508,
+          "peak_rss_kib": 150272,
+          "hint_us": 249366,
+          "cpu_us": 1671786,
+          "host_before": {
+            "MemFree": 11411860,
+            "MemAvailable": 76348512,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1471,
+            "cpu_pressure": 2.82,
+            "memory_pressure": 0.02
+          },
+          "vcpu": {
+            "exits": 6961,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1935,
+            "irq_injections": 573,
+            "pf_fixed": 1007,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1007
+        },
+        {
+          "ready_us": 2322524.754,
+          "first_us": 2345774.435,
+          "mode": "small",
+          "pss_kib": 107465,
+          "peak_rss_kib": 175048,
+          "hint_us": 375084,
+          "cpu_us": 2342280,
+          "host_before": {
+            "MemFree": 11704076,
+            "MemAvailable": 76769748,
+            "AnonHugePages": 33447936,
+            "largest_zone_free_2mib_blocks": 1355,
+            "cpu_pressure": 2.31,
+            "memory_pressure": 0.01
+          },
+          "vcpu": {
+            "exits": 7486,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2491,
+            "irq_injections": 572,
+            "pf_fixed": 998,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 998
+        },
+        {
+          "ready_us": 1438496.374,
+          "first_us": 1462515.314,
+          "mode": "small",
+          "pss_kib": 108569,
+          "peak_rss_kib": 158652,
+          "hint_us": 237542,
+          "cpu_us": 1459840,
+          "host_before": {
+            "MemFree": 11918772,
+            "MemAvailable": 76855312,
+            "AnonHugePages": 33290240,
+            "largest_zone_free_2mib_blocks": 1327,
+            "cpu_pressure": 1.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6765,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1562,
+            "irq_injections": 437,
+            "pf_fixed": 1465,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1465
+        },
+        {
+          "ready_us": 1469357.968,
+          "first_us": 1494358.531,
+          "mode": "small",
+          "pss_kib": 107241,
+          "peak_rss_kib": 166844,
+          "hint_us": 245296,
+          "cpu_us": 1491918,
+          "host_before": {
+            "MemFree": 11822884,
+            "MemAvailable": 76759956,
+            "AnonHugePages": 33298432,
+            "largest_zone_free_2mib_blocks": 1350,
+            "cpu_pressure": 0.82,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6884,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1643,
+            "irq_injections": 507,
+            "pf_fixed": 1362,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1362
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 1024,
+        "mode": "before",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 3027907.56,
+          "p95": 3359169.047,
+          "maximum": 3359169.047
+        },
+        "first_us": {
+          "count": 12,
+          "median": 3045620.6380000003,
+          "p95": 3380096.961,
+          "maximum": 3380096.961
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 160298.5,
+          "p95": 160343,
+          "maximum": 160343
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 162262.0,
+          "p95": 162320,
+          "maximum": 162320
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 39769.5,
+          "p95": 48048,
+          "maximum": 48048
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 3042667.0,
+          "p95": 3377964,
+          "maximum": 3377964
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 3250224.026,
+          "first_us": 3268435.527,
+          "mode": "small",
+          "pss_kib": 160240,
+          "peak_rss_kib": 162208,
+          "hint_us": 38992,
+          "cpu_us": 3265717,
+          "host_before": {
+            "MemFree": 11966084,
+            "MemAvailable": 76903720,
+            "AnonHugePages": 33298432,
+            "largest_zone_free_2mib_blocks": 1381,
+            "cpu_pressure": 0.3,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35525,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3115,
+            "irq_injections": 675,
+            "pf_fixed": 28191,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28191
+        },
+        {
+          "ready_us": 3080935.39,
+          "first_us": 3098574.736,
+          "mode": "small",
+          "pss_kib": 160282,
+          "peak_rss_kib": 162252,
+          "hint_us": 47554,
+          "cpu_us": 3095158,
+          "host_before": {
+            "MemFree": 11874520,
+            "MemAvailable": 76812816,
+            "AnonHugePages": 33314816,
+            "largest_zone_free_2mib_blocks": 1375,
+            "cpu_pressure": 0.16,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 34858,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2523,
+            "irq_injections": 634,
+            "pf_fixed": 28200,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28200
+        },
+        {
+          "ready_us": 2949126.338,
+          "first_us": 2968324.901,
+          "mode": "small",
+          "pss_kib": 160310,
+          "peak_rss_kib": 162280,
+          "hint_us": 41456,
+          "cpu_us": 2966107,
+          "host_before": {
+            "MemFree": 11967044,
+            "MemAvailable": 76905372,
+            "AnonHugePages": 33314816,
+            "largest_zone_free_2mib_blocks": 1378,
+            "cpu_pressure": 0.13,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35153,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2793,
+            "irq_injections": 645,
+            "pf_fixed": 28205,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28205
+        },
+        {
+          "ready_us": 3195580.947,
+          "first_us": 3213314.586,
+          "mode": "small",
+          "pss_kib": 160261,
+          "peak_rss_kib": 162232,
+          "hint_us": 48048,
+          "cpu_us": 3211135,
+          "host_before": {
+            "MemFree": 11790936,
+            "MemAvailable": 76735840,
+            "AnonHugePages": 33331200,
+            "largest_zone_free_2mib_blocks": 1380,
+            "cpu_pressure": 0.06,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35488,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3036,
+            "irq_injections": 695,
+            "pf_fixed": 28192,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28192
+        },
+        {
+          "ready_us": 3029510.478,
+          "first_us": 3046659.862,
+          "mode": "small",
+          "pss_kib": 160318,
+          "peak_rss_kib": 162292,
+          "hint_us": 39741,
+          "cpu_us": 3043307,
+          "host_before": {
+            "MemFree": 11727848,
+            "MemAvailable": 76719664,
+            "AnonHugePages": 33331200,
+            "largest_zone_free_2mib_blocks": 1380,
+            "cpu_pressure": 0.04,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35350,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2936,
+            "irq_injections": 669,
+            "pf_fixed": 28201,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28201
+        },
+        {
+          "ready_us": 2984422.61,
+          "first_us": 3002291.983,
+          "mode": "small",
+          "pss_kib": 158485,
+          "peak_rss_kib": 160456,
+          "hint_us": 37008,
+          "cpu_us": 2998196,
+          "host_before": {
+            "MemFree": 11591012,
+            "MemAvailable": 76615280,
+            "AnonHugePages": 33357824,
+            "largest_zone_free_2mib_blocks": 1365,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 34912,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2944,
+            "irq_injections": 674,
+            "pf_fixed": 27749,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 27749
+        },
+        {
+          "ready_us": 2936381.419,
+          "first_us": 2951748.881,
+          "mode": "small",
+          "pss_kib": 160301,
+          "peak_rss_kib": 162264,
+          "hint_us": 37764,
+          "cpu_us": 2950016,
+          "host_before": {
+            "MemFree": 11855748,
+            "MemAvailable": 76879304,
+            "AnonHugePages": 33359872,
+            "largest_zone_free_2mib_blocks": 1365,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35181,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2836,
+            "irq_injections": 633,
+            "pf_fixed": 28206,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28206
+        },
+        {
+          "ready_us": 3045377.161,
+          "first_us": 3064621.356,
+          "mode": "small",
+          "pss_kib": 160296,
+          "peak_rss_kib": 162260,
+          "hint_us": 41954,
+          "cpu_us": 3061571,
+          "host_before": {
+            "MemFree": 11608500,
+            "MemAvailable": 76713452,
+            "AnonHugePages": 33376256,
+            "largest_zone_free_2mib_blocks": 1321,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35323,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2932,
+            "irq_injections": 663,
+            "pf_fixed": 28198,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28198
+        },
+        {
+          "ready_us": 3359169.047,
+          "first_us": 3380096.961,
+          "mode": "small",
+          "pss_kib": 160252,
+          "peak_rss_kib": 162224,
+          "hint_us": 37875,
+          "cpu_us": 3377964,
+          "host_before": {
+            "MemFree": 11662456,
+            "MemAvailable": 76767524,
+            "AnonHugePages": 33380352,
+            "largest_zone_free_2mib_blocks": 1311,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35703,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 3198,
+            "irq_injections": 720,
+            "pf_fixed": 28193,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28193
+        },
+        {
+          "ready_us": 3026304.642,
+          "first_us": 3044581.414,
+          "mode": "small",
+          "pss_kib": 160340,
+          "peak_rss_kib": 162320,
+          "hint_us": 44430,
+          "cpu_us": 3042027,
+          "host_before": {
+            "MemFree": 11643088,
+            "MemAvailable": 76749532,
+            "AnonHugePages": 33398784,
+            "largest_zone_free_2mib_blocks": 1306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35324,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2886,
+            "irq_injections": 680,
+            "pf_fixed": 28209,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28209
+        },
+        {
+          "ready_us": 2823075.945,
+          "first_us": 2838321.753,
+          "mode": "small",
+          "pss_kib": 160343,
+          "peak_rss_kib": 162304,
+          "hint_us": 37934,
+          "cpu_us": 2836097,
+          "host_before": {
+            "MemFree": 12050776,
+            "MemAvailable": 77157456,
+            "AnonHugePages": 33398784,
+            "largest_zone_free_2mib_blocks": 1308,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 34707,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2376,
+            "irq_injections": 628,
+            "pf_fixed": 28211,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28211
+        },
+        {
+          "ready_us": 2861909.014,
+          "first_us": 2877682.895,
+          "mode": "small",
+          "pss_kib": 160339,
+          "peak_rss_kib": 162312,
+          "hint_us": 39798,
+          "cpu_us": 2875279,
+          "host_before": {
+            "MemFree": 11914860,
+            "MemAvailable": 77022348,
+            "AnonHugePages": 33396736,
+            "largest_zone_free_2mib_blocks": 1306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 35076,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 2744,
+            "irq_injections": 630,
+            "pf_fixed": 28207,
+            "tlb_flush": 13,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 28207
+        }
+      ]
+    },
+    {
+      "name": "boot",
+      "options": {
+        "kernel": "ubuntu",
+        "memory_mib": 1024,
+        "mode": "after",
+        "cpus": 1,
+        "image": "alpine"
+      },
+      "summary": {
+        "ready_us": {
+          "count": 12,
+          "median": 1518417.4279999998,
+          "p95": 1652173.622,
+          "maximum": 1652173.622
+        },
+        "first_us": {
+          "count": 12,
+          "median": 1540833.9945,
+          "p95": 1677748.548,
+          "maximum": 1677748.548
+        },
+        "pss_kib": {
+          "count": 12,
+          "median": 118710.5,
+          "p95": 118790,
+          "maximum": 118790
+        },
+        "peak_rss_kib": {
+          "count": 12,
+          "median": 175304.0,
+          "p95": 183516,
+          "maximum": 183516
+        },
+        "hint_us": {
+          "count": 12,
+          "median": 282314.0,
+          "p95": 327268,
+          "maximum": 327268
+        },
+        "cpu_us": {
+          "count": 12,
+          "median": 1537052.5,
+          "p95": 1672176,
+          "maximum": 1672176
+        }
+      },
+      "samples": [
+        {
+          "ready_us": 1551790.318,
+          "first_us": 1573532.743,
+          "mode": "small",
+          "pss_kib": 118678,
+          "peak_rss_kib": 175392,
+          "hint_us": 283847,
+          "cpu_us": 1571593,
+          "host_before": {
+            "MemFree": 11863228,
+            "MemAvailable": 76801452,
+            "AnonHugePages": 33314816,
+            "largest_zone_free_2mib_blocks": 1374,
+            "cpu_pressure": 0.24,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7106,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1681,
+            "irq_injections": 506,
+            "pf_fixed": 1549,
+            "tlb_flush": 11,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1549
+        },
+        {
+          "ready_us": 1441039.406,
+          "first_us": 1464965.913,
+          "mode": "small",
+          "pss_kib": 118617,
+          "peak_rss_kib": 175288,
+          "hint_us": 261427,
+          "cpu_us": 1462362,
+          "host_before": {
+            "MemFree": 11933180,
+            "MemAvailable": 76871424,
+            "AnonHugePages": 33314816,
+            "largest_zone_free_2mib_blocks": 1374,
+            "cpu_pressure": 0.2,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6671,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1584,
+            "irq_injections": 486,
+            "pf_fixed": 1251,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1251
+        },
+        {
+          "ready_us": 1519644.532,
+          "first_us": 1542066.194,
+          "mode": "small",
+          "pss_kib": 118686,
+          "peak_rss_kib": 183516,
+          "hint_us": 281123,
+          "cpu_us": 1538652,
+          "host_before": {
+            "MemFree": 11898856,
+            "MemAvailable": 76837224,
+            "AnonHugePages": 33331200,
+            "largest_zone_free_2mib_blocks": 1376,
+            "cpu_pressure": 0.09,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6924,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1644,
+            "irq_injections": 492,
+            "pf_fixed": 1425,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1425
+        },
+        {
+          "ready_us": 1652173.622,
+          "first_us": 1677748.548,
+          "mode": "small",
+          "pss_kib": 118790,
+          "peak_rss_kib": 175292,
+          "hint_us": 327268,
+          "cpu_us": 1672176,
+          "host_before": {
+            "MemFree": 11908744,
+            "MemAvailable": 76847124,
+            "AnonHugePages": 33331200,
+            "largest_zone_free_2mib_blocks": 1380,
+            "cpu_pressure": 0.07,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7012,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1565,
+            "irq_injections": 526,
+            "pf_fixed": 1534,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1534
+        },
+        {
+          "ready_us": 1526438.296,
+          "first_us": 1547807.263,
+          "mode": "small",
+          "pss_kib": 118700,
+          "peak_rss_kib": 175028,
+          "hint_us": 267160,
+          "cpu_us": 1545972,
+          "host_before": {
+            "MemFree": 12144216,
+            "MemAvailable": 77154848,
+            "AnonHugePages": 33347584,
+            "largest_zone_free_2mib_blocks": 1383,
+            "cpu_pressure": 0.03,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7039,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1689,
+            "irq_injections": 522,
+            "pf_fixed": 1438,
+            "tlb_flush": 11,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1438
+        },
+        {
+          "ready_us": 1535862.283,
+          "first_us": 1559485.594,
+          "mode": "small",
+          "pss_kib": 118776,
+          "peak_rss_kib": 175320,
+          "hint_us": 283505,
+          "cpu_us": 1556940,
+          "host_before": {
+            "MemFree": 11879360,
+            "MemAvailable": 76902400,
+            "AnonHugePages": 33378304,
+            "largest_zone_free_2mib_blocks": 1367,
+            "cpu_pressure": 0.02,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6812,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1667,
+            "irq_injections": 503,
+            "pf_fixed": 1263,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1263
+        },
+        {
+          "ready_us": 1491278.568,
+          "first_us": 1513636.998,
+          "mode": "small",
+          "pss_kib": 118721,
+          "peak_rss_kib": 175304,
+          "hint_us": 321134,
+          "cpu_us": 1511567,
+          "host_before": {
+            "MemFree": 11803756,
+            "MemAvailable": 76827380,
+            "AnonHugePages": 33376256,
+            "largest_zone_free_2mib_blocks": 1357,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6147,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1290,
+            "irq_injections": 479,
+            "pf_fixed": 1026,
+            "tlb_flush": 11,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1026
+        },
+        {
+          "ready_us": 1426174.505,
+          "first_us": 1450719.288,
+          "mode": "small",
+          "pss_kib": 118634,
+          "peak_rss_kib": 175272,
+          "hint_us": 259932,
+          "cpu_us": 1448494,
+          "host_before": {
+            "MemFree": 11522020,
+            "MemAvailable": 76626812,
+            "AnonHugePages": 33376256,
+            "largest_zone_free_2mib_blocks": 1321,
+            "cpu_pressure": 0.01,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6663,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1578,
+            "irq_injections": 491,
+            "pf_fixed": 1237,
+            "tlb_flush": 11,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1237
+        },
+        {
+          "ready_us": 1481593.895,
+          "first_us": 1503439.422,
+          "mode": "small",
+          "pss_kib": 118776,
+          "peak_rss_kib": 175316,
+          "hint_us": 291006,
+          "cpu_us": 1501481,
+          "host_before": {
+            "MemFree": 11722528,
+            "MemAvailable": 76828848,
+            "AnonHugePages": 33398784,
+            "largest_zone_free_2mib_blocks": 1306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6627,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1615,
+            "irq_injections": 507,
+            "pf_fixed": 1132,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1132
+        },
+        {
+          "ready_us": 1608681.511,
+          "first_us": 1632266.061,
+          "mode": "small",
+          "pss_kib": 118531,
+          "peak_rss_kib": 183444,
+          "hint_us": 304269,
+          "cpu_us": 1630610,
+          "host_before": {
+            "MemFree": 11719876,
+            "MemAvailable": 76826232,
+            "AnonHugePages": 33398784,
+            "largest_zone_free_2mib_blocks": 1306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 7220,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1759,
+            "irq_injections": 542,
+            "pf_fixed": 1510,
+            "tlb_flush": 12,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1510
+        },
+        {
+          "ready_us": 1375114.103,
+          "first_us": 1395724.09,
+          "mode": "small",
+          "pss_kib": 118733,
+          "peak_rss_kib": 175304,
+          "hint_us": 237742,
+          "cpu_us": 1393390,
+          "host_before": {
+            "MemFree": 11881584,
+            "MemAvailable": 76988920,
+            "AnonHugePages": 33380352,
+            "largest_zone_free_2mib_blocks": 1313,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6819,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1539,
+            "irq_injections": 478,
+            "pf_fixed": 1452,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1452
+        },
+        {
+          "ready_us": 1517190.324,
+          "first_us": 1539601.795,
+          "mode": "small",
+          "pss_kib": 118754,
+          "peak_rss_kib": 175028,
+          "hint_us": 276811,
+          "cpu_us": 1535453,
+          "host_before": {
+            "MemFree": 11812344,
+            "MemAvailable": 76919744,
+            "AnonHugePages": 33396736,
+            "largest_zone_free_2mib_blocks": 1306,
+            "cpu_pressure": 0.0,
+            "memory_pressure": 0.0
+          },
+          "vcpu": {
+            "exits": 6284,
+            "io_exits": 126,
+            "mmio_exits": 370,
+            "halt_exits": 0,
+            "irq_exits": 1369,
+            "irq_injections": 499,
+            "pf_fixed": 1050,
+            "tlb_flush": 10,
+            "hypercalls": 0,
+            "insn_emulation": 1022
+          },
+          "faults": 1050
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/pages.py": "3f837edb715d8ea20552d8a1d234986bf0bdd12c4ed9498a723d597a38976e78",
+    "../bloodbox.py": "d43c567bb140bc97afc8e091888009abdf4258511c8bd17f7cfefe6269941b6b",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "99130dddccef8e388f3f26bf711508bb4a4c7eeff45baa774820d741c54905fb",
+    "initrd": "7b47703ebcac531dc9ff534db16623f6ea9c995ed5c8c41639e184cb3670b44d",
+    "kernels/ubuntu/initrd": "6d70bf1cf447e6ba75e841a1cc32c1d73cdf3fcc92b1ac5e5166f6ea65d392a2",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "pre-hints-vmm": "5e91c6a6a57b267a03057fe25a36e765faa3a561ddc1060620bfedb3dfbdc377",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028"
+  },
+  "finished_utc": "2026-12-29T16:35:19.051734+00:00"
+}

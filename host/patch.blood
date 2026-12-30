@@ -1,0 +1,75 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct Change {
+    path: str
+    old: str
+    data: str
+}
+
+@derive(Copy, std.Json)
+struct PatchResult {
+    completed: u32
+    committed: bool
+    checked: bool
+    @std.Json(omit_empty) partial: Option<bool> = .None
+    @std.Json(omit_empty) failed_index: Option<u32> = .None
+}
+
+fn invalid_check(req: Request) -> bool {
+    req.limit == 0 || req.limit > 262144 || req.timeout_ms < 1 || req.timeout_ms > 120000 ||
+       req.check.len() > 65535 || has_nul(req.check) ||
+       (req.capture != "head" && req.capture != "tail" && req.capture != "head_tail")
+}
+
+// The temporary mark is private to this operation and may sit above a
+// user-visible mark. Check commands can change any guest state, so undo
+// includes process, filesystem and kernel state, not just the edited paths.
+fn patch(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 {
+        return problem("patch requires a running VM with no active terminal")
+    }
+    if req.edits.is_empty() || req.edits.len() > 64 {
+        return problem("provide 1-64 edits in order")
+    }
+    if invalid_check(req) { return problem("invalid check command, capture policy or budget") }
+    for change in req.edits {
+        if !valid_path(change.path) || has_nul(change.path) || change.old.is_empty() ||
+           change.old.len() > 262144 || change.data.len() > 262144 {
+            return problem("invalid edit path, empty old text or oversized edit")
+        }
+    }
+    if Kvm.memory_checkpoint(4) != 0 { return problem("could not create patch rollback point") }
+    let result = Reply { ok: true }
+    let completed: u32 = 0
+    for change in req.edits {
+        let q = Request { op: "edit", path: change.path.clone(), old: change.old.clone(),
+            data: change.data.clone() }
+        result = edit(mut vm, q, mut buffer)
+        if !result.ok { break }
+        completed = completed + 1
+    }
+    finish_patch(mut vm, req, mut buffer, move result, completed, req.edits.len(), true)
+}
+
+fn finish_patch(mut vm: Session, req: Request, mut buffer: Vec<u8>, move result: Reply,
+                completed: u32, total: u64, atomic: bool) -> Reply needs { Kvm } {
+    let checked = result.ok && !req.check.is_empty()
+    if checked {
+        let q = Request { op: "exec", cmd: req.check.clone(), limit: req.limit,
+            capture: req.capture.clone(), timeout_ms: req.timeout_ms, base64: req.base64 }
+        result = tool(mut vm, q, mut buffer)
+    }
+    let commit = result.ok && !req.dry_run
+    if atomic && (!vm.running || (!commit && Kvm.memory_checkpoint(2) != 0) || Kvm.memory_checkpoint(3) != 0) {
+        Kvm.stop()
+        vm.running = false
+        return problem("patch interrupted, VM stopped to avoid using uncertain state")
+    }
+    result.patch = .Some(PatchResult {
+        completed: completed, committed: commit, checked: checked,
+        partial: if !atomic && !commit && completed > 0 { .Some(true) } else { .None },
+        failed_index: if completed.to_u64() < total { .Some(completed) } else { .None }
+    })
+    result
+}

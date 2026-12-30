@@ -1,0 +1,91 @@
+namespace bloodbox
+
+// Each action has a narrow set of fields. No nested plans, lifecycle
+// operations, terminal I/O or references to a previous result.
+@derive(std.Json)
+struct ToolStep {
+    op: str
+    cmd: str = ""
+    argv: Vec<str> = []
+    cwd: str = ""
+    env: Map<str, str> = Map.new<str, str>()
+    stdin: str = ""
+    stdin_base64: bool = false
+    path: str = ""
+    offset: u64 = 0
+    data: Option<str> = .None
+    base64: bool = false
+    source: str = ""
+    forked: bool = false
+}
+
+fn step_cell(op: str) -> bool {
+    op == "python" || op == "shell" || op == "javascript"
+}
+
+fn pack_steps(req: Request, mut packed: std.bytes.Bytes, capture: u32) -> str {
+    let args = std.bytes.Bytes.new()
+    for step in req.steps {
+        let kind: u32 = match step.op {
+            "exec" => 6, "read" => 2, "write" => 3,
+            "python" => 18, "javascript" => 19, "cell_close" => 20, "shell" => 27,
+            _ => { return "unsupported step" }
+        }
+        let cell = step_cell(step.op)
+        if kind != 6 && (!step.cmd.is_empty() || !step.argv.is_empty() ||
+           !step.cwd.is_empty() || !step.env.is_empty() || !step.stdin.is_empty() || step.stdin_base64) {
+            return "command fields require an exec step"
+        }
+        if kind != 3 && (step.base64 || (match step.data { .Some(_) => true, .None => false })) {
+            return "data and base64 require a write step"
+        }
+        if kind != 2 && kind != 3 && !step.path.is_empty() { return "path requires read or write" }
+        if (kind != 2 && step.offset != 0) || step.offset > 0x7fffffffffffffff {
+            return "invalid step offset"
+        }
+        if (!cell && !step.source.is_empty()) || (step.forked && kind != 18 && kind != 27) {
+            return "invalid interpreter arguments"
+        }
+        args.clear()
+        let input = if kind == 6 {
+            if step.cmd.is_empty() == step.argv.is_empty() { return "provide cmd or argv" }
+            let q = Request { cmd: step.cmd.clone(), argv: step.argv.clone(), cwd: step.cwd.clone(),
+                env: step.env.clone() }
+            let err = pack_exec(q, mut args)
+            if !err.is_empty() { return err }
+            if step.stdin_base64 {
+                std.enc.base64_decode_vec(step.stdin, .Standard) ?? return "invalid base64 stdin"
+            } else { std.bytes.of_str(step.stdin) }
+        } else if cell {
+            if step.source.is_empty() || (kind == 27 && has_nul(step.source)) {
+                return "invalid interpreter source"
+            }
+            let err = pack_exec(interpreter(kind), mut args)
+            if !err.is_empty() { return err }
+            std.bytes.of_str(step.source)
+        } else {
+            if kind == 2 || kind == 3 {
+                if !valid_path(step.path) || has_nul(step.path) { return "invalid step path" }
+                args.push_str(step.path)
+            }
+            if kind == 3 {
+                let data = step.data ?? return "write requires data"
+                if step.base64 {
+                    std.enc.base64_decode_vec(data, .Standard) ?? return "invalid base64 data"
+                } else { std.bytes.of_str(data) }
+            } else { Vec.new<u8>() }
+        }
+        if packed.len() + 20 + args.len() + input.len() > 262144 {
+            return "steps exceed 262144 bytes including headers"
+        }
+        let offset = if kind == 6 || cell { capture.to_u64() + (if step.forked { 4 } else { 0 }) }
+            else { step.offset }
+        packed.push_u32_le(kind)
+        packed.push_u64_le(offset)
+        packed.push_u32_le(args.len().to_u32())
+        packed.push_u32_le(input.len().to_u32())
+        packed.push_bytes(args.view_of())
+        packed.push_bytes(input)
+    }
+    ""
+}

@@ -1,0 +1,404 @@
+{
+ "unit": "ms unless named otherwise",
+ "load_average": 2.5,
+ "MiB per VM, 12 VMs that share 96 MiB": {
+  "branches of a template": {
+   "private": {
+    "p50": 17.0,
+    "min": -18.7,
+    "max": 47.5
+   },
+   "file cache": {
+    "p50": 0.0,
+    "min": -0.1,
+    "max": 0.4
+   },
+   "footprint of the process": {
+    "p50": 16.3,
+    "min": 16.2,
+    "max": 16.3
+   },
+   "seconds for all": {
+    "p50": 2.9,
+    "min": 2.9,
+    "max": 3.0
+   }
+  },
+  "prepared one by one": {
+   "private": {
+    "p50": 128.7,
+    "min": 25.5,
+    "max": 171.0
+   },
+   "file cache": {
+    "p50": 0.1,
+    "min": -189.4,
+    "max": 0.2
+   },
+   "footprint of the process": {
+    "p50": 120.7,
+    "min": 120.7,
+    "max": 120.8
+   },
+   "seconds for all": {
+    "p50": 6.1,
+    "min": 6.0,
+    "max": 6.2
+   }
+  }
+ },
+ "alpine | ordinary command": {
+  "0.6.0": {
+   "n": 838,
+   "p50": 0.11,
+   "p95": 0.13
+  },
+  "0.7.0": {
+   "n": 838,
+   "p50": 0.11,
+   "p95": 0.13
+  }
+ },
+ "alpine | cold VM to first result": {
+  "0.7.0": {
+   "n": 40,
+   "p50": 10.62,
+   "p95": 11.4
+  },
+  "0.6.0": {
+   "n": 40,
+   "p50": 10.63,
+   "p95": 11.23
+  }
+ },
+ "ubuntu | ordinary command": {
+  "0.7.0": {
+   "n": 838,
+   "p50": 0.13,
+   "p95": 0.15
+  },
+  "0.6.0": {
+   "n": 838,
+   "p50": 0.13,
+   "p95": 0.15
+  }
+ },
+ "ubuntu | cold VM to first result": {
+  "0.6.0": {
+   "n": 40,
+   "p50": 10.98,
+   "p95": 12.16
+  },
+  "0.7.0": {
+   "n": 40,
+   "p50": 11.19,
+   "p95": 12.18
+  }
+ },
+ "alpine  | one command, undone": {
+  "the command alone, not undone": {
+   "n": 408,
+   "p50": 0.2,
+   "p95": 1.12
+  },
+  "exec_many with dry_run": {
+   "n": 408,
+   "p50": 3.42,
+   "p95": 3.92
+  },
+  "exec, rewind": {
+   "n": 408,
+   "p50": 3.08,
+   "p95": 3.39
+  },
+  "trial": {
+   "n": 408,
+   "p50": 3.42,
+   "p95": 3.82
+  },
+  "mark, exec, rewind, unmark": {
+   "n": 408,
+   "p50": 3.43,
+   "p95": 3.89
+  },
+  "trial to_mark": {
+   "n": 408,
+   "p50": 3.08,
+   "p95": 3.42
+  }
+ },
+ "ubuntu  | one command, undone": {
+  "exec_many with dry_run": {
+   "n": 408,
+   "p50": 8.18,
+   "p95": 9.26
+  },
+  "exec, rewind": {
+   "n": 408,
+   "p50": 6.92,
+   "p95": 7.65
+  },
+  "trial to_mark": {
+   "n": 408,
+   "p50": 6.95,
+   "p95": 7.73
+  },
+  "the command alone, not undone": {
+   "n": 408,
+   "p50": 0.6,
+   "p95": 4.34
+  },
+  "trial": {
+   "n": 408,
+   "p50": 8.15,
+   "p95": 9.14
+  },
+  "mark, exec, rewind, unmark": {
+   "n": 408,
+   "p50": 8.24,
+   "p95": 9.23
+  }
+ },
+ "ubuntu --cpus 4 | one command, undone": {
+  "exec, rewind": {
+   "n": 408,
+   "p50": 8.58,
+   "p95": 9.76
+  },
+  "trial": {
+   "n": 408,
+   "p50": 9.79,
+   "p95": 11.11
+  },
+  "mark, exec, rewind, unmark": {
+   "n": 408,
+   "p50": 9.85,
+   "p95": 11.52
+  },
+  "exec_many with dry_run": {
+   "n": 408,
+   "p50": 9.91,
+   "p95": 11.03
+  },
+  "trial to_mark": {
+   "n": 408,
+   "p50": 8.58,
+   "p95": 9.55
+  },
+  "the command alone, not undone": {
+   "n": 408,
+   "p50": 0.64,
+   "p95": 5.52
+  }
+ },
+ "alpine  | 0 MiB more in memory, 0 MiB more on disk": {
+  "make a template": {
+   "n": 15,
+   "p50": 3.04,
+   "p95": 3.13
+  },
+  "branch from a template": {
+   "n": 15,
+   "p50": 10.12,
+   "p95": 11.17
+  },
+  "fork: template, branch, first result": {
+   "n": 15,
+   "p50": 13.16,
+   "p95": 14.21
+  },
+  "rewind to the template": {
+   "n": 15,
+   "p50": 2.08,
+   "p95": 2.65
+  },
+  "8 more branches one by one": {
+   "n": 15,
+   "p50": 76.05,
+   "p95": 79.12
+  },
+  "make a named snapshot": {
+   "n": 15,
+   "p50": 7.88,
+   "p95": 8.16
+  },
+  "branch from a named snapshot": {
+   "n": 15,
+   "p50": 10.01,
+   "p95": 11.91
+  },
+  "fork: named snapshot, branch, first result, delete": {
+   "n": 15,
+   "p50": 18.2,
+   "p95": 20.42
+  }
+ },
+ "ubuntu  | 0 MiB more in memory, 0 MiB more on disk": {
+  "make a named snapshot": {
+   "n": 15,
+   "p50": 9.85,
+   "p95": 10.34
+  },
+  "branch from a named snapshot": {
+   "n": 15,
+   "p50": 12.01,
+   "p95": 12.68
+  },
+  "fork: named snapshot, branch, first result, delete": {
+   "n": 15,
+   "p50": 22.29,
+   "p95": 23.31
+  },
+  "make a template": {
+   "n": 15,
+   "p50": 3.99,
+   "p95": 16.62
+  },
+  "branch from a template": {
+   "n": 15,
+   "p50": 12.3,
+   "p95": 14.74
+  },
+  "fork: template, branch, first result": {
+   "n": 15,
+   "p50": 16.46,
+   "p95": 28.92
+  },
+  "rewind to the template": {
+   "n": 15,
+   "p50": 2.17,
+   "p95": 2.37
+  },
+  "8 more branches one by one": {
+   "n": 15,
+   "p50": 85.76,
+   "p95": 89.39
+  }
+ },
+ "ubuntu --cpus 4 | 0 MiB more in memory, 0 MiB more on disk": {
+  "make a template": {
+   "n": 10,
+   "p50": 4.29,
+   "p95": 4.6
+  },
+  "branch from a template": {
+   "n": 10,
+   "p50": 14.06,
+   "p95": 14.67
+  },
+  "fork: template, branch, first result": {
+   "n": 10,
+   "p50": 18.33,
+   "p95": 19.27
+  },
+  "rewind to the template": {
+   "n": 10,
+   "p50": 2.64,
+   "p95": 2.89
+  },
+  "8 more branches one by one": {
+   "n": 10,
+   "p50": 90.15,
+   "p95": 93.82
+  },
+  "make a named snapshot": {
+   "n": 10,
+   "p50": 11.06,
+   "p95": 13.17
+  },
+  "branch from a named snapshot": {
+   "n": 10,
+   "p50": 12.85,
+   "p95": 13.45
+  },
+  "fork: named snapshot, branch, first result, delete": {
+   "n": 10,
+   "p50": 24.26,
+   "p95": 26.39
+  }
+ },
+ "alpine  | 64 MiB more in memory, 0 MiB more on disk": {
+  "make a template": {
+   "n": 10,
+   "p50": 7.51,
+   "p95": 10.49
+  },
+  "branch from a template": {
+   "n": 10,
+   "p50": 10.14,
+   "p95": 10.64
+  },
+  "fork: template, branch, first result": {
+   "n": 10,
+   "p50": 17.84,
+   "p95": 19.96
+  },
+  "rewind to the template": {
+   "n": 10,
+   "p50": 2.42,
+   "p95": 2.68
+  },
+  "8 more branches one by one": {
+   "n": 10,
+   "p50": 75.91,
+   "p95": 79.46
+  },
+  "make a named snapshot": {
+   "n": 10,
+   "p50": 19.23,
+   "p95": 30.14
+  },
+  "branch from a named snapshot": {
+   "n": 10,
+   "p50": 9.7,
+   "p95": 12.04
+  },
+  "fork: named snapshot, branch, first result, delete": {
+   "n": 10,
+   "p50": 30.93,
+   "p95": 40.0
+  }
+ },
+ "alpine  | 0 MiB more in memory, 64 MiB more on disk": {
+  "make a template": {
+   "n": 10,
+   "p50": 7.68,
+   "p95": 17.93
+  },
+  "branch from a template": {
+   "n": 10,
+   "p50": 9.68,
+   "p95": 9.94
+  },
+  "fork: template, branch, first result": {
+   "n": 10,
+   "p50": 17.41,
+   "p95": 27.85
+  },
+  "rewind to the template": {
+   "n": 10,
+   "p50": 2.34,
+   "p95": 2.49
+  },
+  "8 more branches one by one": {
+   "n": 10,
+   "p50": 72.87,
+   "p95": 76.6
+  },
+  "make a named snapshot": {
+   "n": 10,
+   "p50": 19.15,
+   "p95": 28.36
+  },
+  "branch from a named snapshot": {
+   "n": 10,
+   "p50": 9.66,
+   "p95": 11.94
+  },
+  "fork: named snapshot, branch, first result, delete": {
+   "n": 10,
+   "p50": 28.89,
+   "p95": 38.6
+  }
+ }
+}

@@ -1,0 +1,1889 @@
+{
+  "started_utc": "2026-12-29T05:54:49.654371+00:00",
+  "description": "Checked fork comparison with Zeroboot's local test-exec command.\n\nBoth sides start from a live Python interpreter, 1 vCPU and 128 MiB. Record\ninstrumented setup, fork-to-output, and client wall time separately. No server\nor external API. The reference guest has no network and runs as uid 1000.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "zeroboot-compat",
+      "options": {
+        "template_us": 3769083.761,
+        "preparation": "includes boot and fixed 3s delay"
+      },
+      "summary": {
+        "setup_us": {
+          "count": 50,
+          "median": 3057.8500000000004,
+          "p95": 5396.0,
+          "maximum": 6899.8
+        },
+        "execution_us": {
+          "count": 50,
+          "median": 60705.0,
+          "p95": 70820.0,
+          "maximum": 73240.0
+        },
+        "fork_to_output_us": {
+          "count": 50,
+          "median": 63930.0,
+          "p95": 73740.0,
+          "maximum": 77160.0
+        },
+        "cli_wall_us": {
+          "count": 50,
+          "median": 588186.0695,
+          "p95": 712507.132,
+          "maximum": 951667.049
+        }
+      },
+      "samples": [
+        {
+          "n": 1200,
+          "setup_us": 2856.5,
+          "execution_us": 61490.0,
+          "fork_to_output_us": 64400.00000000001,
+          "cli_wall_us": 729750.635
+        },
+        {
+          "n": 1201,
+          "setup_us": 2723.2,
+          "execution_us": 62520.0,
+          "fork_to_output_us": 65280.0,
+          "cli_wall_us": 671830.926
+        },
+        {
+          "n": 1202,
+          "setup_us": 3942.0,
+          "execution_us": 59740.0,
+          "fork_to_output_us": 63740.0,
+          "cli_wall_us": 589288.446
+        },
+        {
+          "n": 1203,
+          "setup_us": 2747.1,
+          "execution_us": 57190.0,
+          "fork_to_output_us": 59980.0,
+          "cli_wall_us": 636837.976
+        },
+        {
+          "n": 1204,
+          "setup_us": 4666.4,
+          "execution_us": 60940.0,
+          "fork_to_output_us": 65670.0,
+          "cli_wall_us": 663731.092
+        },
+        {
+          "n": 1205,
+          "setup_us": 3450.6,
+          "execution_us": 64980.00000000001,
+          "fork_to_output_us": 68470.0,
+          "cli_wall_us": 611507.249
+        },
+        {
+          "n": 1206,
+          "setup_us": 6899.8,
+          "execution_us": 66360.0,
+          "fork_to_output_us": 73320.0,
+          "cli_wall_us": 661764.824
+        },
+        {
+          "n": 1207,
+          "setup_us": 5213.5,
+          "execution_us": 58520.0,
+          "fork_to_output_us": 63800.0,
+          "cli_wall_us": 638647.48
+        },
+        {
+          "n": 1208,
+          "setup_us": 3880.2,
+          "execution_us": 73240.0,
+          "fork_to_output_us": 77160.0,
+          "cli_wall_us": 623984.878
+        },
+        {
+          "n": 1209,
+          "setup_us": 2855.0,
+          "execution_us": 70820.0,
+          "fork_to_output_us": 73740.0,
+          "cli_wall_us": 622785.389
+        },
+        {
+          "n": 1210,
+          "setup_us": 5132.4,
+          "execution_us": 68020.0,
+          "fork_to_output_us": 73230.0,
+          "cli_wall_us": 632855.601
+        },
+        {
+          "n": 1211,
+          "setup_us": 5438.6,
+          "execution_us": 62990.0,
+          "fork_to_output_us": 69480.0,
+          "cli_wall_us": 670661.507
+        },
+        {
+          "n": 1212,
+          "setup_us": 3021.7,
+          "execution_us": 59820.0,
+          "fork_to_output_us": 62880.0,
+          "cli_wall_us": 589943.391
+        },
+        {
+          "n": 1213,
+          "setup_us": 5192.3,
+          "execution_us": 65060.0,
+          "fork_to_output_us": 70350.0,
+          "cli_wall_us": 645920.114
+        },
+        {
+          "n": 1214,
+          "setup_us": 2751.5,
+          "execution_us": 58720.0,
+          "fork_to_output_us": 61520.0,
+          "cli_wall_us": 587083.693
+        },
+        {
+          "n": 1215,
+          "setup_us": 3248.5,
+          "execution_us": 63860.0,
+          "fork_to_output_us": 67150.0,
+          "cli_wall_us": 631295.783
+        },
+        {
+          "n": 1216,
+          "setup_us": 2910.1,
+          "execution_us": 61660.0,
+          "fork_to_output_us": 64610.0,
+          "cli_wall_us": 572442.792
+        },
+        {
+          "n": 1217,
+          "setup_us": 2796.5,
+          "execution_us": 61280.0,
+          "fork_to_output_us": 64110.0,
+          "cli_wall_us": 563616.8
+        },
+        {
+          "n": 1218,
+          "setup_us": 3138.0,
+          "execution_us": 55790.0,
+          "fork_to_output_us": 58970.0,
+          "cli_wall_us": 541245.023
+        },
+        {
+          "n": 1219,
+          "setup_us": 2267.4,
+          "execution_us": 56390.0,
+          "fork_to_output_us": 58690.0,
+          "cli_wall_us": 567450.301
+        },
+        {
+          "n": 1220,
+          "setup_us": 3090.3,
+          "execution_us": 56130.0,
+          "fork_to_output_us": 59260.0,
+          "cli_wall_us": 562473.112
+        },
+        {
+          "n": 1221,
+          "setup_us": 2566.3,
+          "execution_us": 58600.0,
+          "fork_to_output_us": 61230.0,
+          "cli_wall_us": 570641.849
+        },
+        {
+          "n": 1222,
+          "setup_us": 3135.2,
+          "execution_us": 60940.0,
+          "fork_to_output_us": 64120.00000000001,
+          "cli_wall_us": 573441.505
+        },
+        {
+          "n": 1223,
+          "setup_us": 5367.4,
+          "execution_us": 53340.0,
+          "fork_to_output_us": 58750.0,
+          "cli_wall_us": 524465.25
+        },
+        {
+          "n": 1224,
+          "setup_us": 2915.0,
+          "execution_us": 61010.0,
+          "fork_to_output_us": 63980.0,
+          "cli_wall_us": 586020.887
+        },
+        {
+          "n": 1225,
+          "setup_us": 2932.4,
+          "execution_us": 59750.0,
+          "fork_to_output_us": 62740.0,
+          "cli_wall_us": 599177.613
+        },
+        {
+          "n": 1226,
+          "setup_us": 3335.0,
+          "execution_us": 59310.0,
+          "fork_to_output_us": 62690.0,
+          "cli_wall_us": 655836.602
+        },
+        {
+          "n": 1227,
+          "setup_us": 3025.4,
+          "execution_us": 57320.0,
+          "fork_to_output_us": 60390.0,
+          "cli_wall_us": 951667.049
+        },
+        {
+          "n": 1228,
+          "setup_us": 2898.2,
+          "execution_us": 62100.0,
+          "fork_to_output_us": 65050.0,
+          "cli_wall_us": 592345.949
+        },
+        {
+          "n": 1229,
+          "setup_us": 2927.9,
+          "execution_us": 71080.0,
+          "fork_to_output_us": 74050.0,
+          "cli_wall_us": 712507.132
+        },
+        {
+          "n": 1230,
+          "setup_us": 3399.9,
+          "execution_us": 64519.99999999999,
+          "fork_to_output_us": 67990.0,
+          "cli_wall_us": 584586.542
+        },
+        {
+          "n": 1231,
+          "setup_us": 3415.0,
+          "execution_us": 58860.0,
+          "fork_to_output_us": 62310.0,
+          "cli_wall_us": 554052.701
+        },
+        {
+          "n": 1232,
+          "setup_us": 3654.1,
+          "execution_us": 64780.0,
+          "fork_to_output_us": 68500.0,
+          "cli_wall_us": 621149.33
+        },
+        {
+          "n": 1233,
+          "setup_us": 2865.0,
+          "execution_us": 57220.0,
+          "fork_to_output_us": 60140.0,
+          "cli_wall_us": 567377.09
+        },
+        {
+          "n": 1234,
+          "setup_us": 5396.0,
+          "execution_us": 62040.0,
+          "fork_to_output_us": 67490.0,
+          "cli_wall_us": 603014.195
+        },
+        {
+          "n": 1235,
+          "setup_us": 2943.1,
+          "execution_us": 60810.0,
+          "fork_to_output_us": 63800.0,
+          "cli_wall_us": 597122.064
+        },
+        {
+          "n": 1236,
+          "setup_us": 3829.0,
+          "execution_us": 60020.0,
+          "fork_to_output_us": 63880.0,
+          "cli_wall_us": 558888.765
+        },
+        {
+          "n": 1237,
+          "setup_us": 3177.4,
+          "execution_us": 61640.0,
+          "fork_to_output_us": 64910.0,
+          "cli_wall_us": 572438.673
+        },
+        {
+          "n": 1238,
+          "setup_us": 2950.8,
+          "execution_us": 59020.0,
+          "fork_to_output_us": 62030.0,
+          "cli_wall_us": 581778.746
+        },
+        {
+          "n": 1239,
+          "setup_us": 5070.1,
+          "execution_us": 60600.0,
+          "fork_to_output_us": 65720.0,
+          "cli_wall_us": 583203.71
+        },
+        {
+          "n": 1240,
+          "setup_us": 2789.3,
+          "execution_us": 62460.0,
+          "fork_to_output_us": 65300.0,
+          "cli_wall_us": 595194.057
+        },
+        {
+          "n": 1241,
+          "setup_us": 2271.8,
+          "execution_us": 57580.0,
+          "fork_to_output_us": 59890.0,
+          "cli_wall_us": 558451.616
+        },
+        {
+          "n": 1242,
+          "setup_us": 3158.6,
+          "execution_us": 57110.0,
+          "fork_to_output_us": 60310.0,
+          "cli_wall_us": 581406.176
+        },
+        {
+          "n": 1243,
+          "setup_us": 2380.5,
+          "execution_us": 64530.0,
+          "fork_to_output_us": 66980.0,
+          "cli_wall_us": 556763.036
+        },
+        {
+          "n": 1244,
+          "setup_us": 4346.4,
+          "execution_us": 58310.0,
+          "fork_to_output_us": 62870.0,
+          "cli_wall_us": 581385.506
+        },
+        {
+          "n": 1245,
+          "setup_us": 3285.2,
+          "execution_us": 55780.0,
+          "fork_to_output_us": 59110.0,
+          "cli_wall_us": 711812.525
+        },
+        {
+          "n": 1246,
+          "setup_us": 2199.8,
+          "execution_us": 56020.0,
+          "fork_to_output_us": 58280.0,
+          "cli_wall_us": 541150.701
+        },
+        {
+          "n": 1247,
+          "setup_us": 2913.6,
+          "execution_us": 57430.0,
+          "fork_to_output_us": 60400.0,
+          "cli_wall_us": 555131.127
+        },
+        {
+          "n": 1248,
+          "setup_us": 2465.2,
+          "execution_us": 63710.0,
+          "fork_to_output_us": 66210.0,
+          "cli_wall_us": 570704.93
+        },
+        {
+          "n": 1249,
+          "setup_us": 2731.9,
+          "execution_us": 56470.0,
+          "fork_to_output_us": 59260.0,
+          "cli_wall_us": 541981.461
+        }
+      ]
+    },
+    {
+      "name": "bloodbox",
+      "options": {
+        "template_us": 50012.52,
+        "preparation": "live interpreter"
+      },
+      "summary": {
+        "setup_us": {
+          "count": 50,
+          "median": 5158.0,
+          "p95": 9125,
+          "maximum": 10908
+        },
+        "hint_us": {
+          "count": 50,
+          "median": 4482.0,
+          "p95": 5650,
+          "maximum": 11159
+        },
+        "sdk_branch_us": {
+          "count": 50,
+          "median": 14385.599999999999,
+          "p95": 19559.771,
+          "maximum": 26230.33
+        },
+        "execution_us": {
+          "count": 50,
+          "median": 54666.461500000005,
+          "p95": 60986.672,
+          "maximum": 63427.321
+        },
+        "fork_to_output_us": {
+          "count": 50,
+          "median": 69264.0115,
+          "p95": 78684.247,
+          "maximum": 87217.002
+        }
+      },
+      "samples": [
+        {
+          "n": 1200,
+          "setup_us": 4661,
+          "hint_us": 3904,
+          "hint_pages": 0,
+          "sdk_branch_us": 13555.196,
+          "execution_us": 52511.109,
+          "fork_to_output_us": 66066.305
+        },
+        {
+          "n": 1201,
+          "setup_us": 5586,
+          "hint_us": 4216,
+          "hint_pages": 0,
+          "sdk_branch_us": 14218.932,
+          "execution_us": 55054.62,
+          "fork_to_output_us": 69273.552
+        },
+        {
+          "n": 1202,
+          "setup_us": 4861,
+          "hint_us": 4597,
+          "hint_pages": 0,
+          "sdk_branch_us": 15419.871,
+          "execution_us": 52971.2,
+          "fork_to_output_us": 68391.071
+        },
+        {
+          "n": 1203,
+          "setup_us": 9740,
+          "hint_us": 4871,
+          "hint_pages": 0,
+          "sdk_branch_us": 19559.771,
+          "execution_us": 55470.959,
+          "fork_to_output_us": 75030.73
+        },
+        {
+          "n": 1204,
+          "setup_us": 5598,
+          "hint_us": 5381,
+          "hint_pages": 0,
+          "sdk_branch_us": 15617.765,
+          "execution_us": 57177.892,
+          "fork_to_output_us": 72795.657
+        },
+        {
+          "n": 1205,
+          "setup_us": 7622,
+          "hint_us": 4464,
+          "hint_pages": 0,
+          "sdk_branch_us": 17519.921,
+          "execution_us": 63427.321,
+          "fork_to_output_us": 80947.242
+        },
+        {
+          "n": 1206,
+          "setup_us": 9125,
+          "hint_us": 5313,
+          "hint_pages": 0,
+          "sdk_branch_us": 19461.866,
+          "execution_us": 59222.381,
+          "fork_to_output_us": 78684.247
+        },
+        {
+          "n": 1207,
+          "setup_us": 7352,
+          "hint_us": 4570,
+          "hint_pages": 0,
+          "sdk_branch_us": 18093.025,
+          "execution_us": 57282.764,
+          "fork_to_output_us": 75375.789
+        },
+        {
+          "n": 1208,
+          "setup_us": 5189,
+          "hint_us": 5421,
+          "hint_pages": 0,
+          "sdk_branch_us": 14818.057,
+          "execution_us": 57468.437,
+          "fork_to_output_us": 72286.494
+        },
+        {
+          "n": 1209,
+          "setup_us": 5091,
+          "hint_us": 4294,
+          "hint_pages": 0,
+          "sdk_branch_us": 13953.384,
+          "execution_us": 61625.399,
+          "fork_to_output_us": 75578.783
+        },
+        {
+          "n": 1210,
+          "setup_us": 4608,
+          "hint_us": 5103,
+          "hint_pages": 0,
+          "sdk_branch_us": 13921.984,
+          "execution_us": 60433.419,
+          "fork_to_output_us": 74355.403
+        },
+        {
+          "n": 1211,
+          "setup_us": 5161,
+          "hint_us": 4409,
+          "hint_pages": 0,
+          "sdk_branch_us": 14620.99,
+          "execution_us": 56302.271,
+          "fork_to_output_us": 70923.261
+        },
+        {
+          "n": 1212,
+          "setup_us": 5436,
+          "hint_us": 3783,
+          "hint_pages": 0,
+          "sdk_branch_us": 13586.286,
+          "execution_us": 54489.086,
+          "fork_to_output_us": 68075.372
+        },
+        {
+          "n": 1213,
+          "setup_us": 6532,
+          "hint_us": 4983,
+          "hint_pages": 0,
+          "sdk_branch_us": 16398.894,
+          "execution_us": 53469.003,
+          "fork_to_output_us": 69867.897
+        },
+        {
+          "n": 1214,
+          "setup_us": 4486,
+          "hint_us": 4015,
+          "hint_pages": 0,
+          "sdk_branch_us": 13060.503,
+          "execution_us": 52898.549,
+          "fork_to_output_us": 65959.052
+        },
+        {
+          "n": 1215,
+          "setup_us": 4555,
+          "hint_us": 5650,
+          "hint_pages": 0,
+          "sdk_branch_us": 14761.444,
+          "execution_us": 60302.976,
+          "fork_to_output_us": 75064.42
+        },
+        {
+          "n": 1216,
+          "setup_us": 4883,
+          "hint_us": 4716,
+          "hint_pages": 0,
+          "sdk_branch_us": 13637.688,
+          "execution_us": 56155.347,
+          "fork_to_output_us": 69793.035
+        },
+        {
+          "n": 1217,
+          "setup_us": 4516,
+          "hint_us": 4122,
+          "hint_pages": 0,
+          "sdk_branch_us": 13084.042,
+          "execution_us": 54237.482,
+          "fork_to_output_us": 67321.524
+        },
+        {
+          "n": 1218,
+          "setup_us": 3688,
+          "hint_us": 4116,
+          "hint_pages": 0,
+          "sdk_branch_us": 12039.649,
+          "execution_us": 54632.051,
+          "fork_to_output_us": 66671.7
+        },
+        {
+          "n": 1219,
+          "setup_us": 4121,
+          "hint_us": 4036,
+          "hint_pages": 0,
+          "sdk_branch_us": 12183.122,
+          "execution_us": 52115.99,
+          "fork_to_output_us": 64299.112
+        },
+        {
+          "n": 1220,
+          "setup_us": 4331,
+          "hint_us": 4456,
+          "hint_pages": 0,
+          "sdk_branch_us": 13026.642,
+          "execution_us": 56062.765,
+          "fork_to_output_us": 69089.407
+        },
+        {
+          "n": 1221,
+          "setup_us": 3713,
+          "hint_us": 4069,
+          "hint_pages": 0,
+          "sdk_branch_us": 12180.583,
+          "execution_us": 54082.727,
+          "fork_to_output_us": 66263.31
+        },
+        {
+          "n": 1222,
+          "setup_us": 6123,
+          "hint_us": 4469,
+          "hint_pages": 0,
+          "sdk_branch_us": 14695.022,
+          "execution_us": 53378.451,
+          "fork_to_output_us": 68073.473
+        },
+        {
+          "n": 1223,
+          "setup_us": 5765,
+          "hint_us": 4475,
+          "hint_pages": 0,
+          "sdk_branch_us": 14217.921,
+          "execution_us": 47109.05,
+          "fork_to_output_us": 61326.971
+        },
+        {
+          "n": 1224,
+          "setup_us": 5158,
+          "hint_us": 4661,
+          "hint_pages": 0,
+          "sdk_branch_us": 14381.685,
+          "execution_us": 56006.364,
+          "fork_to_output_us": 70388.049
+        },
+        {
+          "n": 1225,
+          "setup_us": 10908,
+          "hint_us": 11159,
+          "hint_pages": 0,
+          "sdk_branch_us": 26230.33,
+          "execution_us": 60986.672,
+          "fork_to_output_us": 87217.002
+        },
+        {
+          "n": 1226,
+          "setup_us": 6131,
+          "hint_us": 5039,
+          "hint_pages": 0,
+          "sdk_branch_us": 15913.922,
+          "execution_us": 55219.885,
+          "fork_to_output_us": 71133.807
+        },
+        {
+          "n": 1227,
+          "setup_us": 5716,
+          "hint_us": 4240,
+          "hint_pages": 0,
+          "sdk_branch_us": 14710.283,
+          "execution_us": 55649.854,
+          "fork_to_output_us": 70360.137
+        },
+        {
+          "n": 1228,
+          "setup_us": 5321,
+          "hint_us": 4536,
+          "hint_pages": 0,
+          "sdk_branch_us": 14566.141,
+          "execution_us": 59414.534,
+          "fork_to_output_us": 73980.675
+        },
+        {
+          "n": 1229,
+          "setup_us": 4889,
+          "hint_us": 4009,
+          "hint_pages": 0,
+          "sdk_branch_us": 14089.608,
+          "execution_us": 52441.708,
+          "fork_to_output_us": 66531.316
+        },
+        {
+          "n": 1230,
+          "setup_us": 4636,
+          "hint_us": 4003,
+          "hint_pages": 0,
+          "sdk_branch_us": 12183.902,
+          "execution_us": 56500.905,
+          "fork_to_output_us": 68684.807
+        },
+        {
+          "n": 1231,
+          "setup_us": 5215,
+          "hint_us": 4309,
+          "hint_pages": 0,
+          "sdk_branch_us": 14237.081,
+          "execution_us": 48024.533,
+          "fork_to_output_us": 62261.614
+        },
+        {
+          "n": 1232,
+          "setup_us": 5657,
+          "hint_us": 4489,
+          "hint_pages": 0,
+          "sdk_branch_us": 14477.716,
+          "execution_us": 53359.061,
+          "fork_to_output_us": 67836.777
+        },
+        {
+          "n": 1233,
+          "setup_us": 4474,
+          "hint_us": 4397,
+          "hint_pages": 0,
+          "sdk_branch_us": 13443.344,
+          "execution_us": 52568.679,
+          "fork_to_output_us": 66012.023
+        },
+        {
+          "n": 1234,
+          "setup_us": 4660,
+          "hint_us": 5517,
+          "hint_pages": 0,
+          "sdk_branch_us": 14389.515,
+          "execution_us": 54864.956,
+          "fork_to_output_us": 69254.471
+        },
+        {
+          "n": 1235,
+          "setup_us": 8337,
+          "hint_us": 4686,
+          "hint_pages": 0,
+          "sdk_branch_us": 18043.353,
+          "execution_us": 56219.058,
+          "fork_to_output_us": 74262.411
+        },
+        {
+          "n": 1236,
+          "setup_us": 5865,
+          "hint_us": 4987,
+          "hint_pages": 0,
+          "sdk_branch_us": 15742.117,
+          "execution_us": 54509.448,
+          "fork_to_output_us": 70251.565
+        },
+        {
+          "n": 1237,
+          "setup_us": 4374,
+          "hint_us": 4180,
+          "hint_pages": 0,
+          "sdk_branch_us": 12442.638,
+          "execution_us": 51463.695,
+          "fork_to_output_us": 63906.333
+        },
+        {
+          "n": 1238,
+          "setup_us": 4197,
+          "hint_us": 4177,
+          "hint_pages": 0,
+          "sdk_branch_us": 13660.508,
+          "execution_us": 57919.06,
+          "fork_to_output_us": 71579.568
+        },
+        {
+          "n": 1239,
+          "setup_us": 5134,
+          "hint_us": 5089,
+          "hint_pages": 0,
+          "sdk_branch_us": 15461.781,
+          "execution_us": 56073.115,
+          "fork_to_output_us": 71534.896
+        },
+        {
+          "n": 1240,
+          "setup_us": 4185,
+          "hint_us": 5079,
+          "hint_pages": 0,
+          "sdk_branch_us": 14370.185,
+          "execution_us": 54534.198,
+          "fork_to_output_us": 68904.383
+        },
+        {
+          "n": 1241,
+          "setup_us": 5309,
+          "hint_us": 4728,
+          "hint_pages": 0,
+          "sdk_branch_us": 16122.607,
+          "execution_us": 47565.411,
+          "fork_to_output_us": 63688.018
+        },
+        {
+          "n": 1242,
+          "setup_us": 5158,
+          "hint_us": 4243,
+          "hint_pages": 0,
+          "sdk_branch_us": 14309.013,
+          "execution_us": 54700.872,
+          "fork_to_output_us": 69009.885
+        },
+        {
+          "n": 1243,
+          "setup_us": 6830,
+          "hint_us": 4276,
+          "hint_pages": 0,
+          "sdk_branch_us": 16675.75,
+          "execution_us": 55428.76,
+          "fork_to_output_us": 72104.51
+        },
+        {
+          "n": 1244,
+          "setup_us": 4673,
+          "hint_us": 4835,
+          "hint_pages": 0,
+          "sdk_branch_us": 13860.954,
+          "execution_us": 52011.746,
+          "fork_to_output_us": 65872.7
+        },
+        {
+          "n": 1245,
+          "setup_us": 6518,
+          "hint_us": 4236,
+          "hint_pages": 0,
+          "sdk_branch_us": 16541.366,
+          "execution_us": 52671.354,
+          "fork_to_output_us": 69212.72
+        },
+        {
+          "n": 1246,
+          "setup_us": 4533,
+          "hint_us": 5316,
+          "hint_pages": 0,
+          "sdk_branch_us": 14099.589,
+          "execution_us": 51359.672,
+          "fork_to_output_us": 65459.261
+        },
+        {
+          "n": 1247,
+          "setup_us": 4987,
+          "hint_us": 5264,
+          "hint_pages": 0,
+          "sdk_branch_us": 15810.05,
+          "execution_us": 53702.928,
+          "fork_to_output_us": 69512.978
+        },
+        {
+          "n": 1248,
+          "setup_us": 5696,
+          "hint_us": 7408,
+          "hint_pages": 0,
+          "sdk_branch_us": 20722.937,
+          "execution_us": 52521.66,
+          "fork_to_output_us": 73244.597
+        },
+        {
+          "n": 1249,
+          "setup_us": 3874,
+          "hint_us": 4107,
+          "hint_pages": 0,
+          "sdk_branch_us": 13632.816,
+          "execution_us": 52411.798,
+          "fork_to_output_us": 66044.614
+        }
+      ]
+    },
+    {
+      "name": "bloodbox-coarse",
+      "options": {
+        "template_us": 139775.542,
+        "preparation": "live interpreter"
+      },
+      "summary": {
+        "setup_us": {
+          "count": 50,
+          "median": 5591.5,
+          "p95": 8070,
+          "maximum": 10968
+        },
+        "hint_us": {
+          "count": 50,
+          "median": 10951.5,
+          "p95": 13127,
+          "maximum": 15472
+        },
+        "sdk_branch_us": {
+          "count": 50,
+          "median": 21010.374,
+          "p95": 27025.588,
+          "maximum": 31921.176
+        },
+        "execution_us": {
+          "count": 50,
+          "median": 7433.089,
+          "p95": 9811.737,
+          "maximum": 13795.051
+        },
+        "fork_to_output_us": {
+          "count": 50,
+          "median": 28729.229,
+          "p95": 35289.316,
+          "maximum": 45716.227
+        }
+      },
+      "samples": [
+        {
+          "n": 1200,
+          "setup_us": 5019,
+          "hint_us": 9695,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19830.655,
+          "execution_us": 8262.008,
+          "fork_to_output_us": 28092.663
+        },
+        {
+          "n": 1201,
+          "setup_us": 7194,
+          "hint_us": 11895,
+          "hint_pages": 3741,
+          "sdk_branch_us": 24908.298,
+          "execution_us": 7146.741,
+          "fork_to_output_us": 32055.039
+        },
+        {
+          "n": 1202,
+          "setup_us": 5448,
+          "hint_us": 9999,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19987.581,
+          "execution_us": 7179.492,
+          "fork_to_output_us": 27167.073
+        },
+        {
+          "n": 1203,
+          "setup_us": 10968,
+          "hint_us": 15472,
+          "hint_pages": 3741,
+          "sdk_branch_us": 31921.176,
+          "execution_us": 13795.051,
+          "fork_to_output_us": 45716.227
+        },
+        {
+          "n": 1204,
+          "setup_us": 5687,
+          "hint_us": 13005,
+          "hint_pages": 3741,
+          "sdk_branch_us": 25123.533,
+          "execution_us": 9063.657,
+          "fork_to_output_us": 34187.19
+        },
+        {
+          "n": 1205,
+          "setup_us": 7604,
+          "hint_us": 13127,
+          "hint_pages": 3741,
+          "sdk_branch_us": 27385.567,
+          "execution_us": 8236.097,
+          "fork_to_output_us": 35621.664
+        },
+        {
+          "n": 1206,
+          "setup_us": 5735,
+          "hint_us": 11571,
+          "hint_pages": 3741,
+          "sdk_branch_us": 22475.98,
+          "execution_us": 7709.575,
+          "fork_to_output_us": 30185.555
+        },
+        {
+          "n": 1207,
+          "setup_us": 6687,
+          "hint_us": 10489,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23795.47,
+          "execution_us": 7807.867,
+          "fork_to_output_us": 31603.337
+        },
+        {
+          "n": 1208,
+          "setup_us": 4383,
+          "hint_us": 11396,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21359.522,
+          "execution_us": 10100.273,
+          "fork_to_output_us": 31459.795
+        },
+        {
+          "n": 1209,
+          "setup_us": 5687,
+          "hint_us": 10963,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23017.852,
+          "execution_us": 8071.584,
+          "fork_to_output_us": 31089.436
+        },
+        {
+          "n": 1210,
+          "setup_us": 5734,
+          "hint_us": 11290,
+          "hint_pages": 3741,
+          "sdk_branch_us": 22438.588,
+          "execution_us": 7947.101,
+          "fork_to_output_us": 30385.689
+        },
+        {
+          "n": 1211,
+          "setup_us": 7363,
+          "hint_us": 10999,
+          "hint_pages": 3741,
+          "sdk_branch_us": 24851.346,
+          "execution_us": 7585.922,
+          "fork_to_output_us": 32437.268
+        },
+        {
+          "n": 1212,
+          "setup_us": 4687,
+          "hint_us": 10409,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19289.592,
+          "execution_us": 6768.254,
+          "fork_to_output_us": 26057.846
+        },
+        {
+          "n": 1213,
+          "setup_us": 6130,
+          "hint_us": 10251,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21885.534,
+          "execution_us": 7278.196,
+          "fork_to_output_us": 29163.73
+        },
+        {
+          "n": 1214,
+          "setup_us": 7993,
+          "hint_us": 11469,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23887.803,
+          "execution_us": 8705.209,
+          "fork_to_output_us": 32593.012
+        },
+        {
+          "n": 1215,
+          "setup_us": 4940,
+          "hint_us": 11679,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21388.903,
+          "execution_us": 7207.683,
+          "fork_to_output_us": 28596.586
+        },
+        {
+          "n": 1216,
+          "setup_us": 6288,
+          "hint_us": 10060,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20700.277,
+          "execution_us": 7122.601,
+          "fork_to_output_us": 27822.878
+        },
+        {
+          "n": 1217,
+          "setup_us": 4410,
+          "hint_us": 11336,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20187.194,
+          "execution_us": 6977.298,
+          "fork_to_output_us": 27164.492
+        },
+        {
+          "n": 1218,
+          "setup_us": 4922,
+          "hint_us": 9945,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19314.564,
+          "execution_us": 7278.685,
+          "fork_to_output_us": 26593.249
+        },
+        {
+          "n": 1219,
+          "setup_us": 4875,
+          "hint_us": 11123,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20812.02,
+          "execution_us": 6783.522,
+          "fork_to_output_us": 27595.542
+        },
+        {
+          "n": 1220,
+          "setup_us": 8098,
+          "hint_us": 10176,
+          "hint_pages": 3741,
+          "sdk_branch_us": 22494.529,
+          "execution_us": 7443.629,
+          "fork_to_output_us": 29938.158
+        },
+        {
+          "n": 1221,
+          "setup_us": 4225,
+          "hint_us": 10577,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19628.651,
+          "execution_us": 7233.953,
+          "fork_to_output_us": 26862.604
+        },
+        {
+          "n": 1222,
+          "setup_us": 5655,
+          "hint_us": 9657,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20092.933,
+          "execution_us": 8050.213,
+          "fork_to_output_us": 28143.146
+        },
+        {
+          "n": 1223,
+          "setup_us": 3844,
+          "hint_us": 11019,
+          "hint_pages": 3741,
+          "sdk_branch_us": 18988.316,
+          "execution_us": 7073.65,
+          "fork_to_output_us": 26061.966
+        },
+        {
+          "n": 1224,
+          "setup_us": 7328,
+          "hint_us": 11054,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23023.094,
+          "execution_us": 7589.211,
+          "fork_to_output_us": 30612.305
+        },
+        {
+          "n": 1225,
+          "setup_us": 6590,
+          "hint_us": 13950,
+          "hint_pages": 3741,
+          "sdk_branch_us": 27025.588,
+          "execution_us": 8263.728,
+          "fork_to_output_us": 35289.316
+        },
+        {
+          "n": 1226,
+          "setup_us": 5788,
+          "hint_us": 11880,
+          "hint_pages": 3741,
+          "sdk_branch_us": 22355.797,
+          "execution_us": 8121.265,
+          "fork_to_output_us": 30477.062
+        },
+        {
+          "n": 1227,
+          "setup_us": 5835,
+          "hint_us": 10301,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20831.471,
+          "execution_us": 8292.818,
+          "fork_to_output_us": 29124.289
+        },
+        {
+          "n": 1228,
+          "setup_us": 4722,
+          "hint_us": 9875,
+          "hint_pages": 3741,
+          "sdk_branch_us": 18943.235,
+          "execution_us": 7216.982,
+          "fork_to_output_us": 26160.217
+        },
+        {
+          "n": 1229,
+          "setup_us": 4271,
+          "hint_us": 11433,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20977.943,
+          "execution_us": 7305.515,
+          "fork_to_output_us": 28283.458
+        },
+        {
+          "n": 1230,
+          "setup_us": 5599,
+          "hint_us": 11023,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20762.488,
+          "execution_us": 8004.682,
+          "fork_to_output_us": 28767.17
+        },
+        {
+          "n": 1231,
+          "setup_us": 4246,
+          "hint_us": 10322,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19140.499,
+          "execution_us": 7341.656,
+          "fork_to_output_us": 26482.155
+        },
+        {
+          "n": 1232,
+          "setup_us": 7971,
+          "hint_us": 10899,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23887.742,
+          "execution_us": 7447.49,
+          "fork_to_output_us": 31335.232
+        },
+        {
+          "n": 1233,
+          "setup_us": 3478,
+          "hint_us": 10940,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19591.75,
+          "execution_us": 6909.975,
+          "fork_to_output_us": 26501.725
+        },
+        {
+          "n": 1234,
+          "setup_us": 5324,
+          "hint_us": 11029,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21042.805,
+          "execution_us": 7169.283,
+          "fork_to_output_us": 28212.088
+        },
+        {
+          "n": 1235,
+          "setup_us": 5922,
+          "hint_us": 12112,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23226.897,
+          "execution_us": 8158.916,
+          "fork_to_output_us": 31385.813
+        },
+        {
+          "n": 1236,
+          "setup_us": 5698,
+          "hint_us": 10191,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19994.72,
+          "execution_us": 7275.994,
+          "fork_to_output_us": 27270.714
+        },
+        {
+          "n": 1237,
+          "setup_us": 4662,
+          "hint_us": 12836,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21757.223,
+          "execution_us": 7328.406,
+          "fork_to_output_us": 29085.629
+        },
+        {
+          "n": 1238,
+          "setup_us": 5584,
+          "hint_us": 9987,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19598.16,
+          "execution_us": 7422.549,
+          "fork_to_output_us": 27020.709
+        },
+        {
+          "n": 1239,
+          "setup_us": 5084,
+          "hint_us": 10589,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20275.626,
+          "execution_us": 6941.737,
+          "fork_to_output_us": 27217.363
+        },
+        {
+          "n": 1240,
+          "setup_us": 4781,
+          "hint_us": 11400,
+          "hint_pages": 3741,
+          "sdk_branch_us": 21438.284,
+          "execution_us": 8938.644,
+          "fork_to_output_us": 30376.928
+        },
+        {
+          "n": 1241,
+          "setup_us": 5856,
+          "hint_us": 10392,
+          "hint_pages": 3741,
+          "sdk_branch_us": 24251.131,
+          "execution_us": 8239.358,
+          "fork_to_output_us": 32490.489
+        },
+        {
+          "n": 1242,
+          "setup_us": 4393,
+          "hint_us": 10374,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19184.559,
+          "execution_us": 7800.478,
+          "fork_to_output_us": 26985.037
+        },
+        {
+          "n": 1243,
+          "setup_us": 4344,
+          "hint_us": 10542,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20200.265,
+          "execution_us": 7336.826,
+          "fork_to_output_us": 27537.091
+        },
+        {
+          "n": 1244,
+          "setup_us": 6843,
+          "hint_us": 11142,
+          "hint_pages": 3741,
+          "sdk_branch_us": 23498.493,
+          "execution_us": 9811.737,
+          "fork_to_output_us": 33310.23
+        },
+        {
+          "n": 1245,
+          "setup_us": 4958,
+          "hint_us": 10316,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20473.861,
+          "execution_us": 8217.427,
+          "fork_to_output_us": 28691.288
+        },
+        {
+          "n": 1246,
+          "setup_us": 4587,
+          "hint_us": 10501,
+          "hint_pages": 3741,
+          "sdk_branch_us": 20583.313,
+          "execution_us": 6950.057,
+          "fork_to_output_us": 27533.37
+        },
+        {
+          "n": 1247,
+          "setup_us": 5168,
+          "hint_us": 10133,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19650.532,
+          "execution_us": 7102.401,
+          "fork_to_output_us": 26752.933
+        },
+        {
+          "n": 1248,
+          "setup_us": 8070,
+          "hint_us": 11089,
+          "hint_pages": 3741,
+          "sdk_branch_us": 24925.609,
+          "execution_us": 6536.336,
+          "fork_to_output_us": 31461.945
+        },
+        {
+          "n": 1249,
+          "setup_us": 4690,
+          "hint_us": 9818,
+          "hint_pages": 3741,
+          "sdk_branch_us": 19201.141,
+          "execution_us": 7127.7,
+          "fork_to_output_us": 26328.841
+        }
+      ]
+    },
+    {
+      "name": "bloodbox-trained",
+      "options": {
+        "template_us": 209648.688,
+        "preparation": "live interpreter"
+      },
+      "summary": {
+        "setup_us": {
+          "count": 50,
+          "median": 5289.0,
+          "p95": 7142,
+          "maximum": 8039
+        },
+        "hint_us": {
+          "count": 50,
+          "median": 6058.0,
+          "p95": 7757,
+          "maximum": 9507
+        },
+        "sdk_branch_us": {
+          "count": 50,
+          "median": 16181.1485,
+          "p95": 20690.166,
+          "maximum": 21178.778
+        },
+        "execution_us": {
+          "count": 50,
+          "median": 7767.637,
+          "p95": 9863.196,
+          "maximum": 13188.886
+        },
+        "fork_to_output_us": {
+          "count": 50,
+          "median": 23880.433,
+          "p95": 29857.486,
+          "maximum": 30807.949
+        }
+      },
+      "samples": [
+        {
+          "n": 1200,
+          "setup_us": 4966,
+          "hint_us": 5968,
+          "hint_pages": 939,
+          "sdk_branch_us": 16095.776,
+          "execution_us": 8159.105,
+          "fork_to_output_us": 24254.881
+        },
+        {
+          "n": 1201,
+          "setup_us": 5350,
+          "hint_us": 6105,
+          "hint_pages": 939,
+          "sdk_branch_us": 16548.137,
+          "execution_us": 7316.676,
+          "fork_to_output_us": 23864.813
+        },
+        {
+          "n": 1202,
+          "setup_us": 4461,
+          "hint_us": 5645,
+          "hint_pages": 939,
+          "sdk_branch_us": 14536.269,
+          "execution_us": 6862.065,
+          "fork_to_output_us": 21398.334
+        },
+        {
+          "n": 1203,
+          "setup_us": 4642,
+          "hint_us": 5910,
+          "hint_pages": 939,
+          "sdk_branch_us": 15531.942,
+          "execution_us": 8105.964,
+          "fork_to_output_us": 23637.906
+        },
+        {
+          "n": 1204,
+          "setup_us": 5912,
+          "hint_us": 7120,
+          "hint_pages": 939,
+          "sdk_branch_us": 20670.526,
+          "execution_us": 10137.423,
+          "fork_to_output_us": 30807.949
+        },
+        {
+          "n": 1205,
+          "setup_us": 6496,
+          "hint_us": 5942,
+          "hint_pages": 939,
+          "sdk_branch_us": 18738.879,
+          "execution_us": 7914.97,
+          "fork_to_output_us": 26653.849
+        },
+        {
+          "n": 1206,
+          "setup_us": 5169,
+          "hint_us": 9507,
+          "hint_pages": 939,
+          "sdk_branch_us": 20690.166,
+          "execution_us": 9428.426,
+          "fork_to_output_us": 30118.592
+        },
+        {
+          "n": 1207,
+          "setup_us": 5662,
+          "hint_us": 5719,
+          "hint_pages": 939,
+          "sdk_branch_us": 16266.521,
+          "execution_us": 7624.643,
+          "fork_to_output_us": 23891.164
+        },
+        {
+          "n": 1208,
+          "setup_us": 7142,
+          "hint_us": 7271,
+          "hint_pages": 939,
+          "sdk_branch_us": 21054.825,
+          "execution_us": 8728.779,
+          "fork_to_output_us": 29783.604
+        },
+        {
+          "n": 1209,
+          "setup_us": 5353,
+          "hint_us": 6069,
+          "hint_pages": 939,
+          "sdk_branch_us": 15613.785,
+          "execution_us": 7905.329,
+          "fork_to_output_us": 23519.114
+        },
+        {
+          "n": 1210,
+          "setup_us": 5743,
+          "hint_us": 5963,
+          "hint_pages": 939,
+          "sdk_branch_us": 17146.732,
+          "execution_us": 9641.061,
+          "fork_to_output_us": 26787.793
+        },
+        {
+          "n": 1211,
+          "setup_us": 4851,
+          "hint_us": 6976,
+          "hint_pages": 939,
+          "sdk_branch_us": 16772.812,
+          "execution_us": 8961.895,
+          "fork_to_output_us": 25734.707
+        },
+        {
+          "n": 1212,
+          "setup_us": 3994,
+          "hint_us": 5901,
+          "hint_pages": 939,
+          "sdk_branch_us": 14675.541,
+          "execution_us": 7780.798,
+          "fork_to_output_us": 22456.339
+        },
+        {
+          "n": 1213,
+          "setup_us": 4174,
+          "hint_us": 6055,
+          "hint_pages": 939,
+          "sdk_branch_us": 14857.306,
+          "execution_us": 7648.824,
+          "fork_to_output_us": 22506.13
+        },
+        {
+          "n": 1214,
+          "setup_us": 4390,
+          "hint_us": 6833,
+          "hint_pages": 939,
+          "sdk_branch_us": 16043.195,
+          "execution_us": 7607.732,
+          "fork_to_output_us": 23650.927
+        },
+        {
+          "n": 1215,
+          "setup_us": 6070,
+          "hint_us": 5349,
+          "hint_pages": 939,
+          "sdk_branch_us": 15824.63,
+          "execution_us": 6989.487,
+          "fork_to_output_us": 22814.117
+        },
+        {
+          "n": 1216,
+          "setup_us": 5450,
+          "hint_us": 5504,
+          "hint_pages": 939,
+          "sdk_branch_us": 15287.476,
+          "execution_us": 8582.226,
+          "fork_to_output_us": 23869.702
+        },
+        {
+          "n": 1217,
+          "setup_us": 3791,
+          "hint_us": 5449,
+          "hint_pages": 939,
+          "sdk_branch_us": 13254.587,
+          "execution_us": 7098.981,
+          "fork_to_output_us": 20353.568
+        },
+        {
+          "n": 1218,
+          "setup_us": 5108,
+          "hint_us": 7098,
+          "hint_pages": 939,
+          "sdk_branch_us": 17312.845,
+          "execution_us": 7495.601,
+          "fork_to_output_us": 24808.446
+        },
+        {
+          "n": 1219,
+          "setup_us": 5075,
+          "hint_us": 5476,
+          "hint_pages": 939,
+          "sdk_branch_us": 14738.114,
+          "execution_us": 7048.379,
+          "fork_to_output_us": 21786.493
+        },
+        {
+          "n": 1220,
+          "setup_us": 6020,
+          "hint_us": 7035,
+          "hint_pages": 939,
+          "sdk_branch_us": 17990.252,
+          "execution_us": 9004.806,
+          "fork_to_output_us": 26995.058
+        },
+        {
+          "n": 1221,
+          "setup_us": 4240,
+          "hint_us": 6632,
+          "hint_pages": 939,
+          "sdk_branch_us": 15112.452,
+          "execution_us": 8143.566,
+          "fork_to_output_us": 23256.018
+        },
+        {
+          "n": 1222,
+          "setup_us": 4144,
+          "hint_us": 5225,
+          "hint_pages": 939,
+          "sdk_branch_us": 14446.937,
+          "execution_us": 7064.549,
+          "fork_to_output_us": 21511.486
+        },
+        {
+          "n": 1223,
+          "setup_us": 4845,
+          "hint_us": 5744,
+          "hint_pages": 939,
+          "sdk_branch_us": 15141.283,
+          "execution_us": 6955.638,
+          "fork_to_output_us": 22096.921
+        },
+        {
+          "n": 1224,
+          "setup_us": 6385,
+          "hint_us": 6032,
+          "hint_pages": 939,
+          "sdk_branch_us": 17757.706,
+          "execution_us": 9863.196,
+          "fork_to_output_us": 27620.902
+        },
+        {
+          "n": 1225,
+          "setup_us": 6800,
+          "hint_us": 5914,
+          "hint_pages": 939,
+          "sdk_branch_us": 18210.067,
+          "execution_us": 7948.73,
+          "fork_to_output_us": 26158.797
+        },
+        {
+          "n": 1226,
+          "setup_us": 5634,
+          "hint_us": 6234,
+          "hint_pages": 939,
+          "sdk_branch_us": 16413.823,
+          "execution_us": 7857.379,
+          "fork_to_output_us": 24271.202
+        },
+        {
+          "n": 1227,
+          "setup_us": 3732,
+          "hint_us": 5503,
+          "hint_pages": 939,
+          "sdk_branch_us": 13988.875,
+          "execution_us": 7341.927,
+          "fork_to_output_us": 21330.802
+        },
+        {
+          "n": 1228,
+          "setup_us": 8039,
+          "hint_us": 5290,
+          "hint_pages": 939,
+          "sdk_branch_us": 18648.897,
+          "execution_us": 7323.006,
+          "fork_to_output_us": 25971.903
+        },
+        {
+          "n": 1229,
+          "setup_us": 6310,
+          "hint_us": 5966,
+          "hint_pages": 939,
+          "sdk_branch_us": 17442.449,
+          "execution_us": 7985.511,
+          "fork_to_output_us": 25427.96
+        },
+        {
+          "n": 1230,
+          "setup_us": 6256,
+          "hint_us": 6814,
+          "hint_pages": 939,
+          "sdk_branch_us": 18487.013,
+          "execution_us": 7302.675,
+          "fork_to_output_us": 25789.688
+        },
+        {
+          "n": 1231,
+          "setup_us": 4592,
+          "hint_us": 5605,
+          "hint_pages": 939,
+          "sdk_branch_us": 14887.927,
+          "execution_us": 8102.444,
+          "fork_to_output_us": 22990.371
+        },
+        {
+          "n": 1232,
+          "setup_us": 5535,
+          "hint_us": 5055,
+          "hint_pages": 939,
+          "sdk_branch_us": 14877.507,
+          "execution_us": 7048.2,
+          "fork_to_output_us": 21925.707
+        },
+        {
+          "n": 1233,
+          "setup_us": 5331,
+          "hint_us": 6286,
+          "hint_pages": 939,
+          "sdk_branch_us": 15838.78,
+          "execution_us": 7979.672,
+          "fork_to_output_us": 23818.452
+        },
+        {
+          "n": 1234,
+          "setup_us": 3930,
+          "hint_us": 6087,
+          "hint_pages": 939,
+          "sdk_branch_us": 14961.449,
+          "execution_us": 6682.661,
+          "fork_to_output_us": 21644.11
+        },
+        {
+          "n": 1235,
+          "setup_us": 3988,
+          "hint_us": 6497,
+          "hint_pages": 939,
+          "sdk_branch_us": 16617.438,
+          "execution_us": 7501.82,
+          "fork_to_output_us": 24119.258
+        },
+        {
+          "n": 1236,
+          "setup_us": 5048,
+          "hint_us": 6236,
+          "hint_pages": 939,
+          "sdk_branch_us": 16054.575,
+          "execution_us": 8006.251,
+          "fork_to_output_us": 24060.826
+        },
+        {
+          "n": 1237,
+          "setup_us": 6217,
+          "hint_us": 9148,
+          "hint_pages": 939,
+          "sdk_branch_us": 20103.123,
+          "execution_us": 7754.476,
+          "fork_to_output_us": 27857.599
+        },
+        {
+          "n": 1238,
+          "setup_us": 6141,
+          "hint_us": 7757,
+          "hint_pages": 939,
+          "sdk_branch_us": 21178.778,
+          "execution_us": 8678.708,
+          "fork_to_output_us": 29857.486
+        },
+        {
+          "n": 1239,
+          "setup_us": 5711,
+          "hint_us": 6822,
+          "hint_pages": 939,
+          "sdk_branch_us": 17219.762,
+          "execution_us": 7739.516,
+          "fork_to_output_us": 24959.278
+        },
+        {
+          "n": 1240,
+          "setup_us": 5247,
+          "hint_us": 6671,
+          "hint_pages": 939,
+          "sdk_branch_us": 16434.894,
+          "execution_us": 8260.948,
+          "fork_to_output_us": 24695.842
+        },
+        {
+          "n": 1241,
+          "setup_us": 7652,
+          "hint_us": 5568,
+          "hint_pages": 939,
+          "sdk_branch_us": 17859.349,
+          "execution_us": 6669.52,
+          "fork_to_output_us": 24528.869
+        },
+        {
+          "n": 1242,
+          "setup_us": 4675,
+          "hint_us": 5538,
+          "hint_pages": 939,
+          "sdk_branch_us": 14867.737,
+          "execution_us": 7147.102,
+          "fork_to_output_us": 22014.839
+        },
+        {
+          "n": 1243,
+          "setup_us": 5493,
+          "hint_us": 6095,
+          "hint_pages": 939,
+          "sdk_branch_us": 16567.187,
+          "execution_us": 7289.415,
+          "fork_to_output_us": 23856.602
+        },
+        {
+          "n": 1244,
+          "setup_us": 4548,
+          "hint_us": 7387,
+          "hint_pages": 939,
+          "sdk_branch_us": 16652.32,
+          "execution_us": 13188.886,
+          "fork_to_output_us": 29841.206
+        },
+        {
+          "n": 1245,
+          "setup_us": 5021,
+          "hint_us": 5662,
+          "hint_pages": 939,
+          "sdk_branch_us": 15398.969,
+          "execution_us": 8324.91,
+          "fork_to_output_us": 23723.879
+        },
+        {
+          "n": 1246,
+          "setup_us": 6502,
+          "hint_us": 6840,
+          "hint_pages": 939,
+          "sdk_branch_us": 17997.331,
+          "execution_us": 7666.214,
+          "fork_to_output_us": 25663.545
+        },
+        {
+          "n": 1247,
+          "setup_us": 4480,
+          "hint_us": 7062,
+          "hint_pages": 939,
+          "sdk_branch_us": 15963.463,
+          "execution_us": 7850.358,
+          "fork_to_output_us": 23813.821
+        },
+        {
+          "n": 1248,
+          "setup_us": 6396,
+          "hint_us": 5182,
+          "hint_pages": 939,
+          "sdk_branch_us": 15645.916,
+          "execution_us": 7036.529,
+          "fork_to_output_us": 22682.445
+        },
+        {
+          "n": 1249,
+          "setup_us": 4445,
+          "hint_us": 6061,
+          "hint_pages": 939,
+          "sdk_branch_us": 15334.118,
+          "execution_us": 5848.401,
+          "fork_to_output_us": 21182.519
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../.tools/fc/firecracker-v1.12.0-x86_64": "6ba205fa2f1ccad95848515deaee59e7750d38b7a0a49c5c805cd3097ab9f368",
+    "../.tools/zeroboot-compat/target/release/zeroboot": "2797cfc24ea4b759765be89a3552905e78c9954224398b52266ca18bc70c1b60",
+    "../.tools/zeroboot/target/release/zeroboot": "339dc1a98fc4f8133e19f5238d7dcc461909db22a6bbc5fde5f95be6ddfd1f2e",
+    "../bench/zeroboot_init.c": "441fd52aa4a0a99609023352b8e0fed4d533f3aa88d1a256d94cba4d9dbe0a49",
+    "bloodbox": "04113a050992af21818a753211e71fc47d9a121917244fbf2565b8cc12e1f732",
+    "initrd": "43e1a65fc95c189372db1a79d0a08640d78d363339fdfe02f8a8e8aea52e6964",
+    "libbbchannel.so": "1abadfd838fe43db41bab723bd41337ea37f92aef37d04eb5df27396b282d743",
+    "python.sqfs": "086ce2df778e291ef99fc4a2812580bbe285f0566c59e2beebce78e2f3fd09f8",
+    "vmlinux": "8bd9938968620d180121b48c6be18db03ea84dde325d8c20497c1938ab307c2f",
+    "vmlinux-storage": "dfcf16ac099c65740e2cb8fd861803b2778b4bb4eead172cea1c841467803d21"
+  },
+  "zeroboot_revision": "d97720e32e320d37b04e268fdfb53bbaf8a8366f",
+  "firecracker": "1.12.0",
+  "kernel_arg": "noxsaves",
+  "memory_mib": 128,
+  "cpu_count": 1,
+  "comparison": "Zeroboot internal fork to output excludes snapshot preload. Bloodbox includes VMM process launch, lockdown, info and SDK call.",
+  "stock_error": "Error: cannot detect vmstate layout: IOAPIC base address 0xFEC00000 not found",
+  "finished_utc": "2026-12-29T05:55:38.430664+00:00"
+}

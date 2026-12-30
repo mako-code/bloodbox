@@ -1,0 +1,83 @@
+{
+  "guest": "Ubuntu 26.04, Linux 6.18.71, 8 vCPUs, 1024 MiB RAM, stress-ng 0.20.01",
+  "command": "stress-ng --clone 1 --clone-max 8 --vfork 1 --vfork-max 4 --wait 1 --sigq 1 --timeout 30 --verify --verbose --metrics-brief",
+  "config_difference": [
+    "# CONFIG_VMAP_STACK is not set",
+    "CONFIG_VMAP_STACK=y"
+  ],
+  "procedure": "Two 30 s commands per KVM guest. Kernel oom_kill was sampled after each command and cross-checked against the serial console.",
+  "evidence": [
+    {
+      "vmap_stack": false,
+      "kernel_sha256": "4cf69296ef8e39c54464b3959ef97c77eaa0d499e6a3524d0487b204eb488ee7",
+      "config_sha256": "9a839decaed5e88838f2daf6ad7de4263f1591526636a94d7f7165b29c931c1f",
+      "console_oom_kill_reports": 13,
+      "runs": [
+        {
+          "wall_seconds": 30.219820780999726,
+          "exit_status": 0,
+          "summary": [
+            "skipped: 0",
+            "passed: 4: clone (1) vfork (1) wait (1) sigq (1)",
+            "failed: 0",
+            "metrics untrustworthy: 0",
+            "successful run completed in 30.02 secs"
+          ],
+          "oom_kill_total": 9,
+          "oom_kill_delta": 9
+        },
+        {
+          "wall_seconds": 30.533338945009746,
+          "exit_status": 0,
+          "summary": [
+            "skipped: 0",
+            "passed: 4: clone (1) vfork (1) wait (1) sigq (1)",
+            "failed: 0",
+            "metrics untrustworthy: 0",
+            "successful run completed in 30.02 secs"
+          ],
+          "oom_kill_total": 13,
+          "oom_kill_delta": 4
+        }
+      ]
+    },
+    {
+      "vmap_stack": true,
+      "kernel_sha256": "dc342661d1ffb86b82612ab10f2854881f16a6480c879aee7dff5902430e7304",
+      "config_sha256": "d0b63984f261bb42af0aef13eecbee5f9453f4d99a98874b29872fdc7c45df6a",
+      "console_oom_kill_reports": 0,
+      "runs": [
+        {
+          "wall_seconds": 30.17728619798436,
+          "exit_status": 0,
+          "summary": [
+            "skipped: 0",
+            "passed: 4: clone (1) vfork (1) wait (1) sigq (1)",
+            "failed: 0",
+            "metrics untrustworthy: 0",
+            "successful run completed in 30.01 secs"
+          ],
+          "oom_kill_total": 0,
+          "oom_kill_delta": 0
+        },
+        {
+          "wall_seconds": 30.157487493008375,
+          "exit_status": 0,
+          "summary": [
+            "skipped: 0",
+            "passed: 4: clone (1) vfork (1) wait (1) sigq (1)",
+            "failed: 0",
+            "metrics untrustworthy: 0",
+            "successful run completed in 30.02 secs"
+          ],
+          "oom_kill_total": 0,
+          "oom_kill_delta": 0
+        }
+      ]
+    }
+  ],
+  "profiling": {
+    "procedure": "Separate profiling build with allocation accounting enabled and virtual kernel stacks disabled.",
+    "sample": "805 MiB    51533 kernel/fork.c:365 func:alloc_thread_stack_node"
+  }
+}

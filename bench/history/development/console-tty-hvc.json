@@ -1,0 +1,7041 @@
+{
+  "started_utc": "2026-12-29T18:18:05.239750+00:00",
+  "description": "Pair COM1 with Virtio console on matching Linux guests and check binary traffic end to end.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "console",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "console": "ttyS0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 3353.8500000000004,
+          "p95": 4048.997,
+          "maximum": 6677.081
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 3386.7650000000003,
+          "p95": 4077.23,
+          "maximum": 6723.31
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 3174.686,
+          "host_cpu_us": 3208.84,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 2936.931,
+          "host_cpu_us": 2952.61,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 3291.479,
+          "host_cpu_us": 3325.16,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 2966.531,
+          "host_cpu_us": 3015.47,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 2976.572,
+          "host_cpu_us": 3005.81,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 3290.129,
+          "host_cpu_us": 3317.25,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 3085.254,
+          "host_cpu_us": 3109.45,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 3037.953,
+          "host_cpu_us": 3070.87,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 3300.359,
+          "host_cpu_us": 3327.73,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 3324.43,
+          "host_cpu_us": 3353.49,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 3081.964,
+          "host_cpu_us": 3108.1,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 3347.701,
+          "host_cpu_us": 3384.59,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 3419.772,
+          "host_cpu_us": 3457.32,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 3090.464,
+          "host_cpu_us": 3115.29,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 3027.753,
+          "host_cpu_us": 3058.62,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 3273.649,
+          "host_cpu_us": 3296.06,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 2954.901,
+          "host_cpu_us": 2984.67,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 3361.261,
+          "host_cpu_us": 3391.51,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 3056.614,
+          "host_cpu_us": 3083.74,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 3350.761,
+          "host_cpu_us": 3379.09,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 2926.711,
+          "host_cpu_us": 2950.95,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 2950.882,
+          "host_cpu_us": 2970.29,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 3350.091,
+          "host_cpu_us": 3384.69,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 3028.513,
+          "host_cpu_us": 3064.85,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 3489.434,
+          "host_cpu_us": 3512.43,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 3070.254,
+          "host_cpu_us": 3100.17,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 2818.548,
+          "host_cpu_us": 2849.26,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 3490.074,
+          "host_cpu_us": 3505.17,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 3200.137,
+          "host_cpu_us": 3231.58,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 2894.31,
+          "host_cpu_us": 2925.02,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 3278.169,
+          "host_cpu_us": 3305.44,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 3212.608,
+          "host_cpu_us": 3245.12,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 3604.146,
+          "host_cpu_us": 3652.86,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 3460.623,
+          "host_cpu_us": 3497.75,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 3344.581,
+          "host_cpu_us": 3388.84,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 3785.761,
+          "host_cpu_us": 3599.23,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 3564.586,
+          "host_cpu_us": 3604.17,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 3624.288,
+          "host_cpu_us": 3651.51,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 3310.17,
+          "host_cpu_us": 3345.84,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 3437.633,
+          "host_cpu_us": 3477.59,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 3448.313,
+          "host_cpu_us": 3474.55,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 3035.273,
+          "host_cpu_us": 3059.41,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 3096.025,
+          "host_cpu_us": 3107.29,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 2865.25,
+          "host_cpu_us": 2897.19,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 3089.805,
+          "host_cpu_us": 3118.06,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 3233.348,
+          "host_cpu_us": 3254.72,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 2836.118,
+          "host_cpu_us": 2860.56,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 2879.629,
+          "host_cpu_us": 2909.17,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 2741.716,
+          "host_cpu_us": 2773.6,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 3434.563,
+          "host_cpu_us": 3470.67,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 3100.225,
+          "host_cpu_us": 3132.98,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 3765.911,
+          "host_cpu_us": 3787.51,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 4113.749,
+          "host_cpu_us": 4137.68,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 3754.501,
+          "host_cpu_us": 3783.9,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 3295.789,
+          "host_cpu_us": 3327.21,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 3483.614,
+          "host_cpu_us": 3539.27,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 3767.131,
+          "host_cpu_us": 3814.83,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 3268.708,
+          "host_cpu_us": 3300.99,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 2925.351,
+          "host_cpu_us": 2946.12,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 3001.623,
+          "host_cpu_us": 3030.46,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 3279.489,
+          "host_cpu_us": 3311.35,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 3674.328,
+          "host_cpu_us": 3687.18,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 3481.404,
+          "host_cpu_us": 3509.6,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 3760.121,
+          "host_cpu_us": 3785.44,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 3314.69,
+          "host_cpu_us": 3345.47,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 3642.538,
+          "host_cpu_us": 3662.14,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 3193.077,
+          "host_cpu_us": 3223.36,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 4249.142,
+          "host_cpu_us": 4220.98,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 4034.338,
+          "host_cpu_us": 4077.69,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 3802.652,
+          "host_cpu_us": 3826.55,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 3789.942,
+          "host_cpu_us": 3814.62,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 4091.879,
+          "host_cpu_us": 4077.23,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 6677.081,
+          "host_cpu_us": 6723.31,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 4048.997,
+          "host_cpu_us": 4107.44,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 3531.005,
+          "host_cpu_us": 3555.1,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 3467.903,
+          "host_cpu_us": 3495.63,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 3315.45,
+          "host_cpu_us": 3346.47,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 3445.683,
+          "host_cpu_us": 3476.31,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 3352.55,
+          "host_cpu_us": 3388.95,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 3525.805,
+          "host_cpu_us": 3567.87,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 3439.642,
+          "host_cpu_us": 3466.89,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 3408.412,
+          "host_cpu_us": 3432.37,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 3425.773,
+          "host_cpu_us": 3434.09,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 3496.784,
+          "host_cpu_us": 3522.15,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 2859.559,
+          "host_cpu_us": 2914.07,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 3187.597,
+          "host_cpu_us": 3225.9,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 3135.406,
+          "host_cpu_us": 3180.2,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 3041.853,
+          "host_cpu_us": 3065.34,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 3733.86,
+          "host_cpu_us": 2969.21,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 3534.736,
+          "host_cpu_us": 3568.27,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 3068.444,
+          "host_cpu_us": 3100.93,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 2968.091,
+          "host_cpu_us": 2990.16,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 3177.787,
+          "host_cpu_us": 3208.26,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 3098.865,
+          "host_cpu_us": 3066.56,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 3249.609,
+          "host_cpu_us": 3292.43,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 3426.733,
+          "host_cpu_us": 3449.37,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 3436.253,
+          "host_cpu_us": 3467.46,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 3733.31,
+          "host_cpu_us": 3791.24,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 3924.064,
+          "host_cpu_us": 3971.77,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 3760.861,
+          "host_cpu_us": 3790.73,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 3719.999,
+          "host_cpu_us": 3752.56,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 3427.852,
+          "host_cpu_us": 3465.6,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 3355.15,
+          "host_cpu_us": 3378.12,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 2934.46,
+          "host_cpu_us": 2937.83,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 3285.069,
+          "host_cpu_us": 3125.58,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 3647.598,
+          "host_cpu_us": 3672.43,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 3489.964,
+          "host_cpu_us": 3522.0,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 3620.498,
+          "host_cpu_us": 3653.13,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 3539.806,
+          "host_cpu_us": 3572.33,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 4152.6,
+          "host_cpu_us": 4176.0,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 3819.352,
+          "host_cpu_us": 3841.97,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 3554.646,
+          "host_cpu_us": 3561.98,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 3590.227,
+          "host_cpu_us": 3624.73,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 3301.35,
+          "host_cpu_us": 3314.57,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 3823.082,
+          "host_cpu_us": 3843.44,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 3772.461,
+          "host_cpu_us": 3810.38,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 3609.478,
+          "host_cpu_us": 3640.98,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 4094.229,
+          "host_cpu_us": 3972.27,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 3917.635,
+          "host_cpu_us": 3952.39,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 3849.462,
+          "host_cpu_us": 3876.48,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 3708.5,
+          "host_cpu_us": 3743.61,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 3898.564,
+          "host_cpu_us": 3912.72,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 3593.596,
+          "host_cpu_us": 3637.33,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 3360.531,
+          "host_cpu_us": 3389.63,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 3192.757,
+          "host_cpu_us": 3220.51,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 3279.399,
+          "host_cpu_us": 3313.62,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 3284.859,
+          "host_cpu_us": 3316.58,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 3214.147,
+          "host_cpu_us": 3248.24,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "console": "ttyS0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 73414379.521,
+          "p95": 73988786.667,
+          "maximum": 73988786.667
+        },
+        "download_us": {
+          "count": 3,
+          "median": 32546779.357,
+          "p95": 32566686.917,
+          "maximum": 32566686.917
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 74339179.784,
+          "p95": 74815993.619,
+          "maximum": 74815993.619
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 32507437.835,
+          "p95": 32570792.802,
+          "maximum": 32570792.802
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 0.013622777604647269,
+          "p95": 0.0137362037163511,
+          "maximum": 0.0137362037163511
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 0.03072831736214956,
+          "p95": 0.03187938538682024,
+          "maximum": 0.03187938538682024
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 55012,
+          "download_calls": 312,
+          "upload_us": 73988786.667,
+          "download_us": 31371613.758,
+          "upload_cpu_us": 74815993.619,
+          "download_cpu_us": 31369783.494,
+          "upload_mib_per_s": 0.013517018054356275,
+          "download_mib_per_s": 0.03187938538682024
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 54593,
+          "download_calls": 323,
+          "upload_us": 72808163.438,
+          "download_us": 32566686.917,
+          "upload_cpu_us": 73814035.534,
+          "download_cpu_us": 32570792.802,
+          "upload_mib_per_s": 0.0137362037163511,
+          "download_mib_per_s": 0.030709533571733755
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 54436,
+          "download_calls": 322,
+          "upload_us": 73414379.521,
+          "download_us": 32546779.357,
+          "upload_cpu_us": 74339179.784,
+          "download_cpu_us": 32507437.835,
+          "upload_mib_per_s": 0.013622777604647269,
+          "download_mib_per_s": 0.03072831736214956
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "console": "hvc0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 689.937,
+          "p95": 1143.407,
+          "maximum": 2443.659
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 717.4549999999999,
+          "p95": 1264.7,
+          "maximum": 2444.95
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 578.554,
+          "host_cpu_us": 607.96,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 591.085,
+          "host_cpu_us": 625.9,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 1143.407,
+          "host_cpu_us": 1163.24,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 767.959,
+          "host_cpu_us": 798.84,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 756.179,
+          "host_cpu_us": 780.87,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 673.026,
+          "host_cpu_us": 702.54,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 850.34,
+          "host_cpu_us": 872.95,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 756.778,
+          "host_cpu_us": 769.52,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 800.179,
+          "host_cpu_us": 823.61,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 717.598,
+          "host_cpu_us": 746.84,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 854.23,
+          "host_cpu_us": 875.35,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 736.098,
+          "host_cpu_us": 763.87,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 706.077,
+          "host_cpu_us": 727.11,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 666.796,
+          "host_cpu_us": 695.82,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 675.116,
+          "host_cpu_us": 699.68,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 664.216,
+          "host_cpu_us": 693.23,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 641.705,
+          "host_cpu_us": 674.79,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 480.811,
+          "host_cpu_us": 516.24,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 781.879,
+          "host_cpu_us": 808.57,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 563.633,
+          "host_cpu_us": 596.45,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 591.445,
+          "host_cpu_us": 620.83,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 565.314,
+          "host_cpu_us": 625.61,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 649.035,
+          "host_cpu_us": 661.32,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 531.453,
+          "host_cpu_us": 561.45,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 586.424,
+          "host_cpu_us": 615.25,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 494.652,
+          "host_cpu_us": 528.94,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 537.593,
+          "host_cpu_us": 570.67,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 578.744,
+          "host_cpu_us": 562.91,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 956.623,
+          "host_cpu_us": 1113.4,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 522.043,
+          "host_cpu_us": 542.61,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 631.925,
+          "host_cpu_us": 648.79,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 619.635,
+          "host_cpu_us": 647.83,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 660.916,
+          "host_cpu_us": 692.36,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 685.216,
+          "host_cpu_us": 714.08,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 578.704,
+          "host_cpu_us": 619.98,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 573.174,
+          "host_cpu_us": 591.84,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 805.94,
+          "host_cpu_us": 847.38,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 619.955,
+          "host_cpu_us": 659.59,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 965.603,
+          "host_cpu_us": 998.68,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 649.085,
+          "host_cpu_us": 684.63,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 743.208,
+          "host_cpu_us": 775.07,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 673.446,
+          "host_cpu_us": 645.13,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 895.462,
+          "host_cpu_us": 814.96,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 701.997,
+          "host_cpu_us": 719.84,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 877.611,
+          "host_cpu_us": 913.63,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 614.625,
+          "host_cpu_us": 644.14,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 533.402,
+          "host_cpu_us": 564.53,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 551.033,
+          "host_cpu_us": 588.71,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 687.437,
+          "host_cpu_us": 712.94,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 663.186,
+          "host_cpu_us": 698.3,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 590.615,
+          "host_cpu_us": 622.88,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 606.945,
+          "host_cpu_us": 631.6,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 1071.976,
+          "host_cpu_us": 1125.74,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 1182.739,
+          "host_cpu_us": 1206.79,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 763.099,
+          "host_cpu_us": 789.56,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 615.335,
+          "host_cpu_us": 664.31,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 1016.595,
+          "host_cpu_us": 1046.51,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 792.159,
+          "host_cpu_us": 823.16,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 810.229,
+          "host_cpu_us": 828.84,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 746.338,
+          "host_cpu_us": 777.84,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 629.815,
+          "host_cpu_us": 655.63,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 559.513,
+          "host_cpu_us": 588.42,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 662.006,
+          "host_cpu_us": 687.97,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 661.536,
+          "host_cpu_us": 701.24,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 770.269,
+          "host_cpu_us": 794.05,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 555.464,
+          "host_cpu_us": 593.72,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 743.978,
+          "host_cpu_us": 776.24,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 647.906,
+          "host_cpu_us": 684.5,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 1014.874,
+          "host_cpu_us": 1038.91,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 833.3,
+          "host_cpu_us": 863.8,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 1527.246,
+          "host_cpu_us": 1557.95,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 1701.091,
+          "host_cpu_us": 1737.08,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 2443.659,
+          "host_cpu_us": 2444.95,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 681.597,
+          "host_cpu_us": 713.33,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 1229.2,
+          "host_cpu_us": 1271.59,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 744.478,
+          "host_cpu_us": 785.01,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 621.865,
+          "host_cpu_us": 649.78,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 491.641,
+          "host_cpu_us": 531.28,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 692.437,
+          "host_cpu_us": 716.68,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 583.614,
+          "host_cpu_us": 619.02,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 856.501,
+          "host_cpu_us": 813.92,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 950.353,
+          "host_cpu_us": 1264.7,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 729.827,
+          "host_cpu_us": 767.5,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 1009.594,
+          "host_cpu_us": 1282.56,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 987.104,
+          "host_cpu_us": 992.11,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 776.229,
+          "host_cpu_us": 782.26,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 713.697,
+          "host_cpu_us": 718.23,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 648.056,
+          "host_cpu_us": 643.8,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 547.853,
+          "host_cpu_us": 586.48,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 623.065,
+          "host_cpu_us": 656.64,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 649.265,
+          "host_cpu_us": 676.54,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 559.873,
+          "host_cpu_us": 594.28,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 645.566,
+          "host_cpu_us": 682.9,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 574.634,
+          "host_cpu_us": 632.71,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 852.61,
+          "host_cpu_us": 893.01,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 564.794,
+          "host_cpu_us": 599.62,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 695.886,
+          "host_cpu_us": 744.32,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 588.084,
+          "host_cpu_us": 621.85,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 810.239,
+          "host_cpu_us": 851.73,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 732.237,
+          "host_cpu_us": 758.74,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 828.69,
+          "host_cpu_us": 857.03,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 621.505,
+          "host_cpu_us": 662.03,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 673.566,
+          "host_cpu_us": 714.44,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 506.902,
+          "host_cpu_us": 537.62,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 761.658,
+          "host_cpu_us": 780.5,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 626.025,
+          "host_cpu_us": 702.78,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 801.479,
+          "host_cpu_us": 829.85,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 631.115,
+          "host_cpu_us": 665.71,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 614.195,
+          "host_cpu_us": 635.75,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 589.895,
+          "host_cpu_us": 616.58,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 851.12,
+          "host_cpu_us": 879.19,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 723.447,
+          "host_cpu_us": 751.75,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 985.193,
+          "host_cpu_us": 1018.6,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 684.997,
+          "host_cpu_us": 722.28,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 792.709,
+          "host_cpu_us": 805.19,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 893.421,
+          "host_cpu_us": 916.34,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 1030.395,
+          "host_cpu_us": 1061.7,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 815.249,
+          "host_cpu_us": 849.01,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 1324.912,
+          "host_cpu_us": 1380.84,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 833.89,
+          "host_cpu_us": 867.15,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 990.603,
+          "host_cpu_us": 1027.95,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 807.55,
+          "host_cpu_us": 834.36,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 1123.507,
+          "host_cpu_us": 1130.55,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 720.238,
+          "host_cpu_us": 774.48,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 860.701,
+          "host_cpu_us": 907.88,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 823.94,
+          "host_cpu_us": 832.31,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 606.885,
+          "host_cpu_us": 630.44,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 617.655,
+          "host_cpu_us": 657.78,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "alpine",
+        "cpus": 1,
+        "console": "hvc0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 240450.026,
+          "p95": 304634.133,
+          "maximum": 304634.133
+        },
+        "download_us": {
+          "count": 3,
+          "median": 104244.073,
+          "p95": 118799.814,
+          "maximum": 118799.814
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 247385.17,
+          "p95": 313951.784,
+          "maximum": 313951.784
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 105600.284,
+          "p95": 118933.87,
+          "maximum": 118933.87
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 4.159316519257743,
+          "p95": 6.824717031985025,
+          "maximum": 6.824717031985025
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 9.59390530718954,
+          "p95": 10.012545320509478,
+          "maximum": 10.012545320509478
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 403,
+          "download_calls": 65,
+          "upload_us": 240450.026,
+          "download_us": 99885.467,
+          "upload_cpu_us": 247385.17,
+          "download_cpu_us": 101105.493,
+          "upload_mib_per_s": 4.159316519257743,
+          "download_mib_per_s": 10.012545320509478
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 329,
+          "download_calls": 65,
+          "upload_us": 146542.012,
+          "download_us": 104244.073,
+          "upload_cpu_us": 156658.835,
+          "download_cpu_us": 105600.284,
+          "upload_mib_per_s": 6.824717031985025,
+          "download_mib_per_s": 9.59390530718954
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 425,
+          "download_calls": 65,
+          "upload_us": 304634.133,
+          "download_us": 118799.814,
+          "upload_cpu_us": 313951.784,
+          "download_cpu_us": 118933.87,
+          "upload_mib_per_s": 3.2829799975098455,
+          "download_mib_per_s": 8.418428712335812
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "console": "ttyS0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 3801.877,
+          "p95": 6953.057,
+          "maximum": 9846.187
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 4390.867,
+          "p95": 6323.471,
+          "maximum": 7133.421
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 3109.766,
+          "host_cpu_us": 4061.433,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 3777.681,
+          "host_cpu_us": 3821.029,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 2868.128,
+          "host_cpu_us": 3247.287,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 3452.993,
+          "host_cpu_us": 4279.231,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 3084.034,
+          "host_cpu_us": 3557.761,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 3364.231,
+          "host_cpu_us": 3977.758,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 7448.34,
+          "host_cpu_us": 4657.974,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 3973.895,
+          "host_cpu_us": 4563.389,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 3556.837,
+          "host_cpu_us": 3947.399,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 3294.569,
+          "host_cpu_us": 3823.102,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 3565.105,
+          "host_cpu_us": 4576.232,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 4160.871,
+          "host_cpu_us": 4402.965,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 3837.222,
+          "host_cpu_us": 4091.092,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 5165.555,
+          "host_cpu_us": 5907.121,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 3650.877,
+          "host_cpu_us": 6183.168,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 3496.835,
+          "host_cpu_us": 4820.999,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 3117.876,
+          "host_cpu_us": 4663.996,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 3611.738,
+          "host_cpu_us": 6341.525,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 5891.833,
+          "host_cpu_us": 4975.914,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 5443.752,
+          "host_cpu_us": 6437.218,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 2909.921,
+          "host_cpu_us": 5047.496,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 3842.953,
+          "host_cpu_us": 4177.287,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 3794.372,
+          "host_cpu_us": 4769.587,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 9846.187,
+          "host_cpu_us": 5442.689,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 3580.646,
+          "host_cpu_us": 3993.927,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 3898.374,
+          "host_cpu_us": 4092.07,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 3165.668,
+          "host_cpu_us": 4078.519,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 3461.094,
+          "host_cpu_us": 4010.757,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 3748.872,
+          "host_cpu_us": 3750.421,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 4824.226,
+          "host_cpu_us": 5306.538,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 4034.267,
+          "host_cpu_us": 4328.507,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 4716.892,
+          "host_cpu_us": 4736.239,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 4277.725,
+          "host_cpu_us": 6323.471,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 7493.88,
+          "host_cpu_us": 4747.871,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 3679.479,
+          "host_cpu_us": 4057.408,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 3713.939,
+          "host_cpu_us": 4323.638,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 6057.906,
+          "host_cpu_us": 3757.124,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 3116.854,
+          "host_cpu_us": 3946.481,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 2900.011,
+          "host_cpu_us": 3315.696,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 3289.018,
+          "host_cpu_us": 3895.986,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 5416.709,
+          "host_cpu_us": 4712.603,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 3330.32,
+          "host_cpu_us": 4513.837,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 3751.871,
+          "host_cpu_us": 7133.421,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 4318.134,
+          "host_cpu_us": 4148.097,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 3156.226,
+          "host_cpu_us": 3657.991,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 3938.834,
+          "host_cpu_us": 4718.72,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 3809.382,
+          "host_cpu_us": 4400.921,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 9779.756,
+          "host_cpu_us": 4445.314,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 3342.43,
+          "host_cpu_us": 3877.032,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 3625.749,
+          "host_cpu_us": 4502.921,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 3420.213,
+          "host_cpu_us": 4368.6,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 3537.575,
+          "host_cpu_us": 6318.993,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 4238.452,
+          "host_cpu_us": 4468.442,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 3953.085,
+          "host_cpu_us": 4400.464,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 3776.171,
+          "host_cpu_us": 4558.809,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 4105.56,
+          "host_cpu_us": 4602.791,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 3562.816,
+          "host_cpu_us": 4073.121,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 3639.276,
+          "host_cpu_us": 4501.242,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 3375.07,
+          "host_cpu_us": 4439.14,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 3565.265,
+          "host_cpu_us": 6193.489,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 3880.253,
+          "host_cpu_us": 4267.8,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 4228.542,
+          "host_cpu_us": 4193.769,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 4004.506,
+          "host_cpu_us": 4341.019,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 3253.788,
+          "host_cpu_us": 3862.309,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 2977.653,
+          "host_cpu_us": 3429.646,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 3707.0,
+          "host_cpu_us": 3968.632,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 4272.703,
+          "host_cpu_us": 3845.6,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 3920.495,
+          "host_cpu_us": 5079.771,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 4237.912,
+          "host_cpu_us": 6801.491,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 3687.468,
+          "host_cpu_us": 4082.817,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 3519.935,
+          "host_cpu_us": 4319.552,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 3085.685,
+          "host_cpu_us": 3471.139,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 3846.602,
+          "host_cpu_us": 3904.161,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 6700.681,
+          "host_cpu_us": 5134.031,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 8471.863,
+          "host_cpu_us": 4868.352,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 3317.92,
+          "host_cpu_us": 4186.839,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 4765.275,
+          "host_cpu_us": 6527.088,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 6953.057,
+          "host_cpu_us": 5346.38,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 5048.973,
+          "host_cpu_us": 4606.562,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 3889.074,
+          "host_cpu_us": 4651.16,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 5558.444,
+          "host_cpu_us": 4268.7,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 3699.209,
+          "host_cpu_us": 4590.152,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 3774.602,
+          "host_cpu_us": 4741.257,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 3401.362,
+          "host_cpu_us": 4525.588,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 3160.807,
+          "host_cpu_us": 5754.161,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 3495.114,
+          "host_cpu_us": 4008.443,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 4875.208,
+          "host_cpu_us": 4152.987,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 6674.411,
+          "host_cpu_us": 4611.424,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 5245.785,
+          "host_cpu_us": 4353.599,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 3780.632,
+          "host_cpu_us": 4314.819,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 3446.623,
+          "host_cpu_us": 3934.307,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 3435.813,
+          "host_cpu_us": 4710.049,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 3319.931,
+          "host_cpu_us": 5989.909,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 3929.624,
+          "host_cpu_us": 4200.49,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 3243.518,
+          "host_cpu_us": 3873.328,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 3078.514,
+          "host_cpu_us": 3478.119,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 4559.75,
+          "host_cpu_us": 3914.707,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 3580.555,
+          "host_cpu_us": 4124.572,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 3760.56,
+          "host_cpu_us": 4262.69,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 5336.158,
+          "host_cpu_us": 6621.817,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 6445.885,
+          "host_cpu_us": 5056.039,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 3496.153,
+          "host_cpu_us": 3946.714,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 3247.949,
+          "host_cpu_us": 3537.808,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 3261.159,
+          "host_cpu_us": 3610.383,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 3623.266,
+          "host_cpu_us": 4469.822,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 4613.231,
+          "host_cpu_us": 4715.932,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 7836.078,
+          "host_cpu_us": 4910.12,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 4011.528,
+          "host_cpu_us": 4362.668,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 3838.593,
+          "host_cpu_us": 4324.1,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 5866.041,
+          "host_cpu_us": 4682.432,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 4067.368,
+          "host_cpu_us": 4664.861,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 4495.788,
+          "host_cpu_us": 4940.152,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 6106.328,
+          "host_cpu_us": 4185.222,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 4162.291,
+          "host_cpu_us": 4447.972,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 4206.292,
+          "host_cpu_us": 4633.06,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 4129.849,
+          "host_cpu_us": 4737.169,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 3365.651,
+          "host_cpu_us": 3714.549,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 3894.883,
+          "host_cpu_us": 4192.249,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 5719.916,
+          "host_cpu_us": 4433.114,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 6051.487,
+          "host_cpu_us": 4381.27,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 4137.66,
+          "host_cpu_us": 4813.476,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 3476.934,
+          "host_cpu_us": 3799.68,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 3083.514,
+          "host_cpu_us": 3603.114,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 5710.468,
+          "host_cpu_us": 3577.831,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 4966.658,
+          "host_cpu_us": 5534.272,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 5363.029,
+          "host_cpu_us": 5939.459,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 3575.446,
+          "host_cpu_us": 4002.846,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 4101.659,
+          "host_cpu_us": 4435.222,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "console": "ttyS0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 87131058.841,
+          "p95": 89181335.45,
+          "maximum": 89181335.45
+        },
+        "download_us": {
+          "count": 3,
+          "median": 33187948.743,
+          "p95": 33348995.398,
+          "maximum": 33348995.398
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 94256705.737,
+          "p95": 97598787.599,
+          "maximum": 97598787.599
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 33209107.073,
+          "p95": 33552098.94,
+          "maximum": 33552098.94
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 0.011478200523452697,
+          "p95": 0.012030919771593263,
+          "maximum": 0.012030919771593263
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 0.0301346664399889,
+          "p95": 0.031283142353165865,
+          "maximum": 0.031283142353165865
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 53708,
+          "download_calls": 316,
+          "upload_us": 87131058.841,
+          "download_us": 33187948.743,
+          "upload_cpu_us": 94256705.737,
+          "download_cpu_us": 33003266.295,
+          "upload_mib_per_s": 0.011478200523452697,
+          "download_mib_per_s": 0.0301346664399889
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 53251,
+          "download_calls": 317,
+          "upload_us": 83128121.888,
+          "download_us": 31969543.018,
+          "upload_cpu_us": 91516534.892,
+          "download_cpu_us": 33209107.073,
+          "upload_mib_per_s": 0.012030919771593263,
+          "download_mib_per_s": 0.031283142353165865
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 54319,
+          "download_calls": 329,
+          "upload_us": 89181335.45,
+          "download_us": 33348995.398,
+          "upload_cpu_us": 97598787.599,
+          "download_cpu_us": 33552098.94,
+          "upload_mib_per_s": 0.011214316988541506,
+          "download_mib_per_s": 0.02998914219939987
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "console": "hvc0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 1185.025,
+          "p95": 4399.337,
+          "maximum": 7132.501
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 1788.411,
+          "p95": 4670.012,
+          "maximum": 6549.723
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 1175.649,
+          "host_cpu_us": 1930.072,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 924.122,
+          "host_cpu_us": 1702.712,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 1170.299,
+          "host_cpu_us": 1937.968,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 982.884,
+          "host_cpu_us": 1758.67,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 883.612,
+          "host_cpu_us": 1736.869,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 686.427,
+          "host_cpu_us": 1400.044,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 1682.341,
+          "host_cpu_us": 2186.652,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 5579.505,
+          "host_cpu_us": 1644.702,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 1095.298,
+          "host_cpu_us": 1497.574,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 663.877,
+          "host_cpu_us": 1105.888,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 838.13,
+          "host_cpu_us": 1438.43,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 807.191,
+          "host_cpu_us": 1046.549,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 2761.008,
+          "host_cpu_us": 1749.402,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 1533.307,
+          "host_cpu_us": 1536.249,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 900.451,
+          "host_cpu_us": 1394.301,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 1398.523,
+          "host_cpu_us": 1379.465,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 935.771,
+          "host_cpu_us": 1620.793,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 889.712,
+          "host_cpu_us": 1497.098,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 5689.327,
+          "host_cpu_us": 2520.8,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 1257.449,
+          "host_cpu_us": 1582.129,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 927.683,
+          "host_cpu_us": 1553.296,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 752.818,
+          "host_cpu_us": 1302.709,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 1112.016,
+          "host_cpu_us": 1867.359,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 2130.273,
+          "host_cpu_us": 1967.027,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 4230.662,
+          "host_cpu_us": 2600.133,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 1885.155,
+          "host_cpu_us": 1733.338,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 1724.632,
+          "host_cpu_us": 1910.832,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 1577.817,
+          "host_cpu_us": 1957.531,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 1731.531,
+          "host_cpu_us": 1733.769,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 2300.045,
+          "host_cpu_us": 2400.031,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 4399.337,
+          "host_cpu_us": 4670.012,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 4984.47,
+          "host_cpu_us": 5139.162,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 3981.536,
+          "host_cpu_us": 4849.11,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 1770.323,
+          "host_cpu_us": 2235.621,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 2987.331,
+          "host_cpu_us": 1988.522,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 1369.623,
+          "host_cpu_us": 1381.381,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 924.912,
+          "host_cpu_us": 1447.273,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 872.821,
+          "host_cpu_us": 1851.628,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 842.931,
+          "host_cpu_us": 1328.263,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 727.818,
+          "host_cpu_us": 1292.521,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 1363.254,
+          "host_cpu_us": 2113.022,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 939.542,
+          "host_cpu_us": 1540.882,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 970.484,
+          "host_cpu_us": 1575.151,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 835.1,
+          "host_cpu_us": 1240.089,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 1001.264,
+          "host_cpu_us": 1996.759,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 769.868,
+          "host_cpu_us": 1511.101,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 3131.057,
+          "host_cpu_us": 2124.359,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 1405.335,
+          "host_cpu_us": 2159.108,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 1142.467,
+          "host_cpu_us": 1978.339,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 844.55,
+          "host_cpu_us": 1409.939,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 983.423,
+          "host_cpu_us": 1782.613,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 805.179,
+          "host_cpu_us": 1503.82,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 1056.365,
+          "host_cpu_us": 1893.717,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 729.127,
+          "host_cpu_us": 1353.539,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 1610.319,
+          "host_cpu_us": 2469.329,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 1050.075,
+          "host_cpu_us": 1647.299,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 1134.897,
+          "host_cpu_us": 2202.075,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 1202.12,
+          "host_cpu_us": 1870.708,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 1736.352,
+          "host_cpu_us": 1999.198,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 2987.491,
+          "host_cpu_us": 1681.243,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 1160.078,
+          "host_cpu_us": 1954.628,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 991.154,
+          "host_cpu_us": 1579.951,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 3178.036,
+          "host_cpu_us": 1462.582,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 1588.897,
+          "host_cpu_us": 1390.247,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 869.97,
+          "host_cpu_us": 1859.904,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 662.606,
+          "host_cpu_us": 1274.141,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 5027.351,
+          "host_cpu_us": 6307.209,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 3925.595,
+          "host_cpu_us": 2130.291,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 836.01,
+          "host_cpu_us": 1593.16,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 1206.709,
+          "host_cpu_us": 1823.69,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 1141.627,
+          "host_cpu_us": 2338.053,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 835.479,
+          "host_cpu_us": 1496.158,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 1438.205,
+          "host_cpu_us": 2100.897,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 1057.685,
+          "host_cpu_us": 1794.209,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 4328.994,
+          "host_cpu_us": 2753.22,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 1234.411,
+          "host_cpu_us": 1757.602,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 945.953,
+          "host_cpu_us": 1616.417,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 941.771,
+          "host_cpu_us": 1729.41,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 1788.003,
+          "host_cpu_us": 2452.598,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 7132.501,
+          "host_cpu_us": 5556.119,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 1160.659,
+          "host_cpu_us": 1715.121,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 1034.524,
+          "host_cpu_us": 1476.943,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 926.882,
+          "host_cpu_us": 1390.789,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 2146.923,
+          "host_cpu_us": 2926.147,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 2415.758,
+          "host_cpu_us": 2189.262,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 1922.886,
+          "host_cpu_us": 1620.7,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 1040.086,
+          "host_cpu_us": 1822.212,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 793.999,
+          "host_cpu_us": 1411.079,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 1311.381,
+          "host_cpu_us": 1894.317,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 1532.357,
+          "host_cpu_us": 1687.269,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 1338.402,
+          "host_cpu_us": 2633.83,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 1030.184,
+          "host_cpu_us": 1613.82,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 1070.366,
+          "host_cpu_us": 1873.714,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 769.338,
+          "host_cpu_us": 1268.1,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 2305.957,
+          "host_cpu_us": 2989.302,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 3354.05,
+          "host_cpu_us": 6549.723,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 1701.141,
+          "host_cpu_us": 2556.919,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 1336.181,
+          "host_cpu_us": 1654.799,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 1021.785,
+          "host_cpu_us": 1676.68,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 3454.143,
+          "host_cpu_us": 1510.052,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 2447.32,
+          "host_cpu_us": 1774.638,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 2037.348,
+          "host_cpu_us": 1840.116,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 1182.13,
+          "host_cpu_us": 2102.064,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 942.083,
+          "host_cpu_us": 1546.839,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 1509.596,
+          "host_cpu_us": 2364.011,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 2405.028,
+          "host_cpu_us": 3221.449,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 2177.943,
+          "host_cpu_us": 2125.812,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 823.88,
+          "host_cpu_us": 1396.23,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 1049.137,
+          "host_cpu_us": 1815.108,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 2553.861,
+          "host_cpu_us": 5362.75,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 1062.085,
+          "host_cpu_us": 1692.5,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 860.9,
+          "host_cpu_us": 1534.657,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 3995.546,
+          "host_cpu_us": 2662.892,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 1274.242,
+          "host_cpu_us": 1532.58,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 1362.103,
+          "host_cpu_us": 2274.22,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 1064.215,
+          "host_cpu_us": 1717.77,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 1187.92,
+          "host_cpu_us": 2090.99,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 919.551,
+          "host_cpu_us": 1549.671,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 1262.922,
+          "host_cpu_us": 2111.182,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 1126.206,
+          "host_cpu_us": 1890.639,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 1083.906,
+          "host_cpu_us": 1805.557,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 952.693,
+          "host_cpu_us": 1468.219,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 2041.049,
+          "host_cpu_us": 2314.029,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 798.38,
+          "host_cpu_us": 1394.689,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 5884.443,
+          "host_cpu_us": 4035.049,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 2280.165,
+          "host_cpu_us": 2779.682,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 2564.302,
+          "host_cpu_us": 4297.591,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 1372.983,
+          "host_cpu_us": 2022.903,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "alpine",
+        "cpus": 4,
+        "console": "hvc0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 364993.78,
+          "p95": 505587.335,
+          "maximum": 505587.335
+        },
+        "download_us": {
+          "count": 3,
+          "median": 87884.236,
+          "p95": 128249.609,
+          "maximum": 128249.609
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 458451.435,
+          "p95": 634449.711,
+          "maximum": 634449.711
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 120514.134,
+          "p95": 148346.345,
+          "maximum": 148346.345
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 2.7400679682753877,
+          "p95": 3.426366760177399,
+          "maximum": 3.426366760177399
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 11.379831136015722,
+          "p95": 13.749001778087141,
+          "maximum": 13.749001778087141
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 510,
+          "download_calls": 65,
+          "upload_us": 505587.335,
+          "download_us": 128249.609,
+          "upload_cpu_us": 634449.711,
+          "download_cpu_us": 148346.345,
+          "upload_mib_per_s": 1.9781107950375258,
+          "download_mib_per_s": 7.798135004043201
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 368,
+          "download_calls": 65,
+          "upload_us": 291885.789,
+          "download_us": 87884.236,
+          "upload_cpu_us": 351092.479,
+          "download_cpu_us": 116956.026,
+          "upload_mib_per_s": 3.426366760177399,
+          "download_mib_per_s": 11.379831136015722
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 427,
+          "download_calls": 65,
+          "upload_us": 364993.78,
+          "download_us": 72740.391,
+          "upload_cpu_us": 458451.435,
+          "download_cpu_us": 120514.134,
+          "upload_mib_per_s": 2.7400679682753877,
+          "download_mib_per_s": 13.749001778087141
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "console": "ttyS0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 6802.6185000000005,
+          "p95": 11336.694,
+          "maximum": 32073.092
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 6769.4695,
+          "p95": 11436.131,
+          "maximum": 32082.91
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 8188.318,
+          "host_cpu_us": 8241.579,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 7739.897,
+          "host_cpu_us": 7176.902,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 9214.213,
+          "host_cpu_us": 9152.008,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 5640.115,
+          "host_cpu_us": 5671.769,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 7504.41,
+          "host_cpu_us": 7537.0,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 14435.208,
+          "host_cpu_us": 14489.61,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 12105.781,
+          "host_cpu_us": 12134.68,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 11336.694,
+          "host_cpu_us": 11360.948,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 10024.132,
+          "host_cpu_us": 10060.989,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 10668.718,
+          "host_cpu_us": 10043.48,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 11401.695,
+          "host_cpu_us": 11436.131,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 11497.388,
+          "host_cpu_us": 11520.891,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 9965.4,
+          "host_cpu_us": 9997.591,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 5410.67,
+          "host_cpu_us": 5427.941,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 9292.603,
+          "host_cpu_us": 9324.041,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 7424.029,
+          "host_cpu_us": 6489.531,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 8298.259,
+          "host_cpu_us": 8262.659,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 5233.465,
+          "host_cpu_us": 5246.071,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 6203.54,
+          "host_cpu_us": 6247.44,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 7598.533,
+          "host_cpu_us": 7623.74,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 5936.743,
+          "host_cpu_us": 5972.972,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 7205.395,
+          "host_cpu_us": 7210.009,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 5958.453,
+          "host_cpu_us": 5973.63,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 5923.772,
+          "host_cpu_us": 5947.288,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 5201.396,
+          "host_cpu_us": 5224.048,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 6867.976,
+          "host_cpu_us": 6911.099,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 7290.877,
+          "host_cpu_us": 7325.381,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 5938.393,
+          "host_cpu_us": 5949.019,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 6687.121,
+          "host_cpu_us": 6719.511,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 7023.078,
+          "host_cpu_us": 7039.43,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 4841.107,
+          "host_cpu_us": 4869.839,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 6890.406,
+          "host_cpu_us": 6923.63,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 7153.551,
+          "host_cpu_us": 7174.638,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 4667.443,
+          "host_cpu_us": 4689.87,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 7367.787,
+          "host_cpu_us": 7397.549,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 6440.766,
+          "host_cpu_us": 6478.809,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 6039.286,
+          "host_cpu_us": 6065.041,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 7736.416,
+          "host_cpu_us": 7759.672,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 6616.88,
+          "host_cpu_us": 6634.691,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 5798.638,
+          "host_cpu_us": 5829.98,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 10531.544,
+          "host_cpu_us": 7832.562,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 2989.173,
+          "host_cpu_us": 3022.008,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 4209.452,
+          "host_cpu_us": 4242.9,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 5972.904,
+          "host_cpu_us": 5999.172,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 6796.884,
+          "host_cpu_us": 6843.479,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 5716.828,
+          "host_cpu_us": 5740.271,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 5316.188,
+          "host_cpu_us": 5350.001,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 6076.937,
+          "host_cpu_us": 6104.8,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 5184.084,
+          "host_cpu_us": 5208.629,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 6257.271,
+          "host_cpu_us": 6280.138,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 6081.767,
+          "host_cpu_us": 6071.299,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 5342.758,
+          "host_cpu_us": 5373.011,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 6509.587,
+          "host_cpu_us": 6550.979,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 5313.387,
+          "host_cpu_us": 5343.301,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 5373.758,
+          "host_cpu_us": 5398.819,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 6159.038,
+          "host_cpu_us": 6193.71,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 5146.033,
+          "host_cpu_us": 5172.27,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 5190.944,
+          "host_cpu_us": 5209.632,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 6098.156,
+          "host_cpu_us": 6137.388,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 5885.422,
+          "host_cpu_us": 5838.819,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 9828.227,
+          "host_cpu_us": 12873.128,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 7186.053,
+          "host_cpu_us": 7212.471,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 7004.108,
+          "host_cpu_us": 7032.56,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 7209.464,
+          "host_cpu_us": 7235.501,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 7140.181,
+          "host_cpu_us": 7178.359,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 6537.618,
+          "host_cpu_us": 6557.11,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 6538.817,
+          "host_cpu_us": 6584.18,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 7863.869,
+          "host_cpu_us": 7911.459,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 6474.267,
+          "host_cpu_us": 6502.23,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 5940.023,
+          "host_cpu_us": 5979.429,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 32073.092,
+          "host_cpu_us": 32082.91,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 5718.518,
+          "host_cpu_us": 5748.0,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 6827.364,
+          "host_cpu_us": 6862.17,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 4938.24,
+          "host_cpu_us": 4969.659,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 6018.684,
+          "host_cpu_us": 6032.121,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 6560.588,
+          "host_cpu_us": 6580.56,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 4834.106,
+          "host_cpu_us": 4862.301,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 6950.647,
+          "host_cpu_us": 7194.44,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 7674.465,
+          "host_cpu_us": 7693.909,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 5213.135,
+          "host_cpu_us": 5243.351,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 5922.432,
+          "host_cpu_us": 5966.42,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 6527.238,
+          "host_cpu_us": 6543.51,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 6885.705,
+          "host_cpu_us": 6947.062,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 5398.3,
+          "host_cpu_us": 5420.1,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 6764.923,
+          "host_cpu_us": 6798.558,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 6590.759,
+          "host_cpu_us": 6630.309,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 7169.123,
+          "host_cpu_us": 7200.959,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 7295.647,
+          "host_cpu_us": 7345.34,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 8914.564,
+          "host_cpu_us": 8940.459,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 3736.62,
+          "host_cpu_us": 3759.42,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 6808.353,
+          "host_cpu_us": 6850.28,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 7523.672,
+          "host_cpu_us": 7515.739,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 7842.058,
+          "host_cpu_us": 7873.86,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 8706.55,
+          "host_cpu_us": 8732.212,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 11611.98,
+          "host_cpu_us": 11652.101,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 10732.007,
+          "host_cpu_us": 10755.569,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 6938.677,
+          "host_cpu_us": 6964.281,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 7090.43,
+          "host_cpu_us": 7107.989,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 6104.727,
+          "host_cpu_us": 6133.86,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 7529.4,
+          "host_cpu_us": 7554.42,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 6833.574,
+          "host_cpu_us": 5509.52,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 7889.39,
+          "host_cpu_us": 7935.161,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 8995.806,
+          "host_cpu_us": 9031.879,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 7367.758,
+          "host_cpu_us": 7310.16,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 7744.827,
+          "host_cpu_us": 8078.691,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 6703.721,
+          "host_cpu_us": 6740.381,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 7498.641,
+          "host_cpu_us": 7521.238,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 5763.8,
+          "host_cpu_us": 5796.012,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 7565.482,
+          "host_cpu_us": 7603.26,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 7474.62,
+          "host_cpu_us": 7433.54,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 9832.948,
+          "host_cpu_us": 10021.389,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 7750.427,
+          "host_cpu_us": 7778.141,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 7397.498,
+          "host_cpu_us": 7427.159,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 9623.651,
+          "host_cpu_us": 9655.629,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 9780.876,
+          "host_cpu_us": 9812.47,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 7541.192,
+          "host_cpu_us": 7581.06,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 6914.566,
+          "host_cpu_us": 6951.4,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 6302.222,
+          "host_cpu_us": 6342.849,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 7953.602,
+          "host_cpu_us": 7979.45,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 5634.407,
+          "host_cpu_us": 5643.241,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 3337.26,
+          "host_cpu_us": 3370.729,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 2796.236,
+          "host_cpu_us": 2827.55,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 2832.088,
+          "host_cpu_us": 2862.5,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 2851.559,
+          "host_cpu_us": 2881.619,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 3334.109,
+          "host_cpu_us": 3373.469,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 3444.382,
+          "host_cpu_us": 3480.049,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 3092.094,
+          "host_cpu_us": 3125.149,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 3054.285,
+          "host_cpu_us": 3062.81,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "console": "ttyS0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 65051579.507,
+          "p95": 66009151.478,
+          "maximum": 66009151.478
+        },
+        "download_us": {
+          "count": 3,
+          "median": 28207694.037,
+          "p95": 28409105.837,
+          "maximum": 28409105.837
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 64954179.219,
+          "p95": 66326148.173,
+          "maximum": 66326148.173
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 28204709.468,
+          "p95": 28344964.797,
+          "maximum": 28344964.797
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 0.015374073508701435,
+          "p95": 0.015415211512514874,
+          "maximum": 0.015415211512514874
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 0.03545514085220556,
+          "p95": 0.03585538775213276,
+          "maximum": 0.03585538775213276
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 48577,
+          "download_calls": 274,
+          "upload_us": 66009151.478,
+          "download_us": 27892816.893,
+          "upload_cpu_us": 66326148.173,
+          "download_cpu_us": 27873027.208,
+          "upload_mib_per_s": 0.015151047132170407,
+          "download_mib_per_s": 0.03585538775213276
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 49038,
+          "download_calls": 283,
+          "upload_us": 65051579.507,
+          "download_us": 28409105.837,
+          "upload_cpu_us": 64123842.339,
+          "download_cpu_us": 28344964.797,
+          "upload_mib_per_s": 0.015374073508701435,
+          "download_mib_per_s": 0.035203774836700924
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 48381,
+          "download_calls": 280,
+          "upload_us": 64877978.767,
+          "download_us": 28207694.037,
+          "upload_cpu_us": 64954179.219,
+          "download_cpu_us": 28204709.468,
+          "upload_mib_per_s": 0.015415211512514874,
+          "download_mib_per_s": 0.03545514085220556
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "console": "hvc0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 1862.8,
+          "p95": 4382.006,
+          "maximum": 10657.697
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 1871.325,
+          "p95": 3952.161,
+          "maximum": 10701.87
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 2645.083,
+          "host_cpu_us": 2680.75,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 5226.387,
+          "host_cpu_us": 1873.961,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 2035.678,
+          "host_cpu_us": 2075.461,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 3417.432,
+          "host_cpu_us": 3444.872,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 2037.409,
+          "host_cpu_us": 2074.2,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 10657.697,
+          "host_cpu_us": 10701.87,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 1814.773,
+          "host_cpu_us": 1838.539,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 1835.794,
+          "host_cpu_us": 1870.51,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 1831.074,
+          "host_cpu_us": 1858.791,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 599.325,
+          "host_cpu_us": 633.238,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 2019.619,
+          "host_cpu_us": 2033.85,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 1476.607,
+          "host_cpu_us": 1499.149,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 2881.34,
+          "host_cpu_us": 2112.978,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 3927.055,
+          "host_cpu_us": 3952.161,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 2376.577,
+          "host_cpu_us": 2410.36,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 5052.402,
+          "host_cpu_us": 5069.357,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 2124.091,
+          "host_cpu_us": 2161.108,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 1888.645,
+          "host_cpu_us": 1920.73,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 2188.544,
+          "host_cpu_us": 2226.059,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 3725.769,
+          "host_cpu_us": 3684.591,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 1941.638,
+          "host_cpu_us": 1969.179,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 2870.248,
+          "host_cpu_us": 2905.62,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 1380.174,
+          "host_cpu_us": 1397.54,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 1996.529,
+          "host_cpu_us": 2033.652,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 2800.407,
+          "host_cpu_us": 2840.231,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 4130.281,
+          "host_cpu_us": 4157.718,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 4678.153,
+          "host_cpu_us": 4718.761,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 2846.028,
+          "host_cpu_us": 2872.779,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 3164.797,
+          "host_cpu_us": 3195.028,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 3496.324,
+          "host_cpu_us": 3553.21,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 4382.006,
+          "host_cpu_us": 4409.741,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 1713.132,
+          "host_cpu_us": 1743.469,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 3850.112,
+          "host_cpu_us": 3881.947,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 2837.708,
+          "host_cpu_us": 2863.549,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 2402.167,
+          "host_cpu_us": 2435.502,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 2790.537,
+          "host_cpu_us": 2809.16,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 1639.67,
+          "host_cpu_us": 1691.81,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 2663.566,
+          "host_cpu_us": 2697.127,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 1902.636,
+          "host_cpu_us": 1948.471,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 1968.768,
+          "host_cpu_us": 2006.619,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 1675.841,
+          "host_cpu_us": 1718.801,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 1189.198,
+          "host_cpu_us": 1222.03,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 577.174,
+          "host_cpu_us": 609.629,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 1382.365,
+          "host_cpu_us": 1383.47,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 1676.459,
+          "host_cpu_us": 1719.118,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 1550.027,
+          "host_cpu_us": 1579.46,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 1011.834,
+          "host_cpu_us": 1038.659,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 1274.811,
+          "host_cpu_us": 1301.029,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 1868.165,
+          "host_cpu_us": 1882.94,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 459.192,
+          "host_cpu_us": 497.079,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 1972.007,
+          "host_cpu_us": 2002.052,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 1806.733,
+          "host_cpu_us": 1841.22,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 1254.391,
+          "host_cpu_us": 1262.56,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 5038.921,
+          "host_cpu_us": 5092.89,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 1607.259,
+          "host_cpu_us": 1639.98,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 1190.059,
+          "host_cpu_us": 1218.09,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 1836.713,
+          "host_cpu_us": 1872.14,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 1907.256,
+          "host_cpu_us": 1840.639,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 2401.768,
+          "host_cpu_us": 2413.101,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 1842.334,
+          "host_cpu_us": 1867.669,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 1239.739,
+          "host_cpu_us": 1274.23,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 2013.78,
+          "host_cpu_us": 2045.989,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 900.451,
+          "host_cpu_us": 926.71,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 2054.7,
+          "host_cpu_us": 2095.468,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 1675.309,
+          "host_cpu_us": 1741.44,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 1717.69,
+          "host_cpu_us": 1705.591,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 1874.725,
+          "host_cpu_us": 1937.469,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 2578.422,
+          "host_cpu_us": 2639.661,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 2422.689,
+          "host_cpu_us": 2454.408,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 1195.939,
+          "host_cpu_us": 1237.579,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 2098.18,
+          "host_cpu_us": 2134.838,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 2422.469,
+          "host_cpu_us": 2450.39,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 1743.263,
+          "host_cpu_us": 1770.289,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 1701.841,
+          "host_cpu_us": 1731.501,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 803.568,
+          "host_cpu_us": 843.99,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 1470.327,
+          "host_cpu_us": 1497.83,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 2351.856,
+          "host_cpu_us": 2387.299,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 974.914,
+          "host_cpu_us": 999.94,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 1521.566,
+          "host_cpu_us": 1526.361,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 1844.965,
+          "host_cpu_us": 1880.57,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 2495.591,
+          "host_cpu_us": 2523.001,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 932.263,
+          "host_cpu_us": 957.96,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 2234.363,
+          "host_cpu_us": 2272.331,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 1739.701,
+          "host_cpu_us": 1768.23,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 1040.916,
+          "host_cpu_us": 1066.761,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 2400.288,
+          "host_cpu_us": 2426.241,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 1587.449,
+          "host_cpu_us": 1609.771,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 1457.556,
+          "host_cpu_us": 1480.988,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 1828.524,
+          "host_cpu_us": 1849.831,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 1805.633,
+          "host_cpu_us": 1838.341,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 1614.309,
+          "host_cpu_us": 1633.69,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 2097.02,
+          "host_cpu_us": 2128.219,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 2136.43,
+          "host_cpu_us": 2179.939,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 878.531,
+          "host_cpu_us": 897.149,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 2347.417,
+          "host_cpu_us": 2380.747,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 1596.458,
+          "host_cpu_us": 1641.479,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 2358.707,
+          "host_cpu_us": 2387.419,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 657.256,
+          "host_cpu_us": 687.739,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 1497.356,
+          "host_cpu_us": 1463.58,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 2141.873,
+          "host_cpu_us": 2180.659,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 997.375,
+          "host_cpu_us": 1029.79,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 2430.628,
+          "host_cpu_us": 2434.929,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 1168.428,
+          "host_cpu_us": 1204.688,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 2346.228,
+          "host_cpu_us": 2293.472,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 1857.435,
+          "host_cpu_us": 1870.101,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 1819.514,
+          "host_cpu_us": 1844.809,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 1440.704,
+          "host_cpu_us": 1443.221,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 1929.675,
+          "host_cpu_us": 1959.408,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 1913.457,
+          "host_cpu_us": 881.96,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 2269.874,
+          "host_cpu_us": 2297.54,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 770.509,
+          "host_cpu_us": 810.84,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 1541.637,
+          "host_cpu_us": 1569.061,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 796.69,
+          "host_cpu_us": 841.6,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 1546.179,
+          "host_cpu_us": 1587.53,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 2236.793,
+          "host_cpu_us": 2257.298,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 1189.938,
+          "host_cpu_us": 1218.61,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 3056.274,
+          "host_cpu_us": 3079.099,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 668.266,
+          "host_cpu_us": 698.018,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 3020.912,
+          "host_cpu_us": 3046.931,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 1160.668,
+          "host_cpu_us": 1202.621,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 1782.093,
+          "host_cpu_us": 1799.502,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 1349.952,
+          "host_cpu_us": 1375.539,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 1557.909,
+          "host_cpu_us": 1582.399,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 511.303,
+          "host_cpu_us": 537.308,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 2068.21,
+          "host_cpu_us": 2073.751,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 2232.604,
+          "host_cpu_us": 2513.01,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 825.57,
+          "host_cpu_us": 848.05,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 5243.625,
+          "host_cpu_us": 2536.18,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 1,
+        "console": "hvc0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 235468.94,
+          "p95": 597026.017,
+          "maximum": 597026.017
+        },
+        "download_us": {
+          "count": 3,
+          "median": 114042.907,
+          "p95": 301361.607,
+          "maximum": 301361.607
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 248234.891,
+          "p95": 607602.225,
+          "maximum": 607602.225
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 115811.01,
+          "p95": 296494.874,
+          "maximum": 296494.874
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 4.247302277734609,
+          "p95": 5.029750156268833,
+          "maximum": 5.029750156268833
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 8.769574465492658,
+          "p95": 9.172004987361687,
+          "maximum": 9.172004987361687
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1052779,
+          "upload_calls": 664,
+          "download_calls": 65,
+          "upload_us": 597026.017,
+          "download_us": 301361.607,
+          "upload_cpu_us": 607602.225,
+          "download_cpu_us": 296494.874,
+          "upload_mib_per_s": 1.6751493849852677,
+          "download_mib_per_s": 3.3186303164283095
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1052796,
+          "upload_calls": 402,
+          "download_calls": 65,
+          "upload_us": 235468.94,
+          "download_us": 109039.165,
+          "upload_cpu_us": 248234.891,
+          "download_cpu_us": 110062.913,
+          "upload_mib_per_s": 4.247302277734609,
+          "download_mib_per_s": 9.172004987361687
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1052760,
+          "upload_calls": 357,
+          "download_calls": 65,
+          "upload_us": 198838.458,
+          "download_us": 114042.907,
+          "upload_cpu_us": 224254.66,
+          "download_cpu_us": 115811.01,
+          "upload_mib_per_s": 5.029750156268833,
+          "download_mib_per_s": 8.769574465492658
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "console": "ttyS0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 2783.5069999999996,
+          "p95": 3571.197,
+          "maximum": 4158.079
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 3629.301,
+          "p95": 5357.425,
+          "maximum": 6138.547
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 2738.335,
+          "host_cpu_us": 4225.946,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 2821.418,
+          "host_cpu_us": 5614.421,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 2829.399,
+          "host_cpu_us": 3768.289,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 2647.874,
+          "host_cpu_us": 3703.381,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 2558.992,
+          "host_cpu_us": 3544.724,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 2750.358,
+          "host_cpu_us": 3858.493,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 2670.564,
+          "host_cpu_us": 3386.94,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 3310.48,
+          "host_cpu_us": 4569.964,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 2535.821,
+          "host_cpu_us": 4035.084,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 2436.149,
+          "host_cpu_us": 4703.854,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 2637.775,
+          "host_cpu_us": 3622.643,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 2431.258,
+          "host_cpu_us": 3218.73,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 2438.87,
+          "host_cpu_us": 3748.026,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 2732.316,
+          "host_cpu_us": 5339.614,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 2534.13,
+          "host_cpu_us": 3675.203,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 2523.431,
+          "host_cpu_us": 3636.981,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 2409.408,
+          "host_cpu_us": 3120.657,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 2400.218,
+          "host_cpu_us": 3545.191,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 2492.1,
+          "host_cpu_us": 3508.113,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 2551.742,
+          "host_cpu_us": 3613.499,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 2533.641,
+          "host_cpu_us": 3303.87,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 2512.581,
+          "host_cpu_us": 3635.959,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 2687.125,
+          "host_cpu_us": 3952.499,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 2501.4,
+          "host_cpu_us": 3260.83,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 2466.64,
+          "host_cpu_us": 2840.379,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 2527.19,
+          "host_cpu_us": 3302.055,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 2515.071,
+          "host_cpu_us": 2957.86,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 2717.675,
+          "host_cpu_us": 3513.959,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 2283.785,
+          "host_cpu_us": 2754.883,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 2367.907,
+          "host_cpu_us": 2950.031,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 2329.247,
+          "host_cpu_us": 2927.499,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 2790.957,
+          "host_cpu_us": 3446.855,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 2509.719,
+          "host_cpu_us": 3310.19,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 2924.49,
+          "host_cpu_us": 3428.998,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 2548.172,
+          "host_cpu_us": 3544.781,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 2523.581,
+          "host_cpu_us": 2920.331,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 2620.474,
+          "host_cpu_us": 4057.233,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 2882.47,
+          "host_cpu_us": 5445.018,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 2852.599,
+          "host_cpu_us": 3387.739,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 3066.834,
+          "host_cpu_us": 3681.021,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 3157.596,
+          "host_cpu_us": 3884.445,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 2997.712,
+          "host_cpu_us": 3927.118,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 3006.073,
+          "host_cpu_us": 4150.69,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 3211.497,
+          "host_cpu_us": 5849.652,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 2660.344,
+          "host_cpu_us": 3790.499,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 2920.85,
+          "host_cpu_us": 5357.425,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 2799.328,
+          "host_cpu_us": 3459.11,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 2539.151,
+          "host_cpu_us": 3099.982,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 2625.303,
+          "host_cpu_us": 3384.872,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 2798.238,
+          "host_cpu_us": 3495.275,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 2405.418,
+          "host_cpu_us": 2869.647,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 2570.692,
+          "host_cpu_us": 3311.034,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 2601.691,
+          "host_cpu_us": 3045.462,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 2973.792,
+          "host_cpu_us": 3715.901,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 3023.783,
+          "host_cpu_us": 3573.07,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 2537.081,
+          "host_cpu_us": 2966.179,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 2535.781,
+          "host_cpu_us": 3746.705,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 2886.51,
+          "host_cpu_us": 5181.121,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 2598.303,
+          "host_cpu_us": 2998.75,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 2507.55,
+          "host_cpu_us": 3159.501,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 2932.311,
+          "host_cpu_us": 3266.146,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 2379.547,
+          "host_cpu_us": 2969.676,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 2610.733,
+          "host_cpu_us": 3441.217,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 3115.826,
+          "host_cpu_us": 4029.638,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 2694.606,
+          "host_cpu_us": 3309.117,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 3134.596,
+          "host_cpu_us": 3641.323,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 2868.209,
+          "host_cpu_us": 3510.8,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 3085.154,
+          "host_cpu_us": 4052.946,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 2798.987,
+          "host_cpu_us": 4026.719,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 2972.532,
+          "host_cpu_us": 5461.17,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 2866.069,
+          "host_cpu_us": 3497.882,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 2669.225,
+          "host_cpu_us": 3409.909,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 2648.364,
+          "host_cpu_us": 3273.891,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 2735.017,
+          "host_cpu_us": 3392.483,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 2649.354,
+          "host_cpu_us": 3252.437,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 2909.22,
+          "host_cpu_us": 3806.697,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 2580.772,
+          "host_cpu_us": 3074.141,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 2577.082,
+          "host_cpu_us": 3361.86,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 2761.727,
+          "host_cpu_us": 3434.538,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 3611.167,
+          "host_cpu_us": 4632.828,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 2839.44,
+          "host_cpu_us": 3323.36,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 2675.474,
+          "host_cpu_us": 3249.629,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 2524.141,
+          "host_cpu_us": 3421.008,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 2389.168,
+          "host_cpu_us": 3071.298,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 2449.12,
+          "host_cpu_us": 2834.1,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 2570.462,
+          "host_cpu_us": 3390.34,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 2495.06,
+          "host_cpu_us": 2815.358,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 2636.613,
+          "host_cpu_us": 3484.978,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 2597.513,
+          "host_cpu_us": 2862.895,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 2511.69,
+          "host_cpu_us": 3377.403,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 3046.393,
+          "host_cpu_us": 3726.808,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 2672.525,
+          "host_cpu_us": 3137.23,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 2776.057,
+          "host_cpu_us": 3514.404,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 3071.163,
+          "host_cpu_us": 3891.01,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 3081.693,
+          "host_cpu_us": 3770.06,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 3344.511,
+          "host_cpu_us": 4154.514,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 3300.16,
+          "host_cpu_us": 4035.959,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 3291.529,
+          "host_cpu_us": 3991.828,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 2794.907,
+          "host_cpu_us": 3758.773,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 4158.079,
+          "host_cpu_us": 6138.547,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 2740.356,
+          "host_cpu_us": 3339.492,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 3113.886,
+          "host_cpu_us": 3660.511,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 2992.821,
+          "host_cpu_us": 3641.33,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 3854.194,
+          "host_cpu_us": 4691.935,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 3389.663,
+          "host_cpu_us": 3793.894,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 3227.419,
+          "host_cpu_us": 4034.761,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 3258.528,
+          "host_cpu_us": 3730.35,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 3818.021,
+          "host_cpu_us": 4356.563,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 2866.359,
+          "host_cpu_us": 3372.413,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 2840.418,
+          "host_cpu_us": 3677.626,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 2818.778,
+          "host_cpu_us": 3381.271,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 3106.075,
+          "host_cpu_us": 3683.872,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 3782.992,
+          "host_cpu_us": 4325.563,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 3406.162,
+          "host_cpu_us": 4127.89,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 3223.136,
+          "host_cpu_us": 3710.525,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 3428.263,
+          "host_cpu_us": 3791.228,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 3330.541,
+          "host_cpu_us": 3912.832,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 3571.197,
+          "host_cpu_us": 4036.768,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 3247.019,
+          "host_cpu_us": 3665.731,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 3070.864,
+          "host_cpu_us": 3764.271,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 2927.31,
+          "host_cpu_us": 3496.198,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 3146.476,
+          "host_cpu_us": 3712.662,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 3857.933,
+          "host_cpu_us": 5460.697,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 3082.455,
+          "host_cpu_us": 3745.25,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 3160.817,
+          "host_cpu_us": 3513.79,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 3308.289,
+          "host_cpu_us": 3815.686,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 3185.856,
+          "host_cpu_us": 3819.901,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 3427.651,
+          "host_cpu_us": 4224.82,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "console": "ttyS0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 70943177.906,
+          "p95": 71869399.08,
+          "maximum": 71869399.08
+        },
+        "download_us": {
+          "count": 3,
+          "median": 28141314.819,
+          "p95": 29230240.632,
+          "maximum": 29230240.632
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 81860168.748,
+          "p95": 82332920.291,
+          "maximum": 82332920.291
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 29681284.218,
+          "p95": 31553065.307,
+          "maximum": 31553065.307
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 0.014097307094459466,
+          "p95": 0.014303953708440285,
+          "maximum": 0.014303953708440285
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 0.03553877178910338,
+          "p95": 0.03652845168231083,
+          "maximum": 0.03652845168231083
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1048689,
+          "upload_calls": 46097,
+          "download_calls": 272,
+          "upload_us": 69918274.736,
+          "download_us": 27378870.966,
+          "upload_cpu_us": 81860168.748,
+          "download_cpu_us": 27866449.035,
+          "upload_mib_per_s": 0.014303953708440285,
+          "download_mib_per_s": 0.03652845168231083
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1048689,
+          "upload_calls": 46841,
+          "download_calls": 288,
+          "upload_us": 71869399.08,
+          "download_us": 29230240.632,
+          "upload_cpu_us": 82332920.291,
+          "download_cpu_us": 29681284.218,
+          "upload_mib_per_s": 0.013915627207130308,
+          "download_mib_per_s": 0.0342148317486952
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1048689,
+          "upload_calls": 47526,
+          "download_calls": 279,
+          "upload_us": 70943177.906,
+          "download_us": 28141314.819,
+          "upload_cpu_us": 81207533.327,
+          "download_cpu_us": 31553065.307,
+          "upload_mib_per_s": 0.014097307094459466,
+          "download_mib_per_s": 0.03553877178910338
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "console": "hvc0"
+      },
+      "summary": {
+        "reply_us": {
+          "count": 128,
+          "median": 863.761,
+          "p95": 1199.069,
+          "maximum": 2942.53
+        },
+        "host_cpu_us": {
+          "count": 128,
+          "median": 1770.5775,
+          "p95": 2328.893,
+          "maximum": 3266.652
+        }
+      },
+      "samples": [
+        {
+          "seq": 2,
+          "reply_us": 1338.282,
+          "host_cpu_us": 2123.281,
+          "calls": 1
+        },
+        {
+          "seq": 3,
+          "reply_us": 958.652,
+          "host_cpu_us": 1911.15,
+          "calls": 1
+        },
+        {
+          "seq": 4,
+          "reply_us": 976.184,
+          "host_cpu_us": 1708.251,
+          "calls": 1
+        },
+        {
+          "seq": 5,
+          "reply_us": 997.544,
+          "host_cpu_us": 2090.329,
+          "calls": 1
+        },
+        {
+          "seq": 6,
+          "reply_us": 722.847,
+          "host_cpu_us": 1525.01,
+          "calls": 1
+        },
+        {
+          "seq": 7,
+          "reply_us": 546.073,
+          "host_cpu_us": 1209.449,
+          "calls": 1
+        },
+        {
+          "seq": 8,
+          "reply_us": 933.272,
+          "host_cpu_us": 2136.269,
+          "calls": 1
+        },
+        {
+          "seq": 9,
+          "reply_us": 719.987,
+          "host_cpu_us": 1545.309,
+          "calls": 1
+        },
+        {
+          "seq": 10,
+          "reply_us": 801.088,
+          "host_cpu_us": 1798.292,
+          "calls": 1
+        },
+        {
+          "seq": 11,
+          "reply_us": 549.553,
+          "host_cpu_us": 1189.68,
+          "calls": 1
+        },
+        {
+          "seq": 12,
+          "reply_us": 1302.371,
+          "host_cpu_us": 2144.971,
+          "calls": 1
+        },
+        {
+          "seq": 13,
+          "reply_us": 947.612,
+          "host_cpu_us": 1864.522,
+          "calls": 1
+        },
+        {
+          "seq": 14,
+          "reply_us": 1097.517,
+          "host_cpu_us": 2080.303,
+          "calls": 1
+        },
+        {
+          "seq": 15,
+          "reply_us": 717.449,
+          "host_cpu_us": 1842.573,
+          "calls": 1
+        },
+        {
+          "seq": 16,
+          "reply_us": 895.142,
+          "host_cpu_us": 1843.269,
+          "calls": 1
+        },
+        {
+          "seq": 17,
+          "reply_us": 535.412,
+          "host_cpu_us": 1345.01,
+          "calls": 1
+        },
+        {
+          "seq": 18,
+          "reply_us": 791.028,
+          "host_cpu_us": 1984.782,
+          "calls": 1
+        },
+        {
+          "seq": 19,
+          "reply_us": 627.515,
+          "host_cpu_us": 1479.442,
+          "calls": 1
+        },
+        {
+          "seq": 20,
+          "reply_us": 769.188,
+          "host_cpu_us": 1981.0,
+          "calls": 1
+        },
+        {
+          "seq": 21,
+          "reply_us": 648.234,
+          "host_cpu_us": 1682.989,
+          "calls": 1
+        },
+        {
+          "seq": 22,
+          "reply_us": 688.016,
+          "host_cpu_us": 1605.79,
+          "calls": 1
+        },
+        {
+          "seq": 23,
+          "reply_us": 570.094,
+          "host_cpu_us": 1408.712,
+          "calls": 1
+        },
+        {
+          "seq": 24,
+          "reply_us": 810.491,
+          "host_cpu_us": 1790.1,
+          "calls": 1
+        },
+        {
+          "seq": 25,
+          "reply_us": 765.929,
+          "host_cpu_us": 1849.191,
+          "calls": 1
+        },
+        {
+          "seq": 26,
+          "reply_us": 900.071,
+          "host_cpu_us": 1875.409,
+          "calls": 1
+        },
+        {
+          "seq": 27,
+          "reply_us": 687.275,
+          "host_cpu_us": 1653.161,
+          "calls": 1
+        },
+        {
+          "seq": 28,
+          "reply_us": 642.584,
+          "host_cpu_us": 1340.771,
+          "calls": 1
+        },
+        {
+          "seq": 29,
+          "reply_us": 601.614,
+          "host_cpu_us": 1375.369,
+          "calls": 1
+        },
+        {
+          "seq": 30,
+          "reply_us": 623.904,
+          "host_cpu_us": 1365.349,
+          "calls": 1
+        },
+        {
+          "seq": 31,
+          "reply_us": 627.655,
+          "host_cpu_us": 1413.951,
+          "calls": 1
+        },
+        {
+          "seq": 32,
+          "reply_us": 1151.298,
+          "host_cpu_us": 2379.981,
+          "calls": 1
+        },
+        {
+          "seq": 33,
+          "reply_us": 748.778,
+          "host_cpu_us": 1470.294,
+          "calls": 1
+        },
+        {
+          "seq": 34,
+          "reply_us": 981.613,
+          "host_cpu_us": 1930.957,
+          "calls": 1
+        },
+        {
+          "seq": 35,
+          "reply_us": 695.506,
+          "host_cpu_us": 1241.462,
+          "calls": 1
+        },
+        {
+          "seq": 36,
+          "reply_us": 807.539,
+          "host_cpu_us": 1516.822,
+          "calls": 1
+        },
+        {
+          "seq": 37,
+          "reply_us": 805.688,
+          "host_cpu_us": 1422.938,
+          "calls": 1
+        },
+        {
+          "seq": 38,
+          "reply_us": 1044.405,
+          "host_cpu_us": 1960.417,
+          "calls": 1
+        },
+        {
+          "seq": 39,
+          "reply_us": 874.83,
+          "host_cpu_us": 1830.411,
+          "calls": 1
+        },
+        {
+          "seq": 40,
+          "reply_us": 852.609,
+          "host_cpu_us": 1643.69,
+          "calls": 1
+        },
+        {
+          "seq": 41,
+          "reply_us": 803.83,
+          "host_cpu_us": 1599.759,
+          "calls": 1
+        },
+        {
+          "seq": 42,
+          "reply_us": 1122.876,
+          "host_cpu_us": 2159.192,
+          "calls": 1
+        },
+        {
+          "seq": 43,
+          "reply_us": 847.072,
+          "host_cpu_us": 1479.151,
+          "calls": 1
+        },
+        {
+          "seq": 44,
+          "reply_us": 2942.53,
+          "host_cpu_us": 3266.652,
+          "calls": 1
+        },
+        {
+          "seq": 45,
+          "reply_us": 1187.868,
+          "host_cpu_us": 2124.159,
+          "calls": 1
+        },
+        {
+          "seq": 46,
+          "reply_us": 999.094,
+          "host_cpu_us": 1972.511,
+          "calls": 1
+        },
+        {
+          "seq": 47,
+          "reply_us": 633.735,
+          "host_cpu_us": 1136.651,
+          "calls": 1
+        },
+        {
+          "seq": 48,
+          "reply_us": 845.651,
+          "host_cpu_us": 1670.763,
+          "calls": 1
+        },
+        {
+          "seq": 49,
+          "reply_us": 690.977,
+          "host_cpu_us": 1357.549,
+          "calls": 1
+        },
+        {
+          "seq": 50,
+          "reply_us": 1080.776,
+          "host_cpu_us": 2073.497,
+          "calls": 1
+        },
+        {
+          "seq": 51,
+          "reply_us": 872.75,
+          "host_cpu_us": 1884.272,
+          "calls": 1
+        },
+        {
+          "seq": 52,
+          "reply_us": 996.435,
+          "host_cpu_us": 1783.832,
+          "calls": 1
+        },
+        {
+          "seq": 53,
+          "reply_us": 891.351,
+          "host_cpu_us": 1686.239,
+          "calls": 1
+        },
+        {
+          "seq": 54,
+          "reply_us": 863.301,
+          "host_cpu_us": 1657.149,
+          "calls": 1
+        },
+        {
+          "seq": 55,
+          "reply_us": 737.648,
+          "host_cpu_us": 1544.379,
+          "calls": 1
+        },
+        {
+          "seq": 56,
+          "reply_us": 936.032,
+          "host_cpu_us": 1806.468,
+          "calls": 1
+        },
+        {
+          "seq": 57,
+          "reply_us": 885.473,
+          "host_cpu_us": 1966.458,
+          "calls": 1
+        },
+        {
+          "seq": 58,
+          "reply_us": 1057.666,
+          "host_cpu_us": 2291.742,
+          "calls": 1
+        },
+        {
+          "seq": 59,
+          "reply_us": 653.336,
+          "host_cpu_us": 1285.399,
+          "calls": 1
+        },
+        {
+          "seq": 60,
+          "reply_us": 804.29,
+          "host_cpu_us": 1563.271,
+          "calls": 1
+        },
+        {
+          "seq": 61,
+          "reply_us": 677.968,
+          "host_cpu_us": 1323.358,
+          "calls": 1
+        },
+        {
+          "seq": 62,
+          "reply_us": 909.562,
+          "host_cpu_us": 1720.672,
+          "calls": 1
+        },
+        {
+          "seq": 63,
+          "reply_us": 754.378,
+          "host_cpu_us": 1394.037,
+          "calls": 1
+        },
+        {
+          "seq": 64,
+          "reply_us": 792.639,
+          "host_cpu_us": 1601.199,
+          "calls": 1
+        },
+        {
+          "seq": 65,
+          "reply_us": 915.702,
+          "host_cpu_us": 1463.569,
+          "calls": 1
+        },
+        {
+          "seq": 66,
+          "reply_us": 1076.986,
+          "host_cpu_us": 2520.254,
+          "calls": 1
+        },
+        {
+          "seq": 67,
+          "reply_us": 758.349,
+          "host_cpu_us": 1839.91,
+          "calls": 1
+        },
+        {
+          "seq": 68,
+          "reply_us": 858.13,
+          "host_cpu_us": 1728.508,
+          "calls": 1
+        },
+        {
+          "seq": 69,
+          "reply_us": 630.025,
+          "host_cpu_us": 1306.809,
+          "calls": 1
+        },
+        {
+          "seq": 70,
+          "reply_us": 772.089,
+          "host_cpu_us": 1811.162,
+          "calls": 1
+        },
+        {
+          "seq": 71,
+          "reply_us": 528.813,
+          "host_cpu_us": 1248.538,
+          "calls": 1
+        },
+        {
+          "seq": 72,
+          "reply_us": 803.129,
+          "host_cpu_us": 1791.362,
+          "calls": 1
+        },
+        {
+          "seq": 73,
+          "reply_us": 744.358,
+          "host_cpu_us": 1837.621,
+          "calls": 1
+        },
+        {
+          "seq": 74,
+          "reply_us": 790.83,
+          "host_cpu_us": 1627.813,
+          "calls": 1
+        },
+        {
+          "seq": 75,
+          "reply_us": 715.788,
+          "host_cpu_us": 1747.276,
+          "calls": 1
+        },
+        {
+          "seq": 76,
+          "reply_us": 995.805,
+          "host_cpu_us": 1827.699,
+          "calls": 1
+        },
+        {
+          "seq": 77,
+          "reply_us": 734.728,
+          "host_cpu_us": 1503.272,
+          "calls": 1
+        },
+        {
+          "seq": 78,
+          "reply_us": 689.846,
+          "host_cpu_us": 1546.177,
+          "calls": 1
+        },
+        {
+          "seq": 79,
+          "reply_us": 684.627,
+          "host_cpu_us": 1553.081,
+          "calls": 1
+        },
+        {
+          "seq": 80,
+          "reply_us": 941.182,
+          "host_cpu_us": 1970.269,
+          "calls": 1
+        },
+        {
+          "seq": 81,
+          "reply_us": 887.441,
+          "host_cpu_us": 1882.721,
+          "calls": 1
+        },
+        {
+          "seq": 82,
+          "reply_us": 959.952,
+          "host_cpu_us": 2097.64,
+          "calls": 1
+        },
+        {
+          "seq": 83,
+          "reply_us": 801.11,
+          "host_cpu_us": 1655.502,
+          "calls": 1
+        },
+        {
+          "seq": 84,
+          "reply_us": 959.633,
+          "host_cpu_us": 2012.21,
+          "calls": 1
+        },
+        {
+          "seq": 85,
+          "reply_us": 717.457,
+          "host_cpu_us": 1655.963,
+          "calls": 1
+        },
+        {
+          "seq": 86,
+          "reply_us": 858.181,
+          "host_cpu_us": 1687.252,
+          "calls": 1
+        },
+        {
+          "seq": 87,
+          "reply_us": 1005.544,
+          "host_cpu_us": 1959.871,
+          "calls": 1
+        },
+        {
+          "seq": 88,
+          "reply_us": 1085.846,
+          "host_cpu_us": 1987.968,
+          "calls": 1
+        },
+        {
+          "seq": 89,
+          "reply_us": 822.71,
+          "host_cpu_us": 1672.211,
+          "calls": 1
+        },
+        {
+          "seq": 90,
+          "reply_us": 864.141,
+          "host_cpu_us": 1938.752,
+          "calls": 1
+        },
+        {
+          "seq": 91,
+          "reply_us": 772.85,
+          "host_cpu_us": 1603.698,
+          "calls": 1
+        },
+        {
+          "seq": 92,
+          "reply_us": 1134.327,
+          "host_cpu_us": 2034.9,
+          "calls": 1
+        },
+        {
+          "seq": 93,
+          "reply_us": 823.889,
+          "host_cpu_us": 1625.733,
+          "calls": 1
+        },
+        {
+          "seq": 94,
+          "reply_us": 1036.825,
+          "host_cpu_us": 1934.31,
+          "calls": 1
+        },
+        {
+          "seq": 95,
+          "reply_us": 863.381,
+          "host_cpu_us": 1716.018,
+          "calls": 1
+        },
+        {
+          "seq": 96,
+          "reply_us": 1148.328,
+          "host_cpu_us": 2274.891,
+          "calls": 1
+        },
+        {
+          "seq": 97,
+          "reply_us": 941.274,
+          "host_cpu_us": 1929.646,
+          "calls": 1
+        },
+        {
+          "seq": 98,
+          "reply_us": 1189.409,
+          "host_cpu_us": 2328.893,
+          "calls": 1
+        },
+        {
+          "seq": 99,
+          "reply_us": 1014.215,
+          "host_cpu_us": 1922.778,
+          "calls": 1
+        },
+        {
+          "seq": 100,
+          "reply_us": 1100.398,
+          "host_cpu_us": 2090.61,
+          "calls": 1
+        },
+        {
+          "seq": 101,
+          "reply_us": 793.829,
+          "host_cpu_us": 1808.86,
+          "calls": 1
+        },
+        {
+          "seq": 102,
+          "reply_us": 999.654,
+          "host_cpu_us": 1869.1,
+          "calls": 1
+        },
+        {
+          "seq": 103,
+          "reply_us": 880.501,
+          "host_cpu_us": 1757.323,
+          "calls": 1
+        },
+        {
+          "seq": 104,
+          "reply_us": 987.954,
+          "host_cpu_us": 1985.228,
+          "calls": 1
+        },
+        {
+          "seq": 105,
+          "reply_us": 970.734,
+          "host_cpu_us": 1854.153,
+          "calls": 1
+        },
+        {
+          "seq": 106,
+          "reply_us": 1199.069,
+          "host_cpu_us": 2369.241,
+          "calls": 1
+        },
+        {
+          "seq": 107,
+          "reply_us": 941.842,
+          "host_cpu_us": 1617.322,
+          "calls": 1
+        },
+        {
+          "seq": 108,
+          "reply_us": 1519.866,
+          "host_cpu_us": 2490.67,
+          "calls": 1
+        },
+        {
+          "seq": 109,
+          "reply_us": 1017.805,
+          "host_cpu_us": 1903.549,
+          "calls": 1
+        },
+        {
+          "seq": 110,
+          "reply_us": 802.269,
+          "host_cpu_us": 1477.588,
+          "calls": 1
+        },
+        {
+          "seq": 111,
+          "reply_us": 663.837,
+          "host_cpu_us": 1218.642,
+          "calls": 1
+        },
+        {
+          "seq": 112,
+          "reply_us": 789.358,
+          "host_cpu_us": 1550.074,
+          "calls": 1
+        },
+        {
+          "seq": 113,
+          "reply_us": 912.853,
+          "host_cpu_us": 1754.7,
+          "calls": 1
+        },
+        {
+          "seq": 114,
+          "reply_us": 1230.56,
+          "host_cpu_us": 2207.731,
+          "calls": 1
+        },
+        {
+          "seq": 115,
+          "reply_us": 964.034,
+          "host_cpu_us": 1711.079,
+          "calls": 1
+        },
+        {
+          "seq": 116,
+          "reply_us": 888.04,
+          "host_cpu_us": 1568.155,
+          "calls": 1
+        },
+        {
+          "seq": 117,
+          "reply_us": 1005.024,
+          "host_cpu_us": 1852.881,
+          "calls": 1
+        },
+        {
+          "seq": 118,
+          "reply_us": 913.012,
+          "host_cpu_us": 1565.258,
+          "calls": 1
+        },
+        {
+          "seq": 119,
+          "reply_us": 962.753,
+          "host_cpu_us": 1789.91,
+          "calls": 1
+        },
+        {
+          "seq": 120,
+          "reply_us": 1001.864,
+          "host_cpu_us": 1918.924,
+          "calls": 1
+        },
+        {
+          "seq": 121,
+          "reply_us": 822.009,
+          "host_cpu_us": 1739.25,
+          "calls": 1
+        },
+        {
+          "seq": 122,
+          "reply_us": 1123.467,
+          "host_cpu_us": 2359.732,
+          "calls": 1
+        },
+        {
+          "seq": 123,
+          "reply_us": 705.617,
+          "host_cpu_us": 1227.719,
+          "calls": 1
+        },
+        {
+          "seq": 124,
+          "reply_us": 860.23,
+          "host_cpu_us": 1753.885,
+          "calls": 1
+        },
+        {
+          "seq": 125,
+          "reply_us": 794.838,
+          "host_cpu_us": 1451.396,
+          "calls": 1
+        },
+        {
+          "seq": 126,
+          "reply_us": 1053.835,
+          "host_cpu_us": 2134.24,
+          "calls": 1
+        },
+        {
+          "seq": 127,
+          "reply_us": 934.903,
+          "host_cpu_us": 1898.868,
+          "calls": 1
+        },
+        {
+          "seq": 128,
+          "reply_us": 871.362,
+          "host_cpu_us": 1628.315,
+          "calls": 1
+        },
+        {
+          "seq": 129,
+          "reply_us": 1233.971,
+          "host_cpu_us": 2232.789,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "name": "console-binary",
+      "options": {
+        "image": "ubuntu",
+        "cpus": 4,
+        "console": "hvc0",
+        "bytes": 1048689
+      },
+      "summary": {
+        "upload_us": {
+          "count": 3,
+          "median": 130281.309,
+          "p95": 182849.172,
+          "maximum": 182849.172
+        },
+        "download_us": {
+          "count": 3,
+          "median": 91233.557,
+          "p95": 96506.274,
+          "maximum": 96506.274
+        },
+        "upload_cpu_us": {
+          "count": 3,
+          "median": 233158.441,
+          "p95": 333806.907,
+          "maximum": 333806.907
+        },
+        "download_cpu_us": {
+          "count": 3,
+          "median": 167212.952,
+          "p95": 182285.851,
+          "maximum": 182285.851
+        },
+        "upload_mib_per_s": {
+          "count": 3,
+          "median": 7.676525304161274,
+          "p95": 8.007488670786609,
+          "maximum": 8.007488670786609
+        },
+        "download_mib_per_s": {
+          "count": 3,
+          "median": 10.962060431314258,
+          "p95": 11.622137991692647,
+          "maximum": 11.622137991692647
+        }
+      },
+      "samples": [
+        {
+          "sha256": "cbcbe9af36150b71ea9d3db92c1899ec0af121637017cde325cb159f672d520e",
+          "upload_bytes": 1052779,
+          "upload_calls": 341,
+          "download_calls": 65,
+          "upload_us": 182849.172,
+          "download_us": 91233.557,
+          "upload_cpu_us": 333806.907,
+          "download_cpu_us": 167212.952,
+          "upload_mib_per_s": 5.469577763238402,
+          "download_mib_per_s": 10.962060431314258
+        },
+        {
+          "sha256": "65b420489b9580115f55a9e9468f125079f1db4b6c900430923e572da9616113",
+          "upload_bytes": 1052796,
+          "upload_calls": 305,
+          "download_calls": 65,
+          "upload_us": 124896.557,
+          "download_us": 96506.274,
+          "upload_cpu_us": 194187.464,
+          "download_cpu_us": 182285.851,
+          "upload_mib_per_s": 8.007488670786609,
+          "download_mib_per_s": 10.363137273310892
+        },
+        {
+          "sha256": "40d5efeb2ee49f84bfa7b89491cd3f038a3583def1a8a8f4fcc8075b5bce5689",
+          "upload_bytes": 1052760,
+          "upload_calls": 307,
+          "download_calls": 65,
+          "upload_us": 130281.309,
+          "download_us": 86051.961,
+          "upload_cpu_us": 233158.441,
+          "download_cpu_us": 166531.829,
+          "upload_mib_per_s": 7.676525304161274,
+          "download_mib_per_s": 11.622137991692647
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/console.py": "7db95a960ab47f5c42c8f4fe689a242959ea68454d9491d133e2eccd44d95591",
+    "../bloodbox.py": "41a2e4e037319141d3eaf9cdad0b345c8279b68d74acae5c49946226beb68d97",
+    "../sdk/serial.py": "334397eb03bcf21dd226530db60b907df0cacca73567be10279b8158d3fea189",
+    "bloodbox": "2cae171f0a63cc8ef14f61475da9b2f0db5cc40caa5f912ec81b84895e90388a",
+    "initrd": "f246fc203eeab7db3c0a75509e61c9a125cc1baccd1b464ecf75452a0068a095",
+    "kernels/ubuntu/vmlinuz": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "systems/alpine.ext4": "00581e89ba44f52b8ad956b9366768e5a8f443fa279077432bc32b950f3afc52",
+    "systems/ubuntu.ext4": "96e482f459ccee7c225cc8d4156b2e85f15b9f86f4caf483bc90320cf39b8bfd",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028",
+    "vmlinux-system": "ec2129c0095498a527b169386e364f0a66974b8f93f8de0e2cd789925a5f602c"
+  },
+  "finished_utc": "2026-12-29T18:40:02.499649+00:00"
+}

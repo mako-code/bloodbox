@@ -1,0 +1,277 @@
+{
+  "started_utc": "2026-12-29T23:11:24.775485+00:00",
+  "description": "Compile Bloodbox's Linux kernel inside an unprivileged GCC guest and boot the result.\n\nUse only the repository's trusted, pinned inputs. The control process never\nexecutes an artifact. Two disposable KVM guests boot the transferred ELF\nfrom an isolated directory. The regular kernel and state are untouched.\n",
+  "complete": true,
+  "trials": [
+    {
+      "name": "linux-build",
+      "options": {
+        "memory_mib": 16384,
+        "jobs": 16,
+        "fork_at": 500,
+        "write_mib": 8192,
+        "write_workers": 12
+      },
+      "summary": {
+        "build_us": {
+          "count": 2,
+          "median": 103352988.39604366,
+          "p95": 159539304.200036,
+          "maximum": 159539304.200036
+        },
+        "snapshot_us": {
+          "count": 2,
+          "median": 12797905.1055,
+          "p95": 25595810.211,
+          "maximum": 25595810.211
+        },
+        "pss_kib": {
+          "count": 2,
+          "median": 4735402.5,
+          "p95": 4825458,
+          "maximum": 4825458
+        },
+        "prepare_us": {
+          "count": 2,
+          "median": 1609894.6765,
+          "p95": 3219789.353,
+          "maximum": 3219789.353
+        },
+        "branch_us": {
+          "count": 2,
+          "median": 13410.634,
+          "p95": 26821.268,
+          "maximum": 26821.268
+        },
+        "download_us": {
+          "count": 2,
+          "median": 102496.245,
+          "p95": 121140.685,
+          "maximum": 121140.685
+        }
+      },
+      "samples": [
+        {
+          "build_us": 159539304.200036,
+          "snapshot_us": 25595810.211,
+          "compiler_lines": 940,
+          "output_bytes": 57640,
+          "stderr_bytes": 0,
+          "stdout_sha256": "ca8ad98c5b2d77d14bcdce4d0047ff6e6666a7593f6f62d22d433e2d4ff10fca",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frames": 1544,
+          "pss_kib": 4825458,
+          "warning_tail": "",
+          "input_bytes": 157706511,
+          "gcc": "gcc (GCC) 15.3.0",
+          "cpus": 16,
+          "builder_boot": "81a195f5-5f31-466b-be01-db2ee2bfec8a",
+          "prepare_us": 3219789.353,
+          "branch_us": 0,
+          "kind": "from-source",
+          "download_us": 83851.805,
+          "kernel_bytes": 14092960,
+          "kernel_sha256": "eedcd81e0cb862ee5e7c87cb81bfcee870c906a83a8ab344d98a220568376cd8",
+          "object_files": 996
+        },
+        {
+          "build_us": 47166672.59205133,
+          "snapshot_us": 0,
+          "compiler_lines": 940,
+          "output_bytes": 18299,
+          "stderr_bytes": 0,
+          "stdout_sha256": "c46d34ed39846d1e23a057e007e308293f6242e2cdd4592b7ac05da43ed2b39a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "frames": 548,
+          "pss_kib": 4645347,
+          "warning_tail": "",
+          "input_bytes": 157706511,
+          "gcc": "gcc (GCC) 15.3.0",
+          "cpus": 16,
+          "builder_boot": "81a195f5-5f31-466b-be01-db2ee2bfec8a",
+          "prepare_us": 0,
+          "branch_us": 26821.268,
+          "kind": "from-live-checkpoint",
+          "write_prepare_us": 3899681.81,
+          "private_kib": 4639864,
+          "prefetched_kib": 4639864,
+          "resume_through_build_us": 51093175.67005133,
+          "download_us": 121140.685,
+          "kernel_bytes": 14092960,
+          "kernel_sha256": "eedcd81e0cb862ee5e7c87cb81bfcee870c906a83a8ab344d98a220568376cd8",
+          "object_files": 996
+        }
+      ]
+    },
+    {
+      "name": "linux-boot",
+      "options": {
+        "release": "6.18.71"
+      },
+      "summary": {
+        "first_us": {
+          "count": 24,
+          "median": 123573.708,
+          "p95": 150194.386,
+          "maximum": 154886.59
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 32919.0,
+          "p95": 34791,
+          "maximum": 34859
+        }
+      },
+      "samples": [
+        {
+          "image": "alpine",
+          "first_us": 137999.522,
+          "pss_kib": 31070
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 99929.953,
+          "pss_kib": 34733
+        },
+        {
+          "image": "alpine",
+          "first_us": 112912.046,
+          "pss_kib": 31093
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 142733.576,
+          "pss_kib": 34791
+        },
+        {
+          "image": "alpine",
+          "first_us": 149884.389,
+          "pss_kib": 31051
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 154886.59,
+          "pss_kib": 34739
+        },
+        {
+          "image": "alpine",
+          "first_us": 96727.486,
+          "pss_kib": 31131
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 145231.507,
+          "pss_kib": 34743
+        },
+        {
+          "image": "alpine",
+          "first_us": 112987.488,
+          "pss_kib": 31060
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 123591.273,
+          "pss_kib": 34739
+        },
+        {
+          "image": "alpine",
+          "first_us": 116552.645,
+          "pss_kib": 31079
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 129715.342,
+          "pss_kib": 34758
+        },
+        {
+          "image": "alpine",
+          "first_us": 103056.388,
+          "pss_kib": 31072
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 132190.362,
+          "pss_kib": 34729
+        },
+        {
+          "image": "alpine",
+          "first_us": 145876.173,
+          "pss_kib": 31079
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 130092.99,
+          "pss_kib": 34779
+        },
+        {
+          "image": "alpine",
+          "first_us": 104472.443,
+          "pss_kib": 31077
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 150194.386,
+          "pss_kib": 34707
+        },
+        {
+          "image": "alpine",
+          "first_us": 98432.137,
+          "pss_kib": 31079
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 99064.133,
+          "pss_kib": 34731
+        },
+        {
+          "image": "alpine",
+          "first_us": 101372.658,
+          "pss_kib": 31055
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 120697.944,
+          "pss_kib": 34859
+        },
+        {
+          "image": "alpine",
+          "first_us": 138896.554,
+          "pss_kib": 31099
+        },
+        {
+          "image": "ubuntu",
+          "first_us": 123556.143,
+          "pss_kib": 34751
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../.tools/kernel-debs/bc_1.07.1-4_amd64.deb": "d055a11f0f9c5f8fe78b31d502c01dfe46ddf9c24f753aaddadaaff95fcc75ad",
+    "../.tools/kernel-debs/bison_3.8.2+dfsg-1+b2_amd64.deb": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335",
+    "../.tools/kernel-debs/flex_2.6.4-8.2+b4_amd64.deb": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b",
+    "../.tools/kernel-debs/libelf-dev_0.192-4_amd64.deb": "7a67f944281523d6e3c55c1797449bab223b08665cc6ad8b51293056b65d9bd6",
+    "../.tools/kernel-debs/pahole_1.30-1_amd64.deb": "08b8b559ab1707dc146880d329f1e96f011788a18d6d3dc7159accd488ae2712",
+    "../.tools/linux-6.18.71.tar.xz": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+    "../bench/selfhost.py": "e9ea2fed9cd835577fb7bb9c69994e7bead78b588518551bb99201505642d650",
+    "../bloodbox.py": "36c24ac15bfa6b1bc05d4848a997e85668693461499f32722421f358e8fd1ce1",
+    "../guest/device.c": "518cc08c4c7a097cba2a7de4be8969092d25e9d7b6eae1567a1a20c442a61714",
+    "../guest/direct.h": "27f0ea9d7ef13082d902e077b470766d1c5281bed15ecc5101c688e2d643db90",
+    "../host/native/layout.h": "5163c24a8edcebecb03d76a7980af618711f98faee8f60b77494880547b0f442",
+    "../scripts/debian-builder.lock": "7b9be80c1386bd388b2f7f2ce7c979cb6439c697df76b3b39d6a701fd977a0e0",
+    "../scripts/kernel.sh": "c2ba94965f83e5ca5beedcd6d74744beb5045238d967b2066c4021f2c871259d",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "65dfad71154ddd924080fd506c364798f75c72a57ec691b78685a7834059de75",
+    "gcc.sqfs": "b38c98c649252217425094e3e7ec22be2ced7a86d3b082c5e16766a9dcafc046",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e"
+  },
+  "finished_utc": "2026-12-29T23:15:10.465489+00:00"
+}

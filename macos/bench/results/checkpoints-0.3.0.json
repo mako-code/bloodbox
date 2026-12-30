@@ -1,0 +1,54 @@
+{
+ "version": "bloodbox 0.3.0 macos/arm64",
+ "date": "2026-12-29",
+ "load_average": 12.9,
+ "unit": "ms",
+ "checkpoints": {
+  "alpine, template, 1 vCPU": {
+   "mark": {"n": 50, "p50": 18.082, "p95": 20.297, "max": 20.409},
+   "rewind": {"n": 50, "p50": 3.961, "p95": 4.249, "max": 4.308},
+   "first_command_after_rewind": {"n": 50, "p50": 0.887, "p95": 1.061, "max": 1.135},
+   "unmark": {"n": 50, "p50": 2.482, "p95": 3.029, "max": 8.452},
+   "snapshot_durable": {"n": 50, "p50": 15.756, "p95": 17.131, "max": 17.333},
+   "restore": {"n": 50, "p50": 4.51, "p95": 5.394, "max": 5.705},
+   "new_branch_to_first_result": {"n": 50, "p50": 10.78, "p95": 11.439, "max": 12.281}
+  },
+  "ubuntu, template, 1 vCPU": {
+   "mark": {"n": 50, "p50": 18.668, "p95": 22.501, "max": 52.438},
+   "rewind": {"n": 50, "p50": 4.703, "p95": 5.128, "max": 5.592},
+   "first_command_after_rewind": {"n": 50, "p50": 2.484, "p95": 2.838, "max": 3.198},
+   "unmark": {"n": 50, "p50": 3.022, "p95": 3.772, "max": 6.575},
+   "snapshot_durable": {"n": 50, "p50": 20.903, "p95": 23.136, "max": 26.17},
+   "restore": {"n": 50, "p50": 5.124, "p95": 5.786, "max": 6.941},
+   "new_branch_to_first_result": {"n": 50, "p50": 12.79, "p95": 13.976, "max": 14.678}
+  },
+  "alpine, cold, 4 vCPU, 512 MiB": {
+   "mark": {"n": 30, "p50": 31.826, "p95": 34.26, "max": 36.185},
+   "rewind": {"n": 30, "p50": 4.824, "p95": 5.436, "max": 5.44},
+   "first_command_after_rewind": {"n": 30, "p50": 1.065, "p95": 1.285, "max": 1.302},
+   "unmark": {"n": 30, "p50": 3.692, "p95": 4.528, "max": 4.697},
+   "snapshot_durable": {"n": 30, "p50": 26.196, "p95": 28.63, "max": 29.196},
+   "restore": {"n": 30, "p50": 5.456, "p95": 6.216, "max": 6.835},
+   "new_branch_to_first_result": {"n": 30, "p50": 11.685, "p95": 12.694, "max": 13.392}
+  },
+  "alpine, template, 64 MiB dirty": {
+   "mark": {"n": 20, "p50": 23.726, "p95": 24.863, "max": 24.863},
+   "rewind": {"n": 20, "p50": 5.638, "p95": 6.108, "max": 6.108},
+   "first_command_after_rewind": {"n": 20, "p50": 0.918, "p95": 1.056, "max": 1.056},
+   "unmark": {"n": 20, "p50": 5.529, "p95": 6.213, "max": 6.213},
+   "snapshot_durable": {"n": 20, "p50": 34.592, "p95": 36.217, "max": 36.217},
+   "restore": {"n": 20, "p50": 6.449, "p95": 9.508, "max": 9.508},
+   "new_branch_to_first_result": {"n": 20, "p50": 11.284, "p95": 12.552, "max": 12.552}
+  }
+ },
+ "files": {
+  "alpine": {
+   "read_many_32_files": {"n": 200, "p50": 0.204, "p95": 0.262, "max": 0.336},
+   "32_single_reads": {"n": 200, "p50": 0.896, "p95": 1.743, "max": 2.134}
+  },
+  "ubuntu": {
+   "read_many_32_files": {"n": 200, "p50": 0.205, "p95": 0.269, "max": 0.394},
+   "32_single_reads": {"n": 200, "p50": 0.908, "p95": 1.662, "max": 2.431}
+  }
+ }
+}

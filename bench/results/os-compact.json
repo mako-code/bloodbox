@@ -1,0 +1,2385 @@
+{
+  "kernel": null,
+  "host": "7.3.0-23-generic",
+  "started_utc": "2026-12-29T23:24:37.502663+00:00",
+  "seconds": 30,
+  "stages": [
+    {
+      "name": "guest",
+      "cpus": 1,
+      "seconds": 0.492854511,
+      "result": "Ubuntu 26.04.1 LTS\nLinux 6.18.71 #1 2026-12-01 00:00:00 UTC\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\nfio-3.41\nsysbench 1.0.20\n3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\nPython 3.14.4\n",
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 1004004
+      }
+    },
+    {
+      "name": "cpu_vm",
+      "cpus": 1,
+      "seconds": 30.184124279,
+      "result": {
+        "passed": 3,
+        "workers": "cpu (1) vm (2)",
+        "bogo_ops": {
+          "cpu": 7218,
+          "vm": 1460726
+        },
+        "log": "stress-ng: info:  [36] setting to a 30 secs run per stressor\nstress-ng: info:  [36] dispatching hogs: 1 cpu, 2 vm\nstress-ng: info:  [38] vm: using 128MB per stressor instance (total 256MB of 914.74MB available memory)\nstress-ng: metrc: [36] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [36]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [36] cpu                7218     30.03     10.00      0.01       240.38         720.91\nstress-ng: metrc: [36] vm              1460726     30.15     19.51      0.63     48452.40       72506.94\nstress-ng: info:  [36] skipped: 0\nstress-ng: info:  [36] passed: 3: cpu (1) vm (2)\nstress-ng: info:  [36] failed: 0\nstress-ng: info:  [36] metrics untrustworthy: 0\nstress-ng: info:  [36] successful run completed in 30.16 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.16,
+        "host_seconds": 30.177095300983638
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 881164
+      }
+    },
+    {
+      "name": "processes",
+      "cpus": 1,
+      "seconds": 30.029689253,
+      "result": {
+        "passed": 9,
+        "workers": "fork (2) switch (2) pipe (2) futex (2) pthread (1)",
+        "bogo_ops": {
+          "fork": 17250,
+          "switch": 144734,
+          "pipe": 391067,
+          "futex": 793,
+          "pthread": 19368
+        },
+        "log": "stress-ng: info:  [45] setting to a 30 secs run per stressor\nstress-ng: info:  [45] dispatching hogs: 2 fork, 2 switch, 2 pipe, 2 futex, 1 pthread\nstress-ng: metrc: [45] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [45]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [45] fork              17250     30.00      6.09      3.45       574.98        1808.01\nstress-ng: metrc: [45] switch           144734     30.01      0.72      2.49      4823.57       45089.82\nstress-ng: metrc: [45] pipe             391067     30.00      0.91      1.88     13036.20      140279.31\nstress-ng: metrc: [45] futex               793     29.99      2.76      4.72        26.44         106.00\nstress-ng: metrc: [45] pthread           19368     29.99      0.94      4.68       645.84        3445.74\nstress-ng: info:  [45] skipped: 0\nstress-ng: info:  [45] passed: 9: fork (2) switch (2) pipe (2) futex (2) pthread (1)\nstress-ng: info:  [45] failed: 0\nstress-ng: info:  [45] metrics untrustworthy: 0\nstress-ng: info:  [45] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.023377531964798
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 880912
+      }
+    },
+    {
+      "name": "memory",
+      "cpus": 1,
+      "seconds": 30.057521195,
+      "result": {
+        "passed": 5,
+        "workers": "mmap (2) memcpy (2) memfd (1)",
+        "bogo_ops": {
+          "mmap": 443,
+          "memcpy": 3060,
+          "memfd": 189
+        },
+        "log": "stress-ng: info:  [4216] setting to a 30 secs run per stressor\nstress-ng: info:  [4216] dispatching hogs: 2 mmap, 2 memcpy, 1 memfd\nstress-ng: info:  [4222] memfd: using 32MB per stressor instance (total 32MB of 803.67MB available memory)\nstress-ng: info:  [4217] mmap: using 32MB per stressor instance (total 64MB of 803.43MB available memory)\nstress-ng: metrc: [4216] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [4216]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [4216] mmap                443     30.01      2.05      8.40        14.76          42.39\nstress-ng: metrc: [4216] memcpy             3060     30.01     12.68      0.01       101.96         241.08\nstress-ng: metrc: [4216] memfd               189     30.01      1.14      5.21         6.30          29.78\nstress-ng: info:  [4216] skipped: 0\nstress-ng: info:  [4216] passed: 5: mmap (2) memcpy (2) memfd (1)\nstress-ng: info:  [4216] failed: 0\nstress-ng: info:  [4216] metrics untrustworthy: 0\nstress-ng: info:  [4216] successful run completed in 30.04 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.04,
+        "host_seconds": 30.05225542804692
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 980780
+      }
+    },
+    {
+      "name": "filesystem",
+      "cpus": 1,
+      "seconds": 30.025440282,
+      "result": {
+        "passed": 3,
+        "workers": "hdd (2) dentry (1)",
+        "bogo_ops": {
+          "hdd": 560304,
+          "dentry": 20000
+        },
+        "log": "stress-ng: info:  [4228] setting to a 30 secs run per stressor\nstress-ng: info:  [4228] dispatching hogs: 2 hdd, 1 dentry\nstress-ng: info:  [4229] hdd: using 8MB file system space per stressor instance (total 16MB of 488.88MB available file system space)\nstress-ng: info:  [4231] dentry: 21573 dentries allocated\nstress-ng: metrc: [4228] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [4228]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [4228] hdd              560304     29.99     18.04     10.44     18680.86       19675.60\nstress-ng: metrc: [4228] dentry            20000      4.48      0.33      1.16      4460.61       13427.14\nstress-ng: info:  [4228] skipped: 0\nstress-ng: info:  [4228] passed: 3: hdd (2) dentry (1)\nstress-ng: info:  [4228] failed: 0\nstress-ng: info:  [4228] metrics untrustworthy: 0\nstress-ng: info:  [4228] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.019661831960548
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 987720
+      }
+    },
+    {
+      "name": "ipc",
+      "cpus": 1,
+      "seconds": 30.034987602,
+      "result": {
+        "passed": 4,
+        "workers": "splice (1) epoll (1) eventfd (1) sem (1)",
+        "bogo_ops": {
+          "splice": 1056483,
+          "epoll": 19961,
+          "eventfd": 941567,
+          "sem": 40000
+        },
+        "log": "stress-ng: info:  [4235] setting to a 30 secs run per stressor\nstress-ng: info:  [4235] dispatching hogs: 1 splice, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [4238] eventfd: using 512B file system space per stressor instance (total 512B of 498.73MB available file system space)\nstress-ng: info:  [4236] splice: using 64KB per stressor instance (total 64KB of 907.87MB available memory)\nstress-ng: metrc: [4235] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [4235]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [4235] splice          1056483     30.00      5.52      8.46     35215.86       75561.45\nstress-ng: metrc: [4235] epoll             19961     30.00      0.35      0.94       665.30       15442.29\nstress-ng: metrc: [4235] eventfd          941567     30.00      3.63     10.84     31385.99       65088.96\nstress-ng: metrc: [4235] sem               40000     30.00      0.10      0.08      1333.33      232959.05\nstress-ng: info:  [4235] skipped: 0\nstress-ng: info:  [4235] passed: 4: splice (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [4235] failed: 0\nstress-ng: info:  [4235] metrics untrustworthy: 0\nstress-ng: info:  [4235] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.028741021000315
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 987652
+      }
+    },
+    {
+      "name": "signals",
+      "cpus": 1,
+      "seconds": 30.024652273,
+      "result": {
+        "passed": 2,
+        "workers": "sigq (1) wait (1)",
+        "bogo_ops": {
+          "sigq": 6124533,
+          "wait": 5315
+        },
+        "log": "stress-ng: info:  [4247] setting to a 30 secs run per stressor\nstress-ng: info:  [4247] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [4247] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [4247]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [4247] sigq            6124533     30.00     15.65     13.86    204137.86      207554.41\nstress-ng: metrc: [4247] wait               5315     30.00      0.35      0.15       177.18       10763.62\nstress-ng: info:  [4247] skipped: 0\nstress-ng: info:  [4247] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [4247] failed: 0\nstress-ng: info:  [4247] metrics untrustworthy: 0\nstress-ng: info:  [4247] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.019658381002955
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 987652
+      }
+    },
+    {
+      "name": "clone",
+      "cpus": 1,
+      "seconds": 30.02704416,
+      "result": {
+        "passed": 2,
+        "workers": "clone (1) vfork (1)",
+        "bogo_ops": {
+          "clone": 186,
+          "vfork": 20770
+        },
+        "log": "stress-ng: info:  [4256] setting to a 30 secs run per stressor\nstress-ng: info:  [4256] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [4256] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [4256]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [4256] clone               186     30.01      9.19     18.95         6.20           6.61\nstress-ng: metrc: [4256] vfork             20770     30.00      0.25      0.44       692.40       29810.34\nstress-ng: info:  [4256] skipped: 0\nstress-ng: info:  [4256] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [4256] failed: 0\nstress-ng: info:  [4256] metrics untrustworthy: 0\nstress-ng: info:  [4256] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.020980942004826
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 880464
+      }
+    },
+    {
+      "name": "process_mix",
+      "cpus": 1,
+      "seconds": 30.06024687,
+      "result": {
+        "passed": 4,
+        "workers": "clone (1) vfork (1) sigq (1) wait (1)",
+        "bogo_ops": {
+          "clone": 181,
+          "vfork": 6634,
+          "sigq": 3529443,
+          "wait": 2040
+        },
+        "log": "stress-ng: info:  [25220] setting to a 30 secs run per stressor\nstress-ng: info:  [25220] dispatching hogs: 1 clone, 1 vfork, 1 sigq, 1 wait\nstress-ng: metrc: [25220] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [25220]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [25220] clone               181     30.03      4.79      9.29         6.03          12.85\nstress-ng: metrc: [25220] vfork              6634     30.00      0.08      0.26       221.10       19511.19\nstress-ng: metrc: [25220] sigq            3529443     30.01      8.37      6.27    117627.56      241067.96\nstress-ng: metrc: [25220] wait               2040     30.00      0.21      0.07        67.99        7275.04\nstress-ng: info:  [25220] skipped: 0\nstress-ng: info:  [25220] passed: 4: clone (1) vfork (1) sigq (1) wait (1)\nstress-ng: info:  [25220] failed: 0\nstress-ng: info:  [25220] metrics untrustworthy: 0\nstress-ng: info:  [25220] successful run completed in 30.03 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.03,
+        "host_seconds": 30.04881922499044
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 879952
+      }
+    },
+    {
+      "name": "timers",
+      "cpus": 1,
+      "seconds": 30.100889201,
+      "result": {
+        "passed": 5,
+        "workers": "timer (1) timerfd (1) lockofd (2) sock (1)",
+        "bogo_ops": {
+          "timer": 54669,
+          "timerfd": 56388,
+          "lockofd": 3086448,
+          "sock": 2653
+        },
+        "log": "stress-ng: info:  [32048] setting to a 30 secs run per stressor\nstress-ng: info:  [32048] dispatching hogs: 1 timer, 1 timerfd, 2 lockofd, 1 sock\nstress-ng: info:  [32051] lockofd: using 1MB file system space per stressor instance (total 2MB of 496.73MB available file system space)\nstress-ng: metrc: [32048] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [32048]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [32048] timer             54669     30.03      0.08      4.12      1820.47       12990.29\nstress-ng: metrc: [32048] timerfd           56388     30.02      0.06      4.18      1878.27       13310.03\nstress-ng: metrc: [32048] lockofd         3086448     30.01      2.37     14.44    102857.85      183627.30\nstress-ng: metrc: [32048] sock               2653     30.00      1.01      3.78        88.42         553.65\nstress-ng: info:  [32048] skipped: 0\nstress-ng: info:  [32048] passed: 5: timer (1) timerfd (1) lockofd (2) sock (1)\nstress-ng: info:  [32048] failed: 0\nstress-ng: info:  [32048] metrics untrustworthy: 0\nstress-ng: info:  [32048] successful run completed in 30.06 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.06,
+        "host_seconds": 30.093675178010017
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 999856
+      }
+    },
+    {
+      "name": "socket_pairs",
+      "cpus": 1,
+      "seconds": 37.891844568,
+      "result": {
+        "passed": 1,
+        "fixed_writes": 327680,
+        "stress": {
+          "passed": 1,
+          "workers": "sockpair (1)",
+          "bogo_ops": {
+            "sockpair": 327680
+          },
+          "log": "stress-ng: info:  [32060] setting to a 1 min 30 secs run per stressor\nstress-ng: info:  [32060] dispatching hogs: 1 sockpair\nstress-ng: metrc: [32060] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [32060]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [32060] sockpair         327680      7.33      1.63      5.06     44687.02       48995.32\nstress-ng: info:  [32060] skipped: 0\nstress-ng: info:  [32060] passed: 1: sockpair (1)\nstress-ng: info:  [32060] failed: 0\nstress-ng: info:  [32060] metrics untrustworthy: 0\nstress-ng: info:  [32060] successful run completed in 7.34 secs\n",
+          "requested_seconds": 0,
+          "guest_seconds": 7.34,
+          "host_seconds": 7.350978951959405
+        },
+        "streams": {
+          "records": [
+            3551488
+          ],
+          "verified_bytes": 14546894848
+        },
+        "stream_seconds": 30.535742073960137,
+        "requested_seconds": 30
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 986004
+      }
+    },
+    {
+      "name": "signals_and_clone",
+      "cpus": 1,
+      "seconds": 30.07221822,
+      "result": {
+        "signals": {
+          "passed": 2,
+          "workers": "sigq (1) wait (1)",
+          "bogo_ops": {
+            "sigq": 3722748,
+            "wait": 2015
+          },
+          "log": "stress-ng: info:  [32072] setting to a 30 secs run per stressor\nstress-ng: info:  [32072] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [32072] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [32072]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [32072] sigq            3722748     30.00      8.55      6.13    124084.01      253579.94\nstress-ng: metrc: [32072] wait               2015     30.01      0.27      0.00        67.14        7591.20\nstress-ng: info:  [32072] skipped: 0\nstress-ng: info:  [32072] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [32072] failed: 0\nstress-ng: info:  [32072] metrics untrustworthy: 0\nstress-ng: info:  [32072] successful run completed in 30.02 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.02,
+          "host_seconds": 30.045760971028358
+        },
+        "clone": {
+          "passed": 2,
+          "workers": "clone (1) vfork (1)",
+          "bogo_ops": {
+            "clone": 181,
+            "vfork": 6684
+          },
+          "log": "stress-ng: info:  [32070] setting to a 30 secs run per stressor\nstress-ng: info:  [32070] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [32070] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [32070]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [32070] clone               181     30.02      4.50      9.61         6.03          12.83\nstress-ng: metrc: [32070] vfork              6684     30.00      0.19      0.12       222.83       21250.62\nstress-ng: info:  [32070] skipped: 0\nstress-ng: info:  [32070] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [32070] failed: 0\nstress-ng: info:  [32070] metrics untrustworthy: 0\nstress-ng: info:  [32070] successful run completed in 30.03 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.03,
+          "host_seconds": 30.065535589004867
+        },
+        "passed": 4
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 877364
+      }
+    },
+    {
+      "name": "sysbench_threads",
+      "cpus": 1,
+      "seconds": 30.046415988,
+      "result": {
+        "events": 1412818,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nInitializing worker threads...\n\nThreads started!\n\n\nGeneral statistics:\n    total time:                          30.0024s\n    total number of events:              1412818\n\nLatency (ms):\n         min:                                    0.01\n         avg:                                    0.04\n         max:                                   31.16\n         95th percentile:                        0.05\n         sum:                                57403.10\n\nThreads fairness:\n    events (avg/stddev):           706409.0000/78.00\n    execution time (avg/stddev):   28.7016/0.00\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 877684
+      }
+    },
+    {
+      "name": "sysbench_memory",
+      "cpus": 1,
+      "seconds": 0.238357501,
+      "result": {
+        "events": 4096,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 2\nInitializing random number generator from current time\n\n\nRunning memory speed test with the following options:\n  block size: 1024KiB\n  total size: 4096MiB\n  operation: write\n  scope: local\n\nInitializing worker threads...\n\nThreads started!\n\nTotal operations: 4096 (19304.88 per second)\n\n4096.00 MiB transferred (19304.88 MiB/sec)\n\n\nGeneral statistics:\n    total time:                          0.2116s\n    total number of events:              4096\n\nLatency (ms):\n         min:                                    0.04\n         avg:                                    0.10\n         max:                                   10.25\n         95th percentile:                        0.09\n         sum:                                  396.48\n\nThreads fairness:\n    events (avg/stddev):           2048.0000/0.00\n    execution time (avg/stddev):   0.1982/0.00\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 877684
+      }
+    },
+    {
+      "name": "fio",
+      "cpus": 1,
+      "seconds": 1.520640398,
+      "result": {
+        "argv": [
+          "fio",
+          "--name=guest",
+          "--numjobs=4",
+          "--size=32M",
+          "--rw=randwrite",
+          "--ioengine=psync",
+          "--verify=crc32c",
+          "--bs=4k",
+          "--direct=0",
+          "--do_verify=1",
+          "--verify_fatal=1",
+          "--output-format=json"
+        ],
+        "jobs": [
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          }
+        ]
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 845852
+      }
+    },
+    {
+      "name": "sqlite_wal",
+      "cpus": 1,
+      "seconds": 0.57935631,
+      "result": {
+        "writers": 8,
+        "commits": 4000,
+        "checksum": 998000,
+        "integrity": "ok"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 838756
+      }
+    },
+    {
+      "name": "checkpoints",
+      "cpus": 1,
+      "seconds": 20.38334778,
+      "result": {
+        "manifest": "75d00d0d53fd07a280530696d4d9faaf772ab7e330592795fb3e929243575025  guest.0.0\n88161bdebb9bac214b4d4ae47f2525718b0b8716844e76dab1a9fbf80fd98354  guest.1.0\n13e3b72acd15960fe9806f4d907c0efa3d83a0395b53c99d5c53d53503e8854b  guest.2.0\ne6dd7cbc72aaa48a0d70c75affc9d49c695b2130519cfd95928f7b930cf6a83d  guest.3.0\n688ff657abf6c77a9c3bd9f341493fe477ce6e7ffed7076c9d8f42cd7f22ec81  database\n",
+        "rewinds": 8,
+        "branches": 1,
+        "save_us": 2272446,
+        "restore_before_first_call_us": 66009
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 838944
+      }
+    },
+    {
+      "name": "limits",
+      "cpus": 1,
+      "seconds": 10.407766575,
+      "result": {
+        "enospc_recoveries": 1,
+        "timeouts_recovered": 3
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 864564
+      }
+    },
+    {
+      "name": "ext4",
+      "cpus": 1,
+      "seconds": 45.679588068,
+      "result": {
+        "fio": {
+          "argv": [
+            "fio",
+            "--name=guest",
+            "--numjobs=4",
+            "--size=128M",
+            "--rw=randwrite",
+            "--ioengine=psync",
+            "--verify=crc32c",
+            "--bs=4k",
+            "--direct=1",
+            "--do_verify=1",
+            "--verify_fatal=1",
+            "--output-format=json",
+            "--directory=/data",
+            "--end_fsync=1"
+          ],
+          "jobs": [
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            }
+          ]
+        },
+        "sqlite": {
+          "writers": 8,
+          "commits": 4000,
+          "checksum": 998000,
+          "integrity": "ok"
+        },
+        "manifest": "a4e54949e86b5a384811cef647392225d1a21874fa08ad4f7b1e44fb5ff5e4e7  guest.0.0\n9e36fa43a1674f47151d72842f88bfc859fc08e01a3679455115768b2fca03a5  guest.1.0\n4f2ae309f0aa1471307d1df192eecede04983b9af25f8d9b01da1cc5be53be0f  guest.2.0\nc520fda1a6bd49faade458aca305fac92bc0688dae2de65f973079398991d2c8  guest.3.0\n33321e4e22ae9f112b7f5f3a5f56531255de42e99b9bee457b6457d8b41d2449  database\n",
+        "reflink": true,
+        "restores": 2,
+        "memory": [
+          {
+            "oom_kill": 0,
+            "available_kib": 487492
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 491380
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 491440
+          }
+        ]
+      },
+      "memory": null
+    },
+    {
+      "name": "guest",
+      "cpus": 4,
+      "seconds": 0.976831658,
+      "result": "Ubuntu 26.04.1 LTS\nLinux 6.18.71 #1 SMP 2026-12-01 00:00:00 UTC\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\nfio-3.41\nsysbench 1.0.20\n3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\nPython 3.14.4\n",
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 989452
+      }
+    },
+    {
+      "name": "cpu_vm",
+      "cpus": 4,
+      "seconds": 30.136928121,
+      "result": {
+        "passed": 6,
+        "workers": "cpu (4) vm (2)",
+        "bogo_ops": {
+          "cpu": 54406,
+          "vm": 1462301
+        },
+        "log": "stress-ng: info:  [64] setting to a 30 secs run per stressor\nstress-ng: info:  [64] dispatching hogs: 4 cpu, 2 vm\nstress-ng: info:  [70] vm: using 128MB per stressor instance (total 256MB of 906.24MB available memory)\nstress-ng: metrc: [64] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [64]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [64] cpu               54406     30.01     79.40      0.03      1813.20         684.92\nstress-ng: metrc: [64] vm              1462301     30.08     39.90      0.85     48613.26       35879.24\nstress-ng: info:  [64] skipped: 0\nstress-ng: info:  [64] passed: 6: cpu (4) vm (2)\nstress-ng: info:  [64] failed: 0\nstress-ng: info:  [64] metrics untrustworthy: 0\nstress-ng: info:  [64] successful run completed in 30.10 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.1,
+        "host_seconds": 30.127352579962462
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 980824
+      }
+    },
+    {
+      "name": "processes",
+      "cpus": 4,
+      "seconds": 30.03946925,
+      "result": {
+        "passed": 9,
+        "workers": "fork (2) switch (2) pipe (2) futex (2) pthread (1)",
+        "bogo_ops": {
+          "fork": 40701,
+          "switch": 2670721,
+          "pipe": 7704986,
+          "futex": 282527,
+          "pthread": 18208
+        },
+        "log": "stress-ng: info:  [78] setting to a 30 secs run per stressor\nstress-ng: info:  [78] dispatching hogs: 2 fork, 2 switch, 2 pipe, 2 futex, 1 pthread\nstress-ng: metrc: [78] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [78]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [78] fork              40701     30.00     18.44     12.26      1356.76        1325.57\nstress-ng: metrc: [78] switch          2670721     29.99      4.21     15.99     89055.85      132182.49\nstress-ng: metrc: [78] pipe            7704986     29.99      7.31     15.69    256956.32      334912.71\nstress-ng: metrc: [78] futex            282527     29.97     14.17     23.58      9426.11        7484.69\nstress-ng: metrc: [78] pthread           18208     29.96      0.77      4.47       607.81        3473.23\nstress-ng: info:  [78] skipped: 0\nstress-ng: info:  [78] passed: 9: fork (2) switch (2) pipe (2) futex (2) pthread (1)\nstress-ng: info:  [78] failed: 0\nstress-ng: info:  [78] metrics untrustworthy: 0\nstress-ng: info:  [78] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.031860005983617
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 934120
+      }
+    },
+    {
+      "name": "memory",
+      "cpus": 4,
+      "seconds": 30.050283611,
+      "result": {
+        "passed": 5,
+        "workers": "mmap (2) memcpy (2) memfd (1)",
+        "bogo_ops": {
+          "mmap": 1147,
+          "memcpy": 14120,
+          "memfd": 707
+        },
+        "log": "stress-ng: info:  [26541] setting to a 30 secs run per stressor\nstress-ng: info:  [26541] dispatching hogs: 2 mmap, 2 memcpy, 1 memfd\nstress-ng: info:  [26547] memfd: using 32MB per stressor instance (total 32MB of 855.66MB available memory)\nstress-ng: info:  [26542] mmap: using 32MB per stressor instance (total 64MB of 851.41MB available memory)\nstress-ng: metrc: [26541] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [26541]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [26541] mmap               1147     30.01      4.99     25.12        38.22          38.10\nstress-ng: metrc: [26541] memcpy            14120     30.02     56.32      0.00       470.41         250.72\nstress-ng: metrc: [26541] memfd               707     30.01      4.56     22.68        23.56          25.95\nstress-ng: info:  [26541] skipped: 0\nstress-ng: info:  [26541] passed: 5: mmap (2) memcpy (2) memfd (1)\nstress-ng: info:  [26541] failed: 0\nstress-ng: info:  [26541] metrics untrustworthy: 0\nstress-ng: info:  [26541] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.04304165497888
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 935720
+      }
+    },
+    {
+      "name": "filesystem",
+      "cpus": 4,
+      "seconds": 30.044333637,
+      "result": {
+        "passed": 3,
+        "workers": "hdd (2) dentry (1)",
+        "bogo_ops": {
+          "hdd": 1014439,
+          "dentry": 20000
+        },
+        "log": "stress-ng: info:  [26553] setting to a 30 secs run per stressor\nstress-ng: info:  [26553] dispatching hogs: 2 hdd, 1 dentry\nstress-ng: info:  [26554] hdd: using 8MB file system space per stressor instance (total 16MB of 498.29MB available file system space)\nstress-ng: info:  [26556] dentry: 21568 dentries allocated\nstress-ng: metrc: [26553] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [26553]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [26553] hdd             1014439     30.00     35.54     24.44     33813.15       16912.64\nstress-ng: metrc: [26553] dentry            20000      2.04      0.44      1.60      9781.21        9820.39\nstress-ng: info:  [26553] skipped: 0\nstress-ng: info:  [26553] passed: 3: hdd (2) dentry (1)\nstress-ng: info:  [26553] failed: 0\nstress-ng: info:  [26553] metrics untrustworthy: 0\nstress-ng: info:  [26553] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.026898415992036
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 975488
+      }
+    },
+    {
+      "name": "ipc",
+      "cpus": 4,
+      "seconds": 30.071235117,
+      "result": {
+        "passed": 4,
+        "workers": "splice (1) epoll (1) eventfd (1) sem (1)",
+        "bogo_ops": {
+          "splice": 2259023,
+          "epoll": 382636,
+          "eventfd": 1852427,
+          "sem": 21857853
+        },
+        "log": "stress-ng: info:  [26560] setting to a 30 secs run per stressor\nstress-ng: info:  [26560] dispatching hogs: 1 splice, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [26563] eventfd: using 512B file system space per stressor instance (total 512B of 498.29MB available file system space)\nstress-ng: info:  [26561] splice: using 64KB per stressor instance (total 64KB of 894.29MB available memory)\nstress-ng: metrc: [26560] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [26560]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [26560] splice          2259023     30.01     10.85     18.43     75282.48       77169.67\nstress-ng: metrc: [26560] epoll            382636     30.01      7.90     21.64     12750.54       12952.19\nstress-ng: metrc: [26560] eventfd         1852427     30.01      7.97     21.36     61730.70       63156.98\nstress-ng: metrc: [26560] sem            21857853     30.01     12.29     18.94    728318.13      699962.97\nstress-ng: info:  [26560] skipped: 0\nstress-ng: info:  [26560] passed: 4: splice (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [26560] failed: 0\nstress-ng: info:  [26560] metrics untrustworthy: 0\nstress-ng: info:  [26560] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.055644450010732
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 992596
+      }
+    },
+    {
+      "name": "signals",
+      "cpus": 4,
+      "seconds": 30.057358392,
+      "result": {
+        "passed": 2,
+        "workers": "sigq (1) wait (1)",
+        "bogo_ops": {
+          "sigq": 5436730,
+          "wait": 4928
+        },
+        "log": "stress-ng: info:  [26572] setting to a 30 secs run per stressor\nstress-ng: info:  [26572] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [26572] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [26572]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [26572] sigq            5436730     30.00     13.50     20.83    181217.17      158340.20\nstress-ng: metrc: [26572] wait               4928     30.00      4.39     55.49       164.26          82.30\nstress-ng: info:  [26572] skipped: 0\nstress-ng: info:  [26572] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [26572] failed: 0\nstress-ng: info:  [26572] metrics untrustworthy: 0\nstress-ng: info:  [26572] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.04977121797856
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 993704
+      }
+    },
+    {
+      "name": "clone",
+      "cpus": 4,
+      "seconds": 30.058809806,
+      "result": {
+        "passed": 2,
+        "workers": "clone (1) vfork (1)",
+        "bogo_ops": {
+          "clone": 192,
+          "vfork": 5617
+        },
+        "log": "stress-ng: info:  [26581] setting to a 30 secs run per stressor\nstress-ng: info:  [26581] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [26581] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [26581]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [26581] clone               192     30.01      9.04     20.76         6.40           6.44\nstress-ng: metrc: [26581] vfork              5617     30.00      9.88     19.37       187.23         192.07\nstress-ng: info:  [26581] skipped: 0\nstress-ng: info:  [26581] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [26581] failed: 0\nstress-ng: info:  [26581] metrics untrustworthy: 0\nstress-ng: info:  [26581] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.045003062987234
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 946456
+      }
+    },
+    {
+      "name": "process_mix",
+      "cpus": 4,
+      "seconds": 30.056234514,
+      "result": {
+        "passed": 4,
+        "workers": "clone (1) vfork (1) sigq (1) wait (1)",
+        "bogo_ops": {
+          "clone": 182,
+          "vfork": 9520,
+          "sigq": 4526794,
+          "wait": 26979
+        },
+        "log": "stress-ng: info:  [32397] setting to a 30 secs run per stressor\nstress-ng: info:  [32397] dispatching hogs: 1 clone, 1 vfork, 1 sigq, 1 wait\nstress-ng: metrc: [32397] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [32397]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [32397] clone               182     30.02      5.85     16.12         6.06           8.28\nstress-ng: metrc: [32397] vfork              9520     30.00      7.71     15.22       317.33         415.19\nstress-ng: metrc: [32397] sigq            4526794     30.00     12.78     17.34    150884.84      150281.10\nstress-ng: metrc: [32397] wait              26979     30.00      5.67     38.41       899.24         612.08\nstress-ng: info:  [32397] skipped: 0\nstress-ng: info:  [32397] passed: 4: clone (1) vfork (1) sigq (1) wait (1)\nstress-ng: info:  [32397] failed: 0\nstress-ng: info:  [32397] metrics untrustworthy: 0\nstress-ng: info:  [32397] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.0480186160421
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 982180
+      }
+    },
+    {
+      "name": "timers",
+      "cpus": 4,
+      "seconds": 30.046810125,
+      "result": {
+        "passed": 5,
+        "workers": "timer (1) timerfd (1) lockofd (2) sock (1)",
+        "bogo_ops": {
+          "timer": 203602,
+          "timerfd": 209804,
+          "lockofd": 8003468,
+          "sock": 15172
+        },
+        "log": "stress-ng: info:  [9644] setting to a 30 secs run per stressor\nstress-ng: info:  [9644] dispatching hogs: 1 timer, 1 timerfd, 2 lockofd, 1 sock\nstress-ng: info:  [9647] lockofd: using 1MB file system space per stressor instance (total 2MB of 496.29MB available file system space)\nstress-ng: metrc: [9644] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [9644]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [9644] timer            203602     30.01      0.40     14.67      6784.34       13512.63\nstress-ng: metrc: [9644] timerfd          209804     30.01      0.16     14.85      6991.24       13979.55\nstress-ng: metrc: [9644] lockofd         8003468     30.00      6.48     53.45    266811.95      133536.95\nstress-ng: metrc: [9644] sock              15172     30.00      4.99     25.01       505.74         505.78\nstress-ng: info:  [9644] skipped: 0\nstress-ng: info:  [9644] passed: 5: timer (1) timerfd (1) lockofd (2) sock (1)\nstress-ng: info:  [9644] failed: 0\nstress-ng: info:  [9644] metrics untrustworthy: 0\nstress-ng: info:  [9644] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.03798194200499
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 990628
+      }
+    },
+    {
+      "name": "socket_pairs",
+      "cpus": 4,
+      "seconds": 35.220043446,
+      "result": {
+        "passed": 1,
+        "fixed_writes": 327680,
+        "stress": {
+          "passed": 1,
+          "workers": "sockpair (1)",
+          "bogo_ops": {
+            "sockpair": 327680
+          },
+          "log": "stress-ng: info:  [9656] setting to a 1 min 30 secs run per stressor\nstress-ng: info:  [9656] dispatching hogs: 1 sockpair\nstress-ng: metrc: [9656] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [9656]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [9656] sockpair         327680      4.77      1.41      5.17     68696.86       49791.18\nstress-ng: info:  [9656] skipped: 0\nstress-ng: info:  [9656] passed: 1: sockpair (1)\nstress-ng: info:  [9656] failed: 0\nstress-ng: info:  [9656] metrics untrustworthy: 0\nstress-ng: info:  [9656] successful run completed in 4.77 secs\n",
+          "requested_seconds": 0,
+          "guest_seconds": 4.77,
+          "host_seconds": 4.793402407027315
+        },
+        "streams": {
+          "records": [
+            110982,
+            113290,
+            112603,
+            112573
+          ],
+          "verified_bytes": 1840939008
+        },
+        "stream_seconds": 30.418901182012632,
+        "requested_seconds": 30
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 984208
+      }
+    },
+    {
+      "name": "signals_and_clone",
+      "cpus": 4,
+      "seconds": 30.077413108,
+      "result": {
+        "signals": {
+          "passed": 2,
+          "workers": "sigq (1) wait (1)",
+          "bogo_ops": {
+            "sigq": 4450724,
+            "wait": 29928
+          },
+          "log": "stress-ng: info:  [9674] setting to a 30 secs run per stressor\nstress-ng: info:  [9674] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [9674] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [9674]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [9674] sigq            4450724     30.00     12.38     18.31    148341.38      144987.60\nstress-ng: metrc: [9674] wait              29928     30.00      5.60     32.76       997.55         780.24\nstress-ng: info:  [9674] skipped: 0\nstress-ng: info:  [9674] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [9674] failed: 0\nstress-ng: info:  [9674] metrics untrustworthy: 0\nstress-ng: info:  [9674] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.025654024037067
+        },
+        "clone": {
+          "passed": 2,
+          "workers": "clone (1) vfork (1)",
+          "bogo_ops": {
+            "clone": 180,
+            "vfork": 7476
+          },
+          "log": "stress-ng: info:  [9672] setting to a 30 secs run per stressor\nstress-ng: info:  [9672] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [9672] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [9672]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [9672] clone               180     30.01      6.77     17.00         6.00           7.57\nstress-ng: metrc: [9672] vfork              7476     30.00      7.49     15.46       249.20         325.77\nstress-ng: info:  [9672] skipped: 0\nstress-ng: info:  [9672] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [9672] failed: 0\nstress-ng: info:  [9672] metrics untrustworthy: 0\nstress-ng: info:  [9672] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.065577534027398
+        },
+        "passed": 4
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 979724
+      }
+    },
+    {
+      "name": "sysbench_threads",
+      "cpus": 4,
+      "seconds": 30.032684983,
+      "result": {
+        "events": 2199123,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 8\nInitializing random number generator from current time\n\n\nInitializing worker threads...\n\nThreads started!\n\n\nGeneral statistics:\n    total time:                          30.0004s\n    total number of events:              2199123\n\nLatency (ms):\n         min:                                    0.01\n         avg:                                    0.11\n         max:                                   18.99\n         95th percentile:                        0.40\n         sum:                               231820.53\n\nThreads fairness:\n    events (avg/stddev):           274890.3750/1229.06\n    execution time (avg/stddev):   28.9776/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 991480
+      }
+    },
+    {
+      "name": "sysbench_memory",
+      "cpus": 4,
+      "seconds": 0.105873257,
+      "result": {
+        "events": 4096,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 8\nInitializing random number generator from current time\n\n\nRunning memory speed test with the following options:\n  block size: 1024KiB\n  total size: 4096MiB\n  operation: write\n  scope: local\n\nInitializing worker threads...\n\nThreads started!\n\nTotal operations: 4096 (50623.91 per second)\n\n4096.00 MiB transferred (50623.91 MiB/sec)\n\n\nGeneral statistics:\n    total time:                          0.0801s\n    total number of events:              4096\n\nLatency (ms):\n         min:                                    0.04\n         avg:                                    0.11\n         max:                                   30.16\n         95th percentile:                        0.11\n         sum:                                  434.55\n\nThreads fairness:\n    events (avg/stddev):           512.0000/0.00\n    execution time (avg/stddev):   0.0543/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 982412
+      }
+    },
+    {
+      "name": "fio",
+      "cpus": 4,
+      "seconds": 0.664669207,
+      "result": {
+        "argv": [
+          "fio",
+          "--name=guest",
+          "--numjobs=4",
+          "--size=32M",
+          "--rw=randwrite",
+          "--ioengine=psync",
+          "--verify=crc32c",
+          "--bs=4k",
+          "--direct=0",
+          "--do_verify=1",
+          "--verify_fatal=1",
+          "--output-format=json"
+        ],
+        "jobs": [
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          }
+        ]
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 828292
+      }
+    },
+    {
+      "name": "sqlite_wal",
+      "cpus": 4,
+      "seconds": 0.669811031,
+      "result": {
+        "writers": 8,
+        "commits": 4000,
+        "checksum": 998000,
+        "integrity": "ok"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 843428
+      }
+    },
+    {
+      "name": "checkpoints",
+      "cpus": 4,
+      "seconds": 19.936301232,
+      "result": {
+        "manifest": "2a29491d402b31a9557d1d988c113c5af0b22c3d02fe20198c8ccc7659f7b3f8  guest.0.0\n931e3976461b6f4074cff6379cde09815e1f2871e8ab1716d6a95fa296d536f3  guest.1.0\n6744da525f4e9a3c169c32d2a6d38e5664cdb0159e99870fa0f347b72dd07c56  guest.2.0\n953a64cca4ff12b6f0afd8f89193382c2b8b5dd95d6c324f3b9e5caf59064727  guest.3.0\n9a2c912bcd20da91b1ae1f27e8cec8fe02804793367f44ba5acbb97f95c20b8c  database\n",
+        "rewinds": 8,
+        "branches": 1,
+        "save_us": 1200619,
+        "restore_before_first_call_us": 60532
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 843536
+      }
+    },
+    {
+      "name": "limits",
+      "cpus": 4,
+      "seconds": 5.878752134,
+      "result": {
+        "enospc_recoveries": 1,
+        "timeouts_recovered": 3
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 836608
+      }
+    },
+    {
+      "name": "ext4",
+      "cpus": 4,
+      "seconds": 21.448865526,
+      "result": {
+        "fio": {
+          "argv": [
+            "fio",
+            "--name=guest",
+            "--numjobs=4",
+            "--size=128M",
+            "--rw=randwrite",
+            "--ioengine=psync",
+            "--verify=crc32c",
+            "--bs=4k",
+            "--direct=1",
+            "--do_verify=1",
+            "--verify_fatal=1",
+            "--output-format=json",
+            "--directory=/data",
+            "--end_fsync=1"
+          ],
+          "jobs": [
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            }
+          ]
+        },
+        "sqlite": {
+          "writers": 8,
+          "commits": 4000,
+          "checksum": 998000,
+          "integrity": "ok"
+        },
+        "manifest": "58124cd9172473184fd02b5b395c8e37ad58a1f2bb8aad9d9deab1ab59526c3a  guest.0.0\n7cc0dbb4cf863e6e26a4a2f7ae8d79dd33883572cc048fe92f757658edd35763  guest.1.0\n27c7a1c052f7cb2848ffa6e0bf8f73237524d4dae664d6dbffda04c61d8cf2f0  guest.2.0\n9b9e11bac1a715caaef5a841528deb132df1e889bd7c903917aa8d5e18b88c92  guest.3.0\n42213bc0931257689068ec6a32cdcc5a6312d299aa7af88ff7abac90523fe3fe  database\n",
+        "reflink": true,
+        "restores": 2,
+        "memory": [
+          {
+            "oom_kill": 0,
+            "available_kib": 483524
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 478484
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 484300
+          }
+        ]
+      },
+      "memory": null
+    },
+    {
+      "name": "guest",
+      "cpus": 8,
+      "seconds": 0.677782312,
+      "result": "Ubuntu 26.04.1 LTS\nLinux 6.18.71 #1 SMP 2026-12-01 00:00:00 UTC\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\nfio-3.41\nsysbench 1.0.20\n3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\nPython 3.14.4\n",
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 979880
+      }
+    },
+    {
+      "name": "cpu_vm",
+      "cpus": 8,
+      "seconds": 30.147848623,
+      "result": {
+        "passed": 10,
+        "workers": "cpu (8) vm (2)",
+        "bogo_ops": {
+          "cpu": 138926,
+          "vm": 1463022
+        },
+        "log": "stress-ng: info:  [88] setting to a 30 secs run per stressor\nstress-ng: info:  [88] dispatching hogs: 8 cpu, 2 vm\nstress-ng: info:  [98] vm: using 128MB per stressor instance (total 256MB of 892.13MB available memory)\nstress-ng: metrc: [88] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [88]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [88] cpu              138926     30.00    192.03      0.04      4631.42         723.31\nstress-ng: metrc: [88] vm              1463022     30.07     47.31      0.80     48647.84       30409.50\nstress-ng: info:  [88] skipped: 0\nstress-ng: info:  [88] passed: 10: cpu (8) vm (2)\nstress-ng: info:  [88] failed: 0\nstress-ng: info:  [88] metrics untrustworthy: 0\nstress-ng: info:  [88] successful run completed in 30.10 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.1,
+        "host_seconds": 30.137166554981377
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 963652
+      }
+    },
+    {
+      "name": "processes",
+      "cpus": 8,
+      "seconds": 30.036347591,
+      "result": {
+        "passed": 9,
+        "workers": "fork (2) switch (2) pipe (2) futex (2) pthread (1)",
+        "bogo_ops": {
+          "fork": 40018,
+          "switch": 8945340,
+          "pipe": 15230214,
+          "futex": 1203898,
+          "pthread": 24168
+        },
+        "log": "stress-ng: info:  [108] setting to a 30 secs run per stressor\nstress-ng: info:  [108] dispatching hogs: 2 fork, 2 switch, 2 pipe, 2 futex, 1 pthread\nstress-ng: metrc: [108] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [108]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [108] fork              40018     30.00     18.06     11.60      1333.84        1349.22\nstress-ng: metrc: [108] switch          8945340     30.00     11.05     40.51    298174.31      173499.02\nstress-ng: metrc: [108] pipe           15230214     30.00     14.90     37.06    507705.14      293102.99\nstress-ng: metrc: [108] futex           1203898     29.99     24.34     69.29     40140.69       12857.86\nstress-ng: metrc: [108] pthread           24168     29.99      1.75      3.65       805.99        4473.61\nstress-ng: info:  [108] skipped: 0\nstress-ng: info:  [108] passed: 9: fork (2) switch (2) pipe (2) futex (2) pthread (1)\nstress-ng: info:  [108] failed: 0\nstress-ng: info:  [108] metrics untrustworthy: 0\nstress-ng: info:  [108] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.028888700995594
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 905548
+      }
+    },
+    {
+      "name": "memory",
+      "cpus": 8,
+      "seconds": 30.039784703,
+      "result": {
+        "passed": 5,
+        "workers": "mmap (2) memcpy (2) memfd (1)",
+        "bogo_ops": {
+          "mmap": 1411,
+          "memcpy": 15668,
+          "memfd": 796
+        },
+        "log": "stress-ng: info:  [31847] setting to a 30 secs run per stressor\nstress-ng: info:  [31847] dispatching hogs: 2 mmap, 2 memcpy, 1 memfd\nstress-ng: info:  [31853] memfd: using 32MB per stressor instance (total 32MB of 829.52MB available memory)\nstress-ng: info:  [31848] mmap: using 32MB per stressor instance (total 64MB of 780.25MB available memory)\nstress-ng: metrc: [31847] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [31847]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [31847] mmap               1411     30.01      5.55     28.61        47.02          41.31\nstress-ng: metrc: [31847] memcpy            15668     30.00     60.00      0.00       522.25         261.13\nstress-ng: metrc: [31847] memfd               796     30.00      4.74     25.12        26.53          26.66\nstress-ng: info:  [31847] skipped: 0\nstress-ng: info:  [31847] passed: 5: mmap (2) memcpy (2) memfd (1)\nstress-ng: info:  [31847] failed: 0\nstress-ng: info:  [31847] metrics untrustworthy: 0\nstress-ng: info:  [31847] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.03194164496381
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 943104
+      }
+    },
+    {
+      "name": "filesystem",
+      "cpus": 8,
+      "seconds": 30.038126095,
+      "result": {
+        "passed": 3,
+        "workers": "hdd (2) dentry (1)",
+        "bogo_ops": {
+          "hdd": 1083478,
+          "dentry": 20000
+        },
+        "log": "stress-ng: info:  [31859] setting to a 30 secs run per stressor\nstress-ng: info:  [31859] dispatching hogs: 2 hdd, 1 dentry\nstress-ng: info:  [31861] hdd: using 8MB file system space per stressor instance (total 16MB of 497.79MB available file system space)\nstress-ng: info:  [31863] dentry: 21579 dentries allocated\nstress-ng: metrc: [31859] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [31859]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [31859] hdd             1083478     30.00     35.95     24.03     36116.47       18063.61\nstress-ng: metrc: [31859] dentry            20000      1.86      0.45      1.41     10742.02       10768.79\nstress-ng: info:  [31859] skipped: 0\nstress-ng: info:  [31859] passed: 3: hdd (2) dentry (1)\nstress-ng: info:  [31859] failed: 0\nstress-ng: info:  [31859] metrics untrustworthy: 0\nstress-ng: info:  [31859] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.030765897012316
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 974896
+      }
+    },
+    {
+      "name": "ipc",
+      "cpus": 8,
+      "seconds": 30.042646562,
+      "result": {
+        "passed": 4,
+        "workers": "splice (1) epoll (1) eventfd (1) sem (1)",
+        "bogo_ops": {
+          "splice": 2327479,
+          "epoll": 1753156,
+          "eventfd": 332772,
+          "sem": 38373000
+        },
+        "log": "stress-ng: info:  [31867] setting to a 30 secs run per stressor\nstress-ng: info:  [31867] dispatching hogs: 1 splice, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [31870] eventfd: using 512B file system space per stressor instance (total 512B of 497.92MB available file system space)\nstress-ng: info:  [31868] splice: using 64KB per stressor instance (total 64KB of 893.12MB available memory)\nstress-ng: metrc: [31867] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [31867]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [31867] splice          2327479     30.00     11.73     18.27     77577.51       77576.87\nstress-ng: metrc: [31867] epoll           1753156     30.00     14.87     44.19     58429.21       29683.06\nstress-ng: metrc: [31867] eventfd          332772     30.00      2.40     13.82     11091.14       20508.89\nstress-ng: metrc: [31867] sem            38373000     30.01     28.82     31.07   1278851.40      640734.44\nstress-ng: info:  [31867] skipped: 0\nstress-ng: info:  [31867] passed: 4: splice (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [31867] failed: 0\nstress-ng: info:  [31867] metrics untrustworthy: 0\nstress-ng: info:  [31867] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.030759205983486
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 977576
+      }
+    },
+    {
+      "name": "signals",
+      "cpus": 8,
+      "seconds": 30.043702178,
+      "result": {
+        "passed": 2,
+        "workers": "sigq (1) wait (1)",
+        "bogo_ops": {
+          "sigq": 5620750,
+          "wait": 10698
+        },
+        "log": "stress-ng: info:  [31882] setting to a 30 secs run per stressor\nstress-ng: info:  [31882] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [31882] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [31882]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [31882] sigq            5620750     30.00     13.44     20.78    187353.38      164242.53\nstress-ng: metrc: [31882] wait              10698     30.00      4.39     56.38       356.59         176.04\nstress-ng: info:  [31882] skipped: 0\nstress-ng: info:  [31882] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [31882] failed: 0\nstress-ng: info:  [31882] metrics untrustworthy: 0\nstress-ng: info:  [31882] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.036103405000176
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 982804
+      }
+    },
+    {
+      "name": "clone",
+      "cpus": 8,
+      "seconds": 30.043195694,
+      "result": {
+        "passed": 2,
+        "workers": "clone (1) vfork (1)",
+        "bogo_ops": {
+          "clone": 187,
+          "vfork": 4115
+        },
+        "log": "stress-ng: info:  [31891] setting to a 30 secs run per stressor\nstress-ng: info:  [31891] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [31891] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [31891]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [31891] clone               187     30.01      8.40     21.41         6.23           6.27\nstress-ng: metrc: [31891] vfork              4115     30.00      9.89     19.50       137.17         140.01\nstress-ng: info:  [31891] skipped: 0\nstress-ng: info:  [31891] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [31891] failed: 0\nstress-ng: info:  [31891] metrics untrustworthy: 0\nstress-ng: info:  [31891] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.035924589959905
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 934108
+      }
+    },
+    {
+      "name": "process_mix",
+      "cpus": 8,
+      "seconds": 30.049145538,
+      "result": {
+        "passed": 4,
+        "workers": "clone (1) vfork (1) sigq (1) wait (1)",
+        "bogo_ops": {
+          "clone": 182,
+          "vfork": 3641,
+          "sigq": 5384981,
+          "wait": 9782
+        },
+        "log": "stress-ng: info:  [3732] setting to a 30 secs run per stressor\nstress-ng: info:  [3732] dispatching hogs: 1 clone, 1 vfork, 1 sigq, 1 wait\nstress-ng: metrc: [3732] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [3732]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [3732] clone               182     30.01      8.59     21.25         6.06           6.10\nstress-ng: metrc: [3732] vfork              3641     30.00      9.48     19.93       121.37         123.83\nstress-ng: metrc: [3732] sigq            5384981     30.00     13.02     21.42    179473.01      156327.63\nstress-ng: metrc: [3732] wait               9782     30.00      4.70     58.45       326.02         154.89\nstress-ng: info:  [3732] skipped: 0\nstress-ng: info:  [3732] passed: 4: clone (1) vfork (1) sigq (1) wait (1)\nstress-ng: info:  [3732] failed: 0\nstress-ng: info:  [3732] metrics untrustworthy: 0\nstress-ng: info:  [3732] successful run completed in 30.02 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.02,
+        "host_seconds": 30.040054279961623
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 955668
+      }
+    },
+    {
+      "name": "timers",
+      "cpus": 8,
+      "seconds": 30.068917653,
+      "result": {
+        "passed": 5,
+        "workers": "timer (1) timerfd (1) lockofd (2) sock (1)",
+        "bogo_ops": {
+          "timer": 406720,
+          "timerfd": 413512,
+          "lockofd": 11297858,
+          "sock": 15645
+        },
+        "log": "stress-ng: info:  [7567] setting to a 30 secs run per stressor\nstress-ng: info:  [7567] dispatching hogs: 1 timer, 1 timerfd, 2 lockofd, 1 sock\nstress-ng: info:  [7570] lockofd: using 1MB file system space per stressor instance (total 2MB of 495.92MB available file system space)\nstress-ng: metrc: [7567] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [7567]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [7567] timer            406720     30.01      0.79     29.21     13551.56       13557.05\nstress-ng: metrc: [7567] timerfd          413512     30.03      0.38     29.65     13769.53       13769.51\nstress-ng: metrc: [7567] lockofd        11297858     30.00     11.88    108.11    376575.23       94154.81\nstress-ng: metrc: [7567] sock              15645     30.00      5.99     40.67       521.49         335.30\nstress-ng: info:  [7567] skipped: 0\nstress-ng: info:  [7567] passed: 5: timer (1) timerfd (1) lockofd (2) sock (1)\nstress-ng: info:  [7567] failed: 0\nstress-ng: info:  [7567] metrics untrustworthy: 0\nstress-ng: info:  [7567] successful run completed in 30.03 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.03,
+        "host_seconds": 30.05980422499124
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 982008
+      }
+    },
+    {
+      "name": "socket_pairs",
+      "cpus": 8,
+      "seconds": 35.470004798,
+      "result": {
+        "passed": 1,
+        "fixed_writes": 327680,
+        "stress": {
+          "passed": 1,
+          "workers": "sockpair (1)",
+          "bogo_ops": {
+            "sockpair": 327680
+          },
+          "log": "stress-ng: info:  [7579] setting to a 1 min 30 secs run per stressor\nstress-ng: info:  [7579] dispatching hogs: 1 sockpair\nstress-ng: metrc: [7579] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [7579]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [7579] sockpair         327680      4.92      1.48      5.29     66583.63       48456.43\nstress-ng: info:  [7579] skipped: 0\nstress-ng: info:  [7579] passed: 1: sockpair (1)\nstress-ng: info:  [7579] failed: 0\nstress-ng: info:  [7579] metrics untrustworthy: 0\nstress-ng: info:  [7579] successful run completed in 4.92 secs\n",
+          "requested_seconds": 0,
+          "guest_seconds": 4.92,
+          "host_seconds": 4.944371958030388
+        },
+        "streams": {
+          "records": [
+            102470,
+            99532,
+            102133,
+            99699
+          ],
+          "verified_bytes": 1654104064
+        },
+        "stream_seconds": 30.50697859999491,
+        "requested_seconds": 30
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 956360
+      }
+    },
+    {
+      "name": "signals_and_clone",
+      "cpus": 8,
+      "seconds": 30.098642848,
+      "result": {
+        "signals": {
+          "passed": 2,
+          "workers": "sigq (1) wait (1)",
+          "bogo_ops": {
+            "sigq": 5413197,
+            "wait": 8581
+          },
+          "log": "stress-ng: info:  [7597] setting to a 30 secs run per stressor\nstress-ng: info:  [7597] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [7597] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [7597]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [7597] sigq            5413197     30.00     12.83     22.25    180430.92      154344.30\nstress-ng: metrc: [7597] wait               8581     30.00      4.17     62.39       286.03         128.93\nstress-ng: info:  [7597] skipped: 0\nstress-ng: info:  [7597] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [7597] failed: 0\nstress-ng: info:  [7597] metrics untrustworthy: 0\nstress-ng: info:  [7597] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.03664901899174
+        },
+        "clone": {
+          "passed": 2,
+          "workers": "clone (1) vfork (1)",
+          "bogo_ops": {
+            "clone": 180,
+            "vfork": 3991
+          },
+          "log": "stress-ng: info:  [7595] setting to a 30 secs run per stressor\nstress-ng: info:  [7595] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [7595] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [7595]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [7595] clone               180     30.01      8.20     21.60         6.00           6.04\nstress-ng: metrc: [7595] vfork              3991     30.00     10.16     19.45       133.03         134.81\nstress-ng: info:  [7595] skipped: 0\nstress-ng: info:  [7595] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [7595] failed: 0\nstress-ng: info:  [7595] metrics untrustworthy: 0\nstress-ng: info:  [7595] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.08194906800054
+        },
+        "passed": 4
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 939444
+      }
+    },
+    {
+      "name": "sysbench_threads",
+      "cpus": 8,
+      "seconds": 30.037465468,
+      "result": {
+        "events": 3408415,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 16\nInitializing random number generator from current time\n\n\nInitializing worker threads...\n\nThreads started!\n\n\nGeneral statistics:\n    total time:                          30.0007s\n    total number of events:              3408415\n\nLatency (ms):\n         min:                                    0.00\n         avg:                                    0.14\n         max:                                   55.20\n         95th percentile:                        0.72\n         sum:                               470603.97\n\nThreads fairness:\n    events (avg/stddev):           213025.9375/1119.38\n    execution time (avg/stddev):   29.4127/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 980212
+      }
+    },
+    {
+      "name": "sysbench_memory",
+      "cpus": 8,
+      "seconds": 0.093846897,
+      "result": {
+        "events": 4096,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 16\nInitializing random number generator from current time\n\n\nRunning memory speed test with the following options:\n  block size: 1024KiB\n  total size: 4096MiB\n  operation: write\n  scope: local\n\nInitializing worker threads...\n\nThreads started!\n\nTotal operations: 4096 (93954.28 per second)\n\n4096.00 MiB transferred (93954.28 MiB/sec)\n\n\nGeneral statistics:\n    total time:                          0.0420s\n    total number of events:              4096\n\nLatency (ms):\n         min:                                    0.04\n         avg:                                    0.08\n         max:                                   20.21\n         95th percentile:                        0.11\n         sum:                                  343.58\n\nThreads fairness:\n    events (avg/stddev):           256.0000/0.00\n    execution time (avg/stddev):   0.0215/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 962232
+      }
+    },
+    {
+      "name": "fio",
+      "cpus": 8,
+      "seconds": 0.668609872,
+      "result": {
+        "argv": [
+          "fio",
+          "--name=guest",
+          "--numjobs=4",
+          "--size=32M",
+          "--rw=randwrite",
+          "--ioengine=psync",
+          "--verify=crc32c",
+          "--bs=4k",
+          "--direct=0",
+          "--do_verify=1",
+          "--verify_fatal=1",
+          "--output-format=json"
+        ],
+        "jobs": [
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          }
+        ]
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 832808
+      }
+    },
+    {
+      "name": "sqlite_wal",
+      "cpus": 8,
+      "seconds": 0.471748136,
+      "result": {
+        "writers": 8,
+        "commits": 4000,
+        "checksum": 998000,
+        "integrity": "ok"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 836788
+      }
+    },
+    {
+      "name": "checkpoints",
+      "cpus": 8,
+      "seconds": 17.566959231,
+      "result": {
+        "manifest": "bdf07204acb27c5d0502157296db5d265e0a3d2fb8c46502b8f35d1a34af30ca  guest.0.0\n6cd50a9fad0eae7e192d1b0a3dc91bea523f80f9e45415dae420cbc0175a7de0  guest.1.0\nb2b6e3541ed0c027a31777e32b8238f17ef5e8a2179005a7fc767c5b6d695f18  guest.2.0\n96d8de8d0bae4cd4eba00f078b4c329cbc2b5b133178290d8771f84a6a0d4114  guest.3.0\n6b2700ebe47f14b6917bd88ef9b242f26e32d93bc068db2ad6649c60885a2264  database\n",
+        "rewinds": 8,
+        "branches": 1,
+        "save_us": 1030839,
+        "restore_before_first_call_us": 74601
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 834880
+      }
+    },
+    {
+      "name": "limits",
+      "cpus": 8,
+      "seconds": 5.481175309,
+      "result": {
+        "enospc_recoveries": 1,
+        "timeouts_recovered": 3
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 834156
+      }
+    },
+    {
+      "name": "ext4",
+      "cpus": 8,
+      "seconds": 22.855610512,
+      "result": {
+        "fio": {
+          "argv": [
+            "fio",
+            "--name=guest",
+            "--numjobs=4",
+            "--size=128M",
+            "--rw=randwrite",
+            "--ioengine=psync",
+            "--verify=crc32c",
+            "--bs=4k",
+            "--direct=1",
+            "--do_verify=1",
+            "--verify_fatal=1",
+            "--output-format=json",
+            "--directory=/data",
+            "--end_fsync=1"
+          ],
+          "jobs": [
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            }
+          ]
+        },
+        "sqlite": {
+          "writers": 8,
+          "commits": 4000,
+          "checksum": 998000,
+          "integrity": "ok"
+        },
+        "manifest": "df601e403efb93733dc2ff8cde43d5726008ae0fe05a1c115adfddcbe8d59f8a  guest.0.0\n50f665f76fb0fc75b4c2a6ccf942fdaee98405da34e56be58859b8d8e8dbcb0d  guest.1.0\nfb9363795012ba322dab97d9bbf54e0a29208abdeeadf15f0d7b364580a24442  guest.2.0\na260b3a7c9ff74e86da25c5a6a9654d29b30a63eddc24ce8b6e101dd1fecfe38  guest.3.0\nbced2e2c6f05c16633dcbcf49db059b5e34d4728735241bde1d6f0404ecc08c8  database\n",
+        "reflink": true,
+        "restores": 2,
+        "memory": [
+          {
+            "oom_kill": 0,
+            "available_kib": 466932
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 475724
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 472000
+          }
+        ]
+      },
+      "memory": null
+    },
+    {
+      "name": "guest",
+      "cpus": 16,
+      "seconds": 0.657070864,
+      "result": "Ubuntu 26.04.1 LTS\nLinux 6.18.71 #1 SMP 2026-12-01 00:00:00 UTC\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\nfio-3.41\nsysbench 1.0.20\n3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\nPython 3.14.4\n",
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 964900
+      }
+    },
+    {
+      "name": "cpu_vm",
+      "cpus": 16,
+      "seconds": 30.214228028,
+      "result": {
+        "passed": 18,
+        "workers": "cpu (16) vm (2)",
+        "bogo_ops": {
+          "cpu": 277164,
+          "vm": 1463268
+        },
+        "log": "stress-ng: info:  [125] setting to a 30 secs run per stressor\nstress-ng: info:  [125] dispatching hogs: 16 cpu, 2 vm\nstress-ng: info:  [156] vm: using 128MB per stressor instance (total 256MB of 874.83MB available memory)\nstress-ng: metrc: [125] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [125]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [125] cpu              277164     29.99    425.52      0.44      9242.07         650.68\nstress-ng: metrc: [125] vm              1463268     30.08     53.37      0.84     48646.28       26991.58\nstress-ng: info:  [125] skipped: 0\nstress-ng: info:  [125] passed: 18: cpu (16) vm (2)\nstress-ng: info:  [125] failed: 0\nstress-ng: info:  [125] metrics untrustworthy: 0\nstress-ng: info:  [125] successful run completed in 30.14 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.14,
+        "host_seconds": 30.198092702019494
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 940104
+      }
+    },
+    {
+      "name": "processes",
+      "cpus": 16,
+      "seconds": 30.053355069,
+      "result": {
+        "passed": 9,
+        "workers": "fork (2) switch (2) pipe (2) futex (2) pthread (1)",
+        "bogo_ops": {
+          "fork": 91950,
+          "switch": 4972470,
+          "pipe": 17581915,
+          "futex": 1524290,
+          "pthread": 54912
+        },
+        "log": "stress-ng: info:  [164] setting to a 30 secs run per stressor\nstress-ng: info:  [164] dispatching hogs: 2 fork, 2 switch, 2 pipe, 2 futex, 1 pthread\nstress-ng: metrc: [164] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [164]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [164] fork              91950     30.00     55.72     41.41      3064.98         946.68\nstress-ng: metrc: [164] switch          4972470     30.00      6.76     36.22    165735.58      115698.15\nstress-ng: metrc: [164] pipe           17581915     30.00     16.16     68.86    586067.42      206798.47\nstress-ng: metrc: [164] futex           1524290     30.00     25.66     91.56     50812.94       13002.82\nstress-ng: metrc: [164] pthread           54912     29.99      2.35     19.93      1830.77        2465.37\nstress-ng: info:  [164] skipped: 0\nstress-ng: info:  [164] passed: 9: fork (2) switch (2) pipe (2) futex (2) pthread (1)\nstress-ng: info:  [164] failed: 0\nstress-ng: info:  [164] metrics untrustworthy: 0\nstress-ng: info:  [164] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.04091298999265
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 897460
+      }
+    },
+    {
+      "name": "memory",
+      "cpus": 16,
+      "seconds": 30.046028973,
+      "result": {
+        "passed": 5,
+        "workers": "mmap (2) memcpy (2) memfd (1)",
+        "bogo_ops": {
+          "mmap": 1263,
+          "memcpy": 14830,
+          "memfd": 773
+        },
+        "log": "stress-ng: info:  [17180] setting to a 30 secs run per stressor\nstress-ng: info:  [17180] dispatching hogs: 2 mmap, 2 memcpy, 1 memfd\nstress-ng: info:  [17187] memfd: using 32MB per stressor instance (total 32MB of 842.20MB available memory)\nstress-ng: info:  [17182] mmap: using 32MB per stressor instance (total 64MB of 846.79MB available memory)\nstress-ng: metrc: [17180] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [17180]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [17180] mmap               1263     30.00      4.78     28.58        42.09          37.86\nstress-ng: metrc: [17180] memcpy            14830     30.00     60.01      0.00       494.26         247.13\nstress-ng: metrc: [17180] memfd               773     30.01      5.17     24.70        25.76          25.88\nstress-ng: info:  [17180] skipped: 0\nstress-ng: info:  [17180] passed: 5: mmap (2) memcpy (2) memfd (1)\nstress-ng: info:  [17180] failed: 0\nstress-ng: info:  [17180] metrics untrustworthy: 0\nstress-ng: info:  [17180] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.037837696028873
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 955752
+      }
+    },
+    {
+      "name": "filesystem",
+      "cpus": 16,
+      "seconds": 30.044433206,
+      "result": {
+        "passed": 3,
+        "workers": "hdd (2) dentry (1)",
+        "bogo_ops": {
+          "hdd": 1050370,
+          "dentry": 20000
+        },
+        "log": "stress-ng: info:  [17193] setting to a 30 secs run per stressor\nstress-ng: info:  [17193] dispatching hogs: 2 hdd, 1 dentry\nstress-ng: info:  [17195] hdd: using 8MB file system space per stressor instance (total 16MB of 497.17MB available file system space)\nstress-ng: info:  [17197] dentry: 21568 dentries allocated\nstress-ng: metrc: [17193] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [17193]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [17193] hdd             1050370     30.00     35.09     24.90     35011.75       17510.67\nstress-ng: metrc: [17193] dentry            20000      1.96      0.38      1.58     10194.92       10209.37\nstress-ng: info:  [17193] skipped: 0\nstress-ng: info:  [17193] passed: 3: hdd (2) dentry (1)\nstress-ng: info:  [17193] failed: 0\nstress-ng: info:  [17193] metrics untrustworthy: 0\nstress-ng: info:  [17193] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.03432486305246
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 965856
+      }
+    },
+    {
+      "name": "ipc",
+      "cpus": 16,
+      "seconds": 30.19759963,
+      "result": {
+        "passed": 4,
+        "workers": "splice (1) epoll (1) eventfd (1) sem (1)",
+        "bogo_ops": {
+          "splice": 2222884,
+          "epoll": 723916,
+          "eventfd": 265923,
+          "sem": 38872000
+        },
+        "log": "stress-ng: info:  [17201] setting to a 30 secs run per stressor\nstress-ng: info:  [17201] dispatching hogs: 1 splice, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [17204] eventfd: using 512B file system space per stressor instance (total 512B of 497.17MB available file system space)\nstress-ng: info:  [17202] splice: using 64KB per stressor instance (total 64KB of 885.17MB available memory)\nstress-ng: metrc: [17201] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [17201]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [17201] splice          2222884     30.00     11.70     18.30     74095.81       74093.14\nstress-ng: metrc: [17201] epoll            723916     30.11      6.49     19.75     24040.96       27585.97\nstress-ng: metrc: [17201] eventfd          265923     30.00      2.36     14.54      8863.91       15732.49\nstress-ng: metrc: [17201] sem            38872000     30.00     28.57     31.21   1295721.99      650245.35\nstress-ng: info:  [17201] skipped: 0\nstress-ng: info:  [17201] passed: 4: splice (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [17201] failed: 0\nstress-ng: info:  [17201] metrics untrustworthy: 0\nstress-ng: info:  [17201] successful run completed in 30.12 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.12,
+        "host_seconds": 30.179886773054022
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 965200
+      }
+    },
+    {
+      "name": "signals",
+      "cpus": 16,
+      "seconds": 30.10325943,
+      "result": {
+        "passed": 2,
+        "workers": "sigq (1) wait (1)",
+        "bogo_ops": {
+          "sigq": 5292308,
+          "wait": 9535
+        },
+        "log": "stress-ng: info:  [17216] setting to a 30 secs run per stressor\nstress-ng: info:  [17216] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [17216] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [17216]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [17216] sigq            5292308     30.02     12.67     21.80    176296.75      153539.09\nstress-ng: metrc: [17216] wait               9535     30.02      4.78     59.76       317.64         147.75\nstress-ng: info:  [17216] skipped: 0\nstress-ng: info:  [17216] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [17216] failed: 0\nstress-ng: info:  [17216] metrics untrustworthy: 0\nstress-ng: info:  [17216] successful run completed in 30.03 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.03,
+        "host_seconds": 30.071711761993356
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 966868
+      }
+    },
+    {
+      "name": "clone",
+      "cpus": 16,
+      "seconds": 30.141120851,
+      "result": {
+        "passed": 2,
+        "workers": "clone (1) vfork (1)",
+        "bogo_ops": {
+          "clone": 188,
+          "vfork": 2361
+        },
+        "log": "stress-ng: info:  [17225] setting to a 30 secs run per stressor\nstress-ng: info:  [17225] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [17225] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [17225]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [17225] clone               188     30.03      8.73     21.13         6.26           6.30\nstress-ng: metrc: [17225] vfork              2361     30.01     10.03     19.36        78.68          80.34\nstress-ng: info:  [17225] skipped: 0\nstress-ng: info:  [17225] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [17225] failed: 0\nstress-ng: info:  [17225] metrics untrustworthy: 0\nstress-ng: info:  [17225] successful run completed in 30.04 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.04,
+        "host_seconds": 30.12987146998057
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 967592
+      }
+    },
+    {
+      "name": "process_mix",
+      "cpus": 16,
+      "seconds": 30.066678241,
+      "result": {
+        "passed": 4,
+        "workers": "clone (1) vfork (1) sigq (1) wait (1)",
+        "bogo_ops": {
+          "clone": 183,
+          "vfork": 1761,
+          "sigq": 5231618,
+          "wait": 9901
+        },
+        "log": "stress-ng: info:  [19781] setting to a 30 secs run per stressor\nstress-ng: info:  [19781] dispatching hogs: 1 clone, 1 vfork, 1 sigq, 1 wait\nstress-ng: metrc: [19781] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [19781]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [19781] clone               183     30.01      8.79     21.03         6.10           6.14\nstress-ng: metrc: [19781] vfork              1761     30.00      9.98     19.76        58.70          59.21\nstress-ng: metrc: [19781] sigq            5231618     30.00     12.89     21.54    174379.23      151944.91\nstress-ng: metrc: [19781] wait               9901     30.00      4.50     58.01       330.02         158.38\nstress-ng: info:  [19781] skipped: 0\nstress-ng: info:  [19781] passed: 4: clone (1) vfork (1) sigq (1) wait (1)\nstress-ng: info:  [19781] failed: 0\nstress-ng: info:  [19781] metrics untrustworthy: 0\nstress-ng: info:  [19781] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.055184504017234
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 954460
+      }
+    },
+    {
+      "name": "timers",
+      "cpus": 16,
+      "seconds": 30.093311601,
+      "result": {
+        "passed": 5,
+        "workers": "timer (1) timerfd (1) lockofd (2) sock (1)",
+        "bogo_ops": {
+          "timer": 395896,
+          "timerfd": 410464,
+          "lockofd": 10780329,
+          "sock": 14723
+        },
+        "log": "stress-ng: info:  [21739] setting to a 30 secs run per stressor\nstress-ng: info:  [21739] dispatching hogs: 1 timer, 1 timerfd, 2 lockofd, 1 sock\nstress-ng: info:  [21742] lockofd: using 1MB file system space per stressor instance (total 2MB of 495.41MB available file system space)\nstress-ng: metrc: [21739] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [21739]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [21739] timer            395896     30.00      0.64     29.36     13196.25       13196.68\nstress-ng: metrc: [21739] timerfd          410464     30.04      0.47     29.57     13663.35       13662.98\nstress-ng: metrc: [21739] lockofd        10780329     30.00     11.84    108.16    359297.69       89834.02\nstress-ng: metrc: [21739] sock              14723     30.00      5.54     40.67       490.74         318.59\nstress-ng: info:  [21739] skipped: 0\nstress-ng: info:  [21739] passed: 5: timer (1) timerfd (1) lockofd (2) sock (1)\nstress-ng: info:  [21739] failed: 0\nstress-ng: info:  [21739] metrics untrustworthy: 0\nstress-ng: info:  [21739] successful run completed in 30.05 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.05,
+        "host_seconds": 30.07840955205029
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 962348
+      }
+    },
+    {
+      "name": "socket_pairs",
+      "cpus": 16,
+      "seconds": 35.636702607,
+      "result": {
+        "passed": 1,
+        "fixed_writes": 327680,
+        "stress": {
+          "passed": 1,
+          "workers": "sockpair (1)",
+          "bogo_ops": {
+            "sockpair": 327680
+          },
+          "log": "stress-ng: info:  [21751] setting to a 1 min 30 secs run per stressor\nstress-ng: info:  [21751] dispatching hogs: 1 sockpair\nstress-ng: metrc: [21751] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [21751]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [21751] sockpair         327680      5.17      1.56      5.74     63432.95       44869.90\nstress-ng: info:  [21751] skipped: 0\nstress-ng: info:  [21751] passed: 1: sockpair (1)\nstress-ng: info:  [21751] failed: 0\nstress-ng: info:  [21751] metrics untrustworthy: 0\nstress-ng: info:  [21751] successful run completed in 5.17 secs\n",
+          "requested_seconds": 0,
+          "guest_seconds": 5.17,
+          "host_seconds": 5.207571109989658
+        },
+        "streams": {
+          "records": [
+            84789,
+            84855,
+            84901,
+            86177
+          ],
+          "verified_bytes": 1395597312
+        },
+        "stream_seconds": 30.419980108970776,
+        "requested_seconds": 30
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 936588
+      }
+    },
+    {
+      "name": "signals_and_clone",
+      "cpus": 16,
+      "seconds": 30.118138947,
+      "result": {
+        "signals": {
+          "passed": 2,
+          "workers": "sigq (1) wait (1)",
+          "bogo_ops": {
+            "sigq": 5710515,
+            "wait": 10488
+          },
+          "log": "stress-ng: info:  [21769] setting to a 30 secs run per stressor\nstress-ng: info:  [21769] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [21769] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [21769]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [21769] sigq            5710515     30.00     13.55     21.08    190334.52      164908.11\nstress-ng: metrc: [21769] wait              10488     30.00      4.34     56.72       349.57         171.78\nstress-ng: info:  [21769] skipped: 0\nstress-ng: info:  [21769] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [21769] failed: 0\nstress-ng: info:  [21769] metrics untrustworthy: 0\nstress-ng: info:  [21769] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.036797861976083
+        },
+        "clone": {
+          "passed": 2,
+          "workers": "clone (1) vfork (1)",
+          "bogo_ops": {
+            "clone": 182,
+            "vfork": 3554
+          },
+          "log": "stress-ng: info:  [21767] setting to a 30 secs run per stressor\nstress-ng: info:  [21767] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [21767] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [21767]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [21767] clone               182     30.02      9.02     20.82         6.06           6.10\nstress-ng: metrc: [21767] vfork              3554     30.00     10.37     19.30       118.47         119.79\nstress-ng: info:  [21767] skipped: 0\nstress-ng: info:  [21767] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [21767] failed: 0\nstress-ng: info:  [21767] metrics untrustworthy: 0\nstress-ng: info:  [21767] successful run completed in 30.02 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.02,
+          "host_seconds": 30.105318508984055
+        },
+        "passed": 4
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 949204
+      }
+    },
+    {
+      "name": "sysbench_threads",
+      "cpus": 16,
+      "seconds": 30.045321366,
+      "result": {
+        "events": 4926869,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 32\nInitializing random number generator from current time\n\n\nInitializing worker threads...\n\nThreads started!\n\n\nGeneral statistics:\n    total time:                          30.0016s\n    total number of events:              4926869\n\nLatency (ms):\n         min:                                    0.00\n         avg:                                    0.19\n         max:                                   45.54\n         95th percentile:                        1.23\n         sum:                               947231.51\n\nThreads fairness:\n    events (avg/stddev):           153964.6562/1383.14\n    execution time (avg/stddev):   29.6010/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 962380
+      }
+    },
+    {
+      "name": "sysbench_memory",
+      "cpus": 16,
+      "seconds": 0.118273585,
+      "result": {
+        "events": 4096,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 32\nInitializing random number generator from current time\n\n\nRunning memory speed test with the following options:\n  block size: 1024KiB\n  total size: 4096MiB\n  operation: write\n  scope: local\n\nInitializing worker threads...\n\nThreads started!\n\nTotal operations: 4096 (114294.01 per second)\n\n4096.00 MiB transferred (114294.01 MiB/sec)\n\n\nGeneral statistics:\n    total time:                          0.0350s\n    total number of events:              4096\n\nLatency (ms):\n         min:                                    0.04\n         avg:                                    0.11\n         max:                                   15.32\n         95th percentile:                        0.23\n         sum:                                  440.69\n\nThreads fairness:\n    events (avg/stddev):           128.0000/0.00\n    execution time (avg/stddev):   0.0138/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 924820
+      }
+    },
+    {
+      "name": "fio",
+      "cpus": 16,
+      "seconds": 0.745423309,
+      "result": {
+        "argv": [
+          "fio",
+          "--name=guest",
+          "--numjobs=4",
+          "--size=32M",
+          "--rw=randwrite",
+          "--ioengine=psync",
+          "--verify=crc32c",
+          "--bs=4k",
+          "--direct=0",
+          "--do_verify=1",
+          "--verify_fatal=1",
+          "--output-format=json"
+        ],
+        "jobs": [
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          }
+        ]
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 817352
+      }
+    },
+    {
+      "name": "sqlite_wal",
+      "cpus": 16,
+      "seconds": 0.524698122,
+      "result": {
+        "writers": 8,
+        "commits": 4000,
+        "checksum": 998000,
+        "integrity": "ok"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 821952
+      }
+    },
+    {
+      "name": "checkpoints",
+      "cpus": 16,
+      "seconds": 20.581778287,
+      "result": {
+        "manifest": "dd402544a14b9716711ec9b104a00bc40e97785c5611d204e5459d4eeebeb7f5  guest.0.0\n0f60035031afb96eb8e84fa923a6da4bc4625ebae6e71941c0829051a2054327  guest.1.0\nbdee0fd31ec9e83068d9ca34250306091624abbf750c171d78a9cd63262410e8  guest.2.0\n636735f2a8e66dae42ec686648019276682671b09e033f8b3706b172fb2b83d2  guest.3.0\nb29628b46980e8e4bba220013a34eda67b0310eb705a3046ebb4a59f4c2af620  database\n",
+        "rewinds": 8,
+        "branches": 1,
+        "save_us": 1548745,
+        "restore_before_first_call_us": 90903
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 821832
+      }
+    },
+    {
+      "name": "limits",
+      "cpus": 16,
+      "seconds": 3.721681759,
+      "result": {
+        "enospc_recoveries": 1,
+        "timeouts_recovered": 3
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 825124
+      }
+    },
+    {
+      "name": "ext4",
+      "cpus": 16,
+      "seconds": 20.109306273,
+      "result": {
+        "fio": {
+          "argv": [
+            "fio",
+            "--name=guest",
+            "--numjobs=4",
+            "--size=128M",
+            "--rw=randwrite",
+            "--ioengine=psync",
+            "--verify=crc32c",
+            "--bs=4k",
+            "--direct=1",
+            "--do_verify=1",
+            "--verify_fatal=1",
+            "--output-format=json",
+            "--directory=/data",
+            "--end_fsync=1"
+          ],
+          "jobs": [
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            }
+          ]
+        },
+        "sqlite": {
+          "writers": 8,
+          "commits": 4000,
+          "checksum": 998000,
+          "integrity": "ok"
+        },
+        "manifest": "675501cf9abfe4c385a11a074c17133d0048d4542ab16813cbefd1f00c16d96c  guest.0.0\n331a70a3ff3e887bb5b892474f48bbe410ea3b400a3c4ad6a345f19c90a9fe35  guest.1.0\n33f7a53c732c4688c6bc7f9b6c1834855b27ab5f02c4102e849c7154a87e5d0a  guest.2.0\n2064b52f507fec78ede24ca60cb0f2e5f4aa168fa04325b63ffca4b02d2a1970  guest.3.0\nac66f6848f4b59db60679956b1ee547f775e5509b90bbda90ceae840ff5caf6c  database\n",
+        "reflink": true,
+        "restores": 2,
+        "memory": [
+          {
+            "oom_kill": 0,
+            "available_kib": 469300
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 472080
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 469404
+          }
+        ]
+      },
+      "memory": null
+    },
+    {
+      "name": "guest",
+      "cpus": 32,
+      "seconds": 0.613205218,
+      "result": "Ubuntu 26.04.1 LTS\nLinux 6.18.71 #1 SMP 2026-12-01 00:00:00 UTC\nstress-ng, version 0.20.01 (gcc 15.2.0, x86_64 Linux 6.18.71)\nfio-3.41\nsysbench 1.0.20\n3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\nPython 3.14.4\n",
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 946088
+      }
+    },
+    {
+      "name": "cpu_vm",
+      "cpus": 32,
+      "seconds": 30.213462183,
+      "result": {
+        "passed": 34,
+        "workers": "cpu (32) vm (2)",
+        "bogo_ops": {
+          "cpu": 513061,
+          "vm": 1462810
+        },
+        "log": "stress-ng: info:  [235] setting to a 30 secs run per stressor\nstress-ng: info:  [235] dispatching hogs: 32 cpu, 2 vm\nstress-ng: info:  [268] vm: using 128MB per stressor instance (total 256MB of 813.86MB available memory)\nstress-ng: metrc: [235] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [235]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [235] cpu              513061     29.99    904.17      0.60     17109.15         567.06\nstress-ng: metrc: [235] vm              1462810     30.08     54.37      0.73     48626.44       26548.88\nstress-ng: info:  [235] skipped: 0\nstress-ng: info:  [235] passed: 34: cpu (32) vm (2)\nstress-ng: info:  [235] failed: 0\nstress-ng: info:  [235] metrics untrustworthy: 0\nstress-ng: info:  [235] successful run completed in 30.14 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.14,
+        "host_seconds": 30.20080810599029
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 898540
+      }
+    },
+    {
+      "name": "processes",
+      "cpus": 32,
+      "seconds": 30.070179848,
+      "result": {
+        "passed": 9,
+        "workers": "fork (2) switch (2) pipe (2) futex (2) pthread (1)",
+        "bogo_ops": {
+          "fork": 106456,
+          "switch": 420824,
+          "pipe": 28515763,
+          "futex": 1757566,
+          "pthread": 54048
+        },
+        "log": "stress-ng: info:  [276] setting to a 30 secs run per stressor\nstress-ng: info:  [276] dispatching hogs: 2 fork, 2 switch, 2 pipe, 2 futex, 1 pthread\nstress-ng: metrc: [276] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [276]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [276] fork             106456     30.00     65.95     44.69      3548.33         962.22\nstress-ng: metrc: [276] switch           420824     30.00      1.14     33.84     14025.45       12030.96\nstress-ng: metrc: [276] pipe           28515763     30.00     20.95     91.69    950496.72      253159.76\nstress-ng: metrc: [276] futex           1757566     30.00     28.24     90.49     58587.66       14803.21\nstress-ng: metrc: [276] pthread           54048     30.00      3.37     29.71      1801.64        1633.80\nstress-ng: info:  [276] skipped: 0\nstress-ng: info:  [276] passed: 9: fork (2) switch (2) pipe (2) futex (2) pthread (1)\nstress-ng: info:  [276] failed: 0\nstress-ng: info:  [276] metrics untrustworthy: 0\nstress-ng: info:  [276] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.063562098017428
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 879500
+      }
+    },
+    {
+      "name": "memory",
+      "cpus": 32,
+      "seconds": 30.060705659,
+      "result": {
+        "passed": 5,
+        "workers": "mmap (2) memcpy (2) memfd (1)",
+        "bogo_ops": {
+          "mmap": 1323,
+          "memcpy": 16398,
+          "memfd": 821
+        },
+        "log": "stress-ng: info:  [30937] setting to a 30 secs run per stressor\nstress-ng: info:  [30937] dispatching hogs: 2 mmap, 2 memcpy, 1 memfd\nstress-ng: info:  [30943] memfd: using 32MB per stressor instance (total 32MB of 826.68MB available memory)\nstress-ng: info:  [30938] mmap: using 32MB per stressor instance (total 64MB of 807.39MB available memory)\nstress-ng: metrc: [30937] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [30937]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [30937] mmap               1323     30.00      5.13     26.49        44.10          41.84\nstress-ng: metrc: [30937] memcpy            16398     30.01     60.01      0.00       546.50         273.25\nstress-ng: metrc: [30937] memfd               821     30.01      4.86     25.01        27.36          27.49\nstress-ng: info:  [30937] skipped: 0\nstress-ng: info:  [30937] passed: 5: mmap (2) memcpy (2) memfd (1)\nstress-ng: info:  [30937] failed: 0\nstress-ng: info:  [30937] metrics untrustworthy: 0\nstress-ng: info:  [30937] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.05220415396616
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 921180
+      }
+    },
+    {
+      "name": "filesystem",
+      "cpus": 32,
+      "seconds": 30.051364204,
+      "result": {
+        "passed": 3,
+        "workers": "hdd (2) dentry (1)",
+        "bogo_ops": {
+          "hdd": 1106944,
+          "dentry": 20000
+        },
+        "log": "stress-ng: info:  [30949] setting to a 30 secs run per stressor\nstress-ng: info:  [30949] dispatching hogs: 2 hdd, 1 dentry\nstress-ng: info:  [30950] hdd: using 8MB file system space per stressor instance (total 16MB of 495.66MB available file system space)\nstress-ng: info:  [30952] dentry: 21568 dentries allocated\nstress-ng: metrc: [30949] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [30949]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [30949] hdd             1106944     30.00     35.38     24.60     36898.05       18453.63\nstress-ng: metrc: [30949] dentry            20000      1.71      0.33      1.38     11695.98       11736.56\nstress-ng: info:  [30949] skipped: 0\nstress-ng: info:  [30949] passed: 3: hdd (2) dentry (1)\nstress-ng: info:  [30949] failed: 0\nstress-ng: info:  [30949] metrics untrustworthy: 0\nstress-ng: info:  [30949] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.043579126009718
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 934464
+      }
+    },
+    {
+      "name": "ipc",
+      "cpus": 32,
+      "seconds": 30.048628218,
+      "result": {
+        "passed": 4,
+        "workers": "splice (1) epoll (1) eventfd (1) sem (1)",
+        "bogo_ops": {
+          "splice": 2486168,
+          "epoll": 1940512,
+          "eventfd": 319804,
+          "sem": 43269971
+        },
+        "log": "stress-ng: info:  [30956] setting to a 30 secs run per stressor\nstress-ng: info:  [30956] dispatching hogs: 1 splice, 1 epoll, 1 eventfd, 1 sem\nstress-ng: info:  [30959] eventfd: using 512B file system space per stressor instance (total 512B of 495.66MB available file system space)\nstress-ng: info:  [30957] splice: using 64KB per stressor instance (total 64KB of 850.36MB available memory)\nstress-ng: metrc: [30956] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [30956]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [30956] splice          2486168     30.00     11.46     18.54     82871.97       82870.15\nstress-ng: metrc: [30956] epoll           1940512     30.00     14.90     44.08     64682.17       32903.28\nstress-ng: metrc: [30956] eventfd          319804     30.00      2.35     13.75     10660.08       19868.02\nstress-ng: metrc: [30956] sem            43269971     30.00     26.99     32.91   1442318.74      722407.89\nstress-ng: info:  [30956] skipped: 0\nstress-ng: info:  [30956] passed: 4: splice (1) epoll (1) eventfd (1) sem (1)\nstress-ng: info:  [30956] failed: 0\nstress-ng: info:  [30956] metrics untrustworthy: 0\nstress-ng: info:  [30956] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.041481315973215
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 927788
+      }
+    },
+    {
+      "name": "signals",
+      "cpus": 32,
+      "seconds": 30.048606737,
+      "result": {
+        "passed": 2,
+        "workers": "sigq (1) wait (1)",
+        "bogo_ops": {
+          "sigq": 5971990,
+          "wait": 11225
+        },
+        "log": "stress-ng: info:  [30973] setting to a 30 secs run per stressor\nstress-ng: info:  [30973] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [30973] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [30973]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [30973] sigq            5971990     30.00     12.74     21.55    199062.06      174154.24\nstress-ng: metrc: [30973] wait              11225     30.00      4.37     55.90       374.14         186.24\nstress-ng: info:  [30973] skipped: 0\nstress-ng: info:  [30973] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [30973] failed: 0\nstress-ng: info:  [30973] metrics untrustworthy: 0\nstress-ng: info:  [30973] successful run completed in 30.00 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.0,
+        "host_seconds": 30.041409222991206
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 936184
+      }
+    },
+    {
+      "name": "clone",
+      "cpus": 32,
+      "seconds": 30.058193819,
+      "result": {
+        "passed": 2,
+        "workers": "clone (1) vfork (1)",
+        "bogo_ops": {
+          "clone": 202,
+          "vfork": 3904
+        },
+        "log": "stress-ng: info:  [30982] setting to a 30 secs run per stressor\nstress-ng: info:  [30982] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [30982] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [30982]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [30982] clone               202     30.01      8.80     21.04         6.73           6.77\nstress-ng: metrc: [30982] vfork              3904     30.00      9.56     19.76       130.13         133.15\nstress-ng: info:  [30982] skipped: 0\nstress-ng: info:  [30982] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [30982] failed: 0\nstress-ng: info:  [30982] metrics untrustworthy: 0\nstress-ng: info:  [30982] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.050553673005197
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 919616
+      }
+    },
+    {
+      "name": "process_mix",
+      "cpus": 32,
+      "seconds": 30.061186769,
+      "result": {
+        "passed": 4,
+        "workers": "clone (1) vfork (1) sigq (1) wait (1)",
+        "bogo_ops": {
+          "clone": 184,
+          "vfork": 2612,
+          "sigq": 5725295,
+          "wait": 10864
+        },
+        "log": "stress-ng: info:  [2627] setting to a 30 secs run per stressor\nstress-ng: info:  [2627] dispatching hogs: 1 clone, 1 vfork, 1 sigq, 1 wait\nstress-ng: metrc: [2627] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [2627]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [2627] clone               184     30.01      8.38     21.53         6.13           6.15\nstress-ng: metrc: [2627] vfork              2612     30.00      9.72     19.79        87.07          88.51\nstress-ng: metrc: [2627] sigq            5725295     30.00     12.74     21.73    190836.22      166097.40\nstress-ng: metrc: [2627] wait              10864     30.00      4.22     56.35       362.12         179.35\nstress-ng: info:  [2627] skipped: 0\nstress-ng: info:  [2627] passed: 4: clone (1) vfork (1) sigq (1) wait (1)\nstress-ng: info:  [2627] failed: 0\nstress-ng: info:  [2627] metrics untrustworthy: 0\nstress-ng: info:  [2627] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.05152281699702
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 930628
+      }
+    },
+    {
+      "name": "timers",
+      "cpus": 32,
+      "seconds": 30.071472649,
+      "result": {
+        "passed": 5,
+        "workers": "timer (1) timerfd (1) lockofd (2) sock (1)",
+        "bogo_ops": {
+          "timer": 399621,
+          "timerfd": 428752,
+          "lockofd": 12224404,
+          "sock": 15862
+        },
+        "log": "stress-ng: info:  [5435] setting to a 30 secs run per stressor\nstress-ng: info:  [5435] dispatching hogs: 1 timer, 1 timerfd, 2 lockofd, 1 sock\nstress-ng: info:  [5438] lockofd: using 1MB file system space per stressor instance (total 2MB of 493.98MB available file system space)\nstress-ng: metrc: [5435] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [5435]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [5435] timer            399621     30.01      0.74     29.26     13316.01       13320.16\nstress-ng: metrc: [5435] timerfd          428752     30.01      0.55     29.46     14287.60       14287.47\nstress-ng: metrc: [5435] lockofd        12224404     30.00     10.93    109.05    407461.33      101882.99\nstress-ng: metrc: [5435] sock              15862     29.99      5.73     40.96       528.85         339.74\nstress-ng: info:  [5435] skipped: 0\nstress-ng: info:  [5435] passed: 5: timer (1) timerfd (1) lockofd (2) sock (1)\nstress-ng: info:  [5435] failed: 0\nstress-ng: info:  [5435] metrics untrustworthy: 0\nstress-ng: info:  [5435] successful run completed in 30.01 secs\n",
+        "requested_seconds": 30,
+        "guest_seconds": 30.01,
+        "host_seconds": 30.060602356970776
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 932608
+      }
+    },
+    {
+      "name": "socket_pairs",
+      "cpus": 32,
+      "seconds": 35.298963592,
+      "result": {
+        "passed": 1,
+        "fixed_writes": 327680,
+        "stress": {
+          "passed": 1,
+          "workers": "sockpair (1)",
+          "bogo_ops": {
+            "sockpair": 327680
+          },
+          "log": "stress-ng: info:  [5449] setting to a 1 min 30 secs run per stressor\nstress-ng: info:  [5449] dispatching hogs: 1 sockpair\nstress-ng: metrc: [5449] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [5449]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [5449] sockpair         327680      4.79      1.38      5.33     68388.80       48840.48\nstress-ng: info:  [5449] skipped: 0\nstress-ng: info:  [5449] passed: 1: sockpair (1)\nstress-ng: info:  [5449] failed: 0\nstress-ng: info:  [5449] metrics untrustworthy: 0\nstress-ng: info:  [5449] successful run completed in 4.79 secs\n",
+          "requested_seconds": 0,
+          "guest_seconds": 4.79,
+          "host_seconds": 4.849736366944853
+        },
+        "streams": {
+          "records": [
+            83982,
+            82095,
+            84773,
+            83443
+          ],
+          "verified_bytes": 1369264128
+        },
+        "stream_seconds": 30.439681385993026,
+        "requested_seconds": 30
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 923032
+      }
+    },
+    {
+      "name": "signals_and_clone",
+      "cpus": 32,
+      "seconds": 30.135314658,
+      "result": {
+        "signals": {
+          "passed": 2,
+          "workers": "sigq (1) wait (1)",
+          "bogo_ops": {
+            "sigq": 5554858,
+            "wait": 9402
+          },
+          "log": "stress-ng: info:  [5468] setting to a 30 secs run per stressor\nstress-ng: info:  [5468] dispatching hogs: 1 sigq, 1 wait\nstress-ng: metrc: [5468] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [5468]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [5468] sigq            5554858     30.00     13.48     21.09    185146.14      160705.66\nstress-ng: metrc: [5468] wait               9402     30.00      4.62     60.28       313.38         144.88\nstress-ng: info:  [5468] skipped: 0\nstress-ng: info:  [5468] passed: 2: sigq (1) wait (1)\nstress-ng: info:  [5468] failed: 0\nstress-ng: info:  [5468] metrics untrustworthy: 0\nstress-ng: info:  [5468] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.053233899001498
+        },
+        "clone": {
+          "passed": 2,
+          "workers": "clone (1) vfork (1)",
+          "bogo_ops": {
+            "clone": 180,
+            "vfork": 1949
+          },
+          "log": "stress-ng: info:  [5466] setting to a 30 secs run per stressor\nstress-ng: info:  [5466] dispatching hogs: 1 clone, 1 vfork\nstress-ng: metrc: [5466] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s\nstress-ng: metrc: [5466]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)\nstress-ng: metrc: [5466] clone               180     30.01      8.24     21.52         6.00           6.05\nstress-ng: metrc: [5466] vfork              1949     29.99      9.59     19.89        64.98          66.11\nstress-ng: info:  [5466] skipped: 0\nstress-ng: info:  [5466] passed: 2: clone (1) vfork (1)\nstress-ng: info:  [5466] failed: 0\nstress-ng: info:  [5466] metrics untrustworthy: 0\nstress-ng: info:  [5466] successful run completed in 30.01 secs\n",
+          "requested_seconds": 30,
+          "guest_seconds": 30.01,
+          "host_seconds": 30.121861214982346
+        },
+        "passed": 4
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 916092
+      }
+    },
+    {
+      "name": "sysbench_threads",
+      "cpus": 32,
+      "seconds": 30.050188446,
+      "result": {
+        "events": 5236372,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 64\nInitializing random number generator from current time\n\n\nInitializing worker threads...\n\nThreads started!\n\n\nGeneral statistics:\n    total time:                          30.0059s\n    total number of events:              5236372\n\nLatency (ms):\n         min:                                    0.00\n         avg:                                    0.36\n         max:                                   21.21\n         95th percentile:                        2.43\n         sum:                              1906533.27\n\nThreads fairness:\n    events (avg/stddev):           81818.3125/830.16\n    execution time (avg/stddev):   29.7896/0.00\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 929708
+      }
+    },
+    {
+      "name": "sysbench_memory",
+      "cpus": 32,
+      "seconds": 0.13191778,
+      "result": {
+        "events": 4096,
+        "log": "sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)\n\nRunning the test with following options:\nNumber of threads: 64\nInitializing random number generator from current time\n\n\nRunning memory speed test with the following options:\n  block size: 1024KiB\n  total size: 4096MiB\n  operation: write\n  scope: local\n\nInitializing worker threads...\n\nThreads started!\n\nTotal operations: 4096 (121748.26 per second)\n\n4096.00 MiB transferred (121748.26 MiB/sec)\n\n\nGeneral statistics:\n    total time:                          0.0321s\n    total number of events:              4096\n\nLatency (ms):\n         min:                                    0.04\n         avg:                                    0.17\n         max:                                   15.29\n         95th percentile:                        0.25\n         sum:                                  678.59\n\nThreads fairness:\n    events (avg/stddev):           64.0000/0.00\n    execution time (avg/stddev):   0.0106/0.01\n\n"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 860080
+      }
+    },
+    {
+      "name": "fio",
+      "cpus": 32,
+      "seconds": 0.651818856,
+      "result": {
+        "argv": [
+          "fio",
+          "--name=guest",
+          "--numjobs=4",
+          "--size=32M",
+          "--rw=randwrite",
+          "--ioengine=psync",
+          "--verify=crc32c",
+          "--bs=4k",
+          "--direct=0",
+          "--do_verify=1",
+          "--verify_fatal=1",
+          "--output-format=json"
+        ],
+        "jobs": [
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          },
+          {
+            "error": 0,
+            "read": 33554432,
+            "written": 33554432
+          }
+        ]
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 790880
+      }
+    },
+    {
+      "name": "sqlite_wal",
+      "cpus": 32,
+      "seconds": 0.573577609,
+      "result": {
+        "writers": 8,
+        "commits": 4000,
+        "checksum": 998000,
+        "integrity": "ok"
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 792288
+      }
+    },
+    {
+      "name": "checkpoints",
+      "cpus": 32,
+      "seconds": 13.240731243,
+      "result": {
+        "manifest": "524c1a09ffe2ef279c0b563fa3ac2b35a70d42a132acd65d07f148fbdabdaf3d  guest.0.0\n549a149d1d87c63f3e2d3f3e3c84bbb60a1694751ba21ba724342534bd04baf2  guest.1.0\n405431b2f9e287fdb6dae5592bde9c044975888b946943b586db24e62140327d  guest.2.0\nae52e796b16f43334b06f3415c612961daac8d479f9d23ab6b96bcfba8b6c832  guest.3.0\n8ba60eda401b2df6f48ccd0340233818d550e20e59fda241079e27cae350edab  database\n",
+        "rewinds": 8,
+        "branches": 1,
+        "save_us": 817409,
+        "restore_before_first_call_us": 105843
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 790628
+      }
+    },
+    {
+      "name": "limits",
+      "cpus": 32,
+      "seconds": 3.583477917,
+      "result": {
+        "enospc_recoveries": 1,
+        "timeouts_recovered": 3
+      },
+      "memory": {
+        "oom_kill": 0,
+        "available_kib": 792176
+      }
+    },
+    {
+      "name": "ext4",
+      "cpus": 32,
+      "seconds": 19.538453549,
+      "result": {
+        "fio": {
+          "argv": [
+            "fio",
+            "--name=guest",
+            "--numjobs=4",
+            "--size=128M",
+            "--rw=randwrite",
+            "--ioengine=psync",
+            "--verify=crc32c",
+            "--bs=4k",
+            "--direct=1",
+            "--do_verify=1",
+            "--verify_fatal=1",
+            "--output-format=json",
+            "--directory=/data",
+            "--end_fsync=1"
+          ],
+          "jobs": [
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            },
+            {
+              "error": 0,
+              "read": 134217728,
+              "written": 134217728
+            }
+          ]
+        },
+        "sqlite": {
+          "writers": 8,
+          "commits": 4000,
+          "checksum": 998000,
+          "integrity": "ok"
+        },
+        "manifest": "bb57692f6c112a6b5c19a431b1e42e8604df95f67512d47e64d721461693e2be  guest.0.0\n949227c22d09ccd581fc7be9b0ffab153e908b4979660ca9ec9a7f9878ed19ae  guest.1.0\nd18271e78e35f07e7a9019868c70460911eeb2712e00f95543a32f7ec0fc9710  guest.2.0\nfd529ea38392a22134a65653bfffb72c63f2d751820c90d6923820f4e1c0a4b8  guest.3.0\n4b5dac15e6a0000681b1e66f9dad67222a295b02d5d6db230b6f4ead1abf67d8  database\n",
+        "reflink": true,
+        "restores": 2,
+        "memory": [
+          {
+            "oom_kill": 0,
+            "available_kib": 466000
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 459572
+          },
+          {
+            "oom_kill": 0,
+            "available_kib": 468108
+          }
+        ]
+      },
+      "memory": null
+    },
+    {
+      "name": "parallel_branches",
+      "cpus": 1,
+      "seconds": 5.907447748,
+      "result": {
+        "live_children": 128,
+        "unique_uuids": 128,
+        "rewinds": 128
+      },
+      "memory": null
+    },
+    {
+      "name": "alpine_soak",
+      "cpus": 1,
+      "seconds": 24.28049227,
+      "result": {
+        "calls": 100000,
+        "baseline": {
+          "fds": 8,
+          "pss_kib": 15801
+        },
+        "final": {
+          "fds": 8,
+          "pss_kib": 15847
+        }
+      },
+      "memory": null
+    }
+  ],
+  "complete": true,
+  "sha256": {
+    "stress.sqfs": "c3077292a5fc26a795420106b97129b730c015c3a482a3849263b1e293948316",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "65dfad71154ddd924080fd506c364798f75c72a57ec691b78685a7834059de75",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7",
+    "vmlinux-smp": "4239790e2c04e97ee9cd6a2fbbdf82a8872f88f3281f1cd7f6228bab9789e72e",
+    "initrd": "fec681b63cd8040943340070527402b363c2bf5ebaf748eb4b7b7043e8efdc51",
+    "vmlinux-storage": "c5e1646d2857d2a99abe229fa0905c75794d41f6023bced11b04fa6c2a961d63"
+  },
+  "finished_utc": "2026-12-30T00:00:07.467471+00:00"
+}

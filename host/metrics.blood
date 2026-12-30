@@ -1,0 +1,54 @@
+namespace bloodbox
+
+// These fields follow the fixed arrays in bb_metrics in native/machine.h.
+@repr(C) @derive(std.Json)
+struct VcpuStats {
+    exits: u64 = 0
+    io_exits: u64 = 0
+    mmio_exits: u64 = 0
+    halt_exits: u64 = 0
+    irq_exits: u64 = 0
+    irq_injections: u64 = 0
+    pf_fixed: u64 = 0
+    tlb_flush: u64 = 0
+    hypercalls: u64 = 0
+    insn_emulation: u64 = 0
+}
+
+@repr(C) @derive(Copy, std.Json)
+struct MmuStats {
+    pages_4k: u64 = 0
+    pages_2m: u64 = 0
+    pages_1g: u64 = 0
+    remote_tlb_flush: u64 = 0
+}
+
+@repr(C)
+struct HostStats {
+    instance: u64 = 0
+    elapsed_us: u64 = 0
+    cpu_us: u64 = 0
+    cpu: VcpuStats
+    mmu: MmuStats
+}
+
+@derive(std.Json)
+struct Metrics {
+    instance: u64
+    elapsed_us: u64
+    cpu_us: u64
+    @std.Json(omit_empty) vcpu: Option<VcpuStats> = .None
+    @std.Json(omit_empty) mmu: Option<MmuStats> = .None
+}
+
+fn metrics() -> Reply needs { Kvm } {
+    let raw = HostStats { cpu: VcpuStats {}, mmu: MmuStats {} }
+    let flags = Kvm.metrics(mut raw)
+    if flags < 0 { return problem("metrics require a running VM") }
+    let data = Metrics {
+        instance: raw.instance, elapsed_us: raw.elapsed_us, cpu_us: raw.cpu_us
+    }
+    if (flags & 1) != 0 { data.vcpu = .Some(move raw.cpu) }
+    if (flags & 2) != 0 { data.mmu = .Some(raw.mmu) }
+    Reply { ok: true, stdout: std.json.encode(data) }
+}

@@ -1,0 +1,187 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct CommandSpec {
+    cmd: str = ""
+    argv: Vec<str> = []
+    cwd: str = ""
+    env: Map<str, str> = Map.new<str, str>()
+    stdin: str = ""
+    stdin_base64: bool = false
+}
+
+@derive(std.Json)
+struct CommandResult {
+    ok: bool
+    code: u32
+    stdout: str
+    stderr: str
+    stdout_bytes: u32
+    stderr_bytes: u32
+    timed_out: bool
+    stdout_truncated: bool
+    stderr_truncated: bool
+    @std.Json(omit_empty) stdout_total_bytes: Option<u64> = .None
+    @std.Json(omit_empty) stderr_total_bytes: Option<u64> = .None
+    @std.Json(omit_empty) stdout_split: Option<u32> = .None
+    @std.Json(omit_empty) stderr_split: Option<u32> = .None
+    @std.Json(omit_empty) running: Option<bool> = .None
+    elapsed_us: u64
+}
+
+// Validate the complete plan before taking an undo point or starting a
+// process. Arguments and stdin use the same encoding as individual exec.
+fn pack_commands(req: Request, mut packed: std.bytes.Bytes) -> str {
+    let args = std.bytes.Bytes.new()
+    for spec in req.commands {
+        if spec.cmd.is_empty() == spec.argv.is_empty() { return "provide cmd or argv for each command" }
+        let q = Request { cmd: spec.cmd.clone(), argv: spec.argv.clone(), cwd: spec.cwd.clone(),
+            env: spec.env.clone() }
+        args.clear()
+        let err = pack_exec(q, mut args)
+        if !err.is_empty() { return err }
+        let data = if spec.stdin_base64 {
+            std.enc.base64_decode_vec(spec.stdin, .Standard) ?? return "invalid base64 stdin"
+        } else { std.bytes.of_str(spec.stdin) }
+        if packed.len() + 8 + args.len() + data.len() > 262144 {
+            return "commands exceed 262144 bytes including arguments, stdin and headers"
+        }
+        packed.push_u32_le(args.len().to_u32())
+        packed.push_u32_le(data.len().to_u32())
+        packed.push_bytes(args.view_of())
+        packed.push_bytes(data)
+    }
+    ""
+}
+
+// Stdout records and stderr bytes travel in separate bounded regions.
+// Validate all guest-supplied sizes, counts and stopping conditions.
+fn command_results(mut vm: Session, req: Request, done: Completion, limit: u64,
+                   buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let count = done.out_total
+    let size = done.out_len.to_u64()
+    let end = size + done.err_len.to_u64()
+    let mixed = req.op != "exec_many"
+    let requested = if mixed { req.steps.len() } else { req.commands.len() }
+    if count > requested || (done.flags != 0 && done.flags != 4) {
+        return invalid_guest_reply(mut vm)
+    }
+    if count == 0 && size == 0 && done.flags == 0 && done.code == 1 {
+        return problem("guest could not prepare the command group")
+    }
+    let at: u64 = 0
+    let err = size
+    let status: u32 = 0
+    let timed_out = false
+    let results = Vec.with_capacity<CommandResult>(count)
+    for i in 0..count {
+        if at + 40 > size { return invalid_guest_reply(mut vm) }
+        let code = std.bytes.load_u32_le(buffer, at)
+        let flags = std.bytes.load_u32_le(buffer, at + 4)
+        let out_len = std.bytes.load_u32_le(buffer, at + 8)
+        let err_len = std.bytes.load_u32_le(buffer, at + 12)
+        let out_total = std.bytes.load_u64_le(buffer, at + 16)
+        let err_total = std.bytes.load_u64_le(buffer, at + 24)
+        let elapsed = std.bytes.load_u64_le(buffer, at + 32)
+        at = at + 40
+        let next = at + out_len.to_u64()
+        let next_err = err + err_len.to_u64()
+        let short = (flags & 1) != 0
+        let err_short = (flags & 2) != 0
+        let cell = mixed && step_cell(req.steps[i].op)
+        let reading = mixed && req.steps[i].op == "read"
+        let capture = !mixed || cell || req.steps[i].op == "exec"
+        timed_out = (flags & 4) != 0
+        if code > 255 || flags > (if cell { 15 } else { 7 }) || next > size || next_err > end ||
+           (!capture && (timed_out || (!reading && out_len != 0))) ||
+           out_len.to_u64() > limit || err_len.to_u64() > limit ||
+           out_total < out_len.to_u64() || err_total < err_len.to_u64() ||
+           short != (out_total > out_len.to_u64()) || err_short != (err_total > err_len.to_u64()) ||
+           (short && !reading && out_len.to_u64() != limit) || (err_short && err_len.to_u64() != limit) ||
+           (timed_out && code != 124) ||
+           ((timed_out || (code != 0 && req.stop_on_error)) && i + 1 != count) {
+            return invalid_guest_reply(mut vm)
+        }
+        if status == 0 { status = code }
+        let split = (limit / 2).to_u32()
+        results.push(CommandResult {
+            ok: code == 0, code: code, elapsed_us: elapsed, timed_out: timed_out,
+            stdout: encode_output(buffer[at..next], req.base64),
+            stderr: encode_output(buffer[err..next_err], req.base64),
+            stdout_bytes: out_len, stderr_bytes: err_len,
+            stdout_truncated: short, stderr_truncated: err_short,
+            stdout_total_bytes: if short { .Some(out_total) } else { .None },
+            stderr_total_bytes: if err_short { .Some(err_total) } else { .None },
+            running: if cell { .Some((flags & 8) != 0) } else { .None },
+            stdout_split: if short && capture && req.capture == "head_tail" { .Some(split) } else { .None },
+            stderr_split: if err_short && capture && req.capture == "head_tail" { .Some(split) } else { .None }
+        })
+        at = next
+        err = next_err
+    }
+    // The total budget may also expire just before starting the next step.
+    let expired = done.flags == 4
+    let skipped = count < requested
+    if at != size || err != end || (timed_out && !expired) ||
+       (expired && !timed_out && (!skipped || (status != 0 && req.stop_on_error))) ||
+       (skipped && !expired && (status == 0 || !req.stop_on_error)) ||
+       done.code.to_u32() != (if expired { 124 } else { status }) {
+        return invalid_guest_reply(mut vm)
+    }
+    Reply { ok: done.code == 0, code: done.code, results: move results,
+            timed_out: expired, stream_limit: .Some(limit.to_u32()) }
+}
+
+fn exec_many(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 || (req.atomic && vm.side != 0) {
+        return problem("groups need a running agent without a terminal, rollback excludes links")
+    }
+    let trial = req.op == "trial"
+    let reusable = trial && req.to_mark
+    let mixed = req.op != "exec_many"
+    if !trial && req.to_mark { return problem("only trials can reuse a worker mark") }
+    if (mixed && !req.commands.is_empty()) || (!mixed && !req.steps.is_empty()) {
+        return problem("use steps with run_steps and commands with exec_many")
+    }
+    let count = if mixed { req.steps.len() } else { req.commands.len() }
+    if count == 0 || count > 128 || req.limit == 0 || req.limit > 262144 ||
+       req.timeout_ms < 1 || req.timeout_ms > 120000 || (req.dry_run && !req.atomic) {
+        return problem("provide 1-128 commands, a valid limit and deadline, dry_run requires atomic mode")
+    }
+    let capture: u32 = match req.capture {
+        "head" => 0, "tail" => 1, "head_tail" => 2,
+        _ => { return problem("capture must be head, tail or head_tail") }
+    }
+    let room = 262144 / count - 40
+    let limit = if req.limit < room { req.limit } else { room }
+    let packed = std.bytes.Bytes.new()
+    packed.push_u32_le(limit.to_u32())
+    let flags = if req.stop_on_error { capture + 4 } else { capture }
+    packed.push_u32_le(if mixed { flags + 8 } else { flags })
+    let error = if mixed { pack_steps(req, mut packed, capture) } else { pack_commands(req, mut packed) }
+    if !error.is_empty() { return problem(error) }
+    // The rollout worker owns its mark for the whole lease. Ordinary
+    // groups and standalone trials always protect any enclosing mark.
+    if reusable && Kvm.savepoint_depth() > 0 { return problem("finish the active savepoint first") }
+    if reusable && Kvm.marked() == 0 { return problem("steps worker needs an explicit mark") }
+    if req.atomic && !reusable && Kvm.memory_checkpoint(4) != 0 {
+        return problem("could not create command rollback point")
+    }
+    let done = Completion {}
+    let rc = Kvm.call(47, "", packed, req.timeout_ms.to_u32(), 262144, count, mut done, mut buffer)
+    let result = if rc == -3 { problem("host entropy unavailable") }
+        else if rc != 0 { return guest_failure(mut vm, rc) }
+        else { command_results(mut vm, req, done, limit, buffer) }
+    if !vm.running { return result }
+    let undo = trial || (req.atomic && (!result.ok || req.dry_run))
+    let start = std.perf.now_ns()
+    if (undo && Kvm.memory_checkpoint(2) != 0) ||
+       (req.atomic && !reusable && Kvm.memory_checkpoint(3) != 0) {
+        Kvm.stop()
+        vm.running = false
+        return problem("command rollback failed, VM stopped")
+    }
+    if undo { result.rewind_us = .Some((std.perf.now_ns() - start) / 1000) }
+    result.rolled_back = .Some(undo)
+    result
+}

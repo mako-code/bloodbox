@@ -1,0 +1,74 @@
+{
+ "seconds": 40.0,
+ "load_average": 13.1,
+ "jobs": {
+  "transactions alpine 1 vCPU": "passed",
+  "transactions ubuntu 4 vCPU": "passed",
+  "family alpine 4 vCPU": "passed",
+  "family ubuntu 1 vCPU": "passed",
+  "named alpine 1 vCPU": "passed",
+  "named ubuntu 1 vCPU": "passed",
+  "shared alpine 2 vCPU": "passed",
+  "shared ubuntu 1 vCPU": "passed"
+ },
+ "count": {
+  "atomic batch kept": 344,
+  "atomic batch undone": 322,
+  "attempt kept": 221,
+  "attempt undone by error": 436,
+  "attempt without commit": 331,
+  "batch of 300, 9 MB back": 91,
+  "closed before its relatives": 248,
+  "deleted under 8 branches": 308,
+  "fork": 372,
+  "restore": 2464,
+  "snapshot": 2464,
+  "threaded append": 3640
+ },
+ "ms": {
+  "atomic batch kept": {
+   "n": 344,
+   "p50": 21.57,
+   "p99": 80.13,
+   "max": 94.91
+  },
+  "atomic batch undone": {
+   "n": 322,
+   "p50": 37.78,
+   "p99": 113.11,
+   "max": 121.95
+  },
+  "batch of 300, 9 MB back": {
+   "n": 91,
+   "p50": 501.93,
+   "p99": 974.22,
+   "max": 1026.83
+  },
+  "fork": {
+   "n": 372,
+   "p50": 64.03,
+   "p99": 228.16,
+   "max": 403.99
+  },
+  "restore": {
+   "n": 2464,
+   "p50": 7.35,
+   "p99": 40.96,
+   "max": 77.81
+  },
+  "snapshot": {
+   "n": 2464,
+   "p50": 24.15,
+   "p99": 153.11,
+   "max": 323.98
+  },
+  "threaded append": {
+   "n": 3640,
+   "p50": 44.32,
+   "p99": 131.21,
+   "max": 405.66
+  }
+ },
+ "leftover_files": [],
+ "host_fds_leaked": 0
+}

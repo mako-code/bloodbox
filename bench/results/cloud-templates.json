@@ -1,0 +1,1034 @@
+{
+  "started_utc": "2026-12-29T18:36:12.549244+00:00",
+  "description": "Pair sealed and filesystem captures of the same paused cloud guest.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "debian",
+        "cpus": 1,
+        "release": "6.12.122+deb13-cloud-amd64",
+        "console": "hvc0",
+        "storage": "file",
+        "trained": true,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 35402.5325,
+          "p95": 42307.91,
+          "maximum": 42307.91
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 354994.37450000003,
+          "p95": 431541.143,
+          "maximum": 431541.143
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 392456.9655,
+          "p95": 473895.443,
+          "maximum": 473895.443
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 16624.3105,
+          "p95": 18331.521,
+          "maximum": 18331.521
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 93037.5,
+          "p95": 93236,
+          "maximum": 93236
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 338446.8405,
+          "p95": 867777.768,
+          "maximum": 867777.768
+        },
+        "train_us": {
+          "count": 6,
+          "median": 834191.7339999999,
+          "p95": 1163366.427,
+          "maximum": 1163366.427
+        }
+      },
+      "samples": [
+        {
+          "create_us": 33559.749,
+          "first_sql_us": 343734.499,
+          "first_result_us": 377312.175,
+          "second_sql_us": 16147.608,
+          "after_read_kib": 93047,
+          "hints": 8191,
+          "pair": 0,
+          "capture_us": 453427.079,
+          "train_us": 725762.836
+        },
+        {
+          "create_us": 36221.882,
+          "first_sql_us": 327147.458,
+          "first_result_us": 363383.381,
+          "second_sql_us": 16279.892,
+          "after_read_kib": 92936,
+          "hints": 8191,
+          "pair": 1,
+          "capture_us": 327014.815,
+          "train_us": 862595.683
+        },
+        {
+          "create_us": 34583.183,
+          "first_sql_us": 297063.034,
+          "first_result_us": 331666.907,
+          "second_sql_us": 15813.621,
+          "after_read_kib": 93236,
+          "hints": 8191,
+          "pair": 2,
+          "capture_us": 312160.228,
+          "train_us": 805787.785
+        },
+        {
+          "create_us": 41323.416,
+          "first_sql_us": 366254.25,
+          "first_result_us": 407601.756,
+          "second_sql_us": 18331.521,
+          "after_read_kib": 92888,
+          "hints": 8191,
+          "pair": 3,
+          "capture_us": 309959.544,
+          "train_us": 784753.988
+        },
+        {
+          "create_us": 42307.91,
+          "first_sql_us": 431541.143,
+          "first_result_us": 473895.443,
+          "second_sql_us": 17078.571,
+          "after_read_kib": 93031,
+          "hints": 8191,
+          "pair": 4,
+          "capture_us": 867777.768,
+          "train_us": 1163366.427
+        },
+        {
+          "create_us": 31975.28,
+          "first_sql_us": 420673.111,
+          "first_result_us": 452664.181,
+          "second_sql_us": 16968.729,
+          "after_read_kib": 93044,
+          "hints": 8191,
+          "pair": 5,
+          "capture_us": 349878.866,
+          "train_us": 1007262.157
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "debian",
+        "cpus": 1,
+        "release": "6.12.122+deb13-cloud-amd64",
+        "console": "hvc0",
+        "storage": "file",
+        "trained": false,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 8113.911,
+          "p95": 12748.766,
+          "maximum": 12748.766
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 841411.208,
+          "p95": 1027150.796,
+          "maximum": 1027150.796
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 850241.79,
+          "p95": 1034575.783,
+          "maximum": 1034575.783
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 18220.294,
+          "p95": 19942.98,
+          "maximum": 19942.98
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 102626.0,
+          "p95": 102678,
+          "maximum": 102678
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 338446.8405,
+          "p95": 867777.768,
+          "maximum": 867777.768
+        },
+        "train_us": {
+          "count": 6,
+          "median": 834191.7339999999,
+          "p95": 1163366.427,
+          "maximum": 1163366.427
+        }
+      },
+      "samples": [
+        {
+          "create_us": 7535.232,
+          "first_sql_us": 719541.898,
+          "first_result_us": 727096.11,
+          "second_sql_us": 17418.47,
+          "after_read_kib": 102652,
+          "hints": 0,
+          "pair": 0,
+          "capture_us": 453427.079,
+          "train_us": 725762.836
+        },
+        {
+          "create_us": 12748.766,
+          "first_sql_us": 989577.75,
+          "first_result_us": 1002347.968,
+          "second_sql_us": 19942.98,
+          "after_read_kib": 87880,
+          "hints": 0,
+          "pair": 1,
+          "capture_us": 327014.815,
+          "train_us": 862595.683
+        },
+        {
+          "create_us": 7981.423,
+          "first_sql_us": 600532.832,
+          "first_result_us": 608527.505,
+          "second_sql_us": 16218.131,
+          "after_read_kib": 101619,
+          "hints": 0,
+          "pair": 2,
+          "capture_us": 312160.228,
+          "train_us": 805787.785
+        },
+        {
+          "create_us": 8246.399,
+          "first_sql_us": 871860.346,
+          "first_result_us": 880126.024,
+          "second_sql_us": 16533.389,
+          "after_read_kib": 102678,
+          "hints": 0,
+          "pair": 3,
+          "capture_us": 309959.544,
+          "train_us": 784753.988
+        },
+        {
+          "create_us": 7410.277,
+          "first_sql_us": 1027150.796,
+          "first_result_us": 1034575.783,
+          "second_sql_us": 19022.118,
+          "after_read_kib": 102632,
+          "hints": 0,
+          "pair": 4,
+          "capture_us": 867777.768,
+          "train_us": 1163366.427
+        },
+        {
+          "create_us": 9378.157,
+          "first_sql_us": 810962.07,
+          "first_result_us": 820357.556,
+          "second_sql_us": 19286.385,
+          "after_read_kib": 102620,
+          "hints": 0,
+          "pair": 5,
+          "capture_us": 349878.866,
+          "train_us": 1007262.157
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "debian",
+        "cpus": 1,
+        "release": "6.12.122+deb13-cloud-amd64",
+        "console": "hvc0",
+        "storage": "memory",
+        "trained": true,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 54031.541,
+          "p95": 71111.052,
+          "maximum": 71111.052
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 379018.5065,
+          "p95": 488470.733,
+          "maximum": 488470.733
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 440429.9755,
+          "p95": 530405.014,
+          "maximum": 530405.014
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 17511.356,
+          "p95": 32596.745,
+          "maximum": 32596.745
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 74809.0,
+          "p95": 74875,
+          "maximum": 74875
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 2651343.119,
+          "p95": 6224506.545,
+          "maximum": 6224506.545
+        },
+        "train_us": {
+          "count": 6,
+          "median": 962631.531,
+          "p95": 1178149.972,
+          "maximum": 1178149.972
+        }
+      },
+      "samples": [
+        {
+          "create_us": 59843.271,
+          "first_sql_us": 337438.875,
+          "first_result_us": 397305.257,
+          "second_sql_us": 16363.645,
+          "after_read_kib": 74828,
+          "hints": 8191,
+          "pair": 0,
+          "capture_us": 5438503.838,
+          "train_us": 780536.778
+        },
+        {
+          "create_us": 42773.82,
+          "first_sql_us": 299228.706,
+          "first_result_us": 342023.876,
+          "second_sql_us": 17068.991,
+          "after_read_kib": 74825,
+          "hints": 8191,
+          "pair": 1,
+          "capture_us": 2463052.604,
+          "train_us": 947051.146
+        },
+        {
+          "create_us": 48219.811,
+          "first_sql_us": 288130.269,
+          "first_result_us": 336367.28,
+          "second_sql_us": 16980.979,
+          "after_read_kib": 74768,
+          "hints": 8191,
+          "pair": 2,
+          "capture_us": 1665665.932,
+          "train_us": 804965.324
+        },
+        {
+          "create_us": 62936.885,
+          "first_sql_us": 420598.138,
+          "first_result_us": 483554.694,
+          "second_sql_us": 32596.745,
+          "after_read_kib": 74875,
+          "hints": 8191,
+          "pair": 3,
+          "capture_us": 2839633.634,
+          "train_us": 1064121.127
+        },
+        {
+          "create_us": 41905.009,
+          "first_sql_us": 488470.733,
+          "first_result_us": 530405.014,
+          "second_sql_us": 17953.721,
+          "after_read_kib": 74793,
+          "hints": 8191,
+          "pair": 4,
+          "capture_us": 2457821.859,
+          "train_us": 1178149.972
+        },
+        {
+          "create_us": 71111.052,
+          "first_sql_us": 441325.728,
+          "first_result_us": 512467.201,
+          "second_sql_us": 18708.92,
+          "after_read_kib": 74744,
+          "hints": 8191,
+          "pair": 5,
+          "capture_us": 6224506.545,
+          "train_us": 978211.916
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "debian",
+        "cpus": 1,
+        "release": "6.12.122+deb13-cloud-amd64",
+        "console": "hvc0",
+        "storage": "memory",
+        "trained": false,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 15112.6035,
+          "p95": 20611.257,
+          "maximum": 20611.257
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 741432.6055000001,
+          "p95": 1040236.561,
+          "maximum": 1040236.561
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 757010.381,
+          "p95": 1055121.519,
+          "maximum": 1055121.519
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 16630.006,
+          "p95": 19301.564,
+          "maximum": 19301.564
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 82115.5,
+          "p95": 82163,
+          "maximum": 82163
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 2651343.119,
+          "p95": 6224506.545,
+          "maximum": 6224506.545
+        },
+        "train_us": {
+          "count": 6,
+          "median": 962631.531,
+          "p95": 1178149.972,
+          "maximum": 1178149.972
+        }
+      },
+      "samples": [
+        {
+          "create_us": 14075.638,
+          "first_sql_us": 617798.468,
+          "first_result_us": 631889.847,
+          "second_sql_us": 16574.28,
+          "after_read_kib": 80840,
+          "hints": 0,
+          "pair": 0,
+          "capture_us": 5438503.838,
+          "train_us": 780536.778
+        },
+        {
+          "create_us": 15216.076,
+          "first_sql_us": 754244.034,
+          "first_result_us": 769476.691,
+          "second_sql_us": 16716.664,
+          "after_read_kib": 82163,
+          "hints": 0,
+          "pair": 1,
+          "capture_us": 2463052.604,
+          "train_us": 947051.146
+        },
+        {
+          "create_us": 15904.193,
+          "first_sql_us": 728621.177,
+          "first_result_us": 744544.071,
+          "second_sql_us": 16530.479,
+          "after_read_kib": 82143,
+          "hints": 0,
+          "pair": 2,
+          "capture_us": 1665665.932,
+          "train_us": 804965.324
+        },
+        {
+          "create_us": 15009.131,
+          "first_sql_us": 591125.326,
+          "first_result_us": 606151.057,
+          "second_sql_us": 16685.732,
+          "after_read_kib": 80873,
+          "hints": 0,
+          "pair": 3,
+          "capture_us": 2839633.634,
+          "train_us": 1064121.127
+        },
+        {
+          "create_us": 14860.718,
+          "first_sql_us": 1040236.561,
+          "first_result_us": 1055121.519,
+          "second_sql_us": 19301.564,
+          "after_read_kib": 82138,
+          "hints": 0,
+          "pair": 4,
+          "capture_us": 2457821.859,
+          "train_us": 1178149.972
+        },
+        {
+          "create_us": 20611.257,
+          "first_sql_us": 808729.606,
+          "first_result_us": 829357.293,
+          "second_sql_us": 16228.661,
+          "after_read_kib": 82093,
+          "hints": 0,
+          "pair": 5,
+          "capture_us": 6224506.545,
+          "train_us": 978211.916
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "ubuntu",
+        "cpus": 1,
+        "release": "6.8.0-155-generic",
+        "console": "hvc0",
+        "storage": "file",
+        "trained": true,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 40360.077000000005,
+          "p95": 73352.267,
+          "maximum": 73352.267
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 751585.0005000001,
+          "p95": 1038136.59,
+          "maximum": 1038136.59
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 791961.912,
+          "p95": 1111529.688,
+          "maximum": 1111529.688
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 25030.4335,
+          "p95": 71750.197,
+          "maximum": 71750.197
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 141988.0,
+          "p95": 153271,
+          "maximum": 153271
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 535964.4415,
+          "p95": 710206.932,
+          "maximum": 710206.932
+        },
+        "train_us": {
+          "count": 6,
+          "median": 1510947.7315,
+          "p95": 2344980.912,
+          "maximum": 2344980.912
+        }
+      },
+      "samples": [
+        {
+          "create_us": 45248.36,
+          "first_sql_us": 737440.89,
+          "first_result_us": 782703.999,
+          "second_sql_us": 26242.272,
+          "after_read_kib": 138339,
+          "hints": 8191,
+          "pair": 0,
+          "capture_us": 582979.778,
+          "train_us": 1307036.045
+        },
+        {
+          "create_us": 34241.095,
+          "first_sql_us": 632634.795,
+          "first_result_us": 666893.48,
+          "second_sql_us": 24254.045,
+          "after_read_kib": 139356,
+          "hints": 8191,
+          "pair": 1,
+          "capture_us": 428734.703,
+          "train_us": 1029868.811
+        },
+        {
+          "create_us": 73352.267,
+          "first_sql_us": 1038136.59,
+          "first_result_us": 1111529.688,
+          "second_sql_us": 25806.822,
+          "after_read_kib": 138275,
+          "hints": 8191,
+          "pair": 2,
+          "capture_us": 447729.632,
+          "train_us": 1447845.347
+        },
+        {
+          "create_us": 35471.794,
+          "first_sql_us": 765729.111,
+          "first_result_us": 801219.825,
+          "second_sql_us": 22433.511,
+          "after_read_kib": 146325,
+          "hints": 8191,
+          "pair": 3,
+          "capture_us": 593138.483,
+          "train_us": 2344980.912
+        },
+        {
+          "create_us": 35438.534,
+          "first_sql_us": 679581.436,
+          "first_result_us": 715038.88,
+          "second_sql_us": 71750.197,
+          "after_read_kib": 144620,
+          "hints": 8191,
+          "pair": 4,
+          "capture_us": 710206.932,
+          "train_us": 1863300.092
+        },
+        {
+          "create_us": 51445.189,
+          "first_sql_us": 968759.49,
+          "first_result_us": 1020219.529,
+          "second_sql_us": 23868.965,
+          "after_read_kib": 153271,
+          "hints": 8191,
+          "pair": 5,
+          "capture_us": 488949.105,
+          "train_us": 1574050.116
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "ubuntu",
+        "cpus": 1,
+        "release": "6.8.0-155-generic",
+        "console": "hvc0",
+        "storage": "file",
+        "trained": false,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 8705.2795,
+          "p95": 12911.291,
+          "maximum": 12911.291
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 1502240.9904999998,
+          "p95": 1865754.191,
+          "maximum": 1865754.191
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 1510036.7835,
+          "p95": 1878690.062,
+          "maximum": 1878690.062
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 25176.246,
+          "p95": 31877.878,
+          "maximum": 31877.878
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 154031.5,
+          "p95": 187950,
+          "maximum": 187950
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 535964.4415,
+          "p95": 710206.932,
+          "maximum": 710206.932
+        },
+        "train_us": {
+          "count": 6,
+          "median": 1510947.7315,
+          "p95": 2344980.912,
+          "maximum": 2344980.912
+        }
+      },
+      "samples": [
+        {
+          "create_us": 9373.695,
+          "first_sql_us": 1114424.797,
+          "first_result_us": 1123814.523,
+          "second_sql_us": 24305.945,
+          "after_read_kib": 148791,
+          "hints": 0,
+          "pair": 0,
+          "capture_us": 582979.778,
+          "train_us": 1307036.045
+        },
+        {
+          "create_us": 7660.744,
+          "first_sql_us": 750817.791,
+          "first_result_us": 758494.776,
+          "second_sql_us": 24208.913,
+          "after_read_kib": 150846,
+          "hints": 0,
+          "pair": 1,
+          "capture_us": 428734.703,
+          "train_us": 1029868.811
+        },
+        {
+          "create_us": 7522.451,
+          "first_sql_us": 1444822.453,
+          "first_result_us": 1452358.285,
+          "second_sql_us": 23872.715,
+          "after_read_kib": 149293,
+          "hints": 0,
+          "pair": 2,
+          "capture_us": 447729.632,
+          "train_us": 1447845.347
+        },
+        {
+          "create_us": 12911.291,
+          "first_sql_us": 1865754.191,
+          "first_result_us": 1878690.062,
+          "second_sql_us": 26046.547,
+          "after_read_kib": 157217,
+          "hints": 0,
+          "pair": 3,
+          "capture_us": 593138.483,
+          "train_us": 2344980.912
+        },
+        {
+          "create_us": 9984.711,
+          "first_sql_us": 1693440.011,
+          "first_result_us": 1703440.051,
+          "second_sql_us": 31877.878,
+          "after_read_kib": 187950,
+          "hints": 0,
+          "pair": 4,
+          "capture_us": 710206.932,
+          "train_us": 1863300.092
+        },
+        {
+          "create_us": 8036.864,
+          "first_sql_us": 1559659.528,
+          "first_result_us": 1567715.282,
+          "second_sql_us": 27010.411,
+          "after_read_kib": 163989,
+          "hints": 0,
+          "pair": 5,
+          "capture_us": 488949.105,
+          "train_us": 1574050.116
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "ubuntu",
+        "cpus": 1,
+        "release": "6.8.0-155-generic",
+        "console": "hvc0",
+        "storage": "memory",
+        "trained": true,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 57873.9985,
+          "p95": 61503.912,
+          "maximum": 61503.912
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 837418.5315,
+          "p95": 1050959.019,
+          "maximum": 1050959.019
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 892640.7320000001,
+          "p95": 1110904.112,
+          "maximum": 1110904.112
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 24539.9755,
+          "p95": 27405.47,
+          "maximum": 27405.47
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 103138.5,
+          "p95": 103485,
+          "maximum": 103485
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 5611504.5795,
+          "p95": 9261687.836,
+          "maximum": 9261687.836
+        },
+        "train_us": {
+          "count": 6,
+          "median": 1794929.1949999998,
+          "p95": 2005951.037,
+          "maximum": 2005951.037
+        }
+      },
+      "samples": [
+        {
+          "create_us": 55827.184,
+          "first_sql_us": 606927.765,
+          "first_result_us": 662775.79,
+          "second_sql_us": 27405.47,
+          "after_read_kib": 101842,
+          "hints": 8191,
+          "pair": 0,
+          "capture_us": 9261687.836,
+          "train_us": 1238905.495
+        },
+        {
+          "create_us": 49968.813,
+          "first_sql_us": 836517.975,
+          "first_result_us": 886510.268,
+          "second_sql_us": 23493.596,
+          "after_read_kib": 102991,
+          "hints": 8191,
+          "pair": 1,
+          "capture_us": 2214536.539,
+          "train_us": 1701394.802
+        },
+        {
+          "create_us": 54572.824,
+          "first_sql_us": 838319.088,
+          "first_result_us": 892910.844,
+          "second_sql_us": 21913.497,
+          "after_read_kib": 103114,
+          "hints": 8191,
+          "pair": 2,
+          "capture_us": 2461409.864,
+          "train_us": 1514165.973
+        },
+        {
+          "create_us": 60387.795,
+          "first_sql_us": 831956.225,
+          "first_result_us": 892370.62,
+          "second_sql_us": 23591.688,
+          "after_read_kib": 103485,
+          "hints": 8191,
+          "pair": 3,
+          "capture_us": 8103917.646,
+          "train_us": 1946590.227
+        },
+        {
+          "create_us": 59920.813,
+          "first_sql_us": 1050959.019,
+          "first_result_us": 1110904.112,
+          "second_sql_us": 25664.068,
+          "after_read_kib": 103163,
+          "hints": 8191,
+          "pair": 4,
+          "capture_us": 3119091.513,
+          "train_us": 2005951.037
+        },
+        {
+          "create_us": 61503.912,
+          "first_sql_us": 1038901.957,
+          "first_result_us": 1100420.88,
+          "second_sql_us": 25488.263,
+          "after_read_kib": 103256,
+          "hints": 8191,
+          "pair": 5,
+          "capture_us": 8583921.766,
+          "train_us": 1888463.588
+        }
+      ]
+    },
+    {
+      "name": "cloud-templates",
+      "options": {
+        "disk": "ubuntu",
+        "cpus": 1,
+        "release": "6.8.0-155-generic",
+        "console": "hvc0",
+        "storage": "memory",
+        "trained": false,
+        "nonces": 158,
+        "generations": 25
+      },
+      "summary": {
+        "create_us": {
+          "count": 6,
+          "median": 20719.264,
+          "p95": 25245.138,
+          "maximum": 25245.138
+        },
+        "first_sql_us": {
+          "count": 6,
+          "median": 1383838.725,
+          "p95": 1786497.091,
+          "maximum": 1786497.091
+        },
+        "first_result_us": {
+          "count": 6,
+          "median": 1403644.6124999998,
+          "p95": 1811756.589,
+          "maximum": 1811756.589
+        },
+        "second_sql_us": {
+          "count": 6,
+          "median": 24835.002500000002,
+          "p95": 25128.725,
+          "maximum": 25128.725
+        },
+        "after_read_kib": {
+          "count": 6,
+          "median": 112000.0,
+          "p95": 112480,
+          "maximum": 112480
+        },
+        "capture_us": {
+          "count": 6,
+          "median": 5611504.5795,
+          "p95": 9261687.836,
+          "maximum": 9261687.836
+        },
+        "train_us": {
+          "count": 6,
+          "median": 1794929.1949999998,
+          "p95": 2005951.037,
+          "maximum": 2005951.037
+        }
+      },
+      "samples": [
+        {
+          "create_us": 17662.175,
+          "first_sql_us": 969744.703,
+          "first_result_us": 987430.459,
+          "second_sql_us": 22534.593,
+          "after_read_kib": 111887,
+          "hints": 0,
+          "pair": 0,
+          "capture_us": 9261687.836,
+          "train_us": 1238905.495
+        },
+        {
+          "create_us": 19976.101,
+          "first_sql_us": 1166217.095,
+          "first_result_us": 1186269.337,
+          "second_sql_us": 22166.844,
+          "after_read_kib": 111888,
+          "hints": 0,
+          "pair": 1,
+          "capture_us": 2214536.539,
+          "train_us": 1701394.802
+        },
+        {
+          "create_us": 18092.647,
+          "first_sql_us": 1287648.999,
+          "first_result_us": 1305759.045,
+          "second_sql_us": 25042.003,
+          "after_read_kib": 111892,
+          "hints": 0,
+          "pair": 2,
+          "capture_us": 2461409.864,
+          "train_us": 1514165.973
+        },
+        {
+          "create_us": 21462.427,
+          "first_sql_us": 1480028.451,
+          "first_result_us": 1501530.18,
+          "second_sql_us": 25128.725,
+          "after_read_kib": 112108,
+          "hints": 0,
+          "pair": 3,
+          "capture_us": 8103917.646,
+          "train_us": 1946590.227
+        },
+        {
+          "create_us": 25245.138,
+          "first_sql_us": 1786497.091,
+          "first_result_us": 1811756.589,
+          "second_sql_us": 24654.944,
+          "after_read_kib": 112480,
+          "hints": 0,
+          "pair": 4,
+          "capture_us": 3119091.513,
+          "train_us": 2005951.037
+        },
+        {
+          "create_us": 22381.989,
+          "first_sql_us": 1569653.439,
+          "first_result_us": 1592056.36,
+          "second_sql_us": 25015.061,
+          "after_read_kib": 112356,
+          "hints": 0,
+          "pair": 5,
+          "capture_us": 8583921.766,
+          "train_us": 1888463.588
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/cloud.py": "ea01e5bad879b748f2fa130f005cda6febabb6ceb5efe3c0f331e32ef0239ff2",
+    "../bench/cloud_guest.py": "628392a91cf066db49d68d1b87de3977f81e997401a1ef0768783bbfbfae02cd",
+    "../bench/cloud_templates.py": "80769df50e2a96f6b84a35b132b748dffb3646a542d6f9126d5bb97d78c756d4",
+    "../bloodbox.py": "41a2e4e037319141d3eaf9cdad0b345c8279b68d74acae5c49946226beb68d97",
+    "../scripts/cloud_images.py": "d77fdb2210fc992fa11506a5d4ac397d2892f4c807a36ce9293e00a31b8a0b20",
+    "../sdk/commit.py": "e4c38a2ce26a6c9946703c430516e0487da91fc1c980020921fd61097eae9625",
+    "../sdk/nocloud.py": "04086052b8e2351f8634f683a3535d20324803e3faefebdb4fd720db4e6fa7af",
+    "../sdk/serial.py": "334397eb03bcf21dd226530db60b907df0cacca73567be10279b8158d3fea189",
+    "../sdk/storage.py": "5085a9ede203f3963143fa7f9f96576fdaad572135fff06b520f790107be36d4",
+    "bloodbox": "2cae171f0a63cc8ef14f61475da9b2f0db5cc40caa5f912ec81b84895e90388a",
+    "initrd": "f246fc203eeab7db3c0a75509e61c9a125cc1baccd1b464ecf75452a0068a095",
+    "kernels/debian13-cloud/boot-initrd": "e14dfeb7e16857e7a567b24445470a4877e6370e589ec5b9c174d6ff0ba948b9",
+    "kernels/debian13-cloud/vmlinuz": "bedb91c1e9d46402fd5fff6831533429c4861b66918eb201eb2bd9c63bba47b4",
+    "kernels/ubuntu2404-cloud/boot-initrd": "0b16dcd0caa974e76c0cf3db6f8a0e94bcc3a68bd2f1f7672b52e249a706800a",
+    "kernels/ubuntu2404-cloud/vmgenid.ko": "70152d6d08adb868d790c2c9a3fd409068fd31cb1818ea5669f0457a52cf9ef0",
+    "kernels/ubuntu2404-cloud/vmlinuz": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "systems/debian13-cloud.raw": "4d07d43bd486c62fe899812e001eebe3940f78e2349df9261984cb81880669db",
+    "systems/ubuntu2404-cloud.raw": "da738e39e4bc8a9635a40514a7fc31b5143eed6eacbcb14914bc6a9d4e209a5c",
+    "vmlinux": "2b8eea0b6032372e8709205e5b4f09825d791a3ea8aec33d27281a3c7414d028"
+  },
+  "finished_utc": "2026-12-29T18:41:57.417314+00:00"
+}

@@ -1,0 +1,1607 @@
+{
+  "started_utc": "2026-12-29T20:44:39.206709+00:00",
+  "description": "Verify exact-once file handoffs across deadline gaps, marks, forks, pauses and idle periods.",
+  "complete": true,
+  "trials": [
+    {
+      "name": "handoff",
+      "options": {
+        "image": "alpine",
+        "burst_us": 8,
+        "seed": 183625
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 1117895.5584999998,
+          "p95": 1359372.941,
+          "maximum": 1527478.177
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 16268.5,
+          "p95": 16274,
+          "maximum": 16274
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 772,
+          "pair_loop_us": 1042959.436,
+          "io_exits": 8183,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16046
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 829,
+          "pair_loop_us": 1046397.579,
+          "io_exits": 8165,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16240
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 1037931.824,
+          "io_exits": 8171,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16274
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 785,
+          "pair_loop_us": 1021864.025,
+          "io_exits": 8182,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16274
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 1162137.647,
+          "io_exits": 8167,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16272
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 1527478.177,
+          "io_exits": 8175,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16274
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 786,
+          "pair_loop_us": 1226514.88,
+          "io_exits": 8150,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16274
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 823,
+          "pair_loop_us": 1108492.026,
+          "io_exits": 8183,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16273
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 764,
+          "pair_loop_us": 1128104.352,
+          "io_exits": 8153,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16273
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 860,
+          "pair_loop_us": 1055358.917,
+          "io_exits": 8177,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16273
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 785,
+          "pair_loop_us": 1146984.439,
+          "io_exits": 8149,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16272
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 803,
+          "pair_loop_us": 1078662.882,
+          "io_exits": 8183,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16271
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 773,
+          "pair_loop_us": 1086698.117,
+          "io_exits": 8162,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16271
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 833,
+          "pair_loop_us": 1181752.073,
+          "io_exits": 8165,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16269
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 798,
+          "pair_loop_us": 1047514.037,
+          "io_exits": 8164,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16268
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 1359372.941,
+          "io_exits": 8169,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16268
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 827,
+          "pair_loop_us": 1239496.163,
+          "io_exits": 8158,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16267
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 830,
+          "pair_loop_us": 1232767.13,
+          "io_exits": 8168,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16267
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 844,
+          "pair_loop_us": 1123150.802,
+          "io_exits": 8174,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16267
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 840,
+          "pair_loop_us": 1201827.819,
+          "io_exits": 8173,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16267
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 808,
+          "pair_loop_us": 1092093.078,
+          "io_exits": 8160,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16266
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 805,
+          "pair_loop_us": 1091754.48,
+          "io_exits": 8177,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16266
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 1112640.315,
+          "io_exits": 8166,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16267
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 846,
+          "pair_loop_us": 1140575.664,
+          "io_exits": 8179,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16265
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": {
+        "image": "alpine",
+        "burst_us": 64,
+        "seed": 183681
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 544474.48,
+          "p95": 737989.29,
+          "maximum": 772981.218
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 16357.0,
+          "p95": 16382,
+          "maximum": 16382
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 809,
+          "pair_loop_us": 518984.997,
+          "io_exits": 826,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16184
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 826,
+          "pair_loop_us": 503914.513,
+          "io_exits": 810,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16321
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 771,
+          "pair_loop_us": 552763.428,
+          "io_exits": 850,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16356
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 520152.385,
+          "io_exits": 843,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16357
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 810,
+          "pair_loop_us": 519232.764,
+          "io_exits": 825,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16356
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 497269.83,
+          "io_exits": 787,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16356
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 825,
+          "pair_loop_us": 606003.747,
+          "io_exits": 899,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16357
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 821,
+          "pair_loop_us": 523258.791,
+          "io_exits": 830,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16357
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 832,
+          "pair_loop_us": 530538.828,
+          "io_exits": 831,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16357
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 777,
+          "pair_loop_us": 443072.207,
+          "io_exits": 706,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16356
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 722,
+          "pair_loop_us": 617748.563,
+          "io_exits": 937,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16355
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 849,
+          "pair_loop_us": 545949.621,
+          "io_exits": 884,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16355
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 839,
+          "pair_loop_us": 522383.19,
+          "io_exits": 858,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16356
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 873,
+          "pair_loop_us": 534694.057,
+          "io_exits": 882,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16376
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 850,
+          "pair_loop_us": 542999.339,
+          "io_exits": 901,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16380
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 805,
+          "pair_loop_us": 507216.552,
+          "io_exits": 822,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16380
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 853,
+          "pair_loop_us": 595058.013,
+          "io_exits": 983,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16380
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 834,
+          "pair_loop_us": 726973.801,
+          "io_exits": 1132,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16380
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 789,
+          "pair_loop_us": 652799.722,
+          "io_exits": 1061,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16381
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 820,
+          "pair_loop_us": 772981.218,
+          "io_exits": 1188,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16381
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 836,
+          "pair_loop_us": 737989.29,
+          "io_exits": 1235,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16382
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 791,
+          "pair_loop_us": 548659.587,
+          "io_exits": 842,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16382
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 794,
+          "pair_loop_us": 652592.878,
+          "io_exits": 1010,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16381
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 831,
+          "pair_loop_us": 631771.553,
+          "io_exits": 1183,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16380
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": {
+        "image": "alpine",
+        "burst_us": 128,
+        "seed": 183745
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 640893.6335,
+          "p95": 814485.764,
+          "maximum": 1032691.278
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 16393.0,
+          "p95": 16415,
+          "maximum": 16415
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 792,
+          "pair_loop_us": 792015.33,
+          "io_exits": 961,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16136
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 776,
+          "pair_loop_us": 753686.37,
+          "io_exits": 864,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16272
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 846,
+          "pair_loop_us": 635100.202,
+          "io_exits": 738,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16308
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 799,
+          "pair_loop_us": 673866.075,
+          "io_exits": 755,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16307
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 816,
+          "pair_loop_us": 704092.717,
+          "io_exits": 831,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16323
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 1032691.278,
+          "io_exits": 1144,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16355
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 691434.861,
+          "io_exits": 785,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 803,
+          "pair_loop_us": 709201.193,
+          "io_exits": 815,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 825,
+          "pair_loop_us": 727081.304,
+          "io_exits": 844,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 831,
+          "pair_loop_us": 690308.933,
+          "io_exits": 809,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 571021.439,
+          "io_exits": 663,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 818,
+          "pair_loop_us": 646687.065,
+          "io_exits": 743,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16383
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 854,
+          "pair_loop_us": 633050.114,
+          "io_exits": 768,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16403
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 835,
+          "pair_loop_us": 564106.302,
+          "io_exits": 690,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16410
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 828,
+          "pair_loop_us": 632284.346,
+          "io_exits": 746,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16410
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 800,
+          "pair_loop_us": 668535.164,
+          "io_exits": 788,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16410
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 608307.723,
+          "io_exits": 672,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16411
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 878,
+          "pair_loop_us": 814485.764,
+          "io_exits": 950,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16413
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 797,
+          "pair_loop_us": 625375.458,
+          "io_exits": 702,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16415
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 806,
+          "pair_loop_us": 563961.428,
+          "io_exits": 650,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16415
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 839,
+          "pair_loop_us": 545316.656,
+          "io_exits": 658,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16414
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 572154.197,
+          "io_exits": 657,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16413
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 836,
+          "pair_loop_us": 561154.349,
+          "io_exits": 652,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16414
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 851,
+          "pair_loop_us": 552953.26,
+          "io_exits": 651,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16413
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": {
+        "image": "ubuntu",
+        "burst_us": 8,
+        "seed": 183625
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 1118995.2705,
+          "p95": 1403816.538,
+          "maximum": 1609673.063
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 17208.0,
+          "p95": 17211,
+          "maximum": 17212
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 772,
+          "pair_loop_us": 1048701.545,
+          "io_exits": 8162,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17018
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 829,
+          "pair_loop_us": 1403816.538,
+          "io_exits": 8174,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17153
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 1342230.494,
+          "io_exits": 8175,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 785,
+          "pair_loop_us": 1130369.897,
+          "io_exits": 8173,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 1039844.26,
+          "io_exits": 8172,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 1249509.415,
+          "io_exits": 8164,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 786,
+          "pair_loop_us": 1210883.379,
+          "io_exits": 8172,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 823,
+          "pair_loop_us": 1122539.516,
+          "io_exits": 8179,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17189
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 764,
+          "pair_loop_us": 1088954.522,
+          "io_exits": 8157,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17188
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 860,
+          "pair_loop_us": 1099091.217,
+          "io_exits": 8162,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17188
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 785,
+          "pair_loop_us": 1208847.84,
+          "io_exits": 8169,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17188
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 803,
+          "pair_loop_us": 1201440.789,
+          "io_exits": 8187,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17212
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 773,
+          "pair_loop_us": 1115451.025,
+          "io_exits": 8165,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17211
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 833,
+          "pair_loop_us": 1151900.968,
+          "io_exits": 8155,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 798,
+          "pair_loop_us": 1068056.236,
+          "io_exits": 8177,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 1060339.428,
+          "io_exits": 8167,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17211
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 827,
+          "pair_loop_us": 1076312.095,
+          "io_exits": 8172,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 830,
+          "pair_loop_us": 1609673.063,
+          "io_exits": 8176,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 844,
+          "pair_loop_us": 1154430.39,
+          "io_exits": 8165,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17211
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 840,
+          "pair_loop_us": 1126296.577,
+          "io_exits": 8175,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 808,
+          "pair_loop_us": 1048695.606,
+          "io_exits": 8157,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17210
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 805,
+          "pair_loop_us": 987616.234,
+          "io_exits": 8155,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17208
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 1053640.205,
+          "io_exits": 8178,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17208
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 846,
+          "pair_loop_us": 1062887.449,
+          "io_exits": 8164,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17209
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": {
+        "image": "ubuntu",
+        "burst_us": 64,
+        "seed": 183681
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 520966.6405,
+          "p95": 678058.876,
+          "maximum": 787975.901
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 17402.5,
+          "p95": 17443,
+          "maximum": 17444
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 809,
+          "pair_loop_us": 532917.655,
+          "io_exits": 858,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17211
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 826,
+          "pair_loop_us": 678058.876,
+          "io_exits": 1054,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17347
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 771,
+          "pair_loop_us": 642022.651,
+          "io_exits": 1086,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17381
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 787975.901,
+          "io_exits": 1239,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17382
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 810,
+          "pair_loop_us": 532092.355,
+          "io_exits": 839,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17383
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 796,
+          "pair_loop_us": 480358.1,
+          "io_exits": 772,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17403
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 825,
+          "pair_loop_us": 461185.686,
+          "io_exits": 770,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17402
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 821,
+          "pair_loop_us": 480807.221,
+          "io_exits": 842,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17402
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 832,
+          "pair_loop_us": 448844.586,
+          "io_exits": 792,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17402
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 777,
+          "pair_loop_us": 518215.609,
+          "io_exits": 823,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17401
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 722,
+          "pair_loop_us": 446478.749,
+          "io_exits": 700,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 849,
+          "pair_loop_us": 521959.089,
+          "io_exits": 854,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 839,
+          "pair_loop_us": 501961.024,
+          "io_exits": 836,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 873,
+          "pair_loop_us": 521755.105,
+          "io_exits": 891,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 850,
+          "pair_loop_us": 521624.712,
+          "io_exits": 869,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 805,
+          "pair_loop_us": 587144.391,
+          "io_exits": 940,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 853,
+          "pair_loop_us": 532008.383,
+          "io_exits": 913,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17417
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 834,
+          "pair_loop_us": 517982.644,
+          "io_exits": 854,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17443
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 789,
+          "pair_loop_us": 523822.855,
+          "io_exits": 809,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17444
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 820,
+          "pair_loop_us": 495877.016,
+          "io_exits": 760,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17443
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 836,
+          "pair_loop_us": 520308.569,
+          "io_exits": 817,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17443
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 791,
+          "pair_loop_us": 540234.153,
+          "io_exits": 850,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17030
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 794,
+          "pair_loop_us": 504311.101,
+          "io_exits": 785,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17030
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 831,
+          "pair_loop_us": 434256.882,
+          "io_exits": 708,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17031
+        }
+      ]
+    },
+    {
+      "name": "handoff",
+      "options": {
+        "image": "ubuntu",
+        "burst_us": 128,
+        "seed": 183745
+      },
+      "summary": {
+        "pair_loop_us": {
+          "count": 24,
+          "median": 607208.8425,
+          "p95": 752814.009,
+          "maximum": 787755.236
+        },
+        "pss_kib": {
+          "count": 24,
+          "median": 17353.0,
+          "p95": 17356,
+          "maximum": 17357
+        }
+      },
+      "samples": [
+        {
+          "cycle": 0,
+          "pairs": 4096,
+          "delayed": 792,
+          "pair_loop_us": 504745.742,
+          "io_exits": 587,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16704
+        },
+        {
+          "cycle": 1,
+          "pairs": 4096,
+          "delayed": 776,
+          "pair_loop_us": 520324.16,
+          "io_exits": 598,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16838
+        },
+        {
+          "cycle": 2,
+          "pairs": 4096,
+          "delayed": 846,
+          "pair_loop_us": 535138.939,
+          "io_exits": 610,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16898
+        },
+        {
+          "cycle": 3,
+          "pairs": 4096,
+          "delayed": 799,
+          "pair_loop_us": 570182.389,
+          "io_exits": 653,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16928
+        },
+        {
+          "cycle": 4,
+          "pairs": 4096,
+          "delayed": 816,
+          "pair_loop_us": 706015.234,
+          "io_exits": 792,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 16927
+        },
+        {
+          "cycle": 5,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 619999.027,
+          "io_exits": 699,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17341
+        },
+        {
+          "cycle": 6,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 583022.371,
+          "io_exits": 641,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17340
+        },
+        {
+          "cycle": 7,
+          "pairs": 4096,
+          "delayed": 803,
+          "pair_loop_us": 549319.963,
+          "io_exits": 632,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17340
+        },
+        {
+          "cycle": 8,
+          "pairs": 4096,
+          "delayed": 825,
+          "pair_loop_us": 611866.271,
+          "io_exits": 674,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17352
+        },
+        {
+          "cycle": 9,
+          "pairs": 4096,
+          "delayed": 831,
+          "pair_loop_us": 572350.932,
+          "io_exits": 631,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17352
+        },
+        {
+          "cycle": 10,
+          "pairs": 4096,
+          "delayed": 822,
+          "pair_loop_us": 584506.277,
+          "io_exits": 675,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17353
+        },
+        {
+          "cycle": 11,
+          "pairs": 4096,
+          "delayed": 818,
+          "pair_loop_us": 590244.946,
+          "io_exits": 688,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17353
+        },
+        {
+          "cycle": 12,
+          "pairs": 4096,
+          "delayed": 854,
+          "pair_loop_us": 609415.141,
+          "io_exits": 728,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17352
+        },
+        {
+          "cycle": 13,
+          "pairs": 4096,
+          "delayed": 835,
+          "pair_loop_us": 593405.863,
+          "io_exits": 703,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17357
+        },
+        {
+          "cycle": 14,
+          "pairs": 4096,
+          "delayed": 828,
+          "pair_loop_us": 612441.145,
+          "io_exits": 683,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 15,
+          "pairs": 4096,
+          "delayed": 800,
+          "pair_loop_us": 554958.48,
+          "io_exits": 639,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 16,
+          "pairs": 4096,
+          "delayed": 801,
+          "pair_loop_us": 605002.544,
+          "io_exits": 674,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 17,
+          "pairs": 4096,
+          "delayed": 878,
+          "pair_loop_us": 743279.868,
+          "io_exits": 867,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 18,
+          "pairs": 4096,
+          "delayed": 797,
+          "pair_loop_us": 660793.196,
+          "io_exits": 753,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 19,
+          "pairs": 4096,
+          "delayed": 806,
+          "pair_loop_us": 721256.953,
+          "io_exits": 828,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        },
+        {
+          "cycle": 20,
+          "pairs": 4096,
+          "delayed": 839,
+          "pair_loop_us": 752814.009,
+          "io_exits": 879,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17355
+        },
+        {
+          "cycle": 21,
+          "pairs": 4096,
+          "delayed": 817,
+          "pair_loop_us": 725337.372,
+          "io_exits": 823,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17355
+        },
+        {
+          "cycle": 22,
+          "pairs": 4096,
+          "delayed": 836,
+          "pair_loop_us": 787755.236,
+          "io_exits": 882,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17355
+        },
+        {
+          "cycle": 23,
+          "pairs": 4096,
+          "delayed": 851,
+          "pair_loop_us": 680945.056,
+          "io_exits": 792,
+          "idle_ticks": 0,
+          "descriptors": 8,
+          "pss_kib": 17356
+        }
+      ]
+    }
+  ],
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpus_allowed": 32,
+  "host": "7.3.0-23-generic",
+  "python": "3.14.4",
+  "sha256": {
+    "../bench/burst_stress.py": "6150afd03d0e7b46af99d9800847689cb21c406f97b3ee94f522a240eed9f2c3",
+    "../bloodbox.py": "9ffd6f3903f5ce93beddb6047ca8c8168b13d1462fe6d2805425861edaa1ff73",
+    "../sdk/channel.py": "565b7a33543152804bd0dd3371aae64c562e4f39fe75a9bebf1aecd4064007b3",
+    "alpine.sqfs": "aad2cce303652ac5a187e93caef9cc13ae4477a1daf38a7825c891e4727956c5",
+    "bloodbox": "7bf5919896435c3fc2562c11742ad616bc2eb5392f82a6e9e2040aeafe2151bd",
+    "initrd": "9cca1ff9f060f36a1ae0f96b08dde40d603c9f0afdd18eb7360f99270ed593b3",
+    "libbbchannel.so": "3e5f12ad49f957829b8b3e7f84a6d46d4c76fcf455b4b3cd6ac3b4b812f3d4e9",
+    "ubuntu.sqfs": "d514e9c629d92236e8427f2d129749d07622efa4d01bf9229334b59099db1afb",
+    "vmlinux": "db8e8c5444e0af143be6a58a92edc18e59e4b54945d3dc837374078534e26bd7"
+  },
+  "finished_utc": "2026-12-29T20:47:03.507818+00:00"
+}

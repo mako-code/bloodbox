@@ -1,0 +1,44 @@
+namespace bloodbox
+
+@derive(Copy, std.Json)
+struct Service {
+    slot: u32
+    running: bool
+    paused: bool
+    @std.Json(omit_empty) pid: Option<u32>
+    @std.Json(omit_empty) code: Option<u32>
+    stdout_bytes: u64
+    stderr_bytes: u64
+}
+
+fn list_jobs(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let done = Completion {}
+    let rc = Kvm.call(34, "", "", req.timeout_ms.to_u32(), 256, 0, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if done.out_len > 256 || done.out_len % 32 != 0 ||
+       done.code != 0 || done.err_len != 0 || done.flags != 0 {
+        return invalid_guest_reply(mut vm)
+    }
+    let count = done.out_len.to_u64() / 32
+    let entries = Vec.with_capacity<Service>(count)
+    let prev: u32 = 0
+    for i in 0..count {
+        let start = i * 32
+        let slot = std.bytes.load_u32_le(buffer, start)
+        let pid = std.bytes.load_u32_le(buffer, start + 4)
+        let state = std.bytes.load_u32_le(buffer, start + 8)
+        let status = std.bytes.load_u32_le(buffer, start + 12)
+        if slot <= prev || slot > 8 || state > 2 || status > 255 || (state == 0) != (pid == 0) ||
+           (state != 0 && status != 0) {
+            return invalid_guest_reply(mut vm)
+        }
+        prev = slot
+        entries.push(Service { slot: slot, running: state != 0, paused: state == 2,
+            pid: if state != 0 { .Some(pid) } else { .None },
+            code: if state == 0 { .Some(status) } else { .None },
+            stdout_bytes: std.bytes.load_u64_le(buffer, start + 16),
+            stderr_bytes: std.bytes.load_u64_le(buffer, start + 24) })
+    }
+    Reply { ok: true, jobs: .Some(move entries) }
+}

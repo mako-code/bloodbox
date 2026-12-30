@@ -1,0 +1,42 @@
+# Local toolchains, kernels, VM images and private runtime state
+/.tools/
+/build/
+/.blood/
+/state/
+
+# Exported guest state and local diagnostics can contain private data
+snapshots/
+*.img
+*.qcow2
+*.raw
+*.ext4
+*.sqfs
+*.erofs
+*.log
+*.core
+core
+core.[0-9]*
+
+# Incomplete measurements and local environments
+/bench/**/*.partial
+/macos/bench/**/*.partial
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local credentials, including those in nested example workspaces
+.env
+.env.*
+.envrc
+*.env
+!.env.example
+.netrc
+.npmrc
+.pypirc
+.ssh/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx

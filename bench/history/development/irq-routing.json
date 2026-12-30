@@ -1,0 +1,2699 @@
+{
+  "description": "Development experiment on a shared Linux KVM host. Two Python guests on a private link. Each block used 25 warmups and 320 measured echoes per protocol from bench/network.py. Eight shuffled blocks per kernel. CPU sums both VMMs and includes the tail of the 50 ms server service slice. Metrics are per block, taken before and after each series.",
+  "profiles": {
+    "x": "legacy PIC, inherited KVM polling",
+    "a": "I/O APIC, inherited KVM polling",
+    "0": "legacy PIC, halt polling disabled",
+    "a0": "I/O APIC, halt polling disabled"
+  },
+  "samples": [
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 683.6949999999999,
+        "p95_us": 1222.42,
+        "elapsed_per_echo_us": 784.7263125000001,
+        "cpu_per_echo_us": 823.15,
+        "vcpu_per_echo": {
+          "exits": 12.45625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.38125,
+          "halt_exits": 2.090625,
+          "irq_exits": 0.546875,
+          "irq_injections": 2.203125,
+          "pf_fixed": 0.825,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.38125
+        }
+      },
+      "udp": {
+        "median_us": 584.215,
+        "p95_us": 1131.53,
+        "elapsed_per_echo_us": 671.876184375,
+        "cpu_per_echo_us": 709.15625,
+        "vcpu_per_echo": {
+          "exits": 11.403125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.428125,
+          "irq_injections": 2.15,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 841.9100000000001,
+        "p95_us": 1462.35,
+        "elapsed_per_echo_us": 940.775984375,
+        "cpu_per_echo_us": 985.41875,
+        "vcpu_per_echo": {
+          "exits": 22.14375,
+          "io_exits": 12.140625,
+          "mmio_exits": 6.35625,
+          "halt_exits": 2.046875,
+          "irq_exits": 0.6125,
+          "irq_injections": 2.228125,
+          "pf_fixed": 0.83125,
+          "tlb_flush": 0.009375,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.35625
+        }
+      },
+      "udp": {
+        "median_us": 695.52,
+        "p95_us": 1175.68,
+        "elapsed_per_echo_us": 782.258625,
+        "cpu_per_echo_us": 828.078125,
+        "vcpu_per_echo": {
+          "exits": 20.64375,
+          "io_exits": 11.55,
+          "mmio_exits": 6.303125,
+          "halt_exits": 2.025,
+          "irq_exits": 0.553125,
+          "irq_injections": 2.184375,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.303125
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 671.485,
+        "p95_us": 1296.699,
+        "elapsed_per_echo_us": 756.29825,
+        "cpu_per_echo_us": 795.896875,
+        "vcpu_per_echo": {
+          "exits": 12.490625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.36875,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.584375,
+          "irq_injections": 2.2,
+          "pf_fixed": 0.834375,
+          "tlb_flush": 0.009375,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.36875
+        }
+      },
+      "udp": {
+        "median_us": 593.95,
+        "p95_us": 1098.55,
+        "elapsed_per_echo_us": 670.940975,
+        "cpu_per_echo_us": 705.303125,
+        "vcpu_per_echo": {
+          "exits": 11.315625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.0625,
+          "irq_exits": 0.4,
+          "irq_injections": 2.159375,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1102.825,
+        "p95_us": 2065.45,
+        "elapsed_per_echo_us": 1219.8565875,
+        "cpu_per_echo_us": 1281.08125,
+        "vcpu_per_echo": {
+          "exits": 23.315625,
+          "io_exits": 12.84375,
+          "mmio_exits": 6.3625,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.99375,
+          "irq_injections": 2.3,
+          "pf_fixed": 0.86875,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3625
+        }
+      },
+      "udp": {
+        "median_us": 702.6605,
+        "p95_us": 1286.591,
+        "elapsed_per_echo_us": 816.737615625,
+        "cpu_per_echo_us": 835.778125,
+        "vcpu_per_echo": {
+          "exits": 20.790625,
+          "io_exits": 11.7,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.021875,
+          "irq_exits": 0.5375,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 1036.655,
+        "p95_us": 1885.289,
+        "elapsed_per_echo_us": 1202.30823125,
+        "cpu_per_echo_us": 1510.04375,
+        "vcpu_per_echo": {
+          "exits": 47.134375,
+          "io_exits": 34.471875,
+          "mmio_exits": 6.615625,
+          "halt_exits": 2.646875,
+          "irq_exits": 1.81875,
+          "irq_injections": 4.321875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.615625
+        }
+      },
+      "udp": {
+        "median_us": 994.6005,
+        "p95_us": 1552.57,
+        "elapsed_per_echo_us": 1071.17565625,
+        "cpu_per_echo_us": 1374.81875,
+        "vcpu_per_echo": {
+          "exits": 46.86875,
+          "io_exits": 34.834375,
+          "mmio_exits": 6.465625,
+          "halt_exits": 2.85,
+          "irq_exits": 1.7125,
+          "irq_injections": 4.134375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.465625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 779.7205,
+        "p95_us": 1059.82,
+        "elapsed_per_echo_us": 834.2851,
+        "cpu_per_echo_us": 841.296875,
+        "vcpu_per_echo": {
+          "exits": 16.446875,
+          "io_exits": 0.0,
+          "mmio_exits": 6.540625,
+          "halt_exits": 2.071875,
+          "irq_exits": 1.140625,
+          "irq_injections": 3.821875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.540625
+        }
+      },
+      "udp": {
+        "median_us": 729.4205,
+        "p95_us": 2026.051,
+        "elapsed_per_echo_us": 931.528140625,
+        "cpu_per_echo_us": 872.565625,
+        "vcpu_per_echo": {
+          "exits": 17.340625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.453125,
+          "halt_exits": 2.403125,
+          "irq_exits": 1.125,
+          "irq_injections": 3.81875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.453125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1060.5295,
+        "p95_us": 2062.68,
+        "elapsed_per_echo_us": 1232.260328125,
+        "cpu_per_echo_us": 1573.334375,
+        "vcpu_per_echo": {
+          "exits": 48.30625,
+          "io_exits": 35.61875,
+          "mmio_exits": 6.571875,
+          "halt_exits": 2.740625,
+          "irq_exits": 2.065625,
+          "irq_injections": 4.29375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.571875
+        }
+      },
+      "udp": {
+        "median_us": 1567.81,
+        "p95_us": 3621.571,
+        "elapsed_per_echo_us": 1753.19686875,
+        "cpu_per_echo_us": 1625.34375,
+        "vcpu_per_echo": {
+          "exits": 52.040625,
+          "io_exits": 39.5625,
+          "mmio_exits": 6.5625,
+          "halt_exits": 2.528125,
+          "irq_exits": 2.2125,
+          "irq_injections": 4.78125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 621.6105,
+        "p95_us": 1138.691,
+        "elapsed_per_echo_us": 706.2811375,
+        "cpu_per_echo_us": 832.7625,
+        "vcpu_per_echo": {
+          "exits": 16.825,
+          "io_exits": 0.0,
+          "mmio_exits": 6.515625,
+          "halt_exits": 2.521875,
+          "irq_exits": 0.93125,
+          "irq_injections": 3.540625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.515625
+        }
+      },
+      "udp": {
+        "median_us": 572.015,
+        "p95_us": 1175.67,
+        "elapsed_per_echo_us": 649.686959375,
+        "cpu_per_echo_us": 774.396875,
+        "vcpu_per_echo": {
+          "exits": 16.153125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.41875,
+          "halt_exits": 2.528125,
+          "irq_exits": 0.75625,
+          "irq_injections": 3.371875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.41875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 791.9605,
+        "p95_us": 1449.5,
+        "elapsed_per_echo_us": 895.6130499999999,
+        "cpu_per_echo_us": 948.446875,
+        "vcpu_per_echo": {
+          "exits": 22.209375,
+          "io_exits": 12.19375,
+          "mmio_exits": 6.3625,
+          "halt_exits": 2.08125,
+          "irq_exits": 0.621875,
+          "irq_injections": 2.225,
+          "pf_fixed": 0.834375,
+          "tlb_flush": 0.009375,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3625
+        }
+      },
+      "udp": {
+        "median_us": 674.4,
+        "p95_us": 1367.171,
+        "elapsed_per_echo_us": 780.7690249999999,
+        "cpu_per_echo_us": 800.50625,
+        "vcpu_per_echo": {
+          "exits": 20.525,
+          "io_exits": 11.584375,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.021875,
+          "irq_exits": 0.409375,
+          "irq_injections": 2.18125,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 776.4955,
+        "p95_us": 1512.749,
+        "elapsed_per_echo_us": 893.336746875,
+        "cpu_per_echo_us": 915.5,
+        "vcpu_per_echo": {
+          "exits": 21.996875,
+          "io_exits": 11.9625,
+          "mmio_exits": 6.3875,
+          "halt_exits": 2.046875,
+          "irq_exits": 0.621875,
+          "irq_injections": 2.2375,
+          "pf_fixed": 0.834375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3875
+        }
+      },
+      "udp": {
+        "median_us": 678.4,
+        "p95_us": 1176.63,
+        "elapsed_per_echo_us": 772.449075,
+        "cpu_per_echo_us": 802.915625,
+        "vcpu_per_echo": {
+          "exits": 20.73125,
+          "io_exits": 11.709375,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.034375,
+          "irq_exits": 0.478125,
+          "irq_injections": 2.18125,
+          "pf_fixed": 0.084375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 662.4300000000001,
+        "p95_us": 1163.23,
+        "elapsed_per_echo_us": 739.254025,
+        "cpu_per_echo_us": 777.0375,
+        "vcpu_per_echo": {
+          "exits": 12.278125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.36875,
+          "halt_exits": 2.065625,
+          "irq_exits": 0.475,
+          "irq_injections": 2.2,
+          "pf_fixed": 0.825,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.36875
+        }
+      },
+      "udp": {
+        "median_us": 597.8199999999999,
+        "p95_us": 1290.02,
+        "elapsed_per_echo_us": 695.2151531249999,
+        "cpu_per_echo_us": 707.70625,
+        "vcpu_per_echo": {
+          "exits": 11.309375,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.371875,
+          "irq_injections": 2.165625,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 678.46,
+        "p95_us": 1151.14,
+        "elapsed_per_echo_us": 737.314225,
+        "cpu_per_echo_us": 789.03125,
+        "vcpu_per_echo": {
+          "exits": 12.3125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.371875,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.453125,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.828125,
+          "tlb_flush": 0.009375,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.371875
+        }
+      },
+      "udp": {
+        "median_us": 598.7049999999999,
+        "p95_us": 980.12,
+        "elapsed_per_echo_us": 661.3625218750001,
+        "cpu_per_echo_us": 700.0625,
+        "vcpu_per_echo": {
+          "exits": 11.303125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.06875,
+          "irq_exits": 0.35,
+          "irq_injections": 2.1625,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 569.19,
+        "p95_us": 969.93,
+        "elapsed_per_echo_us": 664.594065625,
+        "cpu_per_echo_us": 785.73125,
+        "vcpu_per_echo": {
+          "exits": 16.6375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.509375,
+          "halt_exits": 2.54375,
+          "irq_exits": 0.990625,
+          "irq_injections": 3.390625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.509375
+        }
+      },
+      "udp": {
+        "median_us": 527.3499999999999,
+        "p95_us": 915.99,
+        "elapsed_per_echo_us": 592.220571875,
+        "cpu_per_echo_us": 720.73125,
+        "vcpu_per_echo": {
+          "exits": 15.84375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.421875,
+          "halt_exits": 2.471875,
+          "irq_exits": 0.85625,
+          "irq_injections": 3.2375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.421875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 949.0395000000001,
+        "p95_us": 1513.49,
+        "elapsed_per_echo_us": 1003.64546875,
+        "cpu_per_echo_us": 1264.053125,
+        "vcpu_per_echo": {
+          "exits": 44.4125,
+          "io_exits": 32.18125,
+          "mmio_exits": 6.571875,
+          "halt_exits": 2.559375,
+          "irq_exits": 1.746875,
+          "irq_injections": 4.059375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.571875
+        }
+      },
+      "udp": {
+        "median_us": 953.5355,
+        "p95_us": 1259.76,
+        "elapsed_per_echo_us": 977.3779281249999,
+        "cpu_per_echo_us": 1262.6375,
+        "vcpu_per_echo": {
+          "exits": 44.66875,
+          "io_exits": 32.821875,
+          "mmio_exits": 6.46875,
+          "halt_exits": 2.7,
+          "irq_exits": 1.75,
+          "irq_injections": 3.98125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.46875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 600.46,
+        "p95_us": 928.81,
+        "elapsed_per_echo_us": 661.97963125,
+        "cpu_per_echo_us": 781.978125,
+        "vcpu_per_echo": {
+          "exits": 16.609375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.509375,
+          "halt_exits": 2.559375,
+          "irq_exits": 0.86875,
+          "irq_injections": 3.415625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.509375
+        }
+      },
+      "udp": {
+        "median_us": 582.6400000000001,
+        "p95_us": 885.68,
+        "elapsed_per_echo_us": 638.108959375,
+        "cpu_per_echo_us": 732.171875,
+        "vcpu_per_echo": {
+          "exits": 15.721875,
+          "io_exits": 0.0,
+          "mmio_exits": 6.41875,
+          "halt_exits": 2.396875,
+          "irq_exits": 0.7375,
+          "irq_injections": 3.346875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.41875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 967.515,
+        "p95_us": 1471.78,
+        "elapsed_per_echo_us": 1030.331615625,
+        "cpu_per_echo_us": 1348.825,
+        "vcpu_per_echo": {
+          "exits": 45.61875,
+          "io_exits": 33.5,
+          "mmio_exits": 6.55625,
+          "halt_exits": 2.75,
+          "irq_exits": 1.56875,
+          "irq_injections": 4.10625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55625
+        }
+      },
+      "udp": {
+        "median_us": 992.415,
+        "p95_us": 1444.8,
+        "elapsed_per_echo_us": 1062.671359375,
+        "cpu_per_echo_us": 1303.134375,
+        "vcpu_per_echo": {
+          "exits": 43.165625,
+          "io_exits": 31.1375,
+          "mmio_exits": 6.478125,
+          "halt_exits": 2.44375,
+          "irq_exits": 1.428125,
+          "irq_injections": 4.1375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.478125
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 676.2455,
+        "p95_us": 960.3,
+        "elapsed_per_echo_us": 718.848878125,
+        "cpu_per_echo_us": 770.15625,
+        "vcpu_per_echo": {
+          "exits": 12.25625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.378125,
+          "halt_exits": 2.0875,
+          "irq_exits": 0.359375,
+          "irq_injections": 2.2,
+          "pf_fixed": 0.84375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.378125
+        }
+      },
+      "udp": {
+        "median_us": 627.1945000000001,
+        "p95_us": 1067.43,
+        "elapsed_per_echo_us": 689.45891875,
+        "cpu_per_echo_us": 727.490625,
+        "vcpu_per_echo": {
+          "exits": 11.34375,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.325,
+          "irq_injections": 2.165625,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1005.9749999999999,
+        "p95_us": 1606.75,
+        "elapsed_per_echo_us": 1086.352496875,
+        "cpu_per_echo_us": 1149.16875,
+        "vcpu_per_echo": {
+          "exits": 22.759375,
+          "io_exits": 12.6125,
+          "mmio_exits": 6.371875,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.690625,
+          "irq_injections": 2.271875,
+          "pf_fixed": 0.85625,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.371875
+        }
+      },
+      "udp": {
+        "median_us": 898.45,
+        "p95_us": 1610.84,
+        "elapsed_per_echo_us": 990.2452687499999,
+        "cpu_per_echo_us": 1021.45,
+        "vcpu_per_echo": {
+          "exits": 21.3,
+          "io_exits": 12.1625,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.04375,
+          "irq_exits": 0.565625,
+          "irq_injections": 2.228125,
+          "pf_fixed": 0.078125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 643.7145,
+        "p95_us": 971.82,
+        "elapsed_per_echo_us": 691.440528125,
+        "cpu_per_echo_us": 745.4125,
+        "vcpu_per_echo": {
+          "exits": 12.196875,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.3625,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.378125,
+          "irq_injections": 2.184375,
+          "pf_fixed": 0.83125,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3625
+        }
+      },
+      "udp": {
+        "median_us": 608.635,
+        "p95_us": 982.779,
+        "elapsed_per_echo_us": 676.3366625,
+        "cpu_per_echo_us": 713.821875,
+        "vcpu_per_echo": {
+          "exits": 11.30625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.290625,
+          "halt_exits": 2.06875,
+          "irq_exits": 0.35,
+          "irq_injections": 2.165625,
+          "pf_fixed": 0.090625,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.290625
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 789.595,
+        "p95_us": 1203.93,
+        "elapsed_per_echo_us": 852.0531875,
+        "cpu_per_echo_us": 910.196875,
+        "vcpu_per_echo": {
+          "exits": 21.959375,
+          "io_exits": 12.0,
+          "mmio_exits": 6.38125,
+          "halt_exits": 2.046875,
+          "irq_exits": 0.5375,
+          "irq_injections": 2.23125,
+          "pf_fixed": 0.8375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.38125
+        }
+      },
+      "udp": {
+        "median_us": 704.145,
+        "p95_us": 1100.05,
+        "elapsed_per_echo_us": 794.9959968750001,
+        "cpu_per_echo_us": 827.83125,
+        "vcpu_per_echo": {
+          "exits": 20.675,
+          "io_exits": 11.609375,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.03125,
+          "irq_exits": 0.525,
+          "irq_injections": 2.18125,
+          "pf_fixed": 0.078125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 674.7505,
+        "p95_us": 1373.429,
+        "elapsed_per_echo_us": 787.058990625,
+        "cpu_per_echo_us": 916.503125,
+        "vcpu_per_echo": {
+          "exits": 17.503125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.525,
+          "halt_exits": 2.63125,
+          "irq_exits": 0.9625,
+          "irq_injections": 3.6625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.525
+        }
+      },
+      "udp": {
+        "median_us": 572.635,
+        "p95_us": 1304.27,
+        "elapsed_per_echo_us": 678.4106218750001,
+        "cpu_per_echo_us": 796.521875,
+        "vcpu_per_echo": {
+          "exits": 16.490625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.428125,
+          "halt_exits": 2.590625,
+          "irq_exits": 0.78125,
+          "irq_injections": 3.396875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.428125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 592.63,
+        "p95_us": 1155.17,
+        "elapsed_per_echo_us": 695.16349375,
+        "cpu_per_echo_us": 795.609375,
+        "vcpu_per_echo": {
+          "exits": 16.134375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.521875,
+          "halt_exits": 2.396875,
+          "irq_exits": 0.8375,
+          "irq_injections": 3.4625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.521875
+        }
+      },
+      "udp": {
+        "median_us": 545.475,
+        "p95_us": 842.92,
+        "elapsed_per_echo_us": 607.1717156249999,
+        "cpu_per_echo_us": 726.6125,
+        "vcpu_per_echo": {
+          "exits": 15.821875,
+          "io_exits": 0.0,
+          "mmio_exits": 6.409375,
+          "halt_exits": 2.51875,
+          "irq_exits": 0.6625,
+          "irq_injections": 3.271875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.409375
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 972.925,
+        "p95_us": 1491.66,
+        "elapsed_per_echo_us": 1049.48629375,
+        "cpu_per_echo_us": 1367.290625,
+        "vcpu_per_echo": {
+          "exits": 46.340625,
+          "io_exits": 34.221875,
+          "mmio_exits": 6.559375,
+          "halt_exits": 2.784375,
+          "irq_exits": 1.71875,
+          "irq_injections": 4.1125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.559375
+        }
+      },
+      "udp": {
+        "median_us": 975.165,
+        "p95_us": 1517.18,
+        "elapsed_per_echo_us": 1030.008540625,
+        "cpu_per_echo_us": 1233.271875,
+        "vcpu_per_echo": {
+          "exits": 42.4625,
+          "io_exits": 30.359375,
+          "mmio_exits": 6.4625,
+          "halt_exits": 2.4,
+          "irq_exits": 1.7125,
+          "irq_injections": 4.05,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.4625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 915.25,
+        "p95_us": 1654.77,
+        "elapsed_per_echo_us": 1006.2089687499999,
+        "cpu_per_echo_us": 1319.2875,
+        "vcpu_per_echo": {
+          "exits": 45.596875,
+          "io_exits": 33.446875,
+          "mmio_exits": 6.55,
+          "halt_exits": 2.73125,
+          "irq_exits": 1.846875,
+          "irq_injections": 4.015625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55
+        }
+      },
+      "udp": {
+        "median_us": 946.3145,
+        "p95_us": 1902.65,
+        "elapsed_per_echo_us": 1052.3154875,
+        "cpu_per_echo_us": 1202.23125,
+        "vcpu_per_echo": {
+          "exits": 40.740625,
+          "io_exits": 28.9125,
+          "mmio_exits": 6.478125,
+          "halt_exits": 2.321875,
+          "irq_exits": 1.578125,
+          "irq_injections": 4.028125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.478125
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 826.4649999999999,
+        "p95_us": 1417.08,
+        "elapsed_per_echo_us": 918.5363843749999,
+        "cpu_per_echo_us": 953.8125,
+        "vcpu_per_echo": {
+          "exits": 22.33125,
+          "io_exits": 12.25625,
+          "mmio_exits": 6.365625,
+          "halt_exits": 2.071875,
+          "irq_exits": 0.671875,
+          "irq_injections": 2.228125,
+          "pf_fixed": 0.846875,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.365625
+        }
+      },
+      "udp": {
+        "median_us": 715.13,
+        "p95_us": 1155.739,
+        "elapsed_per_echo_us": 806.46793125,
+        "cpu_per_echo_us": 830.3875,
+        "vcpu_per_echo": {
+          "exits": 20.9,
+          "io_exits": 11.846875,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.05,
+          "irq_exits": 0.49375,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.084375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 647.674,
+        "p95_us": 1233.099,
+        "elapsed_per_echo_us": 757.40449375,
+        "cpu_per_echo_us": 780.03125,
+        "vcpu_per_echo": {
+          "exits": 12.328125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.38125,
+          "halt_exits": 2.078125,
+          "irq_exits": 0.43125,
+          "irq_injections": 2.203125,
+          "pf_fixed": 0.853125,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.38125
+        }
+      },
+      "udp": {
+        "median_us": 562.37,
+        "p95_us": 903.38,
+        "elapsed_per_echo_us": 636.39360625,
+        "cpu_per_echo_us": 662.55,
+        "vcpu_per_echo": {
+          "exits": 11.265625,
+          "io_exits": 0.015625,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.08125,
+          "irq_exits": 0.315625,
+          "irq_injections": 2.1375,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 691.45,
+        "p95_us": 1272.36,
+        "elapsed_per_echo_us": 754.2379812500001,
+        "cpu_per_echo_us": 782.3625,
+        "vcpu_per_echo": {
+          "exits": 12.365625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.375,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.50625,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.846875,
+          "tlb_flush": 0.01875,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.375
+        }
+      },
+      "udp": {
+        "median_us": 542.35,
+        "p95_us": 1104.1,
+        "elapsed_per_echo_us": 620.095621875,
+        "cpu_per_echo_us": 653.91875,
+        "vcpu_per_echo": {
+          "exits": 11.290625,
+          "io_exits": 0.015625,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.065625,
+          "irq_exits": 0.375,
+          "irq_injections": 2.140625,
+          "pf_fixed": 0.090625,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 846.7955,
+        "p95_us": 1380.439,
+        "elapsed_per_echo_us": 913.710925,
+        "cpu_per_echo_us": 963.4125,
+        "vcpu_per_echo": {
+          "exits": 22.203125,
+          "io_exits": 12.09375,
+          "mmio_exits": 6.36875,
+          "halt_exits": 2.053125,
+          "irq_exits": 0.696875,
+          "irq_injections": 2.23125,
+          "pf_fixed": 0.85625,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.36875
+        }
+      },
+      "udp": {
+        "median_us": 817.4649999999999,
+        "p95_us": 1423.6,
+        "elapsed_per_echo_us": 918.10515625,
+        "cpu_per_echo_us": 947.49375,
+        "vcpu_per_echo": {
+          "exits": 21.328125,
+          "io_exits": 12.125,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.0625,
+          "irq_exits": 0.615625,
+          "irq_injections": 2.215625,
+          "pf_fixed": 0.084375,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 960.3199999999999,
+        "p95_us": 1509.72,
+        "elapsed_per_echo_us": 1011.16586875,
+        "cpu_per_echo_us": 1313.278125,
+        "vcpu_per_echo": {
+          "exits": 44.978125,
+          "io_exits": 32.8375,
+          "mmio_exits": 6.55625,
+          "halt_exits": 2.69375,
+          "irq_exits": 1.6,
+          "irq_injections": 4.065625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55625
+        }
+      },
+      "udp": {
+        "median_us": 961.905,
+        "p95_us": 1337.85,
+        "elapsed_per_echo_us": 1000.704521875,
+        "cpu_per_echo_us": 1225.765625,
+        "vcpu_per_echo": {
+          "exits": 41.834375,
+          "io_exits": 29.821875,
+          "mmio_exits": 6.465625,
+          "halt_exits": 2.40625,
+          "irq_exits": 1.578125,
+          "irq_injections": 4.040625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.465625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 608.0999999999999,
+        "p95_us": 1049.96,
+        "elapsed_per_echo_us": 679.055821875,
+        "cpu_per_echo_us": 816.59375,
+        "vcpu_per_echo": {
+          "exits": 16.89375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.51875,
+          "halt_exits": 2.621875,
+          "irq_exits": 0.8625,
+          "irq_injections": 3.440625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.51875
+        }
+      },
+      "udp": {
+        "median_us": 579.13,
+        "p95_us": 907.48,
+        "elapsed_per_echo_us": 632.0656875,
+        "cpu_per_echo_us": 762.40625,
+        "vcpu_per_echo": {
+          "exits": 15.9375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.43125,
+          "halt_exits": 2.45,
+          "irq_exits": 0.7625,
+          "irq_injections": 3.34375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.43125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 816.54,
+        "p95_us": 1853.139,
+        "elapsed_per_echo_us": 970.50779375,
+        "cpu_per_echo_us": 1043.640625,
+        "vcpu_per_echo": {
+          "exits": 18.553125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5375,
+          "halt_exits": 2.75,
+          "irq_exits": 0.871875,
+          "irq_injections": 3.95625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5375
+        }
+      },
+      "udp": {
+        "median_us": 656.13,
+        "p95_us": 1315.87,
+        "elapsed_per_echo_us": 742.743921875,
+        "cpu_per_echo_us": 798.396875,
+        "vcpu_per_echo": {
+          "exits": 16.58125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.4375,
+          "halt_exits": 2.353125,
+          "irq_exits": 1.046875,
+          "irq_injections": 3.553125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.4375
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1039.2555,
+        "p95_us": 1969.811,
+        "elapsed_per_echo_us": 1195.26165625,
+        "cpu_per_echo_us": 1428.109375,
+        "vcpu_per_echo": {
+          "exits": 47.634375,
+          "io_exits": 35.76875,
+          "mmio_exits": 6.578125,
+          "halt_exits": 2.76875,
+          "irq_exits": 1.55625,
+          "irq_injections": 4.228125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.578125
+        }
+      },
+      "udp": {
+        "median_us": 973.765,
+        "p95_us": 1781.52,
+        "elapsed_per_echo_us": 1064.141115625,
+        "cpu_per_echo_us": 1344.290625,
+        "vcpu_per_echo": {
+          "exits": 44.940625,
+          "io_exits": 32.871875,
+          "mmio_exits": 6.471875,
+          "halt_exits": 2.703125,
+          "irq_exits": 1.771875,
+          "irq_injections": 4.065625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.471875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 679.625,
+        "p95_us": 1324.291,
+        "elapsed_per_echo_us": 781.19994375,
+        "cpu_per_echo_us": 762.65,
+        "vcpu_per_echo": {
+          "exits": 12.31875,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.375,
+          "halt_exits": 2.0125,
+          "irq_exits": 0.553125,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.85,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.375
+        }
+      },
+      "udp": {
+        "median_us": 618.9100000000001,
+        "p95_us": 1225.661,
+        "elapsed_per_echo_us": 713.851571875,
+        "cpu_per_echo_us": 719.703125,
+        "vcpu_per_echo": {
+          "exits": 11.36875,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.284375,
+          "halt_exits": 2.04375,
+          "irq_exits": 0.46875,
+          "irq_injections": 2.1625,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.284375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 885.98,
+        "p95_us": 1784.0,
+        "elapsed_per_echo_us": 1019.0660593750001,
+        "cpu_per_echo_us": 1047.9375,
+        "vcpu_per_echo": {
+          "exits": 22.765625,
+          "io_exits": 12.58125,
+          "mmio_exits": 6.359375,
+          "halt_exits": 2.075,
+          "irq_exits": 0.76875,
+          "irq_injections": 2.25625,
+          "pf_fixed": 0.853125,
+          "tlb_flush": 0.015625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.359375
+        }
+      },
+      "udp": {
+        "median_us": 784.6210000000001,
+        "p95_us": 1875.02,
+        "elapsed_per_echo_us": 937.79288125,
+        "cpu_per_echo_us": 893.571875,
+        "vcpu_per_echo": {
+          "exits": 21.20625,
+          "io_exits": 12.065625,
+          "mmio_exits": 6.309375,
+          "halt_exits": 1.965625,
+          "irq_exits": 0.63125,
+          "irq_injections": 2.221875,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.309375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 956.1605,
+        "p95_us": 1767.58,
+        "elapsed_per_echo_us": 1079.650303125,
+        "cpu_per_echo_us": 1070.971875,
+        "vcpu_per_echo": {
+          "exits": 22.815625,
+          "io_exits": 12.646875,
+          "mmio_exits": 6.365625,
+          "halt_exits": 2.09375,
+          "irq_exits": 0.70625,
+          "irq_injections": 2.26875,
+          "pf_fixed": 0.85625,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.365625
+        }
+      },
+      "udp": {
+        "median_us": 828.865,
+        "p95_us": 1410.15,
+        "elapsed_per_echo_us": 904.7677375,
+        "cpu_per_echo_us": 928.559375,
+        "vcpu_per_echo": {
+          "exits": 21.225,
+          "io_exits": 12.109375,
+          "mmio_exits": 6.290625,
+          "halt_exits": 2.028125,
+          "irq_exits": 0.575,
+          "irq_injections": 2.2125,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.290625
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 748.72,
+        "p95_us": 1501.84,
+        "elapsed_per_echo_us": 873.3406687500001,
+        "cpu_per_echo_us": 827.70625,
+        "vcpu_per_echo": {
+          "exits": 12.571875,
+          "io_exits": 0.021875,
+          "mmio_exits": 6.371875,
+          "halt_exits": 2.096875,
+          "irq_exits": 0.55,
+          "irq_injections": 2.225,
+          "pf_fixed": 0.8625,
+          "tlb_flush": 0.015625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.371875
+        }
+      },
+      "udp": {
+        "median_us": 699.885,
+        "p95_us": 1574.84,
+        "elapsed_per_echo_us": 842.8543999999999,
+        "cpu_per_echo_us": 726.9875,
+        "vcpu_per_echo": {
+          "exits": 11.53125,
+          "io_exits": 0.021875,
+          "mmio_exits": 6.303125,
+          "halt_exits": 2.0375,
+          "irq_exits": 0.490625,
+          "irq_injections": 2.19375,
+          "pf_fixed": 0.09375,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.303125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1013.355,
+        "p95_us": 2318.699,
+        "elapsed_per_echo_us": 1199.243375,
+        "cpu_per_echo_us": 1351.33125,
+        "vcpu_per_echo": {
+          "exits": 47.634375,
+          "io_exits": 35.578125,
+          "mmio_exits": 6.578125,
+          "halt_exits": 2.71875,
+          "irq_exits": 1.734375,
+          "irq_injections": 4.28125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.578125
+        }
+      },
+      "udp": {
+        "median_us": 954.81,
+        "p95_us": 2103.72,
+        "elapsed_per_echo_us": 1094.8028875,
+        "cpu_per_echo_us": 1369.73125,
+        "vcpu_per_echo": {
+          "exits": 45.43125,
+          "io_exits": 33.6375,
+          "mmio_exits": 6.46875,
+          "halt_exits": 2.734375,
+          "irq_exits": 1.653125,
+          "irq_injections": 3.978125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.46875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 1110.2350000000001,
+        "p95_us": 2462.14,
+        "elapsed_per_echo_us": 1301.118396875,
+        "cpu_per_echo_us": 1543.346875,
+        "vcpu_per_echo": {
+          "exits": 50.4375,
+          "io_exits": 37.64375,
+          "mmio_exits": 6.584375,
+          "halt_exits": 2.846875,
+          "irq_exits": 2.3125,
+          "irq_injections": 4.325,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.584375
+        }
+      },
+      "udp": {
+        "median_us": 1086.295,
+        "p95_us": 2836.471,
+        "elapsed_per_echo_us": 1413.038721875,
+        "cpu_per_echo_us": 1526.09375,
+        "vcpu_per_echo": {
+          "exits": 46.83125,
+          "io_exits": 34.609375,
+          "mmio_exits": 6.503125,
+          "halt_exits": 2.56875,
+          "irq_exits": 1.778125,
+          "irq_injections": 4.325,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.503125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 704.9949999999999,
+        "p95_us": 1463.86,
+        "elapsed_per_echo_us": 849.4389343749999,
+        "cpu_per_echo_us": 909.409375,
+        "vcpu_per_echo": {
+          "exits": 17.575,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5125,
+          "halt_exits": 2.578125,
+          "irq_exits": 0.990625,
+          "irq_injections": 3.734375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5125
+        }
+      },
+      "udp": {
+        "median_us": 585.405,
+        "p95_us": 1159.95,
+        "elapsed_per_echo_us": 687.61540625,
+        "cpu_per_echo_us": 787.428125,
+        "vcpu_per_echo": {
+          "exits": 16.815625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.440625,
+          "halt_exits": 2.58125,
+          "irq_exits": 0.996875,
+          "irq_injections": 3.440625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.440625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 665.4390000000001,
+        "p95_us": 1419.97,
+        "elapsed_per_echo_us": 791.378346875,
+        "cpu_per_echo_us": 876.153125,
+        "vcpu_per_echo": {
+          "exits": 17.35,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5125,
+          "halt_exits": 2.590625,
+          "irq_exits": 0.971875,
+          "irq_injections": 3.646875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5125
+        }
+      },
+      "udp": {
+        "median_us": 594.3444999999999,
+        "p95_us": 1377.041,
+        "elapsed_per_echo_us": 744.0098,
+        "cpu_per_echo_us": 761.365625,
+        "vcpu_per_echo": {
+          "exits": 16.6,
+          "io_exits": 0.0,
+          "mmio_exits": 6.428125,
+          "halt_exits": 2.49375,
+          "irq_exits": 0.88125,
+          "irq_injections": 3.46875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.428125
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 924.665,
+        "p95_us": 1584.529,
+        "elapsed_per_echo_us": 1001.005375,
+        "cpu_per_echo_us": 1071.39375,
+        "vcpu_per_echo": {
+          "exits": 22.653125,
+          "io_exits": 12.5125,
+          "mmio_exits": 6.375,
+          "halt_exits": 2.084375,
+          "irq_exits": 0.66875,
+          "irq_injections": 2.2625,
+          "pf_fixed": 0.86875,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.375
+        }
+      },
+      "udp": {
+        "median_us": 810.4805,
+        "p95_us": 1327.669,
+        "elapsed_per_echo_us": 878.2101312500001,
+        "cpu_per_echo_us": 924.8625,
+        "vcpu_per_echo": {
+          "exits": 20.9375,
+          "io_exits": 11.796875,
+          "mmio_exits": 6.290625,
+          "halt_exits": 2.040625,
+          "irq_exits": 0.603125,
+          "irq_injections": 2.196875,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.290625
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 676.0005,
+        "p95_us": 1001.9,
+        "elapsed_per_echo_us": 722.169525,
+        "cpu_per_echo_us": 776.409375,
+        "vcpu_per_echo": {
+          "exits": 12.365625,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.371875,
+          "halt_exits": 2.08125,
+          "irq_exits": 0.459375,
+          "irq_injections": 2.19375,
+          "pf_fixed": 0.859375,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.371875
+        }
+      },
+      "udp": {
+        "median_us": 606.325,
+        "p95_us": 1026.5,
+        "elapsed_per_echo_us": 680.32225625,
+        "cpu_per_echo_us": 718.39375,
+        "vcpu_per_echo": {
+          "exits": 11.3125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.046875,
+          "irq_exits": 0.425,
+          "irq_injections": 2.165625,
+          "pf_fixed": 0.071875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 896.635,
+        "p95_us": 1420.35,
+        "elapsed_per_echo_us": 973.9103124999999,
+        "cpu_per_echo_us": 1041.01875,
+        "vcpu_per_echo": {
+          "exits": 22.4375,
+          "io_exits": 12.390625,
+          "mmio_exits": 6.35,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.6625,
+          "irq_injections": 2.246875,
+          "pf_fixed": 0.834375,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.35
+        }
+      },
+      "udp": {
+        "median_us": 788.1700000000001,
+        "p95_us": 1169.281,
+        "elapsed_per_echo_us": 858.346875,
+        "cpu_per_echo_us": 919.075,
+        "vcpu_per_echo": {
+          "exits": 21.16875,
+          "io_exits": 11.990625,
+          "mmio_exits": 6.309375,
+          "halt_exits": 2.034375,
+          "irq_exits": 0.61875,
+          "irq_injections": 2.209375,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.309375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 651.29,
+        "p95_us": 983.851,
+        "elapsed_per_echo_us": 686.923325,
+        "cpu_per_echo_us": 735.8375,
+        "vcpu_per_echo": {
+          "exits": 12.23125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.3625,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.428125,
+          "irq_injections": 2.184375,
+          "pf_fixed": 0.85,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3625
+        }
+      },
+      "udp": {
+        "median_us": 580.9300000000001,
+        "p95_us": 896.029,
+        "elapsed_per_echo_us": 630.6815937499999,
+        "cpu_per_echo_us": 679.54375,
+        "vcpu_per_echo": {
+          "exits": 11.19375,
+          "io_exits": 0.015625,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.05625,
+          "irq_exits": 0.34375,
+          "irq_injections": 2.14375,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 729.325,
+        "p95_us": 1347.501,
+        "elapsed_per_echo_us": 832.7782531250001,
+        "cpu_per_echo_us": 955.55,
+        "vcpu_per_echo": {
+          "exits": 17.65,
+          "io_exits": 0.0,
+          "mmio_exits": 6.55625,
+          "halt_exits": 2.521875,
+          "irq_exits": 1.08125,
+          "irq_injections": 3.79375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55625
+        }
+      },
+      "udp": {
+        "median_us": 667.8755000000001,
+        "p95_us": 1080.07,
+        "elapsed_per_echo_us": 726.273371875,
+        "cpu_per_echo_us": 843.71875,
+        "vcpu_per_echo": {
+          "exits": 16.740625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.440625,
+          "halt_exits": 2.596875,
+          "irq_exits": 0.625,
+          "irq_injections": 3.5375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.440625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 991.595,
+        "p95_us": 1475.64,
+        "elapsed_per_echo_us": 1082.912596875,
+        "cpu_per_echo_us": 1350.109375,
+        "vcpu_per_echo": {
+          "exits": 45.996875,
+          "io_exits": 33.790625,
+          "mmio_exits": 6.565625,
+          "halt_exits": 2.634375,
+          "irq_exits": 1.44375,
+          "irq_injections": 4.209375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.565625
+        }
+      },
+      "udp": {
+        "median_us": 951.08,
+        "p95_us": 1451.04,
+        "elapsed_per_echo_us": 997.1379375,
+        "cpu_per_echo_us": 1301.1,
+        "vcpu_per_echo": {
+          "exits": 44.321875,
+          "io_exits": 32.296875,
+          "mmio_exits": 6.465625,
+          "halt_exits": 2.69375,
+          "irq_exits": 1.784375,
+          "irq_injections": 4.0,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.465625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 582.94,
+        "p95_us": 800.93,
+        "elapsed_per_echo_us": 633.267159375,
+        "cpu_per_echo_us": 760.521875,
+        "vcpu_per_echo": {
+          "exits": 16.26875,
+          "io_exits": 0.0,
+          "mmio_exits": 6.49375,
+          "halt_exits": 2.58125,
+          "irq_exits": 0.659375,
+          "irq_injections": 3.3625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.49375
+        }
+      },
+      "udp": {
+        "median_us": 654.3805,
+        "p95_us": 1162.16,
+        "elapsed_per_echo_us": 733.73064375,
+        "cpu_per_echo_us": 839.146875,
+        "vcpu_per_echo": {
+          "exits": 16.975,
+          "io_exits": 0.0,
+          "mmio_exits": 6.428125,
+          "halt_exits": 2.528125,
+          "irq_exits": 1.06875,
+          "irq_injections": 3.53125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.428125
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 992.4205,
+        "p95_us": 1518.099,
+        "elapsed_per_echo_us": 1082.2160187499999,
+        "cpu_per_echo_us": 1321.675,
+        "vcpu_per_echo": {
+          "exits": 44.215625,
+          "io_exits": 32.03125,
+          "mmio_exits": 6.58125,
+          "halt_exits": 2.471875,
+          "irq_exits": 1.4625,
+          "irq_injections": 4.196875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.58125
+        }
+      },
+      "udp": {
+        "median_us": 897.345,
+        "p95_us": 1383.63,
+        "elapsed_per_echo_us": 943.53395625,
+        "cpu_per_echo_us": 1190.975,
+        "vcpu_per_echo": {
+          "exits": 42.35625,
+          "io_exits": 30.64375,
+          "mmio_exits": 6.45625,
+          "halt_exits": 2.546875,
+          "irq_exits": 1.59375,
+          "irq_injections": 3.9375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.45625
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 708.4955,
+        "p95_us": 1130.15,
+        "elapsed_per_echo_us": 762.605028125,
+        "cpu_per_echo_us": 798.04375,
+        "vcpu_per_echo": {
+          "exits": 12.384375,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.36875,
+          "halt_exits": 2.06875,
+          "irq_exits": 0.54375,
+          "irq_injections": 2.19375,
+          "pf_fixed": 0.853125,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.36875
+        }
+      },
+      "udp": {
+        "median_us": 638.1949999999999,
+        "p95_us": 1110.48,
+        "elapsed_per_echo_us": 698.607890625,
+        "cpu_per_echo_us": 718.775,
+        "vcpu_per_echo": {
+          "exits": 11.3875,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.428125,
+          "irq_injections": 2.1625,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 943.295,
+        "p95_us": 1604.161,
+        "elapsed_per_echo_us": 1045.46294375,
+        "cpu_per_echo_us": 1098.109375,
+        "vcpu_per_echo": {
+          "exits": 22.896875,
+          "io_exits": 12.696875,
+          "mmio_exits": 6.365625,
+          "halt_exits": 2.0875,
+          "irq_exits": 0.815625,
+          "irq_injections": 2.26875,
+          "pf_fixed": 0.80625,
+          "tlb_flush": 0.015625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.365625
+        }
+      },
+      "udp": {
+        "median_us": 828.5595,
+        "p95_us": 1359.15,
+        "elapsed_per_echo_us": 913.773046875,
+        "cpu_per_echo_us": 938.275,
+        "vcpu_per_echo": {
+          "exits": 21.13125,
+          "io_exits": 11.915625,
+          "mmio_exits": 6.30625,
+          "halt_exits": 2.034375,
+          "irq_exits": 0.628125,
+          "irq_injections": 2.21875,
+          "pf_fixed": 0.1,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.30625
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 832.62,
+        "p95_us": 1551.35,
+        "elapsed_per_echo_us": 937.7646000000001,
+        "cpu_per_echo_us": 989.621875,
+        "vcpu_per_echo": {
+          "exits": 12.60625,
+          "io_exits": 0.021875,
+          "mmio_exits": 6.378125,
+          "halt_exits": 2.103125,
+          "irq_exits": 0.578125,
+          "irq_injections": 2.240625,
+          "pf_fixed": 0.853125,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.378125
+        }
+      },
+      "udp": {
+        "median_us": 740.5195,
+        "p95_us": 1548.51,
+        "elapsed_per_echo_us": 881.718903125,
+        "cpu_per_echo_us": 872.2125,
+        "vcpu_per_echo": {
+          "exits": 11.6125,
+          "io_exits": 0.021875,
+          "mmio_exits": 6.296875,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.553125,
+          "irq_injections": 2.2,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.00625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.296875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 849.995,
+        "p95_us": 1312.761,
+        "elapsed_per_echo_us": 919.2508062499999,
+        "cpu_per_echo_us": 983.51875,
+        "vcpu_per_echo": {
+          "exits": 22.315625,
+          "io_exits": 12.275,
+          "mmio_exits": 6.38125,
+          "halt_exits": 2.0875,
+          "irq_exits": 0.60625,
+          "irq_injections": 2.2375,
+          "pf_fixed": 0.8625,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.38125
+        }
+      },
+      "udp": {
+        "median_us": 704.9300000000001,
+        "p95_us": 1166.02,
+        "elapsed_per_echo_us": 802.396296875,
+        "cpu_per_echo_us": 845.034375,
+        "vcpu_per_echo": {
+          "exits": 20.6875,
+          "io_exits": 11.68125,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.0375,
+          "irq_exits": 0.4875,
+          "irq_injections": 2.184375,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 604.695,
+        "p95_us": 877.31,
+        "elapsed_per_echo_us": 644.2367656250001,
+        "cpu_per_echo_us": 797.265625,
+        "vcpu_per_echo": {
+          "exits": 16.6125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5125,
+          "halt_exits": 2.58125,
+          "irq_exits": 0.965625,
+          "irq_injections": 3.378125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5125
+        }
+      },
+      "udp": {
+        "median_us": 575.835,
+        "p95_us": 746.54,
+        "elapsed_per_echo_us": 612.598940625,
+        "cpu_per_echo_us": 719.796875,
+        "vcpu_per_echo": {
+          "exits": 15.6875,
+          "io_exits": 0.0,
+          "mmio_exits": 6.415625,
+          "halt_exits": 2.396875,
+          "irq_exits": 0.803125,
+          "irq_injections": 3.303125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.415625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 985.3389999999999,
+        "p95_us": 1610.37,
+        "elapsed_per_echo_us": 1072.970953125,
+        "cpu_per_echo_us": 1411.19375,
+        "vcpu_per_echo": {
+          "exits": 46.89375,
+          "io_exits": 34.271875,
+          "mmio_exits": 6.55,
+          "halt_exits": 2.765625,
+          "irq_exits": 2.021875,
+          "irq_injections": 4.15625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55
+        }
+      },
+      "udp": {
+        "median_us": 960.605,
+        "p95_us": 1568.659,
+        "elapsed_per_echo_us": 1043.7342156250002,
+        "cpu_per_echo_us": 1324.121875,
+        "vcpu_per_echo": {
+          "exits": 44.2375,
+          "io_exits": 32.034375,
+          "mmio_exits": 6.465625,
+          "halt_exits": 2.58125,
+          "irq_exits": 1.74375,
+          "irq_injections": 4.090625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.465625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 1018.9,
+        "p95_us": 1612.58,
+        "elapsed_per_echo_us": 1120.8491749999998,
+        "cpu_per_echo_us": 1447.65,
+        "vcpu_per_echo": {
+          "exits": 45.865625,
+          "io_exits": 33.44375,
+          "mmio_exits": 6.553125,
+          "halt_exits": 2.596875,
+          "irq_exits": 1.634375,
+          "irq_injections": 4.234375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.553125
+        }
+      },
+      "udp": {
+        "median_us": 1027.31,
+        "p95_us": 1862.611,
+        "elapsed_per_echo_us": 1163.235571875,
+        "cpu_per_echo_us": 1508.7875,
+        "vcpu_per_echo": {
+          "exits": 47.51875,
+          "io_exits": 35.128125,
+          "mmio_exits": 6.4875,
+          "halt_exits": 2.746875,
+          "irq_exits": 1.7125,
+          "irq_injections": 4.2125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.4875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 640.5799999999999,
+        "p95_us": 1171.69,
+        "elapsed_per_echo_us": 724.580890625,
+        "cpu_per_echo_us": 826.425,
+        "vcpu_per_echo": {
+          "exits": 16.9125,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5125,
+          "halt_exits": 2.60625,
+          "irq_exits": 0.721875,
+          "irq_injections": 3.53125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5125
+        }
+      },
+      "udp": {
+        "median_us": 595.63,
+        "p95_us": 1233.27,
+        "elapsed_per_echo_us": 705.3075531249999,
+        "cpu_per_echo_us": 810.828125,
+        "vcpu_per_echo": {
+          "exits": 16.815625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.428125,
+          "halt_exits": 2.634375,
+          "irq_exits": 0.825,
+          "irq_injections": 3.478125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.428125
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a",
+      "tcp": {
+        "median_us": 650.53,
+        "p95_us": 935.08,
+        "elapsed_per_echo_us": 701.372640625,
+        "cpu_per_echo_us": 750.5875,
+        "vcpu_per_echo": {
+          "exits": 12.28125,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.3625,
+          "halt_exits": 2.071875,
+          "irq_exits": 0.41875,
+          "irq_injections": 2.19375,
+          "pf_fixed": 0.853125,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3625
+        }
+      },
+      "udp": {
+        "median_us": 581.76,
+        "p95_us": 1040.181,
+        "elapsed_per_echo_us": 662.821621875,
+        "cpu_per_echo_us": 692.428125,
+        "vcpu_per_echo": {
+          "exits": 11.3,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.2875,
+          "halt_exits": 2.059375,
+          "irq_exits": 0.35625,
+          "irq_injections": 2.15625,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.2875
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "x",
+      "tcp": {
+        "median_us": 802.965,
+        "p95_us": 1287.15,
+        "elapsed_per_echo_us": 881.0543531249999,
+        "cpu_per_echo_us": 936.575,
+        "vcpu_per_echo": {
+          "exits": 21.9125,
+          "io_exits": 11.95625,
+          "mmio_exits": 6.36875,
+          "halt_exits": 2.04375,
+          "irq_exits": 0.553125,
+          "irq_injections": 2.228125,
+          "pf_fixed": 0.834375,
+          "tlb_flush": 0.015625,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.36875
+        }
+      },
+      "udp": {
+        "median_us": 706.1105,
+        "p95_us": 1078.45,
+        "elapsed_per_echo_us": 787.57294375,
+        "cpu_per_echo_us": 825.184375,
+        "vcpu_per_echo": {
+          "exits": 20.890625,
+          "io_exits": 11.846875,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.04375,
+          "irq_exits": 0.471875,
+          "irq_injections": 2.1875,
+          "pf_fixed": 0.09375,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0   XT-PIC      virtio0",
+      "mode": "0",
+      "tcp": {
+        "median_us": 819.905,
+        "p95_us": 1391.37,
+        "elapsed_per_echo_us": 893.37405625,
+        "cpu_per_echo_us": 950.590625,
+        "vcpu_per_echo": {
+          "exits": 21.953125,
+          "io_exits": 11.971875,
+          "mmio_exits": 6.371875,
+          "halt_exits": 2.05,
+          "irq_exits": 0.5625,
+          "irq_injections": 2.23125,
+          "pf_fixed": 0.85625,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.371875
+        }
+      },
+      "udp": {
+        "median_us": 691.8605,
+        "p95_us": 1038.24,
+        "elapsed_per_echo_us": 759.397734375,
+        "cpu_per_echo_us": 804.696875,
+        "vcpu_per_echo": {
+          "exits": 20.60625,
+          "io_exits": 11.621875,
+          "mmio_exits": 6.29375,
+          "halt_exits": 2.028125,
+          "irq_exits": 0.45625,
+          "irq_injections": 2.178125,
+          "pf_fixed": 0.08125,
+          "tlb_flush": 0.009375,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.29375
+        }
+      }
+    },
+    {
+      "kernel": "fast",
+      "vcpus": 1,
+      "controller": "10:          0  IO-APIC  10-edge      virtio0",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 753.01,
+        "p95_us": 1353.98,
+        "elapsed_per_echo_us": 816.948875,
+        "cpu_per_echo_us": 855.996875,
+        "vcpu_per_echo": {
+          "exits": 12.53125,
+          "io_exits": 0.021875,
+          "mmio_exits": 6.365625,
+          "halt_exits": 2.0875,
+          "irq_exits": 0.56875,
+          "irq_injections": 2.215625,
+          "pf_fixed": 0.859375,
+          "tlb_flush": 0.0125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.365625
+        }
+      },
+      "udp": {
+        "median_us": 666.335,
+        "p95_us": 1077.19,
+        "elapsed_per_echo_us": 741.7177375,
+        "cpu_per_echo_us": 762.0875,
+        "vcpu_per_echo": {
+          "exits": 11.575,
+          "io_exits": 0.01875,
+          "mmio_exits": 6.3,
+          "halt_exits": 2.065625,
+          "irq_exits": 0.609375,
+          "irq_injections": 2.171875,
+          "pf_fixed": 0.0875,
+          "tlb_flush": 0.003125,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.3
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "x",
+      "tcp": {
+        "median_us": 952.615,
+        "p95_us": 1386.249,
+        "elapsed_per_echo_us": 993.137025,
+        "cpu_per_echo_us": 1269.1625,
+        "vcpu_per_echo": {
+          "exits": 44.346875,
+          "io_exits": 32.359375,
+          "mmio_exits": 6.553125,
+          "halt_exits": 2.596875,
+          "irq_exits": 1.521875,
+          "irq_injections": 4.05625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.553125
+        }
+      },
+      "udp": {
+        "median_us": 951.1655000000001,
+        "p95_us": 1424.649,
+        "elapsed_per_echo_us": 1011.204653125,
+        "cpu_per_echo_us": 1377.85,
+        "vcpu_per_echo": {
+          "exits": 45.58125,
+          "io_exits": 33.1875,
+          "mmio_exits": 6.471875,
+          "halt_exits": 2.75,
+          "irq_exits": 2.1125,
+          "irq_injections": 4.059375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.471875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a0",
+      "tcp": {
+        "median_us": 606.0350000000001,
+        "p95_us": 889.38,
+        "elapsed_per_echo_us": 666.9979093750001,
+        "cpu_per_echo_us": 779.91875,
+        "vcpu_per_echo": {
+          "exits": 16.4375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.5125,
+          "halt_exits": 2.54375,
+          "irq_exits": 0.753125,
+          "irq_injections": 3.43125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.5125
+        }
+      },
+      "udp": {
+        "median_us": 601.3145,
+        "p95_us": 926.089,
+        "elapsed_per_echo_us": 660.8401968750001,
+        "cpu_per_echo_us": 761.45,
+        "vcpu_per_echo": {
+          "exits": 16.29375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.446875,
+          "halt_exits": 2.55625,
+          "irq_exits": 0.76875,
+          "irq_injections": 3.396875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.446875
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1   XT-PIC      virtio3",
+      "mode": "0",
+      "tcp": {
+        "median_us": 950.1949999999999,
+        "p95_us": 1315.14,
+        "elapsed_per_echo_us": 985.64234375,
+        "cpu_per_echo_us": 1292.665625,
+        "vcpu_per_echo": {
+          "exits": 45.209375,
+          "io_exits": 32.709375,
+          "mmio_exits": 6.55,
+          "halt_exits": 2.728125,
+          "irq_exits": 2.146875,
+          "irq_injections": 4.034375,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.55
+        }
+      },
+      "udp": {
+        "median_us": 971.89,
+        "p95_us": 1301.44,
+        "elapsed_per_echo_us": 1010.7511125000001,
+        "cpu_per_echo_us": 1206.4875,
+        "vcpu_per_echo": {
+          "exits": 42.359375,
+          "io_exits": 30.371875,
+          "mmio_exits": 6.465625,
+          "halt_exits": 2.4125,
+          "irq_exits": 1.49375,
+          "irq_injections": 4.065625,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.465625
+        }
+      }
+    },
+    {
+      "kernel": "ubuntu",
+      "vcpus": 1,
+      "controller": "10:          1  IO-APIC  10-edge      virtio3",
+      "mode": "a",
+      "tcp": {
+        "median_us": 617.905,
+        "p95_us": 1067.779,
+        "elapsed_per_echo_us": 685.97736875,
+        "cpu_per_echo_us": 825.315625,
+        "vcpu_per_echo": {
+          "exits": 16.50625,
+          "io_exits": 0.0,
+          "mmio_exits": 6.50625,
+          "halt_exits": 2.478125,
+          "irq_exits": 0.94375,
+          "irq_injections": 3.471875,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.50625
+        }
+      },
+      "udp": {
+        "median_us": 779.885,
+        "p95_us": 3404.24,
+        "elapsed_per_echo_us": 1112.2168374999999,
+        "cpu_per_echo_us": 852.365625,
+        "vcpu_per_echo": {
+          "exits": 17.7375,
+          "io_exits": 0.0,
+          "mmio_exits": 6.46875,
+          "halt_exits": 2.371875,
+          "irq_exits": 1.2125,
+          "irq_injections": 3.93125,
+          "pf_fixed": 0.0,
+          "tlb_flush": 0.0,
+          "hypercalls": 0.0,
+          "insn_emulation": 6.46875
+        }
+      }
+    }
+  ]
+}

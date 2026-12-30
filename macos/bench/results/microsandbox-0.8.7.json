@@ -1,0 +1,14 @@
+{
+ "microsandbox": "0.8.7",
+ "bloodbox": "bloodbox 0.5.0 macos/arm64",
+ "date": "2026-12-29",
+ "load_average": 4.1,
+ "unit": "ms",
+ "new sandbox to first result": {"bloodbox cold": {"n": 20, "p50": 13.49, "p95": 14.57, "p99": 14.57}, "microsandbox": {"n": 20, "p50": 256.82, "p95": 271.84, "p99": 271.84}, "bloodbox snapshot": {"n": 20, "p50": 11.04, "p95": 12.44, "p99": 12.44}},
+ "one command: printf": {"bloodbox snapshot": {"n": 900, "p50": 0.23, "p95": 0.32, "p99": 0.44}, "microsandbox": {"n": 900, "p50": 1.16, "p95": 1.85, "p99": 32.12}},
+ "one command: cat with stdin": {"bloodbox snapshot": {"n": 900, "p50": 0.2, "p95": 0.26, "p99": 0.38}, "microsandbox": {"n": 900, "p50": 1.18, "p95": 1.84, "p99": 24.72}},
+ "five commands: write, read, test, patch, retest": {"bloodbox snapshot": {"n": 900, "p50": 0.78, "p95": 0.98, "p99": 1.15}, "microsandbox": {"n": 900, "p50": 5.48, "p95": 26.41, "p99": 38.24}},
+ "20 commands, one by one": {"bloodbox snapshot": {"n": 120, "p50": 2.72, "p95": 3.24, "p99": 3.43}, "microsandbox": {"n": 120, "p50": 23.34, "p95": 55.12, "p99": 57.64}, "bloodbox exec_many": {"n": 120, "p50": 1.8, "p95": 2.19, "p99": 2.33}, "bloodbox exec_many, atomic": {"n": 120, "p50": 3.68, "p95": 4.27, "p99": 5.91}},
+ "fork to first result of the child": {"bloodbox snapshot": {"n": 20, "p50": 22.15, "p95": 37.34, "p99": 37.34}, "microsandbox": {"n": 20, "p50": 346.63, "p95": 374.24, "p99": 374.24}},
+ "system MiB per idle sandbox, 4 trials of 12": {"microsandbox": [144.3, 40.5, 150.0, -64.2], "bloodbox snapshot": [1.2, -0.5, -0.8, 7.0], "bloodbox cold": [10.8, 18.7, 16.7, 17.8]}
+}

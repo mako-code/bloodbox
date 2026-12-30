@@ -1,0 +1,96 @@
+namespace bloodbox
+
+@derive(std.Json)
+struct FileRead {
+    path: str
+    @std.Json(omit_empty) stdout: str = ""
+    @std.Json(omit_empty) error: str = ""
+    truncated: bool = false
+}
+
+fn transfer(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    let done = Completion {}
+    let put: i32 = if req.op == "put" { 1 } else { 0 }
+    let valid = valid_path(req.path) && !has_nul(req.path)
+    // Always consume the matching descriptor, including on rejected requests.
+    let connected = !vm.system || (Kvm.port_mode() == 2 && Kvm.port_connected() != 0)
+    let budget = if vm.running && !vm.paused && valid && connected { req.max_bytes } else { 0 }
+    let n = Kvm.transfer(put, req.path, budget, mut done, mut buffer)
+    if !valid { return problem("invalid workspace path") }
+    if !vm.running || vm.paused { return problem("VM is stopped or paused") }
+    if !connected { return problem("system tool agent is not connected") }
+    if n == -7 { return problem("terminal active, use term_io or term_close") }
+    if n == -10 { return problem("file exceeds max_bytes") }
+    if n == -9 { return problem("file transfer requires a private memory file and a valid budget") }
+    if n == -3 { return problem("host entropy unavailable") }
+    if n < 0 {
+        vm.running = false
+        Kvm.stop()
+        return problem("file transfer failed, VM stopped")
+    }
+    if done.code != 0 {
+        let start = done.out_len.to_u64()
+        return problem(std.text.from_utf8_lossy(buffer[start..start + done.err_len.to_u64()]))
+    }
+    Reply { ok: true, size_bytes: .Some(n.to_u64()) }
+}
+
+fn invalid_guest_reply(mut vm: Session) -> Reply needs { Kvm } {
+    Kvm.stop()
+    vm.running = false
+    problem("invalid guest response, VM stopped")
+}
+
+fn guest_failure(mut vm: Session, rc: i32) -> Reply needs { Kvm } {
+    Kvm.stop()
+    vm.running = false
+    if rc == -4 { return problem("watchdog stopped the VM") }
+    if rc == -5 { return problem("invalid guest response or KVM exit, VM stopped") }
+    problem("guest call failed, VM stopped")
+}
+
+// Decode only records wholly inside the bounded mailbox reply. Names come
+// from the request and do not have to be sent back by the guest.
+fn read_many(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if req.paths.is_empty() || req.paths.len() > 128 { return problem("provide 1-128 paths") }
+    let packed = std.bytes.Bytes.new()
+    packed.push_u32_le(req.paths.len().to_u32())
+    for path in req.paths {
+        if !valid_path(path) || has_nul(path) { return problem("invalid workspace path") }
+        packed.push_str(path)
+        packed.push_byte(0)
+    }
+    if packed.len() > 262144 { return problem("combined paths too long") }
+    let done = Completion {}
+    let rc = Kvm.call(7, "", packed, req.timeout_ms.to_u32(), 262144, req.limit, mut done, mut buffer)
+    if rc == -3 { return problem("host entropy unavailable") }
+    if rc != 0 { return guest_failure(mut vm, rc) }
+    if done.code != 0 || done.err_len != 0 || done.flags != 0 {
+        return invalid_guest_reply(mut vm)
+    }
+    let files = Vec.with_capacity<FileRead>(req.paths.len())
+    let size = done.out_len.to_u64()
+    let at: u64 = 0
+    let failed = false
+    for path in req.paths {
+        if at + 8 > size { return invalid_guest_reply(mut vm) }
+        let length = std.bytes.load_u32_le(buffer, at).to_u64()
+        let flags = std.bytes.load_u32_le(buffer, at + 4)
+        at = at + 8
+        if at + length > size || flags > 2 || (flags < 2 && length > req.limit) {
+            return invalid_guest_reply(mut vm)
+        }
+        let bytes = buffer[at..at + length]
+        if flags == 2 {
+            failed = true
+            let msg = if length == 0 { "read failed" } else { std.text.from_utf8_lossy(bytes) }
+            files.push(FileRead { path: path.clone(), error: move msg })
+        } else {
+            files.push(FileRead { path: path.clone(), stdout: encode_output(bytes, req.base64),
+                truncated: flags == 1 })
+        }
+        at = at + length
+    }
+    if at != size { return invalid_guest_reply(mut vm) }
+    Reply { ok: !failed, code: if failed { 1 } else { 0 }, files: move files }
+}
