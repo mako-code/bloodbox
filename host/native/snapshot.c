@@ -231,6 +231,13 @@ static int state(struct machine *m, struct checkpoint *s, int load) {
         for (size_t i = first; i < NUM_REGS; i++) v->msrs.entries[i-first].index = registers[i];
         if (ioctl(fd, load ? KVM_SET_MSRS : KVM_GET_MSRS, &v->msrs) != (int)v->msrs.count)
             return -1;
+        // CPUID faulting (guest/cpuid.c) fits in the unused word, so the
+        // format stays the same. The guest also works without it.
+        struct { struct kvm_msrs head; struct kvm_msr_entry entry; } fault = {
+            .head.nmsrs = 1, .entry = {.index = 0x140, .data = load ? v->msrs.pad : 0}
+        };
+        if (ioctl(fd, load ? KVM_SET_MSRS : KVM_GET_MSRS, &fault) != 1) fault.entry.data = 0;
+        if (!load) v->msrs.pad = fault.entry.data & 1;
         if (!load) v->msrs.entries[0].data = anchor + offset;
         TRANSFER(fd, MP_STATE, v->mp);
         TRANSFER(fd, VCPU_EVENTS, v->events);

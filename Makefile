@@ -165,34 +165,34 @@ build/initrd-containers: $(GUEST_INIT) | build
 build/kernel-text: build/vmlinux build/initrd scripts/kernel-cache.py | host images state
 	python3 -I scripts/kernel-cache.py
 
-build/vmlinux: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh
 
-build/vmlinux-pci: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-pci: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --pci-benchmark
 
-build/vmlinux-smp: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-smp: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --smp
 
-build/vmlinux-link: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-link: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --link
 
-build/vmlinux-system: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-system: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --system
 
-build/vmlinux-storage: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-storage: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --storage
 
-build/vmlinux-direct: guest/device.c guest/direct.h host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-direct: guest/device.c guest/cpuid.c guest/direct.h host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --direct
 
-build/vmlinux-direct-smp: guest/device.c guest/direct.h host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-direct-smp: guest/device.c guest/cpuid.c guest/direct.h host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --direct-smp
 
 build/%-dax.erofs: build/%.sqfs scripts/direct.sh | build
 	scripts/direct.sh $*
 
-build/vmlinux-containers: guest/device.c host/native/layout.h scripts/kernel.sh | build
+build/vmlinux-containers: guest/device.c guest/cpuid.c host/native/layout.h scripts/kernel.sh | build
 	scripts/kernel.sh --containers
 
 build/systems/alpine.ext4: scripts/system-image.sh build/kernels/ubuntu/.built build/bloodbox-agent | build/alpine.sqfs
