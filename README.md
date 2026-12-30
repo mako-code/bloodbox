@@ -17,7 +17,7 @@
 > [!WARNING]
 > **Experimental software.** Bloodbox has no independent security audit. Use trusted images and a trusted operator. Keep it off public networks and out of shared production environments. Treat snapshots as sensitive data. Read the [security notes](SECURITY.md) before running unfamiliar code.
 
-The [v0.1.3 prerelease](https://github.com/mako-code/bloodbox/releases/tag/v0.1.3) ships as source. APIs and checkpoint formats may change between builds.
+The [v0.1.4 prerelease](https://github.com/mako-code/bloodbox/releases/tag/v0.1.4) ships as source. APIs and checkpoint formats may change between builds.
 
 ## Start a VM
 
@@ -107,7 +107,7 @@ In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPY
 
 Launch and restore end at the first verified shell output. PSS measures the resident memory attributed to the VM processes.
 
-The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 25.4 and 24.9 ms, coding loops of 5.3 and 7.6 ms and an idle PSS of 16.2 and 17.5 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
+The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of a v0.1.4 development build against Cloud Hypervisor and Firecracker measured launches of 25.4 and 24.9 ms, coding loops of 5.3 and 7.6 ms and an idle PSS of 16.2 and 17.5 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
 
 [Method and raw data](bench/README.md) · [Python, Node and GCC](bench/results/developer.md) · [M5 Max results](macos/bench/results/README.md) · [Engineering report](docs/status.md)
 
