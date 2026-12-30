@@ -111,6 +111,10 @@ $(BLOOD_STAMP):
 build/bloodbox: $(wildcard host/*.blood host/native/*.[ch]) $(BLOOD_STAMP) | build
 	cd host && $(BLOOD) build --release --opt 3 -o ../$@
 
+# The controller with memory or undefined behavior checks in Blood and C.
+build/bloodbox-asan build/bloodbox-ubsan: build/bloodbox-%: $(wildcard host/*.blood host/native/*.[ch]) $(BLOOD_STAMP) | build
+	cd host && $(BLOOD) build --dev --$* -o ../$@
+
 build/libbbchannel.so: sdk/channel.c host/native/rpc.h | build
 	$(CC) -std=c11 -O3 -Wall -Wextra -Werror -fPIC -shared -Wl,-z,relro,-z,now -o $@.tmp $<
 	mv $@.tmp $@
@@ -238,6 +242,11 @@ fuzz: build/fuzz
 # The Python and JavaScript tests in parallel, on private copies of the tree.
 fast-test: all check
 	python3 scripts/test.py $(TEST_ARGS)
+
+# The same tests on real guests, with a checked controller.
+.PHONY: asan ubsan
+asan ubsan: %: all build/bloodbox-%
+	python3 scripts/test.py --host build/bloodbox-$* $(TEST_ARGS)
 
 doctor: all
 	build/bloodbox doctor alpine

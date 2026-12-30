@@ -55,7 +55,7 @@ def groups(patterns, suites, times):
     return [g for g in found if not patterns or any(re.search(p, g[0]) for p in patterns)]
 
 
-def checkout(where):
+def checkout(where, host=None):
     where.mkdir(mode=0o700)
     (where / "state").mkdir(mode=0o700)
     names = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=ROOT,
@@ -69,6 +69,8 @@ def checkout(where):
     (where / "build").mkdir(mode=0o700)
     entries = [str(p) for p in (ROOT / "build").iterdir() if p != LOGS]
     subprocess.run(["cp", "-a", "--reflink=always", *entries, str(where / "build")], check=True)
+    if host:
+        shutil.copy2(host, where / "build/bloodbox")
 
 
 def counts(text):
@@ -87,6 +89,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=max(1, min(8, len(os.sched_getaffinity(0)) // 4)))
     parser.add_argument("--suites", default="python,node,bun", help="comma-separated suites")
     parser.add_argument("--large", action="store_true", help="include tests with large guests")
+    parser.add_argument("--host", type=Path, help="controller to test instead of build/bloodbox")
     parser.add_argument("--work", type=Path, default=Path.home() / ".cache",
                         help="directory on the same reflink file system")
     args = parser.parse_args()
@@ -115,7 +118,7 @@ def main():
 
         def prepare(i):
             where = Path(tmp) / str(i)
-            checkout(where)
+            checkout(where, args.host)
             trees.put(where)
 
         def run(group):

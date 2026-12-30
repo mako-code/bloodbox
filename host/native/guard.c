@@ -15,6 +15,19 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
+// Defaults for `build/bloodbox-asan` and `build/bloodbox-ubsan`. The SDKs start the controller
+// without an environment. The leak check needs ptrace, which seccomp denies.
+#if defined(__has_feature)
+#if __has_feature(address_sanitizer)
+const char *__asan_default_options(void);
+const char *__asan_default_options(void) { return "detect_leaks=0"; }
+#endif
+#if __has_feature(undefined_behavior_sanitizer)
+const char *__ubsan_default_options(void);
+const char *__ubsan_default_options(void) { return "halt_on_error=1:print_stacktrace=1"; }
+#endif
+#endif
+
 static int pagemap = -1;
 
 int bb_can_scan(void) {
