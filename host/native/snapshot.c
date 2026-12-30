@@ -277,10 +277,11 @@ int bb_load(struct machine *m) {
 
 // Walk the occupied RAM extents of a checkpoint. SIZE_MAX means that they
 // cannot be enumerated cheaply or exceed the limit.
-size_t bb_checkpoint_data(int fd, size_t ram, size_t limit) {
+size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents) {
     size_t total = 0;
     off_t pos = RAM_OFFSET, end = RAM_OFFSET + ram;
-    for (unsigned i = 0; i < 4096 && pos < end; i++) {
+    // Without its free pages, a template can have many thousand extents.
+    while (pos < end) {
         off_t data = lseek(fd, pos, SEEK_DATA);
         if (data < 0) return errno == ENXIO ? total : SIZE_MAX;
         off_t hole = lseek(fd, data, SEEK_HOLE);
@@ -289,9 +290,10 @@ size_t bb_checkpoint_data(int fd, size_t ram, size_t limit) {
         if (hole > end) hole = end;
         total += hole - data;
         if (total > limit) return SIZE_MAX;
+        if (extents) bb_flag_pages(extents, (data - RAM_OFFSET) / 4096, (hole - RAM_OFFSET + 4095) / 4096);
         pos = hole;
     }
-    return pos >= end ? total : SIZE_MAX;
+    return total;
 }
 
 // A whole 2 MiB page for a few KiB of data wastes most of its memory. Give
@@ -1189,9 +1191,18 @@ int bb_reset(struct machine *m) {
         memcpy(&s, &m->mark->cpu, header_size(m));
         if (extra_bytes(m)) memcpy(m->extra_cpu, m->mark->extra_cpu, extra_bytes(m));
         if ((m->mark->packed ? unpack_mark(m) : copy_pages(m, RESET_FROM_MARK, -1, 1)) || state(m, &s, 1)) return -1;
+    } else if (m->owned) {
+        bb_end_series(m);
+        m->previous[0] = 0;
+        if (bb_restore_owned(m)) return -1;
+        m->base = m->origin;
+        int rc = bb_load(m);
+        m->base = -1;
+        if (rc) return -1;
     } else if (m->origin >= 0) {
         if (share_origin(m)) return -1;
     } else {
+        m->late_us = 0; // a reused VM keeps sharing its checkpoint
         if (copy_pages(m, RESET_FROM_FILE, m->base, 1) || bb_load(m)) return -1;
     }
     if (bb_net_reset(m) || (!m->system && bb_reset_mail(m))) return -1;

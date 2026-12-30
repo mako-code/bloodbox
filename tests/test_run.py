@@ -59,7 +59,10 @@ class BootState(unittest.TestCase):
         path.unlink(missing_ok=True)
         self.addCleanup(path.unlink, missing_ok=True)
         with Box(memory=67) as first, Box(memory=67) as second, Box(memory=67, boot="cold") as cold:
-            first.checked("exec", cmd="true")  # the constructor does not wait for the boot
+            # The constructor does not wait for the boot. Both VMs may save the
+            # file, and the later one briefly removes it.
+            for vm in (first, second):
+                vm.checked("exec", cmd="true")
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             values = set()
             for vm in (first, second, cold):
