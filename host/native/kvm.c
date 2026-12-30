@@ -824,9 +824,10 @@ static void arm_sampler(uint32_t us) {
 // Released free pages leave holes in huge pages. Quick calls never notice,
 // and an idle VM keeps the memory saved. A longer program would fill those
 // holes with one slow nested fault per 4 KiB page. Rebuild the huge pages
-// once it has run for a moment. This changes no guest byte.
+// once it has run for a moment. This changes no guest byte. It costs several
+// milliseconds on a nested host, so a short command should end before it.
 // The first command of a copied VM faults in its own pages and is slow anyway.
-#define MEND_AFTER_US 3000
+#define MEND_AFTER_US 4500
 #define MEND_FIRST_US 20000
 #define MEND_BLOCKS 16
 static void mend_ram(struct machine *m) {
@@ -1844,11 +1845,14 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
         else if (active->ram_readahead && !active->huge && !active->code_end) arm_sampler(4000);
     }
     long mend_us = active->torn == 2 ? MEND_FIRST_US : MEND_AFTER_US;
-    if (active->torn == 2) active->torn = 1;
+    int first = active->torn == 2;
+    if (first) active->torn = 1;
     if (active->torn && active->prefetch && boot_timer_ok && active->base < 0 &&
         active->size <= 4096ull * MIB && !active->code_end && !active->rolling && !active->mark &&
-        !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, mend_us * 1000}}, NULL))
-        mending = 1;
+        !quick) {
+        if (!first && active->halves) bb_fill_halves(active);
+        mending = !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, mend_us * 1000}}, NULL);
+    }
 #endif
     int rc = quick ? burst_call(active) :
              active->system ? agent_exchange(active, b, ms + 1000) : enter(active, ms + 1000);

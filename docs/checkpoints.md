@@ -349,7 +349,7 @@ The callback runs once. Throw, return `false` or return a failed tool result to 
 
 ### Cached startup
 
-The first launch of an image, memory size and CPU count boots a kernel and saves the state right after boot in `state/.boot.*`. Later launches copy that state, which takes about 23 ms on the test host, or 27 ms if the host has no free huge pages. The cache applies to compact one-disk guests of up to 512 MiB. It is replaced when the kernel, guest or image changes, and deleting it is always safe.
+The first launch of an image, memory size and CPU count boots a kernel and saves the state right after boot in `state/.boot.*`. Later launches copy that state, which takes about 23 ms on the test host, or 27 ms if the host has no free huge pages. The cache applies to compact one-disk guests of up to 512 MiB. It is replaced when the kernel, guest or image changes, and deleting it is always safe. After its first command, such a VM keeps partly used memory in small pages. The second command prepares the rest, which adds a few milliseconds once.
 
 VMs started from one cache share what the guest kernel chose at boot, such as its address layout, stack canaries and allocator secrets. Random number generators and the clock are reseeded in each VM. An attacker who learns kernel addresses in one VM therefore knows them in others of the same image. Use `boot="cold"` or `--cold` for a separate kernel startup, at about 80 ms.
 

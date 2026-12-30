@@ -295,6 +295,30 @@ out:
     return rc;
 }
 
+#ifdef MADV_POPULATE_WRITE
+static int half_block(void *arg, size_t index) {
+    const struct filling *f = arg;
+    const size_t part = BLOCK / 8;
+    return madvise(f->m->ram + f->m->half[index / 8] * BLOCK + index % 8 * part, part, MADV_POPULATE_WRITE);
+}
+
+// Many VMs run one command and then wait, so a restore leaves blocks that are
+// less than half full in small pages and maps only those with data. Short
+// commands would fault in the rest one page at a time. Add it at once when a
+// second command arrives. Never replace a mapped page here: a nested host
+// then drops its translations of the entire guest.
+void bb_fill_halves(struct machine *m) {
+    unsigned n = m->halves;
+    m->halves = 0;
+    struct filling fill = {m, NULL, NULL};
+    if (bb_spread(n * 8, half_block, &fill)) return;
+    for (unsigned i = 0; i < n; i++) {
+        size_t off = m->half[i] * BLOCK;
+        bb_prefetch(m, 0, off < LOW_RAM ? off : off + BB_HIGH_RAM - LOW_RAM, BLOCK);
+    }
+}
+#endif
+
 static int restore_block(void *arg, size_t index) {
     static const uint8_t zero[4096];
     const struct filling *f = arg;

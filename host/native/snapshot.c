@@ -298,8 +298,10 @@ size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents) {
 
 // A whole 2 MiB page for a few KiB of data wastes most of its memory. Give
 // such blocks small pages before the first touch decides. Dense blocks keep
-// huge ones, which are cheaper to fill and to translate.
-#define DENSE (MIB / 2)
+// huge ones, which are cheaper to fill and to translate. A block in between
+// is filled with small pages when the VM is used for more than one command.
+#define DENSE MIB
+#define SPARSE (MIB / 2)
 
 static int next_extent(const struct machine *m, off_t pos, size_t *start, size_t *past) {
     off_t end = RAM_OFFSET + m->size;
@@ -326,6 +328,7 @@ static void thin_blocks(struct machine *m, uint64_t *thin) {
                 if (current != SIZE_MAX && used < DENSE && (current + 1) * block <= m->size &&
                     !madvise(m->ram + current * block, block, MADV_NOHUGEPAGE)) {
                     thin[current / 64] |= 1ull << (current % 64);
+                    if (used >= SPARSE && m->halves < MAX_HALVES) m->half[m->halves++] = current;
                     m->torn = 2;
                 }
                 current = index;
@@ -1437,6 +1440,9 @@ static int save_ram(struct machine *m, int fd, int incremental, int *inherited) 
         if (ftruncate(fd, 0)) return -1;
         m->saved_bytes = 0;
     }
+    // Set the size first. XFS reserves space behind the end of a growing file
+    // and would turn the gaps between our writes into stored zeroes.
+    if (!cloned && ftruncate(fd, RAM_OFFSET + m->size)) return -1;
     if (copy_pages(m, SAVE_TO_FILE, fd, cloned)) return -1;
     if (cloned && inherited) *inherited = bb_inherit_hints(m, m->base, fd);
     return cloned ? RAM_BACKING : RAM_FULL;
