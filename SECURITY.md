@@ -19,6 +19,10 @@ A checkpoint can contain plaintext credentials, private files, running services,
 
 See the [Linux trust boundaries](docs/design.md#trust-boundaries) and [macOS isolation model](macos/README.md#isolation) for backend details.
 
+## Fixed after 0.1.0
+
+A full-system guest with the agent port and two or more vCPUs could write past the end of a host buffer. The VMM checked the length in an invalid reply only once and accepted further fragments before the VM stopped. Every fragment is now checked. Update a 0.1.0 build that runs such guests with untrusted code.
+
 ## Reporting a concern
 
 Use [GitHub's private reporting form](https://github.com/mako-code/bloodbox/security/advisories/new) for suspected security issues. Include the commit ID, platform, guest profile, expected behavior and observed impact. If the form is unavailable, contact the maintainer privately. Keep sensitive details out of public issues and pull requests.
