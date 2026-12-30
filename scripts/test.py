@@ -31,11 +31,15 @@ def groups(patterns, suites, times):
     found = []
     if "python" in suites:
         for path in sorted((ROOT / "tests").glob("test_*.py")):
+            known = {}  # test names by class, for base classes in the same file
             for node in ast.parse(path.read_text()).body:
                 if not isinstance(node, ast.ClassDef):
                     continue
                 tests = [f.name for f in node.body if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
                          and f.name.startswith("test")]
+                for base in node.bases:
+                    tests += [t for t in known.get(getattr(base, "id", None), []) if t not in tests]
+                known[node.name] = tests
                 name = f"{path.stem}.{node.name}"
                 parts = [f"{name}.{test}" for test in tests]
                 if not tests:

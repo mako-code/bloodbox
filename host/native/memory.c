@@ -204,7 +204,7 @@ static enum density density(const uint8_t *map, size_t at, size_t n) {
 }
 
 // Replace the file mapping of a running VM by a private copy in huge pages.
-// No vCPU may run. KVM can then use 2 MiB translations, which it cannot do
+// No other thread may touch guest RAM. KVM can then use 2 MiB translations, which it cannot do
 // for shared 4 KiB pages or while it logs writes. The VM ends up like one
 // that was copied at the start: a fresh machine with known contents, whose
 // checkpoint serves only a rewind. Nothing has changed after a failure.

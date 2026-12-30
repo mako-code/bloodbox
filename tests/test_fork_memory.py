@@ -87,6 +87,7 @@ def anonymous_mib(vm):
 
 class ForkCopy(unittest.TestCase):
     """A long command in a large fork moves its shared RAM to a private copy."""
+    OPTIONS = {}
     # Fragment the RAM: keep every second small file between freed ones.
     FILL = """set -e
 mkdir -p /tmp/keep
@@ -102,7 +103,7 @@ cat /tmp/keep/* | sha256sum"""
            "dd if=/dev/urandom of=/tmp/keep/large bs=5000 count=300 seek=%d conv=notrunc 2>/dev/null; " + DIGEST
 
     def parent(self, **options):
-        vm = Box("alpine", memory=512, checkpoints=True, **options)
+        vm = Box("alpine", memory=512, checkpoints=True, **self.OPTIONS, **options)
         self.addCleanup(vm.close)
         return vm, output(vm, self.FILL)
 
@@ -172,7 +173,7 @@ cat /tmp/keep/* | sha256sum"""
             changed = output(child, self.EDIT % ("a", 70))
             child.snapshot(name)
             try:
-                with Box("alpine", memory=512, snapshot=name, checkpoints=True) as other:
+                with Box("alpine", memory=512, snapshot=name, checkpoints=True, **self.OPTIONS) as other:
                     self.assertEqual(output(other, self.LONG), changed)
                     output(other, self.EDIT % ("b", 71))
                     other.rewind()
@@ -190,6 +191,24 @@ cat /tmp/keep/* | sha256sum"""
                 self.assertEqual(output(child, self.LONG + "; ! test -e /tmp/bad"), digest)
                 output(child, "a=$(cat /tmp/turn); while test \"$a\" = \"$(cat /tmp/turn)\"; do sleep 0.02; done")
 
+    def test_switch_under_parallel_writers(self):
+        # Each writer checks a counter and a block that it keeps rewriting.
+        writer = """for w in 1 2 3 4 5 6; do (
+          i=0; while [ $i -lt 150 ]; do
+            head -c 200000 /dev/zero | tr '\\000' $w >/tmp/w$w
+            test "$(tr -d $w </tmp/w$w | wc -c)$(wc -c </tmp/w$w)" = 0200000 || touch /tmp/bad
+            i=$((i+1)); echo $i >/tmp/n$w
+          done) & done; wait; cat /tmp/n?; test ! -e /tmp/bad"""
+        vm, digest = self.parent()
+        for _ in range(3):
+            with vm.fork() as child:
+                self.assertEqual(output(child, writer).split(), ["150"] * 6)
+                self.switched(child)
+                self.assertEqual(output(child, DIGEST), digest)
+                child.rewind()
+                self.assertEqual(output(child, writer).split(), ["150"] * 6)
+                self.assertEqual(output(child, DIGEST), digest)
+
     def test_explicit_policies(self):
         vm, digest = self.parent(restore="copy")
         with vm.fork() as child:  # thousands of extents must not disable the copy
@@ -199,6 +218,17 @@ cat /tmp/keep/* | sha256sum"""
         with vm.fork() as child:
             self.assertEqual(output(child, self.LONG), digest)
             self.assertLess(anonymous_mib(child), 90)
+
+
+@unittest.skipUnless((ROOT/"build/vmlinux-smp").exists(), "run make smp")
+class ForkCopyParallel(ForkCopy):
+    """The other vCPUs have to stop in the middle of the command."""
+    OPTIONS = {"cpus": 4}
+
+
+@unittest.skipUnless((ROOT/"build/vmlinux-link").exists(), "run make link")
+class ForkCopyNetwork(ForkCopy):
+    OPTIONS = {"cpus": 2, "allow_hosts": ["example.com"]}
 
 
 @unittest.skipUnless((ROOT/"build/vmlinux-storage").exists(), "run make storage")
