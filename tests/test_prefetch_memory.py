@@ -109,7 +109,8 @@ class MemoryPrefetch(unittest.TestCase):
             output = vm.checked("exec", cmd="sha256sum block; cat label")["stdout"]
             self.assertEqual(output, digest[label] + "  block\n" + label)
         digest = {v: hashlib.sha256(v.encode() + b"x" * ((64 << 20)-1)).hexdigest() for v in ("x", "y", "z")}
-        with Box(memory=192, cpus=4) as source:
+        # A copied branch has no shared memory left to prepare.
+        with Box(memory=192, cpus=4, restore="shared") as source:
             if not source.info()["prefetch"]:
                 self.skipTest("requires KVM_PRE_FAULT_MEMORY")
             source.checked("exec", cmd=pattern + "; printf x >label")
