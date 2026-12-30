@@ -58,14 +58,15 @@ class BootState(unittest.TestCase):
         path = ROOT / "state/.boot.alpine.67.1"
         path.unlink(missing_ok=True)
         self.addCleanup(path.unlink, missing_ok=True)
-        with Box(memory=67) as first, Box(memory=67) as second, Box(memory=67, boot="cold") as cold:
+        with Box(memory=67) as first, Box(memory=67) as second, Box(memory=67, boot="cold") as cold, \
+                Box(memory=67, page_policy="small") as small:
             # The constructor does not wait for the boot. Both VMs may save the
             # file, and the later one briefly removes it.
             for vm in (first, second):
                 vm.checked("exec", cmd="true")
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             values = set()
-            for vm in (first, second, cold):
+            for vm in (first, second, cold, small):
                 # A saved boot is a fresh VM in every other respect.
                 self.assertNotEqual(vm.info()["page_policy"], "cow")
                 self.assertEqual(vm.exec("ls -A")["stdout"], "")
@@ -73,7 +74,7 @@ class BootState(unittest.TestCase):
                     vm.rewind()
                 values.add(vm.exec("head -c 32 /dev/urandom | sha256sum; cat /proc/sys/kernel/random/uuid")["stdout"])
                 self.assertLess(abs(int(vm.exec("date +%s")["stdout"]) - time.time()), 3)
-            self.assertEqual(len(values), 3)
+            self.assertEqual(len(values), 4)
             first.write("x", "one")
             self.assertFalse(second.exec("test -e x")["ok"])
         self.assertEqual(Box.__init__.__kwdefaults__["boot"], "auto")
