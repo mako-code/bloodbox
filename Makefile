@@ -97,13 +97,18 @@ images: build/alpine.sqfs build/ubuntu.sqfs
 build state:
 	mkdir -m 700 -p $@
 
-.tools/blood:
+# The compiler has no version in its path. The stamp replaces an older one.
+BLOOD_VERSION := 0.0.28
+BLOOD_SHA := 6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b
+BLOOD_STAMP := .tools/.blood-$(BLOOD_VERSION)
+$(BLOOD_STAMP):
 	mkdir -p .tools
-	cd .tools && curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o compiler.tar.gz
-	cd .tools && echo '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  compiler.tar.gz' | sha256sum -c
-	cd .tools && tar -xzf compiler.tar.gz
+	cd .tools && curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v$(BLOOD_VERSION)/blood-$(BLOOD_VERSION)-linux-x86_64.tar.gz -o compiler.tar.gz
+	cd .tools && echo '$(BLOOD_SHA)  compiler.tar.gz' | sha256sum -c
+	cd .tools && rm -rf blood blood-dev std-store .blood-* && tar -xzf compiler.tar.gz
+	touch $@
 
-build/bloodbox: $(wildcard host/*.blood host/native/*.[ch]) .tools/blood | build
+build/bloodbox: $(wildcard host/*.blood host/native/*.[ch]) $(BLOOD_STAMP) | build
 	cd host && $(BLOOD) build --release --opt 3 -o ../$@
 
 build/libbbchannel.so: sdk/channel.c host/native/rpc.h | build
