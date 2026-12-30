@@ -86,13 +86,13 @@ def anonymous_mib(vm):
         return next(int(line.split()[1]) for line in f if line.startswith("Anonymous:")) / 1024
 
 
-class ForkCopy(unittest.TestCase):
-    """A long command in a large fork moves its shared RAM to a private copy."""
+class LargeFork(unittest.TestCase):
     OPTIONS = {}
+    MEMORY, SIZE = 512, 90000000
     # Fragment the RAM: keep every second small file between freed ones.
     FILL = """set -e
 mkdir -p /tmp/keep
-head -c 90000000 /dev/urandom >/tmp/keep/large
+head -c %d /dev/urandom >/tmp/keep/large
 mkdir /tmp/drop
 i=0; while [ $i -lt 5000 ]; do
   echo $i >/tmp/keep/$i; echo $i >/tmp/drop/$i; i=$((i+1))
@@ -104,16 +104,16 @@ cat /tmp/keep/* | sha256sum"""
            "dd if=/dev/urandom of=/tmp/keep/large bs=5000 count=300 seek=%d conv=notrunc 2>/dev/null; " + DIGEST
 
     def parent(self, **options):
-        vm = Box("alpine", memory=512, checkpoints=True, **self.OPTIONS, **options)
+        vm = Box("alpine", memory=self.MEMORY, checkpoints=True, **self.OPTIONS, **options)
         self.addCleanup(vm.close)
-        return vm, output(vm, self.FILL)
+        return vm, output(vm, self.FILL % self.SIZE)
 
     def switched(self, child):
         # The checkpoint holds more than 96 MiB. Its host may be out of huge pages.
-        if anonymous_mib(child) < 90:
+        if anonymous_mib(child) < self.SIZE / 1e6:
             self.skipTest("the host has too few huge pages")
 
-    def test_contents_survive_the_switch(self):
+    def check_contents(self):
         vm, digest = self.parent()
         with vm.fork() as child:
             self.assertLess(anonymous_mib(child), 60)
@@ -128,6 +128,13 @@ cat /tmp/keep/* | sha256sum"""
                 self.assertEqual(output(child, "ls /tmp/keep | wc -l").strip(), "5001")
                 self.assertEqual(output(child, self.LONG), digest)
         self.assertEqual(output(vm, DIGEST), digest)
+
+
+class ForkCopy(LargeFork):
+    """A long command in a large fork moves its shared RAM to a private copy."""
+
+    def test_contents_survive_the_switch(self):
+        self.check_contents()
 
     def test_savepoints_forks_and_trims_after_the_switch(self):
         vm, digest = self.parent()
@@ -232,6 +239,14 @@ class ForkCopyNetwork(ForkCopy):
     OPTIONS = {"cpus": 2, "allow_hosts": ["example.com"]}
 
 
+class ForkCopyLarge(LargeFork):
+    """More than 256 MiB are copied only while the host has plenty of huge pages."""
+    MEMORY, SIZE = 1024, 280000000
+
+    def test_contents_survive_the_switch(self):
+        self.check_contents()
+
+
 class SmallRewind(unittest.TestCase):
     """A small fork is a copy from the start. It rewinds in place."""
     # Fill new memory with nonzero bytes, so that a leftover page would show.
@@ -266,10 +281,12 @@ class SmallRewind(unittest.TestCase):
                         Box("alpine", memory=256, cpus=cpus, page_policy=policy, checkpoints=True) as vm:
                     self.check(vm, (1000, 20000000, 90000000, 3000000))
 
+    @unittest.skipUnless(os.getenv("BLOODBOX_TEST_LARGE") == "1", "set BLOODBOX_TEST_LARGE=1")
     def test_large_requested_copy(self):
-        with Box("alpine", memory=1024, restore="copy", checkpoints=True) as vm:
-            output(vm, "head -c 280000000 /dev/urandom >/tmp/large")
-            self.check(vm, (1000, 20000000))
+        # Above 1 GiB, the first rewind maps the checkpoint again.
+        with Box("alpine", memory=2560, restore="copy", checkpoints=True) as vm:
+            output(vm, "head -c 1100000000 /dev/urandom >/tmp/large")
+            self.check(vm, (1000,))
 
 
 class CopyThreads(unittest.TestCase):

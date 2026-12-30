@@ -267,7 +267,7 @@ static inline uint64_t bb_microseconds(void) {
 // Memory work while the guest runs, warm.c. A checkpoint from LATE_MINIMUM to
 // LATE_LIMIT is copied once a command has run for bb_late_copy() microseconds.
 // Mapping a smaller one in bulk is about as fast and saves memory.
-#define LATE_LIMIT (256 * MIB)
+#define LATE_LIMIT (1024 * MIB)
 #define LATE_MINIMUM (96 * MIB)
 uint32_t bb_late_copy(size_t bytes);
 void bb_sampler_init(void);
