@@ -207,6 +207,14 @@ static int state(struct machine *m, struct checkpoint *s, int load) {
         struct cpu_state *v = id < CPU_PREFIX ? &s->cpu[id] : &m->extra_cpu[id - CPU_PREFIX];
         uint64_t offset = load ? ((s->compat & BB_SYNC_TSC) ? v->msrs.entries[0].data : legacy) - anchor : 0;
         if (bb_tsc_offset(fd, &offset, load)) return -1;
+        // Guest RAM, and so the guest's page tables, may have changed under
+        // the same CR3. KVM drops the guest's cached translations only when a
+        // paging register changes, so pass through a different CR3 first.
+        if (load) {
+            struct kvm_sregs other = v->sregs;
+            other.cr3 ^= 4096;
+            if (ioctl(fd, KVM_SET_SREGS, &other)) return -1;
+        }
         TRANSFER(fd, SREGS, v->sregs);
         TRANSFER(fd, REGS, v->regs);
         TRANSFER(fd, XCRS, v->xcrs);
