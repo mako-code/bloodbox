@@ -35,7 +35,7 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Current tree
 
-The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree, after v0.1.3, with that release and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
+The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.4 with v0.1.3 and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
