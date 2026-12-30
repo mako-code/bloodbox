@@ -1063,27 +1063,18 @@ static int expired(struct machine *m) {
 // Some nested Intel hosts refuse to enter a vCPU for a while with VM
 // instruction error 7, an invalid control field, and then accept the same
 // vCPU unchanged. The refused entry has not run any guest code and KVM keeps
-// its pending events, so repeating it is safe. A vCPU that never enters fails.
+// its pending events, so repeating it is safe. The time limit of the call
+// ends the attempts. A limit on refusals alone cannot work: KVM enters many
+// times without an exit to this process, so successes in between are unseen.
 #define ENTRY_CONTROLS 7
-#define ENTRY_LIMIT_US 5000000
-#define ENTRY_GAP_US 1000000 // entered in between, but only signals ended it
-struct refusals { uint64_t first, last; };
-
-static int refused(const struct kvm_run *r, struct refusals *f) {
-    if (r->exit_reason != KVM_EXIT_FAIL_ENTRY ||
-        r->fail_entry.hardware_entry_failure_reason != ENTRY_CONTROLS) return 0;
-    uint64_t now = microseconds();
-    if (!f->first || now - f->last > ENTRY_GAP_US) f->first = now;
-    f->last = now;
-    if (now - f->first > ENTRY_LIMIT_US) return 0;
-    sched_yield();
-    return 1;
+static int refused(const struct kvm_run *r) {
+    return r->exit_reason == KVM_EXIT_FAIL_ENTRY &&
+        r->fail_entry.hardware_entry_failure_reason == ENTRY_CONTROLS;
 }
 
 int bb_run(struct machine *m, unsigned id) {
     struct bb_vcpu *v = &m->cpu[id];
     struct kvm_run *r = v->run;
-    struct refusals entry = {0};
     for (;;) {
         if (!id && fired && expired(m)) { fired = 1; return -2; }
 #ifdef MADV_POPULATE_WRITE
@@ -1098,8 +1089,7 @@ int bb_run(struct machine *m, unsigned id) {
             if (debug) perror("KVM_RUN");
             return -1;
         }
-        if (refused(r, &entry)) continue;
-        if (r->exit_reason != KVM_EXIT_FAIL_ENTRY) entry.first = 0;
+        if (refused(r)) { sched_yield(); continue; }
         if (m->system && (r->exit_reason == KVM_EXIT_SHUTDOWN ||
                           r->exit_reason == KVM_EXIT_SYSTEM_EVENT)) {
             enum bb_halt_reason reason = BB_HALT_UNKNOWN;
