@@ -14,7 +14,7 @@ export type ImageOptions = {
   clock?: "active" | "wall"
   pagePolicy?: "auto" | "small" | "huge"
   restore?: "auto" | "copy" | "shared"
-  boot?: "auto" | "cold"
+  boot?: "auto" | "lean" | "cold"
   /** "off" speeds up guest system calls and removes the guest kernel's CPU attack mitigations. */
   mitigations?: "auto" | "off"
   /** Permit HTTP(S) to these hosts through a proxy: host, *.host, host:port. Linux only. */

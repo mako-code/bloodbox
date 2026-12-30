@@ -7,11 +7,13 @@ from uuid import uuid4
 from bloodbox import Box, AsyncBox, ROOT, System, ToolError, Volume
 
 
+# A branch that was copied at the start has little shared memory left to
+# prepare. Tests of that preparation ask for restore="shared".
 class MemoryPrefetch(unittest.TestCase):
     def test_skip_nonresident_data(self):
         size = 48 << 20
         pattern = r"head -c 50331648 /dev/zero | tr '\000' w >file"
-        with Box(memory=192) as source:
+        with Box(memory=192, restore="shared") as source:
             if not source.info()["prefetch"]:
                 self.skipTest("requires KVM_PRE_FAULT_MEMORY")
             source.checked("exec", cmd=pattern)
@@ -44,7 +46,7 @@ class MemoryPrefetch(unittest.TestCase):
             measured = vm.checked("exec", cmd="sha256sum blob")
             self.assertEqual(measured["stdout"], expected+"  blob\n")
 
-        with Box(memory=192, cpus=4) as source:
+        with Box(memory=192, cpus=4, restore="shared") as source:
             if not source.info()["prefetch"]:
                 self.skipTest("requires KVM_PRE_FAULT_MEMORY")
             source.checked("exec", cmd=r"head -c 50331648 /dev/zero | tr '\000' p >blob")
@@ -109,7 +111,7 @@ class MemoryPrefetch(unittest.TestCase):
             output = vm.checked("exec", cmd="sha256sum block; cat label")["stdout"]
             self.assertEqual(output, digest[label] + "  block\n" + label)
         digest = {v: hashlib.sha256(v.encode() + b"x" * ((64 << 20)-1)).hexdigest() for v in ("x", "y", "z")}
-        with Box(memory=192, cpus=4) as source:
+        with Box(memory=192, cpus=4, restore="shared") as source:
             if not source.info()["prefetch"]:
                 self.skipTest("requires KVM_PRE_FAULT_MEMORY")
             source.checked("exec", cmd=pattern + "; printf x >label")
@@ -194,7 +196,7 @@ class MemoryPrefetch(unittest.TestCase):
                 self.assertEqual(p.communicate(b"parent").stdout, b"parent")
 
     def test_sized_windows_and_rewind(self):
-        with Box(memory=256) as vm:
+        with Box(memory=256, restore="shared") as vm:
             if not vm.info()["prefetch"]:
                 self.skipTest("requires KVM_PRE_FAULT_MEMORY")
             vm.checked("exec", cmd="dd if=/dev/zero of=blob bs=1M count=48 2>/dev/null")

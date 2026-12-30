@@ -1276,7 +1276,7 @@ static uint8_t *map_disk(const char *path, uint64_t bytes, struct bb_file_id *id
 // instead of sharing them when that is only a few MiB. Larger guests, disks
 // and trained working sets keep file-backed copy-on-write. A short trained
 // list is both faster and smaller than a complete copy.
-#define EAGER_LIMIT (48 * MIB)
+#define EAGER_LIMIT LATE_MINIMUM
 // Without huge pages the copy costs more, and new memory faults in slowly
 // either way. It pays off for a guest that has only run a shell.
 #define SCARCE_EAGER_LIMIT (20 * MIB)
@@ -1476,17 +1476,24 @@ static int finish_io(void) {
     return 0;
 }
 
-// Publish the state right after boot, before any request of the caller. An
-// empty shell command loads the shell and makes the guest report its free
-// pages, so no later VM repeats either step. This is only a cache: a stale
-// file is replaced and a lost race is harmless. On -2 the VM has stopped.
-int bb_cache_boot(const char *path) {
+// Publish the state right after boot, before any request of the caller. A
+// shell command loads the shell and the interpreter of the image into the
+// guest's page cache and makes the guest report its free pages, so no later
+// VM repeats these steps. The programs have ended when the state is saved.
+// This is only a cache: a stale file is replaced and a lost race is harmless.
+// On -2 the VM has stopped. On -3 the programs need more memory than a launch
+// can copy quickly. The lean form loads the shell alone.
+#define BOOT_WARMUP \
+    "if command -v node; then node -e 0; fi >/dev/null 2>&1 </dev/null; " \
+    "if command -v python3; then python3 -c 0; fi >/dev/null 2>&1 </dev/null; :"
+int bb_cache_boot(const char *path, int lean) {
     struct machine *m = active;
     if (!m || m->base >= 0 || m->origin >= 0 || m->seed_ram || m->mark || m->system ||
         m->drive_count || (m->side && m->side != BB_EGRESS) || m->engine || finish_io()) return -1;
+    const char *command = lean ? ":" : BOOT_WARMUP;
     struct result res;
     uint8_t bytes[64];
-    if (bb_call(EXEC, NULL, 0, (const uint8_t *)":", 1, 5000, 64, 0, &res, bytes, sizeof bytes) ||
+    if (bb_call(EXEC, (const uint8_t *)command, strlen(command), NULL, 0, 10000, 64, 0, &res, bytes, sizeof bytes) ||
         bb_call(PING, NULL, 0, NULL, 0, 1000, 64, 0, &res, bytes, sizeof bytes) || finish_io()) {
         if (active != m) return -2;
         return -1;
@@ -1497,7 +1504,7 @@ int bb_cache_boot(const char *path) {
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }
     for (size_t i = 0; i < pages; i++) used += map[i] != 0;
     free(map);
-    if (used > EAGER_LIMIT / 4096) return -1;
+    if (used > EAGER_LIMIT / 4096) return lean ? -1 : -3;
     const struct training none = {0};
     (void)unlink(path);
     return bb_save(m, path, &none, 0, "", 0) < 0 ? -1 : 0;

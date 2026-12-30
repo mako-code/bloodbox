@@ -1,11 +1,15 @@
 """The run command, image variables and the saved boot state."""
+import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tarfile
 import time
 import unittest
+import uuid
 
 from bloodbox import Box, ToolError
 
@@ -128,6 +132,51 @@ class BootState(unittest.TestCase):
             vm.write("a", "x")
             vm.rewind()
             self.assertEqual(vm.read("a"), "1\n2\n3\n4\n5\n")
+
+    @unittest.skipUnless((ROOT / "build/python.sqfs").is_file(), "make dev-images")
+    def test_interpreter_is_loaded_once(self):
+        paths = {boot: ROOT / f"state/.boot.python.101.1{suffix}" for boot, suffix in (("auto", ""), ("lean", "+lean"))}
+        for path in paths.values():
+            path.unlink(missing_ok=True)
+            self.addCleanup(path.unlink, missing_ok=True)
+        cached = {}
+        for boot, path in paths.items():
+            for _ in range(2):  # a kernel startup, then the saved state
+                with Box("python", memory=101, boot=boot) as vm:
+                    self.assertEqual(vm.checked("exec", cmd="ls -A . /tmp")["stdout"], ".:\n\n/tmp:\n")
+                    self.assertNotIn("python", vm.checked("exec", cmd="cat /proc/[0-9]*/comm")["stdout"])
+                    cached[boot] = int(vm.checked("exec", cmd="awk '/^Cached/ {print $2}' /proc/meminfo")["stdout"])
+        self.assertGreater(cached["auto"], cached["lean"] + 4096)
+        self.assertGreater(paths["auto"].stat().st_blocks, paths["lean"].stat().st_blocks)
+
+    @unittest.skipUnless(shutil.which("sqfs2tar"), "squashfs-tools-ng")
+    def test_unusable_interpreter_does_not_prevent_the_saved_boot(self):
+        # One fills more memory than a launch may copy, the other one hangs.
+        for body in ("head -c 110000000 /dev/zero >/tmp/x", "sleep 1000"):
+            with self.subTest(body):
+                image = "fake" + uuid.uuid4().hex[:8]
+                made, path = ROOT / f"build/{image}.sqfs", ROOT / f"state/.boot.{image}.256.1"
+                self.addCleanup(made.unlink, missing_ok=True)
+                self.addCleanup(path.unlink, missing_ok=True)
+                data = subprocess.run(["sqfs2tar", "-r", ".", "-s", "-X", ROOT / "build/alpine.sqfs"], check=True,
+                                      capture_output=True).stdout
+                out = io.BytesIO(data)
+                with tarfile.open(fileobj=out, mode="a") as tar:
+                    code = f"#!/bin/sh\n{body}\n".encode()
+                    tool = tarfile.TarInfo("./usr/bin/python3")
+                    tool.size, tool.mode = len(code), 0o755
+                    tar.addfile(tool, io.BytesIO(code))
+                subprocess.run(["mksquashfs", "-", made, "-tar", "-noappend", "-no-progress", "-no-xattrs"],
+                               input=out.getvalue(), check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                made.chmod(0o600)
+                with Box(image, memory=256) as vm:
+                    self.assertEqual(vm.checked("exec", cmd="ls -A /tmp; pgrep sleep || echo none")["stdout"], "none\n")
+                saved = path.stat().st_ino
+                start = time.monotonic()
+                with Box(image, memory=256) as vm:
+                    self.assertEqual(vm.checked("exec", cmd="command -v python3")["stdout"], "/usr/bin/python3\n")
+                self.assertLess(time.monotonic() - start, 5)
+                self.assertEqual(path.stat().st_ino, saved)
 
     def test_damaged_or_stale_state_is_replaced(self):
         path = ROOT / "state/.boot.alpine.68.1"

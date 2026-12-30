@@ -289,8 +289,8 @@ class Box:
         if restore not in ("auto", "copy", "shared") or (DARWIN and restore != "auto"):
             raise ValueError("use auto, or copy/shared on Linux KVM")
         self.restore_policy = restore
-        if boot not in ("auto", "cold") or (DARWIN and boot != "auto"):
-            raise ValueError("use auto, or cold on Linux KVM")
+        if boot not in ("auto", "lean", "cold") or (DARWIN and boot != "auto"):
+            raise ValueError("use auto, or lean/cold on Linux KVM")
         if mitigations not in ("auto", "off") or (mitigations == "off" and (
                 DARWIN or kernel or _system or snapshot is not None)):
             raise ValueError("mitigations takes auto, or off for a new Linux VM with the compact kernel")

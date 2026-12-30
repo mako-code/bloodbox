@@ -163,7 +163,7 @@ with Box() as vm:
 | `--save NAME` | Keep the VM as a [durable snapshot](checkpoints.md#durable-snapshots) after the command |
 | `--allow HOST`, `--network-log FILE` | [Limited network access](network.md) |
 | `--limit-cpus N`, `--limit-memory MIB` | [Host limits](#limit-host-resources) |
-| `--no-mitigations`, `--cold` | [Launch and system call speed](checkpoints.md#cached-startup) |
+| `--no-mitigations`, `--cold`, `--lean` | [Launch and system call speed](checkpoints.md#cached-startup) |
 
 An image's own variables, such as `PATH` and toolchain locations, apply to every command. Images imported by an earlier version need another `scripts/oci.sh` run for that.
 

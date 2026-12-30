@@ -125,7 +125,7 @@ function launch(image, options, templates) {
     env.BLOODBOX_CPUS = String(cpus)
     env.BLOODBOX_PAGE_MODE = pagePolicy
     if (!["auto","copy","shared"].includes(restore)) throw new TypeError("Invalid restore policy")
-    if (!["auto","cold"].includes(boot)) throw new TypeError("Invalid boot policy")
+    if (!["auto","lean","cold"].includes(boot)) throw new TypeError("Invalid boot policy")
     if (boot !== "auto") env.BLOODBOX_BOOT = boot
     if (mitigations !== "auto") env.BLOODBOX_MITIGATIONS = mitigations
     if (restore !== "auto") env.BLOODBOX_RESTORE = restore

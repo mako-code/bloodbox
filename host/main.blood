@@ -681,8 +681,8 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
         cpus: cpus.to_u32(), docker: docker, debug: !(std.sys.Env.var("BLOODBOX_DEBUG") ?? "").is_empty() }
     // Descriptors handed over by a controller define the first boot instead.
     let policy = std.sys.Env.var("BLOODBOX_BOOT") ?? "auto"
-    if policy != "auto" && policy != "cold" {
-        std.sys.Stdio.eprintln("BLOODBOX_BOOT must be auto or cold")
+    if policy != "auto" && policy != "lean" && policy != "cold" {
+        std.sys.Stdio.eprintln("BLOODBOX_BOOT must be auto, lean or cold")
         return 2
     }
     let guard = std.sys.Env.var("BLOODBOX_MITIGATIONS") ?? "auto"
@@ -691,7 +691,8 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
         return 2
     }
     vm.mitigations = guard == "auto"
-    vm.warm_boot = policy == "auto" && args[0] != "doctor" && !vm.system && !vm.docker && !vm.debug &&
+    vm.lean = policy == "lean"
+    vm.warm_boot = policy != "cold" && args[0] != "doctor" && !vm.system && !vm.docker && !vm.debug &&
         vm.kernel.is_empty() && vm.volume.is_empty() && !has_peers(vm) && vm.memory <= 512 &&
         (std.sys.Env.var("BLOODBOX_PREFETCH") ?? "1") != "0" &&
         (std.sys.Env.var("BLOODBOX_SEED_RAM_FD") ?? "").is_empty() &&
