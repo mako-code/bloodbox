@@ -75,7 +75,8 @@ class Limits(unittest.TestCase):
                     self.assertEqual(vm.read("token"), "clean")
                 finally:
                     vm.unmark()
-                item = vm.begin_snapshot(tag(), warmup="cat token").result()
+                # 32 vCPUs can share a few host CPUs here.
+                item = vm.begin_snapshot(tag(), warmup="cat token", timeout_ms=60000).result()
                 try:
                     self.assertIn(item, vm.snapshots())
                     with item.branch() as child:

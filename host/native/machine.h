@@ -215,6 +215,7 @@ uint8_t *bb_aligned_ram(size_t bytes, int fd);
 int bb_map_ram(struct machine *m, int large);
 int bb_own_ram(struct machine *m);
 int bb_restore_owned(struct machine *m);
+int bb_find_blanks(struct machine *m);
 const uint64_t *bb_free_map(const struct machine *m);
 int bb_tracking(struct machine *m, int enabled);
 int bb_channel(int *seed);

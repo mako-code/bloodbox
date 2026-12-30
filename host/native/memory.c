@@ -104,7 +104,7 @@ static int larger(const void *a, const void *b) {
 #define MAX_BLANK_MAPS 512
 #define MIN_BLANK_MAP (64 * 1024)
 #define MAX_BLANK_BYTES (32 * MIB)
-static int map_blanks(struct machine *m) {
+int bb_find_blanks(struct machine *m) {
     size_t total = 0;
     unsigned maps = 0;
     m->blank = malloc(MAX_BLANKS * sizeof *m->blank);
@@ -132,7 +132,7 @@ static int map_blanks(struct machine *m) {
             at = past;
             if ((first | past) & 4095) continue;
             size_t offset = first - RAM_OFFSET, size = past - first;
-            if (size >= MIN_BLANK_MAP && maps < MAX_BLANK_MAPS) {
+            if (m->base >= 0 && size >= MIN_BLANK_MAP && maps < MAX_BLANK_MAPS) {
                 if (mmap(m->ram + offset, size, PROT_READ | PROT_WRITE,
                          MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0) == MAP_FAILED) return -1;
                 madvise(m->ram + offset, size, MADV_NOHUGEPAGE);
@@ -171,7 +171,7 @@ int bb_map_ram(struct machine *m, int large) {
     madvise(m->ram, m->size, m->huge ? MADV_HUGEPAGE : MADV_NOHUGEPAGE);
     if (split(m, 0, m->size < LOW_RAM ? m->size : LOW_RAM, large)) return -1;
     if (m->size > LOW_RAM && split(m, LOW_RAM, m->size, large)) return -1;
-    if (m->base >= 0 && m->template_base && !m->system && !m->compat) return map_blanks(m);
+    if (m->base >= 0 && m->template_base && !m->system && !m->compat) return bb_find_blanks(m);
     return 0;
 }
 
@@ -317,12 +317,20 @@ static int restore_block(void *arg, size_t index) {
 
 // Undo every change since the checkpoint of such a VM, but keep its huge
 // pages and their translations. Without a write log, copy all saved pages.
+// New memory in the sparse regions is cleared, or released if it is large.
+#define KEPT_BYTES (64 * MIB)
 int bb_restore_owned(struct machine *m) {
     size_t pages = m->size / 4096;
     uint8_t *map = malloc(pages);
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }
     int rc = 0;
+    size_t fresh = 0;
     for (unsigned i = 0; i < m->regions; i++) {
+        const struct ram_span *s = &m->region[i];
+        for (size_t j = 0; s->sparse && j < s->size / 4096; j++) fresh += map[s->offset / 4096 + j] != 0;
+    }
+    // The next attempt probably needs as much new memory again.
+    for (unsigned i = 0; i < m->regions && fresh > KEPT_BYTES / 4096; i++) {
         const struct ram_span *s = &m->region[i];
         if (!s->sparse) continue;
         if (madvise(m->ram + s->offset, s->size, MADV_DONTNEED)) rc = -1;
