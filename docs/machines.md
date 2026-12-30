@@ -48,7 +48,7 @@ BLOODBOX_MEMORY_MIB=256 ./bloodbox run python 'python -c "print(sum(range(101)))
 BLOODBOX_MEMORY_MIB=256 ./bloodbox run node-dax 'node -p "process.version"'
 ```
 
-Images are compressed with LZ4, which starts large programs sooner. Set `BLOODBOX_COMPRESSION=zstd` while importing for files that are about a quarter smaller. `make dev-images` adds the pinned developer images, including Go, Java, Ruby, Rust and Debian. `make service-images` prepares PostgreSQL, Redis and nginx. `make build/typescript.sqfs build/guest-gopls` prepares the real language server fixtures. The application images are local Linux/amd64 root filesystems. The host can import another trusted registry filesystem or flattened tarball.
+Images are compressed with LZ4, which starts large programs sooner. Set `BLOODBOX_COMPRESSION=zstd` while importing for files that are about a quarter smaller. `make dev-images` adds the pinned developer images, including Go, Java, Ruby, Rust and Debian. The `python` image has a [compiled standard library](testing.md#python-startup), and `python-plain` is the official one. Do the same for your own Python image with `python -m compileall`, because programs in a read-only image are otherwise compiled at every start. `make service-images` prepares PostgreSQL, Redis and nginx. `make build/typescript.sqfs build/guest-gopls` prepares the real language server fixtures. The application images are local Linux/amd64 root filesystems. The host can import another trusted registry filesystem or flattened tarball.
 
 ```sh
 scripts/oci.sh mypython docker.io/library/python:3.13-alpine

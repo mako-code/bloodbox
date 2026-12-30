@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Add checked-hash bytecode to a separate copy of the pinned Python image.
+"""Add checked-hash bytecode to the pinned Python image.
+
+The official image has none. Its files are read-only for a guest, so every
+process would compile the modules it imports again.
 
 Compile inside the guest, using its own Python, at the original absolute paths.
 Stream the source into the new filesystem. No guest program or bytecode runs on
@@ -29,23 +32,11 @@ import sys
 
 if sys.implementation.cache_tag != "cpython-313":
     raise ValueError(sys.implementation.cache_tag)
-if sys.argv[1] == "startup":
-    import json, traceback
-    try:
-        raise RuntimeError("traceback")
-    except RuntimeError:
-        traceback.format_exc()
-    selected = {getattr(m, "__file__", None) for m in tuple(sys.modules.values())}
-else:
-    selected = None
-
 import py_compile, struct
 from pathlib import Path
 paths = Path("sources").read_text().splitlines()
 with open("cache", "xb") as out:
     for index, src in enumerate(paths):
-        if selected is not None and src not in selected:
-            continue
         py_compile.compile(src, cfile="cached.pyc", dfile=src, doraise=True, optimize=0,
                            invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)
         data = Path("cached.pyc").read_bytes()
@@ -68,7 +59,7 @@ def caches(file, sources):
         yield src.parent / "__pycache__" / f"{src.stem}.{TAG}.pyc", data
 
 
-def bundle(src, out, scope):
+def bundle(src, out):
     files, sources = set(), []
     for entry in src:
         path = PurePosixPath(entry.name)
@@ -85,9 +76,9 @@ def bundle(src, out, scope):
         raise ValueError("expected the pinned Python standard library")
     count = 0
     size = 0
-    with Box("python", memory=384) as vm:
+    with Box("python-plain", memory=384) as vm:
         vm.put("sources", "".join(f"/{path}\n" for path in sources).encode())
-        vm.checked("exec", argv=["python3", "-B", "-c", COMPILER, scope],
+        vm.checked("exec", argv=["python3", "-B", "-c", COMPILER],
                    env={"PYTHONHASHSEED": "0"}, timeout_ms=120000)
         with vm.open_artifact("cache", max_bytes=48 << 20) as cache:
             for path, data in caches(cache, sources):
@@ -105,21 +96,20 @@ def bundle(src, out, scope):
                 files.add(path)
                 count += 1
                 size += len(data)
-    if not count or (scope == "all" and count != len(sources)):
+    if count != len(sources):
         raise ValueError("missing bytecode")
     return count, size
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=("startup", "all"), default="startup")
-    parser.add_argument("--name", default="python-ready")
+    parser.add_argument("--name", default="python")
     args = parser.parse_args()
-    if not re.fullmatch("python-ready(?:-[a-z0-9_-]{1,30})?", args.name):
-        parser.error("use python-ready or a python-ready- suffix")
-    original = BUILD / "python.sqfs"
+    if not re.fullmatch("python(?:-[a-z0-9_-]{1,24})?", args.name) or args.name == "python-plain":
+        parser.error("use python or a python- suffix")
+    original = BUILD / "python-plain.sqfs"
     if not original.is_file() or original.is_symlink():
-        parser.error("expected a local build/python.sqfs")
+        parser.error("expected a local build/python-plain.sqfs")
     with tempfile.TemporaryDirectory(dir=BUILD) as temp:
         path = Path(temp) / (args.name + ".sqfs")
         with (subprocess.Popen(["sqfs2tar", "-r", ".", "-s", "-X", original],
@@ -131,7 +121,7 @@ def main():
             with (reader.stdout, writer.stdin,
                   tarfile.open(fileobj=reader.stdout, mode="r|") as src,
                   tarfile.open(fileobj=writer.stdin, mode="w|") as out):
-                count, size = bundle(src, out, args.scope)
+                count, size = bundle(src, out)
             if reader.wait() or writer.wait():
                 raise RuntimeError("Python image conversion failed")
         path.replace(BUILD / path.name)
