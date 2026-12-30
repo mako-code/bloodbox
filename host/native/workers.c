@@ -22,6 +22,7 @@ static struct {
     bb_page_job job_fn;
     void *job_context;
     int populate;
+    unsigned parked;
     pid_t tid[MAX_CPUS];
 } group = {
     .lock = PTHREAD_MUTEX_INITIALIZER,
@@ -29,7 +30,7 @@ static struct {
     .idle = PTHREAD_COND_INITIALIZER
 };
 _Static_assert(MAX_CPUS <= 32, "one pending bit per vCPU");
-static _Atomic int stopping, failed;
+static _Atomic int stopping, failed, holding;
 static _Thread_local struct kvm_run *volatile current;
 
 int bb_stopping(void) {
@@ -40,7 +41,7 @@ int bb_stopping(void) {
 // covers the race where it arrives immediately before entering the ioctl.
 static void kick(int signo) {
     (void)signo;
-    if (current && atomic_load(&stopping)) current->immediate_exit = 1;
+    if (current && (atomic_load(&stopping) || atomic_load(&holding))) current->immediate_exit = 1;
 }
 
 // The caller splits the two RAM banks before submitting a request.
@@ -244,6 +245,54 @@ static void interrupt_workers(uint32_t pending) {
     pid_t pid = getpid();
     for (unsigned id = 1; id <= group.ready; id++)
         if ((pending & (1u << id)) && tgkill(pid, group.tid[id], SIGUSR1)) _exit(125);
+}
+
+// Park the other vCPUs in the middle of a command. Unlike a pause this ends
+// no KVM_RUN loop for good and leaves a concurrent stop request alone.
+// Workers that have already left their loop count as parked. On -1 all of
+// them continue.
+int bb_hold_workers(void) {
+    struct timespec until;
+    if (clock_gettime(CLOCK_MONOTONIC, &until)) return -1;
+    atomic_store(&holding, 1);
+    interrupt_workers(UINT32_MAX);
+    pthread_mutex_lock(&group.lock);
+    int rc = 0;
+    for (unsigned i = 0; i < 10 && group.parked < (unsigned)__builtin_popcount(group.pending); i++) {
+        until.tv_nsec += 10000000;
+        if (until.tv_nsec >= 1000000000) {
+            until.tv_nsec -= 1000000000;
+            until.tv_sec++;
+        }
+        do {
+            rc = pthread_cond_clockwait(&group.idle, &group.lock, CLOCK_MONOTONIC, &until);
+        } while (!rc && group.parked < (unsigned)__builtin_popcount(group.pending));
+        if (rc) interrupt_workers(group.pending);
+    }
+    rc = group.parked < (unsigned)__builtin_popcount(group.pending) ? -1 : 0;
+    pthread_mutex_unlock(&group.lock);
+    if (rc) bb_release_workers();
+    return rc;
+}
+
+void bb_release_workers(void) {
+    pthread_mutex_lock(&group.lock);
+    atomic_store(&holding, 0);
+    pthread_cond_broadcast(&group.job);
+    pthread_mutex_unlock(&group.lock);
+}
+
+// Called by a worker outside KVM_RUN. Clear immediate_exit before the caller
+// looks for a stop request, so that a signal for it cannot get lost.
+void bb_hold_point(void) {
+    if (!atomic_load(&holding)) return;
+    pthread_mutex_lock(&group.lock);
+    group.parked++;
+    pthread_cond_signal(&group.idle);
+    while (atomic_load(&holding)) pthread_cond_wait(&group.job, &group.lock);
+    group.parked--;
+    pthread_mutex_unlock(&group.lock);
+    current->immediate_exit = 0;
 }
 
 int bb_pause_workers(void) {

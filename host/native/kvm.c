@@ -882,7 +882,16 @@ static void warm_ram(struct machine *m) {
     warm_clock = 0;
     if (m->late_us) {
         m->late_us = 0;
-        if (!bb_own_ram(m)) {
+        // Neither a vCPU nor the network thread may touch RAM meanwhile. A
+        // vCPU may need the device lock to get to its holding point.
+        int rc = m->count > 1 ? bb_hold_workers() : 0;
+        if (!rc) {
+            if (m->side) pthread_mutex_lock(&bb_device_lock);
+            rc = bb_own_ram(m);
+            if (m->side) pthread_mutex_unlock(&bb_device_lock);
+            if (m->count > 1) bb_release_workers();
+        }
+        if (!rc) {
             m->warm = 0;
             m->readahead_us += microseconds() - start;
             return;
@@ -1056,6 +1065,7 @@ int bb_run(struct machine *m, unsigned id) {
 #ifdef MADV_POPULATE_WRITE
         if (!id && boot_tick) sample_boot(m);
 #endif
+        if (id) bb_hold_point();
         if (m->count > 1 && bb_stopping()) return 0;
         int n = ioctl(v->fd, KVM_RUN, 0);
         v->pending_io = 0;
@@ -1263,9 +1273,8 @@ static int eager_restore(struct machine *m, const char *profile) {
     if (!forced && ((prefetch && !strcmp(prefetch, "0")) || bb_trained(m, m->side ? "" : profile))) return 0;
     unsigned long needed = 16 + m->size / (128 * MIB);
     if (!forced && (page_policy < 0 || (!page_policy && huge_frames < needed))) return 0;
-    // Decide about a larger copy when a command turns out to take long. Only
-    // one vCPU without a network can be stopped at any time to do this.
-    int late = !forced && m->count == 1 && !m->side && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
+    // Decide about a larger copy when a command turns out to take long.
+    int late = !forced && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
     if (late) m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
     data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : EAGER_LIMIT, m->extents);
     if (late && m->extents && data != SIZE_MAX && data > EAGER_LIMIT) {
