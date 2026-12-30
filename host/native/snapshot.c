@@ -38,7 +38,8 @@ struct cpu_state {
 // their old layout and a short header, with no reservation for unused cores.
 #define CPU_PREFIX 8
 struct checkpoint {
-    char magic[9];
+    char magic[8];
+    uint8_t recipe; // how a saved boot state was prepared, 0 in all others
     uint64_t ram;
     struct bb_artifacts files;
     int khz, terminal;
@@ -265,6 +266,12 @@ int bb_embedded_volume(struct machine *m) {
         m->drive[i].size = bytes;
     }
     return f.st_size == checkpoint_bytes(m) ? 0 : -1;
+}
+
+int bb_recipe(int fd) {
+    struct checkpoint s;
+    size_t n = offsetof(struct checkpoint, ram);
+    return pread(fd, &s, n, 0) == (ssize_t)n ? s.recipe : -1;
 }
 
 int bb_load(struct machine *m) {
@@ -1459,6 +1466,7 @@ static int write_image(struct machine *m, int fd, int incremental, const struct 
     struct checkpoint s;
     memset(&s, 0, header_size(m));
     memcpy(s.magic, "BLOOD006", 8);
+    s.recipe = m->recipe;
     s.ram = m->size;
     s.files = m->files;
     m->saved_bytes = 0;

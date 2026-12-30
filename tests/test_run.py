@@ -83,6 +83,28 @@ class BootState(unittest.TestCase):
             self.assertFalse(second.exec("test -e x")["ok"])
         self.assertEqual(Box.__init__.__kwdefaults__["boot"], "auto")
 
+    def test_boot_state_of_an_earlier_version_is_replaced(self):
+        path = ROOT / "state/.boot.alpine.71.1"
+        path.unlink(missing_ok=True)
+        self.addCleanup(path.unlink, missing_ok=True)
+
+        def launch():
+            with Box("alpine", memory=71) as vm:
+                self.assertTrue(vm.exec("true")["ok"])
+            return path.stat().st_ino
+
+        first = launch()
+        self.assertEqual(launch(), first)
+        with path.open("r+b") as f:
+            f.seek(8)  # the recipe follows the magic number
+            self.assertEqual(f.read(1), b"\x01")
+            f.seek(8)
+            f.write(b"\0")
+        launch()
+        with path.open("rb") as f:
+            f.seek(8)
+            self.assertEqual(f.read(1), b"\x01")
+
     def test_saved_boot_has_no_long_runs_of_zeroes(self):
         path = ROOT / "state/.boot.ubuntu.69.1"
         path.unlink(missing_ok=True)
