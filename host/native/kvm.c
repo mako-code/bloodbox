@@ -575,6 +575,12 @@ static int enter(struct machine *m, uint32_t ms) {
 
 #include "burst.h"
 
+// The space that the file takes, including blocks it shares with others.
+uint64_t bb_stored_bytes(const char *path) {
+    struct stat s;
+    return stat(path, &s) ? 0 : (uint64_t)s.st_blocks * 512;
+}
+
 int64_t bb_disk_size(const char *path) {
     int fd = bb_open_file(path);
     if (fd < 0) return -1;

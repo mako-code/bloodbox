@@ -2,10 +2,11 @@ import { Box, System, ToolError } from "../sdk/bloodbox.mjs"
 
 async function options() {
   await using vm = await Box.open("alpine", {allowHosts:["example.com"], limits:{cpus:0.5, memory:256},
-                                             boot:"cold", restore:"copy", mitigations:"off"})
+                                             boot:"cold", restore:"copy", mitigations:"off", remember:2048})
+  const remembered: boolean | undefined = (await vm.exec("make", {remember:true})).remembered
   // @ts-expect-error Only named policies are accepted.
   await using other = await Box.open("alpine", {mitigations:"on"})
-  return [vm, other]
+  return [vm, other, remembered]
 }
 
 async function borrow(vm: Box, system: System) {

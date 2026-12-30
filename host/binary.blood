@@ -11,7 +11,15 @@ fn binary_call(mut vm: Session, frame: [u8], mut buffer: Vec<u8>) -> Reply needs
     if req.base64 || req.stdin_base64 || !req.stdin.is_empty() || !req.data.is_empty() {
         return problem("supply the raw input only once")
     }
+    if req.remember { return problem("remember takes text input") }
     let body = frame[start..frame.len()]
+    follow_frame(mut vm, req.op, frame)
+    let reply = binary_tool(mut vm, req, body, mut buffer)
+    settle(mut vm, req.op, reply)
+    reply
+}
+
+fn binary_tool(mut vm: Session, req: Request, body: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
     if vm.system {
         if req.op == "port_io" { return port_io(mut vm, req, mut buffer, true, body) }
         if Kvm.port_mode() != 2 { return problem("system guest has a serial console and no tool agent") }
@@ -71,7 +79,10 @@ fn compact_call(mut vm: Session, frame: [u8], mut buffer: Vec<u8>) -> Reply need
     req.limit = std.bytes.load_u32_le(frame, 8).to_u64()
     req.offset = std.bytes.load_u64_le(frame, 12)
     req.capture = move capture
-    tool(mut vm, req, mut buffer)
+    follow(mut vm, req)
+    let reply = tool(mut vm, req, mut buffer)
+    settle(mut vm, req.op, reply)
+    reply
 }
 
 fn send_compact(response: Reply) -> i32 needs { Kvm } {

@@ -306,6 +306,33 @@ Each named checkpoint can be restored independently of earlier checkpoints. The 
 
 `ram_written_bytes` counts RAM writes issued by the VMM. It excludes CPU and device records, disk data and internal filesystem work. `reflink` records successful clone reuse. A missing predecessor, mismatched identity or unsupported filesystem triggers a fallback. `incremental=False` forces a fresh RAM save and drops inherited page hints. `track_changes=True` opts a fresh compatible VM into dirty logging for the next save. Check the returned `tracking` flag. Marking or trimming ends tracking. Write protection can slow the intervening workload. Measure the entire edit, save and restore cycle when deciding whether to enable it.
 
+## Remember slow commands
+
+Agents and test runs often start many VMs with the same steps: write a manifest, install packages, build. A VM with `remember=True` keeps the state after a slow command. A later VM that arrives at the same command by the same steps loads this state and gets the saved output.
+
+```python
+from bloodbox import Box
+
+with Box("node", memory=1024, allow_hosts=["registry.npmjs.org"], remember=True) as vm:
+    vm.write("package.json", '{"dependencies": {"is-odd": "3.0.1"}}')
+    result = vm.exec("npm install", remember=True, timeout_ms=110000)
+    print(result["remembered"], result["stdout"])  # True from the second run on
+```
+
+JavaScript takes the same two options: `Box.open("node", {remember:true})` and `vm.exec(command, {remember:true})`.
+
+The controller hashes the configuration of the VM and every later request that can change it, with all its input. The result belongs to this whole history, so a different file, command, variable or order runs the command again. Reading files and asking for information does not count. The history ends for the rest of the VM's life after a command that ran out of time, a rewind, a restore, a live process, an upload stream, a loopback connection and any other request the controller cannot repeat exactly. Commands then run as usual and nothing is kept.
+
+Mark a command only if an earlier result is as good as a new one:
+
+- **Network, time and random numbers are not part of the history.** A saved `npm install` returns the packages of that day. Pin versions, or leave the option out where fresh data matters.
+- **Effects outside the VM do not happen again.** Do not mark a command that publishes, deploys or sends something.
+- **Secrets stay on the host's disk.** The saved memory can contain variables, files and output of all earlier steps. The files are private to the operator, like every snapshot.
+
+Only commands that succeed and take at least a second are kept, because saving costs time too. The files `state/.step.*` belong to the current boot of the host and are not synced to the disk. The limit is 8 GiB, or the number of MiB in `remember=4096`. Each file counts with all its blocks, also those it shares with others. A new VM with the option removes the least recently used results above its limit. Remove the files to forget everything. A changed image or kernel runs the command again.
+
+`exec_bytes` cannot remember results, `exec` with `base64=True` can. The option needs Linux and a new agent VM without a snapshot, volume, private link or Docker. [Measurements](status.md#remembered-commands)
+
 ## Reduce first-use latency
 
 A cold branch can make its first request expensive when it faults in a compiler or large live heap. There are several independent controls.

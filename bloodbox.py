@@ -192,7 +192,7 @@ class Box:
                  checkpoints=None, prefetch=True, page_policy="auto", kernel=None, sparse_ram=None, link=None,
                  observe=True, disk_mode="auto", clock=None, page_reporting=None, burst_us=0,
                  seedable=False, ram_readahead=False, restore="auto", boot="auto", mitigations="auto",
-                 allow_hosts=None, limits=None, _link_side=0, _seed=None, _system=False, _boot_args="", _console="ttyS0", _port=None,
+                 allow_hosts=None, limits=None, remember=False, _link_side=0, _seed=None, _system=False, _boot_args="", _console="ttyS0", _port=None,
                  _copy_disk=False, _drives=(), _trace=None, _plan=None,
                  _cluster=False, _mac_seed=None):
         self.image = image
@@ -294,6 +294,12 @@ class Box:
         if mitigations not in ("auto", "off") or (mitigations == "off" and (
                 DARWIN or kernel or _system or snapshot is not None)):
             raise ValueError("mitigations takes auto, or off for a new Linux VM with the compact kernel")
+        if type(remember) not in (bool, int) or not 0 <= remember <= 1 << 20:
+            raise ValueError("remember takes a boolean or a limit in MiB")
+        if remember and (DARWIN or snapshot is not None or _seed is not None or seedable or _system or docker
+                         or volume is not None or link is not None):
+            raise ValueError("remember requires a new Linux agent VM without a snapshot, disk or link")
+        self.remember = remember
         self._lock = threading.RLock()
         self._attempt_active = False
         self._managed_points = []
@@ -372,6 +378,11 @@ class Box:
                 env["BLOODBOX_MITIGATIONS"] = mitigations
             if restore != "auto":
                 env["BLOODBOX_RESTORE"] = restore
+            if remember:
+                # Everything else that shapes the VM is known to the controller.
+                env["BLOODBOX_REMEMBER"] = json.dumps([sorted(self.allow_hosts or ()), self.clock], separators=(",", ":"))
+                if remember is not True:
+                    env["BLOODBOX_REMEMBER_MIB"] = str(remember)
             if self.disk_mode != "auto":
                 env["BLOODBOX_DISK_MODE"] = self.disk_mode
             if self.system:
@@ -722,7 +733,11 @@ class Box:
         return self.call(op, **self._command_fields(cmd, stdin, options))
 
     def exec(self, cmd=None, *, stdin=None, **options):
-        """A shell string or direct argv. Pass cwd relative to the workspace."""
+        """A shell string or direct argv. Pass cwd relative to the workspace.
+
+        In a VM opened with remember=True, the option remember=True loads the
+        saved result of a slow command that already ran after the same history.
+        """
         return self._invoke("exec", cmd, stdin, options)
 
     def exec_many(self, commands, *, stop_on_error=True, atomic=True, dry_run=False,

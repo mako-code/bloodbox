@@ -57,13 +57,18 @@ export class ToolError extends Error {
 function launch(image, options, templates) {
   const { snapshot, workspace, volume, docker, kernel, sparseRam, cpus = 1, memory, disk, checkpoints,
           prefetch = true, observe = true, pagePolicy = "auto", diskMode = "auto", clock, pageReporting,
-          ramReadahead = false, restore = "auto", boot = "auto", mitigations = "auto", allowHosts, limits } = options
+          ramReadahead = false, restore = "auto", boot = "auto", mitigations = "auto", allowHosts, limits,
+          remember = false } = options
   identifier(image)
   if (!["auto", "memory", "file"].includes(diskMode) || (diskMode !== "auto" && !volume))
     throw new TypeError("Use diskMode auto, or memory/file with a Linux volume")
   if (allowHosts !== undefined && (mac || docker || options[systemGuest] || !Array.isArray(allowHosts) ||
       !allowHosts.length || !allowHosts.every(h => typeof h === "string" && h)))
     throw new TypeError("allowHosts requires host names and an ordinary Linux agent")
+  if (!(typeof remember === "boolean" || (Number.isInteger(remember) && remember >= 1 && remember <= 1 << 20)))
+    throw new TypeError("remember takes a boolean or a limit in MiB")
+  if (remember && (mac || snapshot != null || options[inherited] || options.seedable || options[systemGuest] || docker || volume))
+    throw new TypeError("remember requires a new Linux agent VM without a snapshot or disk")
   const scope = limits === undefined ? [] : scoped(limits)
   if (!["auto","off"].includes(mitigations) ||
       (mitigations === "off" && (mac || kernel || options[systemGuest] || (snapshot != null))))
@@ -138,6 +143,11 @@ function launch(image, options, templates) {
     if (workspace != null) env.BLOODBOX_WORKSPACE = identifier(workspace)
     if (volume != null) env.BLOODBOX_VOLUME = identifier(volume)
     if (diskMode !== "auto") env.BLOODBOX_DISK_MODE = diskMode
+    if (remember) {
+      // Everything else that shapes the VM is known to the controller.
+      env.BLOODBOX_REMEMBER = JSON.stringify([[...allowHosts ?? []].sort(), env.BLOODBOX_CLOCK])
+      if (remember !== true) env.BLOODBOX_REMEMBER_MIB = String(remember)
+    }
     if (docker) {
       if (image !== "docker" || docker !== true) throw new TypeError("Docker requires the docker image")
       env.BLOODBOX_DOCKER = "1"
@@ -181,7 +191,7 @@ function scoped(limits) {
 // Capture configuration only. A long-lived template must not retain
 // the source controller, any pending requests or its process handles.
 function opener(Controller, image, options) {
-  const config = mac ? {checkpoints:true, docker:options.docker} : {...options, snapshot:undefined, seedable:false}
+  const config = mac ? {checkpoints:true, docker:options.docker} : {...options, snapshot:undefined, seedable:false, remember:false}
   const first = config[systemGuest] ? config.volume : image
   return seed => Controller.open(first, {...config, burstUs:seed.trace === undefined ? config.burstUs : 0,
                                           [inherited]:seed})
