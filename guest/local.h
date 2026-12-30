@@ -39,8 +39,8 @@ static int loopback_connect(uint16_t port, int64_t end) {
         int rc = connect(fd, (struct sockaddr *)&dst, sizeof dst) ? errno : 0;
         if (rc == EINPROGRESS) {
             struct pollfd p = {fd, POLLOUT, 0};
-            int64_t left = end - now_ms();
-            int ready = left > 0 ? poll(&p, 1, (int)left) : 0;
+            int64_t left = remaining(end);
+            int ready = left > 0 ? poll_for(&p, 1, left) : 0;
             socklen_t len = sizeof rc;
             if (ready > 0) {
                 if (getsockopt(fd, SOL_SOCKET, SO_ERROR, &rc, &len)) rc = errno;
@@ -59,7 +59,7 @@ static int loopback_connect(uint16_t port, int64_t end) {
             else return fd;
         }
         close(fd);
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left <= 0) { errno = ETIMEDOUT; return -1; }
         if (rc != ECONNREFUSED && rc != EINTR) { errno = rc; return -1; }
         usleep(left < 5 ? (useconds_t)left * 1000 : 5000);
@@ -79,10 +79,10 @@ static void loopback_io(void) {
             shutdown(fd, SHUT_WR);
             shut = 1;
         }
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left <= 0) { rc = ETIMEDOUT; break; }
         struct pollfd p = {fd, POLLIN | (shut ? 0 : POLLOUT), 0};
-        int ready = poll(&p, 1, (int)left);
+        int ready = poll_for(&p, 1, left);
         if (!ready) { rc = ETIMEDOUT; break; }
         if (ready < 0 && errno == EINTR) continue;
         if (ready < 0) { rc = errno; break; }
@@ -173,9 +173,9 @@ static int stream_pump(struct guest_stream *s, unsigned mode) {
         // Never consume an extra byte to detect truncation. Return the
         // accepted prefix so a caller can pump both directions under load.
         if (r->out_len == b->limit) break;
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         struct pollfd p = {s->fd, (want_read ? POLLIN : 0) | (want_write ? POLLOUT : 0), 0};
-        int ready = poll(&p, 1, left > 0 ? (int)left : 0);
+        int ready = poll_for(&p, 1, left);
         if (!ready) break;
         if (ready < 0 && errno == EINTR) {
             if (now_ms() >= end) break;

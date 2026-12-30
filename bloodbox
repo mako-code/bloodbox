@@ -1,9 +1,22 @@
 #!/usr/bin/env bash
 set -eu
-root=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 if [[ $OSTYPE == darwin* ]]; then
     exec "$root/macos/build/bloodbox" "$@"
 fi
+limited=()
+limit() {
+    # Everything the VM process uses counts, in a systemd scope of its own.
+    [[ ${#limited[@]} -gt 0 ]] || limited=(systemd-run --user --scope --quiet --collect)
+    if [[ $1 == --limit-cpus && $2 =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+        limited+=(-p "CPUQuota=$(awk -v n="$2" 'BEGIN { printf "%d", n * 100 < 1 ? 1 : n * 100 + 0.5 }')%")
+    elif [[ $1 == --limit-memory && $2 =~ ^[0-9]+$ ]] && (( $2 >= 32 )); then
+        limited+=(-p "MemoryMax=$2M" -p MemorySwapMax=0)
+    else
+        echo "bloodbox: $1 takes host CPUs or at least 32 MiB" >&2
+        exit 2
+    fi
+}
 if [[ ${1:-} == pack ]]; then
     shift
     exec "$root/scripts/workspace.sh" "$@"
@@ -16,5 +29,123 @@ case ${1:-} in
     kernel|system|volume|snapshot|cluster|images|tune|--help|-h)
         exec python3 -I "$root/scripts/manage.py" "$@" ;;
 esac
+if [[ ${1:-} == run ]]; then
+    shift
+    extra=
+    patch=
+    network=()
+    usage() {
+        cat >&2 <<'EOF'
+usage: bloodbox run [OPTIONS] IMAGE 'COMMAND'
+       bloodbox run [OPTIONS] IMAGE -- PROGRAM [ARG...]
+
+  --memory MIB       guest RAM
+  --cpus N           virtual CPUs
+  --timeout SECONDS  stop the command and exit with 124
+  --workspace NAME   start from a packed workspace
+  --volume NAME      attach a private copy of a data volume at /data
+  --kernel NAME      boot a named kernel profile
+  --env NAME=VALUE   set a guest variable, may be repeated
+  --cwd PATH         directory below /workspace
+  -i, --stdin        pass standard input to the command
+  --cold             run the kernel startup again instead of a cached boot
+  --no-mitigations   faster system calls without CPU attack mitigations
+                     inside the guest, the host keeps its own
+  --allow HOST       permit HTTP(S) to this host through a proxy, may be
+                     repeated (HOST, *.HOST, HOST:PORT)
+  --network-log FILE append the proxy's decisions as JSON lines
+  --limit-cpus N     cap host CPU time, such as 0.5 for half a CPU
+  --limit-memory MIB cap host memory of the whole VM process
+  --save NAME        keep the VM as a snapshot after the command ends
+  --patch FILE       write the changes in /workspace as a Git patch
+EOF
+        exit 2
+    }
+    while [[ ${1:-} == -* ]]; do
+        case $1 in
+            -i|--stdin) export BLOODBOX_RUN_STDIN=1; shift; continue ;;
+            --cold) export BLOODBOX_BOOT=cold; shift; continue ;;
+            --no-mitigations) export BLOODBOX_MITIGATIONS=off; shift; continue ;;
+            --*=*) flag=${1%%=*}; value=${1#*=}; shift; set -- "$flag" "$value" "$@" ;;
+        esac
+        [[ $# -ge 2 && -n $2 ]] || usage
+        case $1 in
+            --memory) export BLOODBOX_MEMORY_MIB=$2 ;;
+            --cpus) export BLOODBOX_CPUS=$2 ;;
+            --timeout) export BLOODBOX_RUN_TIMEOUT=$2 ;;
+            --workspace) export BLOODBOX_WORKSPACE=$2 ;;
+            --volume) export BLOODBOX_VOLUME=$2 ;;
+            --kernel) export BLOODBOX_KERNEL=$2 ;;
+            --cwd) export BLOODBOX_RUN_CWD=$2 ;;
+            --allow) network+=(--allow "$2") ;;
+            --limit-cpus|--limit-memory) limit "$1" "$2" ;;
+            --save) export BLOODBOX_RUN_SAVE=$2 ;;
+            --patch) patch=$(realpath -m -- "$2") ;;
+            --network-log) network+=(--log "$(realpath -m -- "$2")") ;;
+            --env)
+                [[ $2 == [!=]*=* && $2 != *$'\n'* ]] || usage
+                extra+=${extra:+$'\n'}$2 ;;
+            *) usage ;;
+        esac
+        shift 2
+    done
+    [[ $# -ge 2 ]] || usage
+    export BLOODBOX_RUN_ENV=$extra
+    cd "$root"
+    command=(${limited[@]+"${limited[@]}" --} build/bloodbox run "$@")
+    if [[ ${#network[@]} -gt 0 ]]; then
+        command=(python3 -I sdk/egress.py "${network[@]}" -- "${command[@]}")
+    fi
+    [[ -n $patch ]] || exec "${command[@]}"
+    # The guest never writes to the host. Read its files from a checkpoint in
+    # a second, disposable VM and leave applying the patch to the operator.
+    [[ ! -e $patch ]] || { echo "bloodbox run: $patch already exists" >&2; exit 2; }
+    name=${BLOODBOX_RUN_SAVE:-}
+    if [[ -z $name ]]; then
+        name=patch-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')
+        export BLOODBOX_RUN_SAVE=$name BLOODBOX_RUN_SYNC=0
+        trap 'python3 -I scripts/manage.py snapshot delete "$1" "$name" >/dev/null 2>&1 || true' EXIT
+    fi
+    status=0
+    "${command[@]}" || status=$?
+    set -- "$1" "$name"
+    filter=()
+    [[ -z ${BLOODBOX_MEMORY_MIB:-} ]] || filter+=(--memory "$BLOODBOX_MEMORY_MIB")
+    [[ -z ${BLOODBOX_CPUS:-} ]] || filter+=(--cpus "$BLOODBOX_CPUS")
+    if (set -C; umask 077; python3 -I scripts/manage.py snapshot diff "$@" ${filter[@]+"${filter[@]}"} >"$patch"); then
+        exit "$status"
+    fi
+    rm -f -- "$patch"
+    echo "bloodbox run: no patch was written" >&2
+    [[ $status != 0 ]] || status=1
+    exit "$status"
+fi
+# Network options of an MCP session come first, before the image name.
+if [[ ${1:-} == mcp ]]; then
+    shift
+    network=()
+    front=()
+    caps=()
+    while [[ ${1:-} == --allow || ${1:-} == --network-log || ${1:-} == --forks ||
+          ${1:-} == --patch || ${1:-} == --limit-cpus || ${1:-} == --limit-memory ]]; do
+        [[ $# -ge 2 && -n $2 ]] || { echo "bloodbox mcp: $1 requires a value" >&2; exit 2; }
+        if [[ $1 == --forks ]]; then front+=("--forks=$2")
+        elif [[ $1 == --limit-* ]]; then limit "$1" "$2"; caps+=("$1=$2")
+        elif [[ $1 == --patch ]]; then front+=(--patch "$(realpath -m -- "$2")")
+        elif [[ $1 == --allow ]]; then network+=(--allow "$2"); else network+=(--log "$(realpath -m -- "$2")"); fi
+        shift 2
+    done
+    cd "$root"
+    if [[ ${#front[@]} -gt 0 ]]; then
+        [[ " ${network[*]-} " != *" --log "* ]] ||
+            { echo "bloodbox mcp: --network-log does not support --forks or --patch" >&2; exit 2; }
+        exec python3 -I sdk/mcp.py "${front[@]}" ${caps[@]+"${caps[@]}"} ${network[@]+"${network[@]}"} "$@"
+    fi
+    command=(${limited[@]+"${limited[@]}" --} build/bloodbox mcp "$@")
+    if [[ ${#network[@]} -gt 0 ]]; then
+        exec python3 -I sdk/egress.py "${network[@]}" -- "${command[@]}"
+    fi
+    exec "${command[@]}"
+fi
 cd "$root"
 exec build/bloodbox "$@"

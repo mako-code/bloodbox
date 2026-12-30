@@ -133,7 +133,7 @@ fn command_results(mut vm: Session, req: Request, done: Completion, limit: u64,
 }
 
 fn exec_many(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
-    if !vm.running || vm.paused || Kvm.terminal() != 0 || (req.atomic && vm.side != 0) {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 || (req.atomic && has_peers(vm)) {
         return problem("groups need a running agent without a terminal, rollback excludes links")
     }
     let trial = req.op == "trial"

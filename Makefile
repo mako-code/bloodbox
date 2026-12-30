@@ -215,6 +215,21 @@ check: build/bloodbox
 	cd host && $(BLOOD) test && $(BLOOD) lint
 	cc -Wall -Wextra -Werror -fsyntax-only host/native/*.c
 
+# Hostile input for device emulation and the request scanner, without KVM.
+.PHONY: fuzz fast-test
+FUZZ_CASES ?= 100000
+FUZZ_SEED ?= 1
+FUZZED := $(addprefix host/native/,virtio.c hvc.c port.c balloon.c watch.c console.c)
+build/fuzz: tests/fuzz.c $(FUZZED) host/native/link.c $(wildcard host/native/*.h) | build
+	gcc -std=gnu11 -g -O1 -Wall -Wextra -Werror -fno-omit-frame-pointer -fsanitize=address,undefined \
+		-fno-sanitize-recover=all -Wl,--wrap=ioctl -o $@ tests/fuzz.c $(FUZZED) -pthread
+fuzz: build/fuzz
+	build/fuzz $(FUZZ_SEED) $(FUZZ_CASES)
+
+# The Python and JavaScript tests in parallel, on private copies of the tree.
+fast-test: all check
+	python3 scripts/test.py $(TEST_ARGS)
+
 doctor: all
 	build/bloodbox doctor alpine
 	build/bloodbox doctor ubuntu

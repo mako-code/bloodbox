@@ -125,7 +125,7 @@ static void terminal_io(void) {
             terminal_close();
             return;
         }
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left <= 0 || (r->out_len && r->accepted == b->length)) break;
         short events = POLLIN;
         if (r->accepted < b->length && !term.exited) events |= POLLOUT;
@@ -134,7 +134,7 @@ static void terminal_io(void) {
             {term.exited ? -1 : term.event, POLLIN, 0},
         };
         if (fds[1].fd < 0 && left > 1) left = 1;
-        if (poll(fds, 2, left) < 0 && errno != EINTR) goto failed;
+        if (poll_for(fds, 2, left) < 0 && errno != EINTR) goto failed;
     }
     r->flags = BB_TTY_ACTIVE;
     return;

@@ -59,7 +59,9 @@ fn configure_tools(mut vm: Session, selection: str) -> bool {
             if !valid_name(tool) || !selected.insert(tool.clone()) { return false }
         }
     }
-    let all = catalog()
+    let all = if vm.side == 35 {
+        catalog().replace("in the offline VM.", "in the VM. Only HTTP and HTTPS to hosts chosen by the operator work, through the proxy in the environment. An undo closes all connections.")
+    } else { catalog() }
     let items = std.json.Cursor.new(all).field("tools") ?? return false
     let visible = r#"{"tools":["#
     loop {
@@ -283,6 +285,21 @@ fn tool_text(move r: Reply) -> str {
     })
 }
 
+// A trusted controller with several VMs speaks MCP itself and hands over
+// single calls. Arguments pass through the same checks as a direct session.
+fn model(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+    if req.op == "model_tools" {
+        if vm.initialized || !configure_tools(mut vm, req.source) {
+            return problem("use a list of distinct supported tools, once per VM")
+        }
+        vm.initialized = true
+        Kvm.watch_mcp()
+        return Reply { ok: true, stdout: vm.model_catalog.clone() }
+    }
+    if !vm.initialized { return problem("select the tools first") }
+    Reply { ok: true, stdout: mcp(mut vm, std.bytes.of_str(req.source), mut buffer) }
+}
+
 fn mcp(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> str needs { Kvm } {
     let cursor = std.json.Cursor.new(line)
     let doc = std.json.Cursor.next_doc(mut cursor) ?? return rpc_error("null", -32700, "Invalid JSON")
@@ -320,6 +337,7 @@ fn mcp(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> str needs { Kvm } {
         }
     }
     req.op = name
+    Kvm.begin_call(std.bytes.of_str(id))
     let start = std.perf.now_ns()
     let ready = if vm.system { wait_service(mut vm, mut buffer) } else { Reply { ok: true } }
     let response = if !ready.ok { move ready }
@@ -330,6 +348,8 @@ fn mcp(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> str needs { Kvm } {
     if response.ok && req.op == "mark" { vm.model_mark = true }
     if response.ok && req.op == "unmark" { vm.model_mark = false }
     response.elapsed_us = (std.perf.now_ns() - start) / 1000
+    // The client has stopped waiting. A late response would be an error.
+    if Kvm.cancelled() != 0 { return "" }
     let bad = !response.ok
     let text = std.json.encode(tool_text(move response))
     rpc_result(id, "{\"content\":[{\"type\":\"text\",\"text\":$text}],\"isError\":$bad}")

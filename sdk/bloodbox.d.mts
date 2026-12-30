@@ -13,6 +13,14 @@ export type ImageOptions = {
   observe?: boolean
   clock?: "active" | "wall"
   pagePolicy?: "auto" | "small" | "huge"
+  restore?: "auto" | "copy" | "shared"
+  boot?: "auto" | "cold"
+  /** "off" speeds up guest system calls and removes the guest kernel's CPU attack mitigations. */
+  mitigations?: "auto" | "off"
+  /** Permit HTTP(S) to these hosts through a proxy: host, *.host, host:port. Linux only. */
+  allowHosts?: readonly string[]
+  /** Host limits for the VM process, in a systemd user scope: host CPUs and MiB. Linux only. */
+  limits?: {cpus?: number, memory?: number}
   ramReadahead?: boolean
   seedable?: boolean
   pageReporting?: boolean
@@ -202,7 +210,7 @@ export type VMInfo = {
   launch_hint_us?: number
   launch_hint_kib?: number
   private_disk?: boolean
-  link_side?: 0 | 1 | 2
+  link_side?: number
   rx_packets?: number
   tx_packets?: number
   dropped_packets?: number
@@ -495,7 +503,7 @@ export type SystemInfo = {
   private_disk: boolean
   prefetch: boolean
   network: boolean
-  link_side: 0 | 1 | 2
+  link_side: number
   rx_packets: number
   tx_packets: number
   dropped_packets: number

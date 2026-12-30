@@ -25,7 +25,13 @@ extern service Kvm {
              project: std.ffi.CStr, project_len: u64, volume: std.ffi.CStr,
              drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
              system: i32, direct: i32, cycle: i32, hvc: i32, port: i32) -> i32 = "bb_start"
+    fn pristine(enabled: i32) = "bb_pristine"
+    fn cache_boot(path: std.ffi.CStr) -> i32 = "bb_cache_boot"
     fn stop() = "bb_stop"
+    fn watch_mcp() = "bb_watch_mcp"
+    fn begin_call(id: [u8]) = "bb_begin_call"
+    fn cancelled() -> i32 = "bb_cancelled"
+    fn input(mut chunk: [u8]) -> i32 = "bb_input"
     fn terminal() -> i32 = "bb_terminal"
     fn share_code() -> i32 = "bb_share_code"
     fn shared_code() -> u32 = "bb_shared_code"
@@ -113,6 +119,8 @@ struct Session {
     running: bool = false
     paused: bool = false
     initialized: bool = false
+    warm_boot: bool = false
+    mitigations: bool = true
     model_mark: bool = false
     model_tools: Set<str> = Set.new<str>()
     model_catalog: str = ""
@@ -159,6 +167,10 @@ fn balloon(vm: Session, target: Option<u64>) -> Reply needs { Kvm } {
     Reply { ok: true, balloon: balloon_info(vm) }
 }
 
+// Address 35 is a lone guest with an allowlisting proxy. No other VM can
+// observe its past, so it can rewind by itself. Peers need a group for that.
+fn has_peers(vm: Session) -> bool { vm.side > 0 && vm.side != 35 }
+
 fn snap_path(vm: Session, name: str) -> str {
     let cpu = if vm.cpus > 1 { "+${vm.cpus}" } else { "" }
     if vm.docker { cpu.push("+docker") }
@@ -178,7 +190,28 @@ fn profile_path(vm: Session) -> str {
 }
 
 fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
-    start_machine(mut vm, name, 0)
+    if !name.is_empty() || !vm.warm_boot { return start_machine(mut vm, name, 0) }
+    // Memory holds a small guest's complete boot state. Load it instead of
+    // running the same kernel startup again. The checkpoint header binds it
+    // to the exact kernel, initrd, image and project files.
+    let path = boot_path(vm)
+    Kvm.pristine(1)
+    let loaded = start_from_path(mut vm, path, 0)
+    Kvm.pristine(0)
+    if loaded.ok { return loaded }
+    let reply = start_from_path(mut vm, "", 0)
+    if reply.ok {
+        let rc = provide { std.mem.Arena } { Kvm.cache_boot(std.ffi.CStr.from_str(path) ?? c"") }
+        if rc == -2 { return start_from_path(mut vm, "", 0) }
+    }
+    reply
+}
+
+fn boot_path(vm: Session) -> str {
+    let project = if vm.project.is_empty() { "" } else { ".${vm.project}" }
+    let net = if vm.side > 0 { "+n${vm.side}" } else { "" }
+    let open = if vm.mitigations { "" } else { "+open" }
+    "state/.boot.${vm.image}.${vm.memory}.${vm.cpus}${net}${open}${project}"
 }
 
 fn start_machine(mut vm: Session, name: str, cycle: i32) -> Reply needs { Kvm } {
@@ -234,6 +267,9 @@ fn start_from_path(mut vm: Session, path: str, cycle: i32) -> Reply needs { Kvm 
             if vm.debug { args.push(" console=ttyS0,115200") }
             else { args.push(" quiet loglevel=0 8250.nr_uarts=0") }
         }
+        // The host keeps its own protections. This gives up only the barrier
+        // between a guest process and its guest kernel.
+        if !vm.mitigations { args.push(" mitigations=off") }
         if vm.side > 0 { args.push(" bb_link=${vm.side} net.ifnames=0") }
         // Stock kernels and linked guests handle frequent Virtio interrupts.
         // Let those guests discover the I/O APIC even with only one vCPU.
@@ -381,7 +417,7 @@ fn memory_checkpoint(mut vm: Session, op: str) -> Reply needs { Kvm } {
 // snapshot copies the current VM state without copying any rollback stack.
 fn savepoint(mut vm: Session, op: str, ticket: u64) -> Reply needs { Kvm } {
     if !vm.running || vm.paused { return problem("resume the VM before using savepoints") }
-    if vm.side > 0 || Kvm.linked() != 0 { return problem("use a coordinated checkpoint for linked VMs") }
+    if has_peers(vm) { return problem("use a coordinated checkpoint for linked VMs") }
     if ticket > 2147483647 || (op == "savepoint") != (ticket == 0) {
         return problem("only rollback and release require a positive savepoint ticket")
     }

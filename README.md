@@ -33,7 +33,7 @@ make
 ./bloodbox run ubuntu 'id && cat /etc/os-release'
 ```
 
-The first build downloads and verifies the compiler, kernel sources and root filesystems. The default guest has **1 vCPU and 64 MiB of RAM**, a private writable overlay and guest loopback. It has no network card or host mounts. `run` returns the guest exit code and discards the VM.
+The first build downloads and verifies the compiler, kernel sources and root filesystems. The default guest has **1 vCPU and 64 MiB of RAM**, a private writable overlay and guest loopback. It has no host mounts, and no network unless you [allow single hosts](docs/network.md). `run` returns the guest exit code and discards the VM.
 
 ### macOS · Apple silicon
 
@@ -88,6 +88,8 @@ The operator controls VM lifetime and snapshot publication. Tools such as `exec`
 | --- | --- |
 | Keep a compiler, shell or language server warm | [Python, asyncio, Node, Bun and TypeScript](docs/agents.md#clients) or [JSON Lines](docs/agents.md#requests-and-errors) |
 | Try an edit and undo a failed check | [Checked changes](docs/agents.md#inspect-and-edit-a-workspace) and [nested savepoints](docs/checkpoints.md#nested-savepoints) |
+| Install packages without opening the network | [An allowlist of hosts](docs/network.md) |
+| Let the model try fixes in copies of its VM | [MCP forks](docs/agents.md#let-the-model-fork-its-vm) and [patch export](docs/agents.md#get-the-edits-back) |
 | Evaluate many candidates from the same state | [Templates and pools](docs/checkpoints.md#prepare-many-independent-evaluations) or [reusable sessions](docs/checkpoints.md#reusable-sessions) |
 | Pause a task and return later | [Durable snapshots](docs/checkpoints.md#durable-snapshots) and [live processes](docs/agents.md#live-processes) |
 | Run a full OS, Docker or connected VMs | [Cloud images](docs/cloud.md), [Docker in a guest](docs/machines.md#run-docker-inside-the-guest) and [private clusters](docs/machines.md#checkpoint-a-private-cluster) |
@@ -105,7 +107,7 @@ In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPY
 
 Launch and restore end at the first verified shell output. PSS measures the resident memory attributed to the VM processes.
 
-The 29 December 2026 run used local images and 20 launches per runtime and image. It predates the latest SDK and savepoint changes. Guest kernels, networking and durability settings vary between runtimes.
+The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of the current tree against Cloud Hypervisor and Firecracker measured launches of 22.4 and 22.5 ms and an idle PSS of 20.8 and 23.7 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
 
 [Method and raw data](bench/README.md) · [Python, Node and GCC](bench/results/developer.md) · [M5 Max results](macos/bench/results/README.md) · [Engineering report](docs/status.md)
 

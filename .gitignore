@@ -40,3 +40,7 @@ __pycache__/
 *.key
 *.p12
 *.pfx
+
+# Editable installs
+/*.egg-info/
+node_modules/

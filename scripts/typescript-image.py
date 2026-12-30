@@ -64,7 +64,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=BUILD) as temp:
         path = Path(temp) / "typescript.sqfs"
         with subprocess.Popen(["mksquashfs", "-", path, "-tar", "-noappend", "-no-progress",
-                               "-comp", "zstd", "-b", "32768", "-processors", "4", "-no-xattrs",
+                               "-comp", "lz4", "-Xhc", "-b", "32768", "-processors", "4", "-no-xattrs",
                                "-mkfs-time", "0"], stdin=subprocess.PIPE) as proc:
             with proc.stdin:
                 bundle(alpine, tsc, proc.stdin)

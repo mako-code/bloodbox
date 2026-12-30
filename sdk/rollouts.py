@@ -82,7 +82,7 @@ class Rollouts:
     def __init__(self, source, size, language, warmup, timeout_ms):
         if type(size) is not int or not 1 <= size <= 256:
             raise ValueError("use between 1 and 256 workers")
-        if (source.system and not source.service) or source.link_side:
+        if (source.system and not source.service) or (source.link_side and not source.allow_hosts):
             raise ValueError("rollouts require a ready agent and no private links")
         if language not in _LANGUAGES:
             raise ValueError("use exec, shell, python, javascript or steps")
@@ -117,7 +117,7 @@ class Rollouts:
             pass
 
     def _prepare(self):
-        vm = self._seed.branch()
+        vm = self._seed._worker()
         try:
             state = vm.info()
             if vm.system and (state.get("serial_port") != "agent" or not state["port_connected"]):

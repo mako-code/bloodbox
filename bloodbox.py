@@ -15,6 +15,7 @@ import sys
 import threading
 import time
 
+from sdk import seals
 from sdk.asynchronous import AsyncBox, AsyncSystem, AsyncTemplate
 from sdk.serial import Console, Halt, Serial
 from sdk.pools import Pool, AsyncPool
@@ -57,8 +58,16 @@ class Attempt:
         self._commit = True
 
 
+def _launch():
+    """The bloodbox command of an installed checkout."""
+    launcher = ROOT / "bloodbox"
+    if not (ROOT / "build").is_dir() or not launcher.is_file():
+        sys.exit("bloodbox: install from a prepared checkout with pip install -e, after make")
+    os.execv(launcher, [str(launcher), *sys.argv[1:]])
+
+
 def _seals():
-    return fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL
+    return seals.ALL
 
 
 def _memfd(purpose):
@@ -182,14 +191,28 @@ class Box:
                  cpus=1, disk=None, docker=False, volume=None, transport="auto",
                  checkpoints=None, prefetch=True, page_policy="auto", kernel=None, sparse_ram=None, link=None,
                  observe=True, disk_mode="auto", clock=None, page_reporting=None, burst_us=0,
-                 seedable=False, ram_readahead=False,
-                 _link_side=0, _seed=None, _system=False, _boot_args="", _console="ttyS0", _port=None,
+                 seedable=False, ram_readahead=False, restore="auto", boot="auto", mitigations="auto",
+                 allow_hosts=None, limits=None, _link_side=0, _seed=None, _system=False, _boot_args="", _console="ttyS0", _port=None,
                  _copy_disk=False, _drives=(), _trace=None, _plan=None,
                  _cluster=False, _mac_seed=None):
         self.image = image
+        from sdk.limits import check
+        self.limits = check(limits)
         if link is not None and (not isinstance(link, Endpoint) or _link_side not in (0, link.side)):
             raise ValueError("supply the matching endpoint of a private Link")
         self.link_side = link.side if link is not None else _link_side
+        self.allow_hosts = None
+        self._log_fd = None
+        if allow_hosts is not None:
+            from sdk.egress import Rules, SIDE
+            if (sys.platform != "linux" or link is not None or _system or docker
+                    or _link_side not in (0, SIDE)):
+                raise ValueError("allow_hosts requires an ordinary Linux agent without a private link")
+            if isinstance(allow_hosts, str) or not allow_hosts:
+                raise ValueError("allow_hosts requires a non-empty list of host names")
+            self.allow_hosts = tuple(allow_hosts)
+            Rules(self.allow_hosts)
+            self.link_side = SIDE
         if type(seedable) is not bool:
             raise ValueError("seedable must be a boolean")
         if seedable and (sys.platform != "linux" or self.link_side or _system or _seed is not None
@@ -198,7 +221,7 @@ class Box:
             raise ValueError("seedable requires a fresh Linux agent VM without links, volumes, "
                              "sparse slots or forced huge pages")
         self._seed_ram_fd = None
-        if (type(self.link_side) is not int or not 0 <= self.link_side <= 34
+        if (type(self.link_side) is not int or not 0 <= self.link_side <= 35
                 or (self.link_side and (sys.platform != "linux" or docker
                     or (memory is not None and (type(memory) is not int or memory < 64))))):
             raise ValueError("private links use ordinary Linux guests with at least 64 MiB")
@@ -263,6 +286,14 @@ class Box:
         if page_policy not in ("auto", "huge", "small") or (DARWIN and page_policy != "auto"):
             raise ValueError("use auto, or huge/small on Linux KVM")
         self.page_policy = page_policy
+        if restore not in ("auto", "copy", "shared") or (DARWIN and restore != "auto"):
+            raise ValueError("use auto, or copy/shared on Linux KVM")
+        self.restore_policy = restore
+        if boot not in ("auto", "cold") or (DARWIN and boot != "auto"):
+            raise ValueError("use auto, or cold on Linux KVM")
+        if mitigations not in ("auto", "off") or (mitigations == "off" and (
+                DARWIN or kernel or _system or snapshot is not None)):
+            raise ValueError("mitigations takes auto, or off for a new Linux VM with the compact kernel")
         self._lock = threading.RLock()
         self._attempt_active = False
         self._managed_points = []
@@ -289,7 +320,7 @@ class Box:
                                or self.link_side or volume or self.system))):
             raise ValueError("burst_us requires 0 or 1–128 on a one-vCPU Linux shared agent without a link or disk")
         self.burst_us = burst_us
-        self._rpc = rpc_fd = link_fd = None
+        self._rpc = rpc_fd = link_fd = outer = self._proxy = None
         env = {}
         descriptors = []
         if _mac_seed is not None and not DARWIN:
@@ -335,6 +366,12 @@ class Box:
                 env["BLOODBOX_OBSERVE"] = "0"
             if page_policy != "auto":
                 env["BLOODBOX_PAGE_MODE"] = page_policy
+            if boot != "auto":
+                env["BLOODBOX_BOOT"] = boot
+            if mitigations != "auto":
+                env["BLOODBOX_MITIGATIONS"] = mitigations
+            if restore != "auto":
+                env["BLOODBOX_RESTORE"] = restore
             if self.disk_mode != "auto":
                 env["BLOODBOX_DISK_MODE"] = self.disk_mode
             if self.system:
@@ -386,12 +423,31 @@ class Box:
                 self._rpc = Channel(rpc_fd)
                 descriptors.append(rpc_fd)
                 env["BLOODBOX_SHM_FD"] = str(rpc_fd)
+            if self.allow_hosts is not None:
+                from sdk import egress
+                self._log_fd = _memfd("network-log")
+                inner, outer = egress._pair()
+                link_fd = inner.detach()
+                descriptors.append(link_fd)
+                env["BLOODBOX_LINK_FD"] = str(link_fd)
+            if self.limits:
+                from sdk.limits import environment, wrap
+                command = wrap(self.limits, command)
+                env.update(environment(self.limits))
             self.process = subprocess.Popen(
                 command, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 env=env, pass_fds=descriptors,
             )
+            if outer is not None:
+                try:
+                    self._proxy = egress.attach(self.allow_hosts, self._log_fd, outer.fileno(), self.process.pid)
+                except BaseException:
+                    self.process.kill()
+                    self.process.communicate()
+                    raise
         except BaseException:
             self._drop_seed_ram()
+            self._drop_log()
             if self._rpc is not None:
                 self._rpc.close()
             if self._channel is not None:
@@ -402,6 +458,8 @@ class Box:
         finally:
             if link_fd is not None:
                 os.close(link_fd)
+            if outer is not None:
+                outer.close()
             if rpc_fd is not None:
                 os.close(rpc_fd)
             if remote is not None:
@@ -1344,7 +1402,7 @@ class Box:
             raise ValueError(f"{op} cannot publish state during a pool probe")
         socket.send_fds(self._channel, [opcode], [fd])
         result = self._checked_locked(op, **args)
-        if fcntl.fcntl(fd, fcntl.F_GET_SEALS) & _seals() != _seals():
+        if fcntl.fcntl(fd, seals.GET) & _seals() != _seals():
             raise RuntimeError("unsealed memory file")
         return result
 
@@ -1372,7 +1430,7 @@ class Box:
                 if not n:
                     raise OSError("short memory file write")
                 view = view[n:]
-            fcntl.fcntl(fd, fcntl.F_ADD_SEALS, _seals())
+            fcntl.fcntl(fd, seals.ADD, _seals())
             return self._send_fd(fd, b"P", "put", path=path, max_bytes=max_bytes)
         finally:
             os.close(fd)
@@ -1414,7 +1472,7 @@ class Box:
                     or info.st_uid != os.geteuid()):
                 raise ValueError("expected a private, sealed memory file")
             try:
-                sealed = fcntl.fcntl(fd, fcntl.F_GET_SEALS)
+                sealed = fcntl.fcntl(fd, seals.GET)
             except OSError as exc:
                 raise ValueError("expected a sealed memory file") from exc
             if sealed & _seals() != _seals():
@@ -1504,7 +1562,32 @@ class Box:
         return Template(self.image, self.memory, fd, self.workspace, self.cpus, self.docker,
                         self.volume, self.transport, self.prefetch, self.page_policy, self.kernel,
                         self.sparse_ram, self.system, self.boot_args, self.link_side, self.observe,
-                        self.drives, self.clock, storage, service, self.burst_us, self.ram_readahead)
+                        self.drives, self.clock, storage, service, self.burst_us, self.ram_readahead,
+                        self.restore_policy, self.allow_hosts, self.limits)
+
+    def _drop_log(self):
+        if self._proxy is not None:
+            # It would end by itself after the VMM. Nobody is left to serve.
+            self._proxy.kill()
+            self._proxy.wait()
+            self._proxy = None
+        if self._log_fd is not None:
+            fd, self._log_fd = self._log_fd, None
+            self._log = os.pread(fd, os.fstat(fd).st_size, 0)
+            os.close(fd)
+
+    def network_log(self):
+        """Decisions of this VM's network proxy so far, oldest first.
+
+        Each record has a time, action (allow, deny, error or close), host
+        and port. It never contains paths, headers or content.
+        """
+        with self._lock:
+            if self.allow_hosts is None:
+                raise ValueError("this VM has no network access")
+            fd = self._log_fd
+            data = self._log if fd is None else os.pread(fd, os.fstat(fd).st_size, 0)
+        return [json.loads(line) for line in data.splitlines(keepends=True) if line.endswith(b"\n")]
 
     def _drop_seed_ram(self):
         if self._seed_ram_fd is not None:
@@ -1529,7 +1612,7 @@ class Box:
                     raise ToolError("seal_template", reply)
                 self._drop_seed_ram()
                 if (reply.get("snapshot_method") != "sealed" or reply.get("ram_written_bytes") != 0
-                        or fcntl.fcntl(fd, fcntl.F_GET_SEALS) & _seals() != _seals()):
+                        or fcntl.fcntl(fd, seals.GET) & _seals() != _seals()):
                     raise RuntimeError("controller failed to seal guest RAM")
                 return self._template_handle(fd, "memory")
             except BaseException:
@@ -1595,6 +1678,7 @@ class Box:
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait()
+            self._drop_log()
             self.process.stdout.close()
 
     def __enter__(self):
@@ -1618,7 +1702,7 @@ class System(Serial, Box):
     def __init__(self, disk, *, drives=(), kernel="ubuntu", memory=None, cpus=1, snapshot=None,
                  boot_args="quiet loglevel=3 systemd.show_status=false", console="ttyS0", port=None, transport="auto",
                  sparse_ram=None, page_policy="auto", prefetch=True, disk_mode="auto", link=None, clock=None,
-                 page_reporting=None, _link_side=0,
+                 page_reporting=None, limits=None, _link_side=0,
                  _seed=None, _copy_disk=False, _trace=None, _plan=None, _cluster=False):
         if memory is None:
             memory = 512 if kernel else 128
@@ -1626,7 +1710,7 @@ class System(Serial, Box):
             raise ValueError("whole-system memory must be 64-65536 MiB")
         super().__init__("system", volume=disk, memory=memory, cpus=cpus, snapshot=snapshot,
                          kernel=kernel, _system=True, _boot_args=boot_args, _console=console, _port=port,
-                         transport=transport, page_reporting=page_reporting,
+                         transport=transport, page_reporting=page_reporting, limits=limits,
                          prefetch=prefetch, sparse_ram=sparse_ram, page_policy=page_policy, _seed=_seed,
                          disk_mode=disk_mode, clock=clock, _copy_disk=_copy_disk, link=link, _link_side=_link_side, _drives=drives,
                          _trace=_trace, _plan=_plan, _cluster=_cluster)
@@ -1650,7 +1734,11 @@ class Template:
     def __init__(self, image, memory, fd, workspace=None, cpus=1, docker=False, volume=None,
                  transport="pipe", prefetch=True, page_policy="auto", kernel=None, sparse_ram=None,
                  system=False, boot_args="", link_side=0, observe=True, drives=(), clock=None,
-                 storage="memory", service=False, burst_us=0, ram_readahead=False):
+                 storage="memory", service=False, burst_us=0, ram_readahead=False, restore="auto",
+                 allow_hosts=None, limits=None):
+        self.allow_hosts = allow_hosts
+        self.limits = limits
+        self.restore_policy = restore
         self.ram_readahead = ram_readahead
         self.burst_us = burst_us
         self.storage = storage
@@ -1685,13 +1773,17 @@ class Template:
         """
         return self._branch(copy_disk, link)
 
-    def _branch(self, copy_disk=False, link=None, trace=None):
+    def _worker(self):
+        """A branch about to be marked and rewound many times. Share its RAM unless told otherwise."""
+        return self._branch(reuse=True)
+
+    def _branch(self, copy_disk=False, link=None, trace=None, reuse=False):
         if link is not None and (not self.link_side or not isinstance(link, Endpoint)
                                  or link.side != self.link_side):
             raise ValueError("link endpoint does not match the template")
         if type(copy_disk) is not bool:
             raise ValueError("copy_disk must be a boolean")
-        if trace is not None and (type(trace) is not bool or not self.prefetch or (self.link_side and link is None)):
+        if trace is not None and (type(trace) is not bool or not self.prefetch or (self.link_side and link is None and not self.allow_hosts)):
             raise ValueError("training requires prefetch and a complete private network for linked VMs")
         with ExitStack() as descriptors:
             with self._lock:
@@ -1705,12 +1797,14 @@ class Template:
                            _trace=trace, _plan=plan,
                            _copy_disk=copy_disk, link=link, _link_side=self.link_side,
                            sparse_ram=self.sparse_ram, transport=self.transport,
-                           prefetch=self.prefetch, page_policy=self.page_policy, clock=self.clock)
+                           prefetch=self.prefetch, page_policy=self.page_policy, clock=self.clock,
+                           limits=self.limits)
             if self.system:
                 child = System(self.volume, drives=self.drives, boot_args=self.boot_args, **options)
             else:
                 child = Box(self.image, workspace=self.workspace, docker=self.docker,
-                            volume=self.volume, observe=self.observe, ram_readahead=self.ram_readahead,
+                            volume=self.volume, allow_hosts=self.allow_hosts, observe=self.observe, ram_readahead=self.ram_readahead,
+                            restore="shared" if reuse and self.restore_policy == "auto" else self.restore_policy,
                             burst_us=0 if trace is not None else self.burst_us, **options)
         try:
             # Confirm successful creation without resuming processes in a
@@ -1728,7 +1822,7 @@ class Template:
                              self.transport, self.prefetch, self.page_policy, self.kernel,
                              self.sparse_ram, self.system, self.boot_args, self.link_side,
                              self.observe, self.drives, self.clock, self.storage, self.service, self.burst_us,
-                             self.ram_readahead)
+                             self.ram_readahead, self.restore_policy, self.allow_hosts, self.limits)
             try:
                 if hints and self._plan is not None:
                     other._plan = os.fdopen(os.dup(self._plan.fileno()),"rb",buffering=0)

@@ -181,11 +181,11 @@ static void job_io(void) {
         int64_t end = now_ms() + b->timeout_ms;
         for (;;) {
             reap_zombies();
-            int64_t left = end - now_ms();
+            int64_t left = remaining(end);
             if (s->exited || left <= 0) break;
             struct pollfd fd = {j->event, POLLIN, 0};
             if (fd.fd < 0 && left > 5) left = 5;
-            poll(&fd, 1, (int)left);
+            poll_for(&fd, 1, left);
         }
     }
     if (s->pid && (s->exited || stop)) end_job(j, s);

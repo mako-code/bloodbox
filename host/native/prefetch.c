@@ -391,6 +391,13 @@ static void prepare_cache(struct machine *m, const struct pattern *trained) {
     }
 }
 
+int bb_planned(void) { return external_ram != 0; }
+
+int bb_trained(struct machine *m, const char *profile) {
+    struct pattern plan;
+    return !read_pattern(m->size, m->base, HINT_OFFSET, &plan, 0) || !read_profile(m, profile, &plan);
+}
+
 void bb_apply_hints(struct machine *m, const char *profile) {
     int attached = external_ram == m->size;
     external_ram = 0; // the controller may later restore a different snapshot

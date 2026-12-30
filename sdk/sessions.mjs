@@ -2,6 +2,7 @@
 // own controller view. All child handles use that view, including after
 // the same worker is checked out again.
 export const checkout = Symbol("bloodbox checkout")
+export const worker = Symbol("session worker branch")
 const token = Symbol()
 const start = Symbol()
 
@@ -56,7 +57,7 @@ export class Sessions {
   }
 
   async #prepare(slot) {
-    const vm = slot.vm = await this.#seed.branch()
+    const vm = slot.vm = await this.#seed[worker]()
     try {
       if (this.#closed) throw new Error("Session pool closed")
       const state = await vm.info()

@@ -261,7 +261,7 @@ int bb_guard(unsigned count, int kvm) {
             SCMP_A0(SCMP_CMP_EQ, getpid()), SCMP_A2(SCMP_CMP_EQ, SIGUSR1))) return -1;
     for (size_t i = 0; i < sizeof allowed / sizeof allowed[0]; i++)
         if (seccomp_rule_add(filter, SCMP_ACT_ALLOW, allowed[i], 0)) return -1;
-    if (link >= 0 && seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_poll, 1,
+    if (seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_poll, 1,
             SCMP_A1(SCMP_CMP_EQ, 2))) return -1;
     if (channel >= 0 && seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_recvmsg, 2,
             SCMP_A0(SCMP_CMP_EQ, channel),
