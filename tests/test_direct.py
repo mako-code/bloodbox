@@ -111,7 +111,7 @@ class Direct(unittest.TestCase):
         name = tag()
         with Box("node-dax", memory=256) as vm:
             command = "sha256sum /usr/local/bin/node"
-            initial = vm.checked("exec", cmd=command)["stdout"]
+            initial = vm.checked("exec", cmd=command, timeout_ms=60000)["stdout"]
             vm.put("inspect", PROBE.read_bytes())
             vm.checked("exec",cmd="chmod 700 inspect")
             with vm.popen(["./inspect","/usr/local/bin/node"]) as proc:

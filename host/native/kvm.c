@@ -36,6 +36,7 @@ static int boot_timer_ok;
 static _Thread_local volatile sig_atomic_t boot_tick;
 static int heap_scan;
 static int mending;
+static uint64_t warm_clock; // when the guest last resumed, 0 if not warming
 static struct {
     uint8_t *map;
     uint8_t seen[512];
@@ -150,6 +151,7 @@ static void destroy(struct machine *m) {
         munmap(m->disk, m->files.image.size);
     if (!m->training && m->project && m->project != MAP_FAILED)
         munmap(m->project, m->files.project.size);
+    free(m->blank);
     if (m->box && m->box != MAP_FAILED) munmap(m->box, BB_MAIL_SIZE);
     free(m->sample);
     free(m->activity);
@@ -553,8 +555,15 @@ static void disk_hint(struct machine *m, unsigned id, uint16_t port, const uint8
 #ifdef MADV_POPULATE_WRITE
         // Only this VM's writable working clone can be populated. Warming
         // the host mapping first enables writable stage-2 translations.
-        if (index & BB_WRITE_HINT)
-            (void)madvise(m->drive[0].data + offset, n, MADV_POPULATE_WRITE);
+        // Pages that the guest has read since a clone have read-only ones,
+        // which a prefetch would keep. Unmap the range to drop those. The
+        // data of a shared mapping stays in the file. A private mapping
+        // replaces the page on a write, and that drops the translation.
+        if (index & BB_WRITE_HINT) {
+            uint8_t *range = m->drive[0].data + offset;
+            if (m->drive[0].fd >= 0) (void)madvise(range, n, MADV_DONTNEED);
+            (void)madvise(range, n, MADV_POPULATE_WRITE);
+        }
 #endif
         bb_prefetch(m, id, BB_VOLUME(BB_WIDE(m)) + offset, n);
         return;
@@ -725,6 +734,11 @@ static void refresh_ram(struct machine *m) {
     }
 }
 
+// One bit per guest page frame, written by the guest's last free-page report.
+const uint64_t *bb_free_map(const struct machine *m) {
+    return (const void *)((const uint8_t *)m->box + BB_MAIL_SIZE - BB_REPORT_SIZE);
+}
+
 // The vCPU cannot allocate from the buddy lists while stopped at OUT.
 // Only discard bounded ranges in this VM, never follow a guest pointer.
 // Anonymous pages become zero and private snapshot pages revert to base.
@@ -743,8 +757,7 @@ static void discard_free(struct machine *m) {
     // A private template drive holds the only copy of the guest's changes.
     if (m->drive_count && m->drive[0].fd >= 0)
         madvise(m->drive[0].data, m->files.volume.size, MADV_DONTNEED);
-    const uint64_t *bits = (const void *)((const uint8_t *)m->box +
-                                          BB_MAIL_SIZE - BB_REPORT_SIZE);
+    const uint64_t *bits = bb_free_map(m);
     const size_t pages = m->size / 4096;
     _Static_assert(((size_t)MAX_MIB + 1024) * MIB / 4096 <= 8 * BB_REPORT_SIZE, "bitmap too small");
     // On a fresh anonymous mapping, long runs of zeroes are also
@@ -792,10 +805,11 @@ static void start_scan(struct machine *m, int program) {
 }
 
 static void end_scan(struct machine *m) {
-    if (!boot_scan.map && !heap_scan && !mending) return;
+    if (!boot_scan.map && !heap_scan && !mending && !warm_clock) return;
     timer_settime(boot_timer, 0, &(struct itimerspec){0}, NULL);
     boot_tick = 0;
     heap_scan = mending = 0;
+    warm_clock = 0;
     if (!boot_scan.map) return;
     munmap(boot_scan.map, m->size / 4096);
     boot_scan.map = NULL;
@@ -838,6 +852,66 @@ static void mend_ram(struct machine *m) {
 #else
     m->torn = 0;
 #endif
+}
+
+// A restored guest pays one nested fault for each page of its old memory
+// that it reads again. Map the saved pages in bulk instead, once a command
+// has run for a moment. Spend no more time here than the guest has run, so
+// a short command costs at most twice as much. This maps shared pages that
+// are already in host memory. It never reads storage or makes a copy.
+// Even a trivial first command needs about 12 ms on a nested host.
+#define WARM_AFTER_US 15000
+static void arm_warm(uint64_t us) {
+    struct itimerspec ts = {.it_value = {us / 1000000, us % 1000000 * 1000}};
+    warm_clock = timer_settime(boot_timer, 0, &ts, NULL) ? 0 : microseconds();
+}
+
+static void warm_ram(struct machine *m) {
+    uint64_t start = microseconds(), budget = start - warm_clock, spent = 0;
+    warm_clock = 0;
+    for (unsigned i = 0; i < m->regions; i++) {
+        const struct ram_span *s = &m->region[i];
+        size_t past = s->offset + s->size;
+        if (s->sparse || m->warmed >= past) continue;
+        if (m->warmed < s->offset) m->warmed = s->offset;
+        while (m->warmed < past) {
+            if (fired) return;
+            spent = microseconds() - start;
+            if (spent >= budget) {
+                m->readahead_us += spent;
+                arm_warm(spent);
+                return;
+            }
+            uint8_t resident[512];
+            size_t at = m->warmed, n = past - at < 2*MIB ? past - at : 2*MIB;
+            m->warmed += n;
+            if (mincore(m->ram + at, n, resident)) { m->warm = 0; return; }
+            uint64_t gpa = at < LOW_RAM ? at : at + BB_HIGH_RAM - LOW_RAM;
+            for (size_t j = 0; j < n / 4096;) {
+                size_t first = j;
+                while (j < n / 4096 && (resident[j] & 1)) j++;
+                if (j > first) m->readahead_kib += bb_prefetch(m, 0, gpa + first*4096, (j-first)*4096) / 1024;
+                else j++;
+            }
+        }
+    }
+    // The guest reuses its scattered free pages first. Give it zeroed ones
+    // in bulk instead of one nested fault for each.
+    while (m->blanks) {
+        if (fired) return;
+        spent = microseconds() - start;
+        if (spent >= budget) {
+            m->readahead_us += spent;
+            arm_warm(spent);
+            return;
+        }
+        struct ram_run *r = &m->blank[--m->blanks];
+        if (madvise(m->ram + r->offset, r->size, MADV_POPULATE_WRITE)) continue;
+        m->readahead_kib += bb_prefetch(m, 0, r->offset + (r->offset < LOW_RAM ? 0 : BB_HIGH_RAM - LOW_RAM),
+                                   r->size) / 1024;
+    }
+    m->warm = 0;
+    m->readahead_us += microseconds() - start;
 }
 
 static void sample_heap(struct machine *m) {
@@ -909,6 +983,7 @@ static void sample_heap(struct machine *m) {
 static void sample_boot(struct machine *m) {
     boot_tick = 0;
     if (mending) { mending = 0; mend_ram(m); return; }
+    if (warm_clock) { warm_ram(m); return; }
     if (!boot_scan.map && heap_scan) { sample_heap(m); return; }
     if (!boot_scan.map) return;
     uint64_t start = microseconds();
@@ -1075,6 +1150,7 @@ static int enter(struct machine *m, uint32_t ms) {
         return -2;
     }
     if (rc == 1) {
+        if (m->report_only) { m->free_known = 1; return 0; }
         discard_free(m);
         bb_sample_ram(m);
         return 0;
@@ -1280,6 +1356,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         if (!m->tracing) bb_apply_hints(m, m->side ? "" : profile);
         else if (m->tracing == 2) bb_refine_trace(m);
         m->hint_us = microseconds() - loaded;
+        m->warm = m->prefetch && boot_timer_ok && !m->system && !m->training && !m->tracing;
     } else {
         if (bb_boot(m, system ? m->system_cmd : cmdline)) { rc = -5; goto fail; }
         m->setup_us = microseconds() - begin;
@@ -1403,11 +1480,32 @@ int bb_train(struct machine *source, int fd, const struct training *opt) {
     return status;
 }
 
+// Pages that the guest has freed still hold their old bytes. Ask for a
+// current map so that a memory template can leave them out. The source
+// keeps its memory. A failed request only makes the template larger.
+static void find_free_pages(void) {
+    struct machine *m = active;
+    if (!m || m->free_known || m->system || m->compat || m->mark || m->terminal ||
+        m->training || m->seed_ram || m->size < 96 * MIB) return;
+    struct result res;
+    uint8_t bytes[128];
+    m->report_only = 1;
+    int rc = bb_call(TRIM, NULL, 0, NULL, 0, 120000, 64, 0, &res, bytes, sizeof bytes);
+    if (active != m) return;
+    m->report_only = 0;
+    if (rc) m->free_known = 0;
+}
+
 int bb_snapshot(const char *path, const uint8_t *command, size_t length, uint32_t timeout,
                 int durable, uint32_t op, int precise, int incremental,
                 const char *published, int track) {
     const struct training opt = {command, length, timeout, durable, op, precise};
-    if (!*path) return bb_export(finish_io() ? NULL : active, &opt);
+    if (!*path) {
+        if (finish_io()) return bb_export(NULL, &opt);
+        if (!length) find_free_pages();
+        // The report ran the guest once more.
+        return bb_export(finish_io() ? NULL : active, &opt);
+    }
     if (finish_io()) return -1;
     return bb_save(active, path, &opt, incremental, published, track);
 }
@@ -1676,6 +1774,7 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
         active->reseed = 0;
     }
     if (active->compat) b->result.code = -1;
+    active->free_known = 0;
 #ifdef MADV_POPULATE_WRITE
     // Match the compact guest's first free-page report. It releases
     // speculative pages before the result is returned to the caller.
@@ -1683,10 +1782,11 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
         active->first_program = 0;
         active->launch_hints = 32;
     }
-    if (active->ram_readahead && !active->huge && !active->code_end &&
-        !active->rolling && !active->mark &&
-        (process || cell || job || op == EXEC || op == SPAWN || op == EXEC_MANY))
-        arm_sampler(4000);
+    if (!active->rolling && !active->mark &&
+        (process || cell || job || op == EXEC || op == SPAWN || op == EXEC_MANY)) {
+        if (active->warm) arm_warm(WARM_AFTER_US);
+        else if (active->ram_readahead && !active->huge && !active->code_end) arm_sampler(4000);
+    }
     long mend_us = active->torn == 2 ? MEND_FIRST_US : MEND_AFTER_US;
     if (active->torn == 2) active->torn = 1;
     if (active->torn && active->prefetch && boot_timer_ok && active->base < 0 &&

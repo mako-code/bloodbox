@@ -6,6 +6,7 @@
 #include "machine.h"
 #include <errno.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
@@ -88,6 +89,56 @@ static uint8_t *aligned_mapping(size_t bytes, int fd, int mode) {
     return aligned;
 }
 
+static int larger(const void *a, const void *b) {
+    size_t x = ((const struct ram_run *)a)->size, y = ((const struct ram_run *)b)->size;
+    return x < y ? 1 : x > y ? -1 : 0;
+}
+
+// A template omits free guest pages. Record these holes, since the guest
+// will reuse the memory. The first write to a hole in the file mapping
+// allocates a page in the shared template and then copies it. Map private
+// zeroed memory over the larger holes instead, which reads the same. Slots,
+// their dirty logs and rewinds to the file stay as they are. The largest
+// runs come first in the list, so that the shortest are used up first.
+#define MAX_BLANKS 8192
+#define MAX_BLANK_MAPS 512
+#define MIN_BLANK_MAP (64 * 1024)
+#define MAX_BLANK_BYTES (32 * MIB)
+static int map_blanks(struct machine *m) {
+    size_t total = 0;
+    unsigned maps = 0;
+    m->blank = malloc(MAX_BLANKS * sizeof *m->blank);
+    if (!m->blank) return -1;
+    for (unsigned i = 0; i < m->regions; i++) {
+        const struct ram_span *s = &m->region[i];
+        off_t at = RAM_OFFSET + s->offset, end = at + s->size;
+        while (!s->sparse && at < end && m->blanks < MAX_BLANKS) {
+            off_t first = lseek(m->base, at, SEEK_HOLE);
+            if (first < at || first >= end) break;
+            off_t past = lseek(m->base, first, SEEK_DATA);
+            if (past < 0 && errno == ENXIO) past = end;
+            if (past <= first) break;
+            if (past > end) past = end;
+            at = past;
+            if ((first | past) & 4095) continue;
+            size_t offset = first - RAM_OFFSET, size = past - first;
+            if (size >= MIN_BLANK_MAP && maps < MAX_BLANK_MAPS) {
+                if (mmap(m->ram + offset, size, PROT_READ | PROT_WRITE,
+                         MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0) == MAP_FAILED) return -1;
+                madvise(m->ram + offset, size, MADV_NOHUGEPAGE);
+                maps++;
+            }
+            m->blank[m->blanks++] = (struct ram_run){offset, size};
+        }
+    }
+    qsort(m->blank, m->blanks, sizeof *m->blank, larger);
+    unsigned skip = m->blanks;
+    while (skip && total + m->blank[skip-1].size <= MAX_BLANK_BYTES) total += m->blank[--skip].size;
+    memmove(m->blank, m->blank + skip, (m->blanks - skip) * sizeof *m->blank);
+    m->blanks -= skip;
+    return 0;
+}
+
 uint8_t *bb_aligned_ram(size_t bytes, int fd) {
     return aligned_mapping(bytes, fd, MAP_PRIVATE);
 }
@@ -110,6 +161,7 @@ int bb_map_ram(struct machine *m, int large) {
     madvise(m->ram, m->size, m->huge ? MADV_HUGEPAGE : MADV_NOHUGEPAGE);
     if (split(m, 0, m->size < LOW_RAM ? m->size : LOW_RAM, large)) return -1;
     if (m->size > LOW_RAM && split(m, LOW_RAM, m->size, large)) return -1;
+    if (m->base >= 0 && m->template_base && !m->system && !m->compat) return map_blanks(m);
     return 0;
 }
 

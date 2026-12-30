@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Built into the guest only. All physical ranges are reserved in e820.
 #include <linux/fs.h>
+#include <linux/gfp.h>
 #include <linux/init.h>
 #include <linux/io.h>
 #include <linux/miscdevice.h>
@@ -23,6 +24,7 @@ struct bb_image {
 };
 static struct bb_image root, project;
 static bool wide;
+static struct bb_gate *gate;
 
 static int __init wide_memory(char *arg)
 {
@@ -59,6 +61,12 @@ static void volume_windows(u64 off, unsigned int bytes, bool write)
 
     if (!heat)
         return;
+    // A savepoint, rewind or fork leaves this VM without the mappings that
+    // earlier hints prepared. Forget those hints and ask again on demand.
+    if (gate && !READ_ONCE(gate->volume_hints)) {
+        WRITE_ONCE(gate->volume_hints, 1);
+        memset(read_heat, 0, 2 * windows);
+    }
     while (off < end) {
         u32 index = off >> BB_VOLUME_SHIFT;
         u64 next = min_t(u64, end, (u64)(index + 1) << BB_VOLUME_SHIFT);
@@ -227,8 +235,6 @@ static int report_free(void *unused)
 // handoff. No process may run between publishing the reply and accepting
 // the next request. The host can always stop the vCPU independently.
 #ifndef CONFIG_SMP
-static struct bb_gate *gate;
-
 static bool handoff(void)
 {
     unsigned long flags;
@@ -276,10 +282,14 @@ static long mailbox_yield(struct file *file, unsigned int cmd, unsigned long arg
         return -EINVAL;
 #endif
     if (cmd == BB_YIELD_REPORT && free_bitmap) {
+        // Linux keeps up to an eighth of RAM in per-CPU caches after a large
+        // program exits. Return those pages to the lists that we report.
 #ifdef CONFIG_SMP
+        drain_all_pages(NULL);
         if (stop_machine(report_free, NULL, cpumask_of(0)))
             return -EIO;
 #else
+        drain_local_pages(NULL);
         report_free(NULL);
 #endif
     } else {
@@ -384,7 +394,7 @@ static int __init bloodbox_register(void)
     // Register the mailbox only after all requested disks are present.
     free_bitmap = memremap(BB_BOX + BB_MAIL_SIZE - BB_REPORT_SIZE,
                            BB_REPORT_SIZE, MEMREMAP_WB);
-#ifndef CONFIG_SMP
+#if !defined(CONFIG_SMP) || defined(CONFIG_EXT4_FS)
     gate = memremap(BB_BOX + BB_GATE_OFFSET, PAGE_SIZE, MEMREMAP_WB);
 #endif
     return misc_register(&mailbox);

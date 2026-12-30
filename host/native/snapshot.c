@@ -389,6 +389,7 @@ static int share_origin(struct machine *m) {
     // The anonymous slots held checkpoint data and need a log as well.
     for (unsigned i = 0; i < m->regions; i++) m->region[i].sparse = 0;
     m->sparse = 0;
+    m->blanks = 0;
     free(m->sample);
     m->sample = NULL;
     free(m->activity);
@@ -662,6 +663,15 @@ static int copy_pages(struct machine *m, enum page_copy op, int fd, int delta) {
     if (occupied(m, resident, pages)) {
         rc = copy_run(m, op, fd, 0, pages);
     } else {
+        // Leave out pages that the guest freed. It can expect nothing of
+        // their contents. The destination is a new, empty template.
+        if (op == SAVE_TO_FILE && m->free_known) {
+            const uint64_t *bits = bb_free_map(m);
+            for (size_t i = 0; i < pages; i++) {
+                size_t pfn = i < LOW_RAM / 4096 ? i : i + (BB_HIGH_RAM - LOW_RAM) / 4096;
+                if (bits[pfn / 64] >> (pfn % 64) & 1) resident[i] = 0;
+            }
+        }
         // Zeroes in a file cost space, and time in every later copied restore.
         if (m->base < 0 && (op == SAVE_TO_FILE || (op == SAVE_TO_MARK && m->size >= 96*MIB)))
             skip_zero_runs(m, resident, 0, pages);
@@ -1172,6 +1182,7 @@ int bb_mark(struct machine *m, int internal) {
 }
 
 int bb_reset(struct machine *m) {
+    m->free_known = 0;
     if (bb_volume_reset(m, m->mark ? m->mark->drive : NULL)) return -1;
     if (m->mark) {
         struct checkpoint s;
@@ -1184,6 +1195,9 @@ int bb_reset(struct machine *m) {
         if (copy_pages(m, RESET_FROM_FILE, m->base, 1) || bb_load(m)) return -1;
     }
     if (bb_net_reset(m) || (!m->system && bb_reset_mail(m))) return -1;
+    // A private disk that returned to a savepoint kept its mappings.
+    if (!m->system && m->mark && m->drive_count && m->drive[0].fd < 0 && m->mark->drive[0].count)
+        BB_GATE(m->box)->volume_hints = 1;
     m->reseed = 1;
     return 0;
 }

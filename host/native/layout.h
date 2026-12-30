@@ -28,5 +28,9 @@
 #define BB_GATE_OFFSET (1024u * 1024u)
 #define BB_GATE_MAX_US 128
 enum { BB_PARKED, BB_POSTED, BB_REPLY };
-struct bb_gate { unsigned int state, us; };
+// The guest sets volume_hints when its record of prepared disk ranges is
+// current. The host clears it when it replaces or write-protects the disk
+// mapping. A new or rewound VM starts with a zeroed page, so it needs no
+// other signal, unless its mappings survived. The host never reads this.
+struct bb_gate { unsigned int state, us, volume_hints; };
 #endif
