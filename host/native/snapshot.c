@@ -340,25 +340,41 @@ static void thin_blocks(struct machine *m, uint64_t *thin) {
     }
 }
 
-int bb_copy_origin(struct machine *m) {
+// Fill one 2 MiB block. Threads work on whole blocks, so that only one of
+// them faults in a huge page.
+static int fill_block(void *arg, size_t index) {
+    const struct machine *m = arg;
     const size_t block = 2 * MIB;
-    uint64_t thin[MAX_MIB / 2 / 64 + 1] = {0};
-    size_t mapped = 0, start, past;
-    off_t pos = RAM_OFFSET;
+    size_t start, past, end = (index + 1) * block;
+    off_t pos = RAM_OFFSET + index * block;
     int more;
-    if (m->huge) thin_blocks(m, thin);
-    while ((more = next_extent(m, pos, &start, &past)) > 0) {
+    while ((more = next_extent(m, pos, &start, &past)) > 0 && start < end) {
+        if (past > end) past = end;
         for (size_t at = start; at < past;) {
             ssize_t n = pread(m->origin, m->ram + at, past - at, RAM_OFFSET + at);
             if (n < 0 && errno == EINTR) continue;
             if (n <= 0) return -1;
             at += n;
         }
-        // The first touch above already allocated these windows. In a thin
-        // block only the copied pages exist, so map no others.
-        if (m->huge) for (size_t at = start & ~(block-1); at < past; at += block) {
+        pos = RAM_OFFSET + past;
+    }
+    return more < 0 ? -1 : 0;
+}
+
+int bb_copy_origin(struct machine *m) {
+    const size_t block = 2 * MIB;
+    uint64_t thin[MAX_MIB / 2 / 64 + 1] = {0};
+    size_t mapped = 0, start, past;
+    off_t pos = RAM_OFFSET;
+    int more = 0;
+    if (m->huge) thin_blocks(m, thin);
+    if (bb_spread((m->size + block - 1) / block, fill_block, m)) return -1;
+    while ((more = next_extent(m, pos, &start, &past)) > 0) {
+        // The copy above already allocated these windows. In a thin block,
+        // or without huge pages, only the copied pages exist. Map no others.
+        for (size_t at = start & ~(block-1); at < past; at += block) {
             size_t first = at, n = m->size - at < block ? m->size - at : block;
-            if (thin[at / block / 64] & (1ull << (at / block % 64))) {
+            if (!m->huge || thin[at / block / 64] & (1ull << (at / block % 64))) {
                 if (first < start) first = start;
                 n = (past < at + block ? past : at + block) - first;
             } else if (at < mapped) {

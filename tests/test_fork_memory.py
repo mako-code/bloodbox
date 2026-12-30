@@ -1,5 +1,6 @@
 """Forks leave out memory that the guest has freed, and keep every byte in use."""
 import os
+from pathlib import Path
 import unittest
 from uuid import uuid4
 
@@ -229,6 +230,35 @@ class ForkCopyParallel(ForkCopy):
 @unittest.skipUnless((ROOT/"build/vmlinux-link").exists(), "run make link")
 class ForkCopyNetwork(ForkCopy):
     OPTIONS = {"cpus": 2, "allow_hosts": ["example.com"]}
+
+
+class CopyThreads(unittest.TestCase):
+    """The copies must not depend on the number of threads that share them."""
+
+    def test_few_host_cpus(self):
+        allowed = os.sched_getaffinity(0)
+        self.addCleanup(os.sched_setaffinity, 0, allowed)
+        for cpus in (1, 2, 3):
+            if len(allowed) < cpus:
+                self.skipTest("the host has too few CPUs")
+            os.sched_setaffinity(0, set(sorted(allowed)[:cpus]))
+            with self.subTest(cpus=cpus), Box("alpine", memory=512, checkpoints=True) as vm:
+                output(vm, "mkdir /tmp/keep; seq 200000 >/tmp/keep/a")
+                names = [(t/"comm").read_text().strip() for t in Path(f"/proc/{vm.process.pid}/task").iterdir()]
+                self.assertEqual(names.count("bloodbox-copy"), cpus - 1)
+                small = output(vm, DIGEST)
+                with vm.fork() as child:
+                    self.assertEqual(output(child, DIGEST), small)
+                    output(child, "echo changed >/tmp/keep/a")
+                    child.rewind()
+                    self.assertEqual(output(child, DIGEST), small)
+                output(vm, "head -c 110000000 /dev/urandom >/tmp/keep/b")
+                large = output(vm, DIGEST)
+                with vm.fork() as child:
+                    self.assertEqual(output(child, ForkCopy.LONG), large)
+                    output(child, "echo changed >/tmp/keep/b")
+                    child.rewind()
+                    self.assertEqual(output(child, ForkCopy.LONG), large)
 
 
 @unittest.skipUnless((ROOT/"build/vmlinux-storage").exists(), "run make storage")

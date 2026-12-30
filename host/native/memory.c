@@ -203,6 +203,26 @@ static enum density density(const uint8_t *map, size_t at, size_t n) {
     return !used ? EMPTY : used < 128 ? THIN : FULL;
 }
 
+// The threads of bb_spread fill one block each.
+struct filling {
+    struct machine *m;
+    uint8_t *to, *map;
+};
+
+static int own_block(void *arg, size_t index) {
+    const struct filling *f = arg;
+    size_t i = index * BLOCK / 4096, end = i + BLOCK / 4096;
+    if (end > f->m->size / 4096) end = f->m->size / 4096;
+    while (i < end) {
+        size_t first = i, off = first * 4096;
+        while (i < end && f->map[i] == f->map[first]) i++;
+        size_t n = (i - first) * 4096;
+        if (f->map[first] == 2) memcpy(f->to + off, f->m->ram + off, n);
+        else if (f->map[first] && pread(f->m->base, f->to + off, n, RAM_OFFSET + off) != (ssize_t)n) return -1;
+    }
+    return 0;
+}
+
 // Replace the file mapping of a running VM by a private copy in huge pages.
 // No other thread may touch guest RAM. KVM can then use 2 MiB translations, which it cannot do
 // for shared 4 KiB pages or while it logs writes. The VM ends up like one
@@ -220,13 +240,8 @@ int bb_own_ram(struct machine *m) {
         size_t n = m->size - at < BLOCK ? m->size - at : BLOCK;
         if (madvise(copy + at, n, density(map, at, n) == THIN ? MADV_NOHUGEPAGE : MADV_HUGEPAGE)) goto out;
     }
-    for (size_t i = 0; i < m->size / 4096;) {
-        size_t first = i, off = first * 4096;
-        while (i < m->size / 4096 && map[i] == map[first]) i++;
-        size_t n = (i - first) * 4096;
-        if (map[first] == 2) memcpy(copy + off, m->ram + off, n);
-        else if (map[first] && pread(m->base, copy + off, n, RAM_OFFSET + off) != (ssize_t)n) goto out;
-    }
+    struct filling fill = {m, copy, map};
+    if (bb_spread((m->size + BLOCK - 1) / BLOCK, own_block, &fill)) goto out;
     for (unsigned i = 0; i < m->regions; i++) {
         const struct ram_span *s = &m->region[i];
         // One mremap call may not cross mappings with different advice.
@@ -280,10 +295,29 @@ out:
     return rc;
 }
 
+static int restore_block(void *arg, size_t index) {
+    static const uint8_t zero[4096];
+    const struct filling *f = arg;
+    const struct machine *m = f->m;
+    size_t i = index * BLOCK / 4096, end = i + BLOCK / 4096;
+    if (end > m->size / 4096) end = m->size / 4096;
+    while (i < end) {
+        size_t first = i, off = first * 4096;
+        while (i < end && m->extents[i/64] >> (i%64) & 1) i++;
+        if (i > first) {
+            size_t n = (i - first) * 4096;
+            if (pread(m->origin, m->ram + off, n, RAM_OFFSET + off) != (ssize_t)n) return -1;
+            continue;
+        }
+        if (f->map[i] && memcmp(m->ram + off, zero, 4096)) memset(m->ram + off, 0, 4096);
+        i++;
+    }
+    return 0;
+}
+
 // Undo every change since the checkpoint of such a VM, but keep its huge
 // pages and their translations. Without a write log, copy all saved pages.
 int bb_restore_owned(struct machine *m) {
-    static const uint8_t zero[4096];
     size_t pages = m->size / 4096;
     uint8_t *map = malloc(pages);
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }
@@ -294,17 +328,8 @@ int bb_restore_owned(struct machine *m) {
         if (madvise(m->ram + s->offset, s->size, MADV_DONTNEED)) rc = -1;
         memset(map + s->offset / 4096, 0, s->size / 4096);
     }
-    for (size_t i = 0; !rc && i < pages;) {
-        size_t first = i, off = first * 4096;
-        while (i < pages && m->extents[i/64] >> (i%64) & 1) i++;
-        if (i > first) {
-            size_t n = (i - first) * 4096;
-            if (pread(m->origin, m->ram + off, n, RAM_OFFSET + off) != (ssize_t)n) rc = -1;
-            continue;
-        }
-        if (map[i] && memcmp(m->ram + off, zero, 4096)) memset(m->ram + off, 0, 4096);
-        i++;
-    }
+    struct filling fill = {m, m->ram, map};
+    if (!rc) rc = bb_spread((m->size + BLOCK - 1) / BLOCK, restore_block, &fill);
     free(map);
     return rc;
 }

@@ -244,6 +244,7 @@ int bb_guard(unsigned count, int kvm) {
     if (count > 1 && bb_workers(count)) return -1;
     if (bb_burst_setup(count)) return -1;
     if (bb_link_worker()) return -1;
+    bb_helpers();
 
     const int allowed[] = {
         SYS_read, SYS_write, SYS_writev, SYS_pread64, SYS_pwrite64,

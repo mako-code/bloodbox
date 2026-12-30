@@ -10,7 +10,8 @@ Package {
                         "native/template.c", "native/transfer.c", "native/watch.c", "native/cpu.c", "native/workers.c",
                         "native/prefetch.c", "native/volume.c", "native/rpc.c", "native/virtio.c",
                         "native/memory.c", "native/console.c", "native/hvc.c", "native/link.c", "native/acpi.c",
-                        "native/balloon.c", "native/clock.c", "native/stats.c", "native/port.c"]
+                        "native/balloon.c", "native/clock.c", "native/stats.c", "native/port.c",
+                        "native/helpers.c"]
             libs: ["seccomp", "pthread"]
         }
     }

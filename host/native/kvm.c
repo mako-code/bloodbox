@@ -862,13 +862,14 @@ static void mend_ram(struct machine *m) {
 // are already in host memory. It never reads storage or makes a copy.
 // Even a trivial first command needs about 12 ms on a nested host.
 #define WARM_AFTER_US 15000
-// The copy of a large checkpoint takes about 0.5 ms per MiB. Let a command
-// run for as long first, so that a shorter one never pays for the copy.
+// The copy of a large checkpoint takes about 0.5 ms per MiB on one thread and
+// half of that or less with all helpers. Let a command run for as long first,
+// so that a shorter one never pays for the copy.
 // Mapping a smaller checkpoint in bulk is about as fast and saves memory.
 #define LATE_LIMIT (256 * MIB)
 #define LATE_MINIMUM (96 * MIB)
 static uint32_t late_copy(size_t bytes) {
-    uint32_t us = bytes / MIB * 500;
+    uint32_t us = bytes / MIB * (bb_all_helpers() ? 250 : 500);
     return us > WARM_AFTER_US ? us : WARM_AFTER_US;
 }
 
