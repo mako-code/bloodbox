@@ -141,7 +141,9 @@ class Processes(unittest.TestCase):
                 self.assertTrue(p.pause().paused)
                 with self.assertRaises(ProcessPaused):
                     p.communicate()
-            self.assertTrue(vm.exec("test ! -e /proc/$(cat child)")["ok"])
+            # PID 1 can reap the killed orphan shortly after the reply.
+            gone = "p=$(cat child);for i in $(seq 100);do test -e /proc/$p||exit 0;sleep 0.01;done;exit 1"
+            self.assertTrue(vm.exec(gone)["ok"])
 
     @PYTHON
     def test_three_pipes_under_pressure(self):

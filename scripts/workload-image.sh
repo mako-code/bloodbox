@@ -2,6 +2,7 @@
 # Build the optional guest Docker appliance or the pinned OS exercise image.
 # No host daemon, privileged unpack, Docker socket or installation scripts.
 set -euo pipefail
+. "$(dirname "$0")/compression.sh"
 cd "$(dirname "$0")/.."
 case ${1:-} in
   docker)
@@ -54,5 +55,5 @@ e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86  .tools/ubuntu.
     ;;
 esac
 mksquashfs "$tree" "$stage/files" -noappend -no-progress -no-xattrs -all-root \
-    -comp zstd -b 32768 -processors 4 -exit-on-error
+    "${compression[@]}" -b 32768 -processors 4 -exit-on-error
 mv "$stage/files" "build/$1.sqfs"

@@ -1,0 +1,74 @@
+"""The first heavy command must find huge pages, and rebuilding them must not change the guest."""
+import hashlib
+import sys
+import unittest
+
+from bloodbox import Box
+
+FILL = ("dd if=/dev/zero bs=1M count=6 2>/dev/null | tr '\\0' x >/dev/shm/f; "
+        "i=0; while [ $i -lt 40000 ]; do i=$((i+1)); done; sha256sum </dev/shm/f")
+EXPECTED = hashlib.sha256(b"x" * (6 << 20)).hexdigest()
+
+
+def huge(vm):
+    with open(f"/proc/{vm.process.pid}/smaps_rollup") as file:
+        return next(int(line.split()[1]) for line in file if line.startswith("AnonHugePages:"))
+
+
+@unittest.skipUnless(sys.platform == "linux", "Linux only")
+class FirstCommand(unittest.TestCase):
+    def check(self, vm):
+        self.assertIn(EXPECTED, vm.exec(FILL)["stdout"])
+
+    def test_long_command_repairs_pages(self):
+        for boot in ("auto", "cold"):
+            with self.subTest(boot), Box("alpine", memory=128, boot=boot, page_policy="huge") as vm:
+                vm.exec("true")
+                before = huge(vm)
+                for _ in range(5):
+                    vm.exec("true")
+                self.assertLessEqual(huge(vm), before)  # quick commands allocate nothing
+                self.check(vm)
+                self.assertGreater(huge(vm), before)
+
+    def test_checkpoints_of_a_repaired_vm_are_exact(self):
+        with Box("alpine", memory=128, page_policy="huge") as vm:
+            vm.shell("KEY=kept")
+            self.check(vm)
+            with vm.savepoint():
+                vm.write("later", "x")
+                self.check(vm)
+            self.assertNotEqual(vm.exec("test -e later")["code"], 0)
+            with vm.fork() as copy:
+                self.check(copy)
+                self.assertEqual(copy.shell("printf %s $KEY")["stdout"], "kept")
+            self.assertEqual(vm.shell("printf %s $KEY")["stdout"], "kept")
+            self.check(vm)
+
+    def test_no_repair_inside_a_rollback_point(self):
+        with Box("alpine", memory=128, page_policy="huge") as vm:
+            vm.exec("true")
+            vm.mark()
+            self.check(vm)
+            vm.rewind()
+            self.assertEqual(vm.exec("test ! -e /dev/shm/f")["code"], 0)
+            self.check(vm)
+            vm.rewind()
+            vm.unmark()
+            self.check(vm)
+
+    def test_mitigations_are_an_explicit_choice(self):
+        flag = "grep -c mitigations=off /proc/cmdline"
+        with Box("alpine", mitigations="off") as off, Box("alpine") as on:
+            self.assertEqual(off.exec(flag)["stdout"], "1\n")
+            self.assertEqual(on.exec(flag)["stdout"], "0\n")
+            with off.fork() as copy:
+                self.assertEqual(copy.exec(flag)["stdout"], "1\n")
+        for bad in (dict(mitigations="on"), dict(mitigations="off", kernel="ubuntu", memory=512),
+                    dict(mitigations="off", snapshot="any")):
+            with self.assertRaises(ValueError):
+                Box("alpine", **bad)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,7 +4,7 @@ namespace bloodbox
 // worker can reuse a mark prepared once at checkout. Only a trusted local
 // controller may ask to return to a mark that predates this command.
 fn trial(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm } {
-    if !vm.running || vm.paused || Kvm.terminal() != 0 || vm.side != 0 {
+    if !vm.running || vm.paused || Kvm.terminal() != 0 || has_peers(vm) {
         return problem("trial requires a running agent without a terminal or a private link")
     }
     if req.language == "steps" {

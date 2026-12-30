@@ -16,14 +16,14 @@ from sdk.pools import Pool, AsyncPool, _check, _join_cleanup
 def _validate(source, size, probe):
     if type(size) is not int or not 1 <= size <= 256:
         raise ValueError("use between 1 and 256 workers")
-    if source.link_side or (source.system and not source.service):
+    if (source.link_side and not source.allow_hosts) or (source.system and not source.service):
         raise ValueError("sessions require a ready agent and no private links")
     if probe is not None and not callable(probe) and not (isinstance(probe, str) and probe):
         raise TypeError("probe must be a non-empty command, a callback or None")
 
 
 def _prepare(source, probe):
-    vm = source.branch()
+    vm = source._worker()
     try:
         info = vm.info()
         if info["state"] != "ready" or (vm.system and not info.get("port_connected")):

@@ -87,6 +87,7 @@ struct machine {
     size_t sparse, code_start, code_end;
     int vm, base;
     int seed_ram; // positive only while preparing a sealable RAM image
+    int origin; // checkpoint already copied into anonymous RAM, or -1
     struct bb_drive drive[BB_VIRT_DEVICES];
     unsigned drive_count;
     unsigned count;
@@ -105,7 +106,7 @@ struct machine {
     uint64_t *private_blocks; // one bit per 2 MiB touched by prepare_writes
     int reconcile_private;
     struct cpu_state *extra_cpu;
-    int reseed, prefetch, terminal, engine, training, tracing, huge, refresh_ram;
+    int reseed, prefetch, terminal, engine, training, tracing, huge, refresh_ram, torn;
     unsigned mark_retry;
     int rolling, manual_dirty;
     int wall_clock, khz;
@@ -186,6 +187,8 @@ int bb_volume_reset(struct machine *m, const struct disk_mark *mark);
 uint64_t *bb_private_pages(uint8_t *base, size_t size);
 int bb_volume_publish(struct machine *m, unsigned index, const char *path);
 int bb_load(struct machine *m);
+size_t bb_checkpoint_data(int fd, size_t ram, size_t limit);
+int bb_copy_origin(struct machine *m);
 int bb_checkpoint_setup(struct machine *m);
 int bb_embedded_volume(struct machine *m);
 int bb_mark(struct machine *m, int internal);
@@ -221,6 +224,10 @@ int bb_write_plan(struct machine *m, int fd);
 void bb_sample_ram(struct machine *m);
 int bb_observe_changes(struct machine *m, int fd);
 void bb_refine_trace(struct machine *m);
+int bb_planned(void);
+int bb_attend(struct machine *m);
+int bb_cancelled(void);
+int bb_trained(struct machine *m, const char *profile);
 void bb_apply_hints(struct machine *m, const char *profile);
 int bb_build_profile(struct machine *m, const char *path, const struct training *opt);
 uint64_t bb_prefetch(struct machine *m, unsigned id, uint64_t gpa, uint64_t size);

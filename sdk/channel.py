@@ -7,6 +7,8 @@ import struct
 import os
 from pathlib import Path
 
+from sdk import seals
+
 _lib = c.CDLL(str(Path(__file__).resolve().parents[1] / "build/libbbchannel.so"))
 _lib.bb_rpc_size.argtypes = []
 _lib.bb_rpc_size.restype = c.c_size_t
@@ -160,8 +162,7 @@ class Channel:
     def __init__(self, fd):
         size = _lib.bb_rpc_size()
         os.ftruncate(fd, size)
-        fcntl.fcntl(fd, fcntl.F_ADD_SEALS,
-                    fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK | fcntl.F_SEAL_SEAL)
+        fcntl.fcntl(fd, seals.ADD, seals.FIXED_SIZE)
         self._file = mmap.mmap(fd, size)
         self._ptr = c.addressof(c.c_ubyte.from_buffer(self._file))
         _lib.bb_rpc_init(self._ptr)

@@ -48,7 +48,9 @@ class FilesystemTemplate(unittest.TestCase):
                     self.assertEqual(trained.storage, "file")
                     with trained.branch() as vm:
                         self.assertEqual(vm.read("data"), "start")
-                        self.assertEqual(vm.info()["hint_pages"], trained.trained_pages)
+                        info = vm.info()
+                        # Older host kernels record a plan but cannot apply it.
+                        self.assertEqual(info["hint_pages"], trained.trained_pages if info["prefetch"] else 0)
             nonce = uuid4().hex
             path = ROOT/"state"/(".saving-" + nonce)
             with patch("sdk.commit.secrets.token_hex", return_value=nonce):

@@ -16,6 +16,16 @@ PYTHONPATH=tests python3 -m unittest -v test_box test_channel test_capture
 
 `make test` discovers the installed profiles. Optional fixtures that are absent can result in skipped tests. `make verify` builds the [extended profiles](machines.md#build-profiles) and enables the large configurations. It checks the Blood package and native C, validates generated ACPI tables, type-checks TypeScript, runs JavaScript on Node and on Bun when installed, then runs the Python integration suite. Verify the summaries for each runtime and read every skip.
 
+For a quicker loop, `make fast-test` builds, lints and runs the same Python and JavaScript tests on up to eight private copies of the tree. The copies need a file system with reflinks, such as XFS or Btrfs. Select suites and tests with `TEST_ARGS`, or call the runner directly.
+
+```sh
+make fast-test
+python3 scripts/test.py test_egress savepoint
+make fuzz FUZZ_CASES=1000000 FUZZ_SEED=7
+```
+
+`make fuzz` needs no KVM. It feeds hostile input to the device emulation, the agent port and the request scanner under AddressSanitizer and UndefinedBehaviorSanitizer. The [harness](../tests/fuzz.c) also has a libFuzzer entry point.
+
 ```sh
 df -h . /
 free -h

@@ -20,7 +20,8 @@ class Observation(unittest.TestCase):
         self.addCleanup((ROOT / "state" / self.profile.filename).unlink, missing_ok=True)
 
     def test_budget_and_priority(self):
-        with Box(self.image) as vm:
+        # A copied restore needs no page list. Exercise the sharing path.
+        with Box(self.image, restore="shared") as vm:
             vm.checked("exec", cmd="echo initial >one")
             vm.checked("exec", cmd="echo two >two; dd if=/dev/zero of=test bs=1M count=8")
             vm.snapshot("base")

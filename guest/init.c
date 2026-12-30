@@ -31,6 +31,9 @@
 #include <unistd.h>
 
 static struct mailbox *b;
+#if !defined(BB_COMPAT) && !defined(BB_SERVICE)
+static const uint32_t *cancel; // a command group replaces b, never this
+#endif
 static int workspace, random_fd;
 static int original = -1, overlay = -1;
 static int open_tree(int dir, const char *name, int flags);
@@ -61,22 +64,36 @@ static void capabilities(int sync, int retain) {
 
 #include "compat.h"
 
+// Programs find the operator's allowlisting proxy by these conventions.
+// A command may still override them. They grant nothing by themselves.
+static int proxied;
+#define PROXY_URL "http://10.77.0.2:3128"
+#define DIRECT_HOSTS "localhost,127.0.0.1,::1"
+static char *const proxy_env[] = {
+    "http_proxy=" PROXY_URL, "https_proxy=" PROXY_URL, "no_proxy=" DIRECT_HOSTS,
+    "HTTP_PROXY=" PROXY_URL, "HTTPS_PROXY=" PROXY_URL, "NO_PROXY=" DIRECT_HOSTS,
+    "NODE_USE_ENV_PROXY=1"
+};
+
 #ifdef BB_SERVICE
 #include "service.h"
 #else
 // The optional point-to-point device has no gateway or DNS. The VMM
 // connects this Ethernet endpoint only to the peer selected by the operator.
+// Address 35 names a segment whose peer is an allowlisting HTTP proxy.
+#define EGRESS 35
 static unsigned guest_link(int net, const char *side) {
     if (!side) return 0;
     char *end;
     unsigned long id = strtoul(side, &end, 10);
-    if (*end || id < 1 || id > 34) { errno = EINVAL; CHECK(-1); }
+    if (*end || id < 1 || id > EGRESS) { errno = EINVAL; CHECK(-1); }
     struct ifreq eth = {.ifr_name = "eth0"};
     struct sockaddr_in addr = {.sin_family = AF_INET};
-    addr.sin_addr.s_addr = htonl(0x0a4d0000u + id);
+    unsigned host = id == EGRESS ? 1 : (unsigned)id;
+    addr.sin_addr.s_addr = htonl(0x0a4d0000u + host);
     memcpy(&eth.ifr_addr, &addr, sizeof addr);
     CHECK(ioctl(net, SIOCSIFADDR, &eth));
-    addr.sin_addr.s_addr = htonl(id <= 2 ? 0xfffffffcu : 0xffffff00u);
+    addr.sin_addr.s_addr = htonl(host <= 2 ? 0xfffffffcu : 0xffffff00u);
     memcpy(&eth.ifr_netmask, &addr, sizeof addr);
     CHECK(ioctl(net, SIOCSIFNETMASK, &eth));
     CHECK(ioctl(net, SIOCGIFFLAGS, &eth));
@@ -137,7 +154,9 @@ static void guest_names(unsigned id) {
     struct stat s;
     if (!fstat(fd, &s) && S_ISREG(s.st_mode)) {
         if (!s.st_size) CHECK(dprintf(fd, "127.0.0.1 localhost\n::1 localhost\n"));
-        if (id > 2) {
+        if (id == EGRESS) {
+            CHECK(dprintf(fd, "\n10.77.0.1 bloodbox\n10.77.0.2 proxy.bloodbox\n"));
+        } else if (id > 2) {
             CHECK(dprintf(fd, "\n10.77.0.%u bloodbox\n", id));
             for (unsigned i = 1; i <= 32; i++)
                 CHECK(dprintf(fd, "10.77.0.%u node%u\n", i + 2, i));
@@ -174,6 +193,7 @@ static void setup(void) {
     CHECK(channel);
     b = mmap(NULL, BB_MAIL_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED, channel, 0);
     if (b == MAP_FAILED) CHECK(-1);
+    cancel = BB_CANCEL(b);
 #endif
     mkdirs("/base", 0755);
     mkdirs("/cow", 0755);
@@ -287,6 +307,7 @@ static void setup(void) {
     unsigned address = guest_link(net, getenv("bb_link"));
     close(net);
     guest_names(address);
+    proxied = address == EGRESS;
     scopes_setup();
 #ifdef BB_ENGINE
     engine_setup();
@@ -313,6 +334,28 @@ static int64_t now_ms(void) {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return t.tv_sec * 1000 + t.tv_nsec / 1000000;
+}
+
+// A cancelled call takes the path of an expired deadline. Only a directly
+// mapped mailbox can carry the flag into a running call.
+#if defined(BB_COMPAT) || defined(BB_SERVICE)
+static int cancelled(void) { return 0; }
+#else
+static int cancelled(void) { return __atomic_load_n(cancel, __ATOMIC_RELAXED) != 0; }
+#endif
+
+static int64_t remaining(int64_t end) {
+    return cancelled() ? 0 : end - now_ms();
+}
+
+// The flag does not wake a sleeping guest. Look at it ten times a second.
+static int poll_for(struct pollfd *fds, nfds_t count, int64_t left) {
+    for (;;) {
+        int64_t part = left > 100 ? 100 : left > 0 ? left : 0;
+        int n = poll(fds, count, (int)part);
+        if (n || left <= 100 || cancelled()) return n;
+        left -= part;
+    }
 }
 
 static void error_text(int code, const char *text) {
@@ -343,9 +386,44 @@ static void cap_limit(int resource, rlim_t maximum) {
     CHECK(setrlimit(resource, &limit));
 }
 
+// Environment of the image itself, from its OCI configuration. Values are
+// fixed at boot. A caller's own variables take precedence.
+#define IMAGE_ENV 64
+static struct {
+    char text[16384];
+    char *pair[IMAGE_ENV];
+    unsigned count;
+} image;
+
+#ifndef BB_SERVICE
+static void image_env(void) {
+    int fd = open("/.bloodbox-env", O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
+    if (fd < 0) return;
+    struct stat s;
+    ssize_t n = fstat(fd, &s) || !S_ISREG(s.st_mode) || s.st_size >= (off_t)sizeof image.text ?
+        -1 : read(fd, image.text, sizeof image.text - 1);
+    close(fd);
+    if (n <= 0 || image.text[n - 1]) return;
+    for (char *at = image.text; at < image.text + n; at += strlen(at) + 1) {
+        char *equal = strchr(at, '=');
+        if (!equal || equal == at || image.count == IMAGE_ENV) { image.count = 0; return; }
+        // The account and its home always belong to the sandbox.
+        if (strncmp(at, "HOME=", 5) && strncmp(at, "USER=", 5)) image.pair[image.count++] = at;
+    }
+}
+#endif
+
+static unsigned merge_env(char **env, unsigned count, unsigned defaults, char *pair) {
+    size_t name = (size_t)(strchr(pair, '=') - pair) + 1;
+    unsigned j = 0;
+    while (j < defaults && strncmp(pair, env[j], name)) j++;
+    env[j == defaults ? count : j] = pair;
+    return count + (j == defaults);
+}
+
 struct launch {
     char text[65536];
-    char *env[128 + 6], *argv[256 + 1];
+    char *env[128 + IMAGE_ENV + 16], *argv[256 + 1];
     const char *exe, *cwd;
 };
 
@@ -366,7 +444,11 @@ static int prepare(struct launch *l) {
 #endif
     l->env[2] = "LC_ALL=C";
     l->env[3] = "PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin";
-    l->env[4] = NULL;
+    unsigned defaults = 4;
+    for (unsigned i = 0; i < image.count; i++) defaults = merge_env(l->env, defaults, 4, image.pair[i]);
+    for (unsigned i = 0; proxied && i < sizeof proxy_env / sizeof *proxy_env; i++)
+        defaults = merge_env(l->env, defaults, defaults, proxy_env[i]);
+    l->env[defaults] = NULL;
     l->cwd = "";
     l->exe = "/bin/sh";
     l->argv[0] = "sh";
@@ -384,17 +466,13 @@ static int prepare(struct launch *l) {
     memcpy(&nenv, l->text, 2);
     memcpy(&argc, l->text + 2, 2);
     if (nenv > 128 || argc > 256 || !(l->cwd = field(&at, end))) return EINVAL;
-    unsigned defaults = 4;
-    if (b->op == TERM_OPEN) l->env[defaults++] = "TERM=xterm-256color";
+    if (b->op == TERM_OPEN) defaults = merge_env(l->env, defaults, defaults, "TERM=xterm-256color");
     unsigned count = defaults;
     for (unsigned i = 0; i < nenv; i++) {
         char *pair = field(&at, end);
         char *equal = pair ? strchr(pair, '=') : NULL;
         if (!equal || equal == pair) return EINVAL;
-        unsigned j = 0;
-        for (; j < defaults; j++)
-            if (!strncmp(pair, l->env[j], (size_t)(equal - pair) + 1)) break;
-        l->env[j == defaults ? count++ : j] = pair;
+        count = merge_env(l->env, count, defaults, pair);
     }
     l->env[count] = NULL;
     if (!argc) {
@@ -544,7 +622,7 @@ static void execute(void) {
     struct capture output = {0};
     int status = 0, done = 0;
     for (;;) {
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left <= 0) {
             b->result.flags |= 4;
             kill_tools();
@@ -557,7 +635,7 @@ static void execute(void) {
             kill_tools();
         }
         if (fds[0].fd < 0 && fds[1].fd < 0 && done) break;
-        if (poll(fds, 3, pidfd < 0 && left > 1 ? 1 : (int)left) <= 0) continue;
+        if (poll_for(fds, 3, pidfd < 0 && left > 1 ? 1 : left) <= 0) continue;
         for (int i = 0; i < 2; i++) {
             if (!fds[i].revents) continue;
             if (capture_read(&output, i, fds[i].fd) == 0) fds[i].fd = -1;
@@ -740,6 +818,9 @@ static void write_file(void) {
 
 int main(void) {
     setup();
+#ifndef BB_SERVICE
+    image_env(); // before any command could replace the file
+#endif
     cap_limit(RLIMIT_NPROC, TASK_LIMIT);
     cap_limit(RLIMIT_NOFILE, 512);
     cap_limit(RLIMIT_CORE, 0);

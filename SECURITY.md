@@ -19,9 +19,12 @@ A checkpoint can contain plaintext credentials, private files, running services,
 
 See the [Linux trust boundaries](docs/design.md#trust-boundaries) and [macOS isolation model](macos/README.md#isolation) for backend details.
 
+- Name as few hosts as possible when a guest needs the [network](docs/network.md). A guest can send data to every host on the list, and a rollback cannot take it back.
+- `mitigations="off"` weakens isolation inside one guest. Leave it alone when code in the VM must not read the memory of the guest kernel or of other guest processes.
+
 ## Fixed after 0.1.0
 
-A full-system guest with the agent port and two or more vCPUs could write past the end of a host buffer. The VMM checked the length in an invalid reply only once and accepted further fragments before the VM stopped. Every fragment is now checked. Update a 0.1.0 build that runs such guests with untrusted code.
+A full-system guest with the agent port and two or more vCPUs could write past the end of a host buffer. The VMM checked the length in an invalid reply only once and accepted further fragments before the VM stopped. Every fragment is now checked. Update a 0.1.0 build that runs such guests with untrusted code. The new fuzz test covers this path.
 
 ## Reporting a concern
 

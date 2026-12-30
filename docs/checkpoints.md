@@ -311,7 +311,7 @@ Each named checkpoint can be restored independently of earlier checkpoints. The 
 A cold branch can make its first request expensive when it faults in a compiler or large live heap. There are several independent controls.
 
 1. For a known hot command, use `vm.template(warmup="cat status")` or `vm.snapshot(name, warmup="...")`. The command runs in a discarded copy, leaving only a bounded list of page hints. `warmup_op` can also select a running `shell`, `python` or `javascript` cell. More precise tracing is the default. `precise=False` reduces the cost of collecting the plan.
-2. For a multi-call scenario, use `with seed.trained(callback) as ready`. A trusted host callback exercises a disposable branch and returns normally, returns a successful reply or raises on failure. The original seed remains unchanged. This works for whole systems as well. Training requires KVM prefetch and a VM without a private link.
+2. For a multi-call scenario, use `with seed.trained(callback) as ready`. A trusted host callback exercises a disposable branch and returns normally, returns a successful reply or raises on failure. The original seed remains unchanged. This works for whole systems as well. Training requires a VM without a private link. The plan only takes effect on hosts with KVM prefetch.
 3. For an existing restored VM that will scan most of its heap, use `vm.prefetch_memory(max_mib=512, workers=2)`. The VMM visits allocated checkpoint extents in address order. It skips sparse holes, MMIO, disks and CPU records. The budget limits submitted RAM bytes. `prefetched_kib` includes already-present translations. At most the smaller of the requested 1–32 workers and the VM's vCPU count participates. No guest instruction executes. Large scans benefit most. An idle branch can pay unnecessary CPU and mapping costs.
 4. For a recurring clean environment, `./bloodbox tune alpine --warmup 'printf ready'` trains a local operator profile. `--clear` removes it. Compatible small guests can also generate automatic page hints from recent changes. `observe=False` disables automatic observation. `prefetch=False` disables translation hints.
 
@@ -335,7 +335,8 @@ try {
   seed.close()
   branch = await trained.branch()
   assert.equal(await branch.read("status"), "clean\n")
-  assert.equal((await branch.info()).hint_pages, trained.trainedPages)
+  const info = await branch.info()
+  assert.equal(info.hint_pages, info.prefetch ? trained.trainedPages : 0)
 } finally {
   await branch?.close()
   trained?.close()
@@ -345,6 +346,16 @@ try {
 ```
 
 The callback runs once. Throw, return `false` or return a failed tool result to discard the plan. To train with coarse page tracking, pass `{precise:false}` as the second argument. Repeated training starts from the original guest state and produces independent plans. A read or write inside the callback can warm the host file cache. Include that work when evaluating a short-lived template.
+
+### Cached startup
+
+The first launch of an image, memory size and CPU count boots a kernel and saves the state right after boot in `state/.boot.*`. Later launches copy that state, which takes about 23 ms on the test host. The cache applies to compact one-disk guests of up to 512 MiB. It is replaced when the kernel, guest or image changes, and deleting it is always safe.
+
+VMs started from one cache share what the guest kernel chose at boot, such as its address layout, stack canaries and allocator secrets. Random number generators and the clock are reseeded in each VM. An attacker who learns kernel addresses in one VM therefore knows them in others of the same image. Use `boot="cold"` or `--cold` for a separate kernel startup, at about 80 ms.
+
+`mitigations="off"` or `--no-mitigations` starts the guest kernel without its defences against speculative execution attacks. On the test host this shortened a small command by 15–20% and a five-command loop by 20–25%. It removes the barrier between an ordinary guest process and its guest kernel. The host kernel keeps its own defences. Use it when everything inside the VM belongs to one trust domain. The default is unchanged.
+
+`restore="copy"` and `restore="shared"` choose how a fork gets its memory. Copying is faster for a small checkpoint with much work ahead. Sharing keeps unchanged pages common to all branches and suits many idle branches. `auto` decides by size and shares for reusable workers.
 
 ### Prepare a large fresh heap
 

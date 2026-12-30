@@ -5,7 +5,7 @@ import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 import { randomBytes } from "node:crypto"
 import { Mailbox } from "./rpc.mjs"
-import { openSessions } from "./sessions.mjs"
+import { openSessions, worker } from "./sessions.mjs"
 import { Artifact, borrowArtifact, dropArtifact, receivedArtifact } from "./artifacts.mjs"
 
 const mac = process.platform === "darwin"
@@ -47,11 +47,14 @@ export class Template {
   get storage() { return this.#storage }
   get trainedPages() { return this.#plan?.pages ?? 0 }
   get closed() { return !this.#record }
-  async branch() {
+  async branch() { return this.#start(false) }
+  // A session worker is marked and rewound many times. Share its RAM.
+  async [worker]() { return this.#start(true) }
+  async #start(reuse) {
     if (this.closed) throw new Error("Template closed")
     // spawn inherits the descriptors synchronously, before open waits for
     // readiness. The parent can close the template while the child boots.
-    return this.#open({files:this.#record.files, storage:this.#storage, plan:this.#plan?.files[0]})
+    return this.#open({files:this.#record.files, storage:this.#storage, plan:this.#plan?.files[0], reuse})
   }
   async trained(exercise, {precise = true, ...extra} = {}) {
     if (this.closed) throw new Error("Template closed")

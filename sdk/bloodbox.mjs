@@ -57,10 +57,17 @@ export class ToolError extends Error {
 function launch(image, options, templates) {
   const { snapshot, workspace, volume, docker, kernel, sparseRam, cpus = 1, memory, disk, checkpoints,
           prefetch = true, observe = true, pagePolicy = "auto", diskMode = "auto", clock, pageReporting,
-          ramReadahead = false } = options
+          ramReadahead = false, restore = "auto", boot = "auto", mitigations = "auto", allowHosts, limits } = options
   identifier(image)
   if (!["auto", "memory", "file"].includes(diskMode) || (diskMode !== "auto" && !volume))
     throw new TypeError("Use diskMode auto, or memory/file with a Linux volume")
+  if (allowHosts !== undefined && (mac || docker || options[systemGuest] || !Array.isArray(allowHosts) ||
+      !allowHosts.length || !allowHosts.every(h => typeof h === "string" && h)))
+    throw new TypeError("allowHosts requires host names and an ordinary Linux agent")
+  const scope = limits === undefined ? [] : scoped(limits)
+  if (!["auto","off"].includes(mitigations) ||
+      (mitigations === "off" && (mac || kernel || options[systemGuest] || (snapshot != null))))
+    throw new TypeError("mitigations takes auto, or off for a new Linux VM with the compact kernel")
   const env = Object.create(null)
   if (typeof ramReadahead !== "boolean" ||
       (ramReadahead && (mac || options[systemGuest] || !prefetch || pagePolicy === "huge")))
@@ -74,7 +81,7 @@ function launch(image, options, templates) {
     env.BLOODBOX_PAGE_REPORTING = pageReporting ? "1" : "0"
   }
   if (mac) {
-    if (clock !== undefined || sparseRam != null || kernel != null || workspace || volume || pagePolicy !== "auto" || !prefetch || !observe)
+    if (clock !== undefined || sparseRam != null || kernel != null || workspace || volume || pagePolicy !== "auto" || restore !== "auto" || boot !== "auto" || !prefetch || !observe)
       throw new TypeError("Linux-only configuration on macOS")
     if ((docker !== undefined && typeof docker !== "boolean") || Boolean(docker) !== (image === "docker"))
       throw new TypeError("Pair the docker image with docker:true to run an engine")
@@ -117,6 +124,12 @@ function launch(image, options, templates) {
     env.BLOODBOX_MEMORY_MIB = String(memory ?? (docker ? 1024 : kernel ? 512 : 64))
     env.BLOODBOX_CPUS = String(cpus)
     env.BLOODBOX_PAGE_MODE = pagePolicy
+    if (!["auto","copy","shared"].includes(restore)) throw new TypeError("Invalid restore policy")
+    if (!["auto","cold"].includes(boot)) throw new TypeError("Invalid boot policy")
+    if (boot !== "auto") env.BLOODBOX_BOOT = boot
+    if (mitigations !== "auto") env.BLOODBOX_MITIGATIONS = mitigations
+    if (restore !== "auto") env.BLOODBOX_RESTORE = restore
+    else if (options[inherited]?.reuse) env.BLOODBOX_RESTORE = "shared"
     if (clock !== undefined && clock !== "active" && clock !== "wall") throw new TypeError("Invalid clock policy")
     env.BLOODBOX_CLOCK = clock ?? "active"
     if (!prefetch) env.BLOODBOX_PREFETCH = "0"
@@ -135,8 +148,34 @@ function launch(image, options, templates) {
   return templates.launch(options, env, (stdio, files) => {
     if (files) args.push("--from-template", files.join(","))
     if (mac) args.push(image)
-    return spawn(resolve(root, binary), args, { cwd:root, env, stdio })
+    const command = [...scope, scope.length ? binary : resolve(root, binary), ...args]
+    if (scope.length) {
+      for (const name of ["PATH", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS"])
+        if (process.env[name] !== undefined) env[name] = process.env[name]
+    }
+    if (allowHosts !== undefined) {
+      // The launcher starts the proxy, then becomes the controller itself.
+      const allow = allowHosts.flatMap(host => ["--allow", host])
+      env.PATH = process.env.PATH
+      return spawn("python3", ["-I", "-S", "sdk/egress.py", ...allow, "--", ...command], { cwd:root, env, stdio })
+    }
+    return spawn(command[0], command.slice(1), { cwd:root, env, stdio })
   })
+}
+
+// Host limits for the whole VM process. systemd-run execs the command, so
+// its process ID, descriptors and exit status stay the same.
+function scoped(limits) {
+  if (mac || limits === null || typeof limits !== "object") throw new TypeError("limits requires Linux and an object")
+  const { cpus, memory, ...rest } = limits
+  if (Object.keys(rest).length || (cpus === undefined && memory === undefined) ||
+      (cpus !== undefined && !(typeof cpus === "number" && cpus >= 0.01 && cpus <= 1024)) ||
+      (memory !== undefined && !(Number.isInteger(memory) && memory >= 32 && memory <= 1 << 24)))
+    throw new TypeError("limits takes cpus as host CPUs and memory as at least 32 MiB")
+  const args = ["systemd-run", "--user", "--scope", "--quiet", "--collect"]
+  if (cpus !== undefined) args.push("-p", `CPUQuota=${Math.max(1, Math.round(cpus * 100))}%`)
+  if (memory !== undefined) args.push("-p", `MemoryMax=${memory}M`, "-p", "MemorySwapMax=0")
+  return [...args, "--"]
 }
 
 // Capture configuration only. A long-lived template must not retain
