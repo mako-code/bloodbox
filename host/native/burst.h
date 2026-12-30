@@ -94,7 +94,7 @@ uint32_t bb_burst_us(void) {
 int bb_burst_mode(int enabled) {
     if (!burst.us) return 0;
     burst.selected = enabled && bb_burst_us();
-    if (!burst.selected || (burst.active && microseconds() >= burst.until))
+    if (!burst.selected || (burst.active && bb_microseconds() >= burst.until))
         return burst_join();
     return 0;
 }
@@ -109,9 +109,9 @@ static int burst_call(struct machine *m) {
                                                       __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
         int rc = burst_join();
         if (rc) return rc;
-        if (m->refresh_ram) refresh_ram(m);
+        if (m->refresh_ram) bb_refresh_ram(m);
         if (bb_clock_resume(m)) return -1;
-        burst.until = microseconds() + 10000;
+        burst.until = bb_microseconds() + 10000;
         gate->us = burst.us;
         __atomic_store_n(&gate->state, BB_POSTED, __ATOMIC_RELEASE);
         pthread_mutex_lock(&burst.lock);
@@ -121,13 +121,13 @@ static int burst_call(struct machine *m) {
         pthread_cond_signal(&burst.update);
         pthread_mutex_unlock(&burst.lock);
     }
-    uint64_t end = microseconds() + 180;
+    uint64_t end = bb_microseconds() + 180;
     do {
         for (int i = 0; i < 32; i++) {
             if (__atomic_load_n(&gate->state, __ATOMIC_ACQUIRE) == BB_REPLY) return 0;
             if (!atomic_load_explicit(&burst.busy, memory_order_acquire)) return burst_join();
             __builtin_ia32_pause();
         }
-    } while (microseconds() < end);
+    } while (bb_microseconds() < end);
     return burst_join();
 }
