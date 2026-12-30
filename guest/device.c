@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Built into the guest only. All physical ranges are reserved in e820.
+#include <linux/backing-dev.h>
 #include <linux/fs.h>
 #include <linux/gfp.h>
 #include <linux/init.h>
@@ -11,6 +12,7 @@
 #include <linux/sched.h>
 #include <linux/bitmap.h>
 #include <linux/stop_machine.h>
+#include <linux/sizes.h>
 #include <linux/slab.h>
 
 #include "bloodbox_layout.h"
@@ -359,6 +361,12 @@ static int __init register_disk(struct bb_image *img, u64 address, const char *n
             memunmap(img->ptr);
         return err;
     }
+    /*
+     * Programs touch small, scattered parts of an image, and a read costs
+     * no seek. More than 32 KiB only fills guest memory with unused pages.
+     */
+    if (!img->writable)
+        disk->bdi->ra_pages = SZ_32K >> PAGE_SHIFT;
     return 0;
 }
 
