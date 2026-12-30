@@ -33,6 +33,18 @@ All entries below are medians, with Alpine first and Ubuntu second. Images were 
 
 Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot faster, while Bloodbox completed the separately timed sync sooner. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
 
+### Current tree
+
+The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree with the two closest VM runtimes on the same host, in four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local build directory, so treat this as a development measurement.
+
+| Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bloodbox | 22.37 / 22.52 | 0.63 / 1.35 | 5.22 / 12.49 | 0.07 / 0.06 | 29.58 / 31.41 | 50.53 / 50.15 | 20.80 / 23.71 |
+| Cloud Hypervisor | 156.75 / 166.72 | 0.60 / 1.41 | 5.07 / 13.07 | 0.19 / 0.21 | 60.46 / 63.90 | 89.44 / 104.17 | 34.49 / 34.50 |
+| Firecracker | 385.20 / 389.69 | 0.80 / 1.55 | 6.14 / 13.63 | 0.27 / 0.27 | 44.56 / 53.01 | 85.42 / 87.31 | 21.90 / 22.12 |
+
+Cloud Hypervisor remained about 3% faster in the Alpine coding loop and acknowledged a save sooner when it did not sync. Firecracker used less idle memory with Ubuntu. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
+
 [Developer tasks](../bench/results/developer.md) matched the executable digest across runtimes and verified actual output. The direct-access Bloodbox profile delivered the first Python, Node and GCC results in 143, 311 and 314 ms respectively. The ordinary profile often ran faster after startup. Cloud Hypervisor led the warm Node task, and Firecracker led warm GCC and used less memory for that workload. The GCC direct-access first-task p95 was 1,191 ms, so the median understates slow launches.
 
 [Node](../bench/history/development/js-channel-node.json) and [Bun](../bench/history/development/js-channel-bun.json) also ran a separate four-round transport experiment. In Node, opt-in shared memory with 128 µs of client polling and 64 µs of guest polling gave a 6 µs median ping and 15 µs median read. A ping checks the channel, whereas a fresh shell has to run another process. Ping p95 rose from 260 to 299 µs versus pipes. The default uses pipes. See the [reproduction commands](testing.md).

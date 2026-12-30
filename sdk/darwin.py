@@ -44,7 +44,7 @@ class AppleTemplate(Template):
             return AppleTemplate(self.image, self.memory, self.cpus, [f.fileno() for f in self._parts],
                                  self.docker)
 
-    def _branch(self, copy_disk=False, link=None, trace=None):
+    def _branch(self, copy_disk=False, link=None, trace=None, reuse=False):
         if copy_disk is not False or link is not None or trace is not None:
             raise ValueError("Apple silicon branches use a private copy-on-write disk and no link")
         with ExitStack() as held:

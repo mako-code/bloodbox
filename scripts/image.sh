@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Read trusted rootfs tar archives directly. Do not extract them on the host.
 set -euo pipefail
+. "$(dirname "$0")/compression.sh"
 name=${1:?expected image name}
 [[ $name =~ ^[a-z][a-z0-9_-]{0,31}$ ]] || exit 2
 mkdir -p .tools build
@@ -22,5 +23,5 @@ if [[ -n ${url:-} ]]; then
 fi
 tmp=build/$name.sqfs.tmp.$$
 trap 'rm -f "$tmp"' EXIT
-gzip -dc "$archive" | mksquashfs - "$tmp" -tar -noappend -no-progress -comp zstd -b 32768 -processors 4 -no-xattrs
+gzip -dc "$archive" | mksquashfs - "$tmp" -tar -noappend -no-progress "${compression[@]}" -b 32768 -processors 4 -no-xattrs
 mv "$tmp" build/$name.sqfs

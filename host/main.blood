@@ -472,7 +472,8 @@ fn handle(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm
         return problem("could not quiesce file handoff worker, VM stopped")
     }
     let start = std.perf.now_ns()
-    let response = dispatch(mut vm, req, mut buffer)
+    let response = if req.op == "model" || req.op == "model_tools" { model(mut vm, req, mut buffer) }
+        else { dispatch(mut vm, req, mut buffer) }
     response.elapsed_us = (std.perf.now_ns() - start) / 1000
     response
 }
@@ -526,12 +527,18 @@ fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.s
         shared_serve(mut vm, mut buffer)
         return
     }
+    if use_mcp { Kvm.watch_mcp() }
+    let chunk = Vec.filled<u8>(65536, 0)
     let line = std.bytes.Bytes.new()
     let incoming = std.bytes.Bytes.new()
     let oversized = false
     loop {
         incoming.clear()
-        if std.sys.Stdio.read_in(mut incoming)? == 0 { break }
+        // Queued input stays with the VMM. It answers pings and accepts a
+        // cancellation while a call of a model runs.
+        let n = Kvm.input(mut chunk)
+        if n <= 0 { break }
+        incoming.push_bytes(chunk[0..n.to_u64()])
         let d = incoming.view_of()
         let at: u64 = 0
         while at < d.len() {
@@ -542,6 +549,8 @@ fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.s
                 let json = if use_mcp {
                     if oversized { rpc_error("null", -32600, "Frame exceeds 1 MiB") }
                     else { mcp(mut vm, line, mut buffer) }
+                } else if vm.initialized && line.view_of().starts_with("{\"jsonrpc\"") {
+                    "" // a cancellation which arrived after its call ended
                 } else {
                     let reply = if oversized { problem("request exceeds 1 MiB") }
                         else { handle(mut vm, line, mut buffer) }
@@ -616,8 +625,8 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
         std.sys.Stdio.eprintln("use a valid BLOODBOX_VOLUME name and at least 64 MiB")
         return 2
     }
-    let side = std.num.parse_u64(std.sys.Env.var("BLOODBOX_LINK_SIDE") ?? "0") ?? 35
-    if side > 34 || (side != 0 && (docker || memory < 64 || args[0] != "serve")) {
+    let side = std.num.parse_u64(std.sys.Env.var("BLOODBOX_LINK_SIDE") ?? "0") ?? 36
+    if side > 35 || (side != 0 && (docker || memory < 64 || (args[0] != "serve" && side != 35))) {
         std.sys.Stdio.eprintln("private links use serve with address 1-34, at least 64 MiB and no Docker engine")
         return 2
     }
@@ -633,6 +642,10 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
                 return 2
             }
         }
+    }
+    if system && side == 35 {
+        std.sys.Stdio.eprintln("allowlisted network access requires an agent guest")
+        return 2
     }
     let boot_args = std.sys.Env.var("BLOODBOX_BOOT_ARGS") ?? ""
     let tty = std.sys.Env.var("BLOODBOX_BOOT_CONSOLE") ?? "ttyS0"
@@ -666,6 +679,24 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
         agent_wait_ms: boot_wait,
         kernel: move kernel, memory: memory.to_u32(),
         cpus: cpus.to_u32(), docker: docker, debug: !(std.sys.Env.var("BLOODBOX_DEBUG") ?? "").is_empty() }
+    // Descriptors handed over by a controller define the first boot instead.
+    let policy = std.sys.Env.var("BLOODBOX_BOOT") ?? "auto"
+    if policy != "auto" && policy != "cold" {
+        std.sys.Stdio.eprintln("BLOODBOX_BOOT must be auto or cold")
+        return 2
+    }
+    let guard = std.sys.Env.var("BLOODBOX_MITIGATIONS") ?? "auto"
+    if (guard != "auto" && guard != "off") || (guard == "off" && (vm.system || !vm.kernel.is_empty())) {
+        std.sys.Stdio.eprintln("BLOODBOX_MITIGATIONS must be auto, or off for the compact kernel")
+        return 2
+    }
+    vm.mitigations = guard == "auto"
+    vm.warm_boot = policy == "auto" && args[0] != "doctor" && !vm.system && !vm.docker && !vm.debug &&
+        vm.kernel.is_empty() && vm.volume.is_empty() && !has_peers(vm) && vm.memory <= 512 &&
+        (std.sys.Env.var("BLOODBOX_PREFETCH") ?? "1") != "0" &&
+        (std.sys.Env.var("BLOODBOX_SEED_RAM_FD") ?? "").is_empty() &&
+        (std.sys.Env.var("BLOODBOX_TEMPLATE_FD") ?? "").is_empty() &&
+        (std.sys.Env.var("BLOODBOX_TEMPLATE_FILE_FD") ?? "").is_empty()
     let count = args.len()
     if args[0] == "mcp" {
         let restricted = count >= 4 && args[count - 2] == "--tools"
@@ -677,14 +708,18 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
             return 2
         }
     }
+    let direct = args[0] == "run" && count > 3 && args[2] == "--"
+    if direct { count = 3 }
     let name = if (args[0] == "serve" || args[0] == "mcp") && count == 3 { args[2].clone() } else { "" }
     let cluster = std.sys.Env.var("BLOODBOX_BOOT_CLUSTER") ?? "0"
     if count > 3 || (!name.is_empty() && !valid_name(name)) ||
        (cluster != "0" && (cluster != "1" || side == 0 || name.is_empty())) ||
-       (args[0] == "run" && args.len() != 3) {
+       (args[0] == "run" && args.len() != 3 && !direct) {
         std.sys.Stdio.eprintln("invalid arguments")
         return 2
     }
+    let limit = std.num.parse_u64(std.sys.Env.var("BLOODBOX_RUN_TIMEOUT") ?? "0") ?? 86401
+    if limit > 86400 { std.sys.Stdio.eprintln("use a run timeout of 0-86400 seconds"); return 2 }
     let status = Kvm.init(vm.cpus, if vm.docker { 1 } else { 0 })
     if status != 0 {
         std.sys.Stdio.eprintln(if status == -3 { "need an unprivileged user, private state/ directory, Landlock and seccomp" }
@@ -715,12 +750,30 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
         serve(mut vm, mut buffer, args[0] == "mcp")?
         return 0
     }
-    let reply = tool(mut vm, Request { op: "exec", cmd: args[2].clone() }, mut buffer)
-    std.sys.Stdio.write_out(reply.stdout)?
-    std.sys.Stdio.write_err_bytes(reply.stderr)?
-    if !reply.error.is_empty() { std.sys.Stdio.eprintln(reply.error) }
-    if reply.stdout_truncated || reply.stderr_truncated { std.sys.Stdio.eprintln("[output truncated]") }
-    reply.code.to_u8()
+    let command = Request { cwd: std.sys.Env.var("BLOODBOX_RUN_CWD") ?? "" }
+    if direct { for i in 3..args.len() { command.argv.push(args[i].clone()) } }
+    else { command.cmd = args[2].clone() }
+    let extra = std.sys.Env.var("BLOODBOX_RUN_ENV") ?? ""
+    if !extra.is_empty() {
+        for pair in extra.split("\n") {
+            let at = pair.find("=") ?? 0
+            if at == 0 { std.sys.Stdio.eprintln("use NAME=VALUE for --env"); return 2 }
+            let _ = command.env.insert(pair[0..at].clone(), pair[at + 1..pair.len()].clone())
+        }
+    }
+    let keep = std.sys.Env.var("BLOODBOX_RUN_SAVE") ?? ""
+    if !keep.is_empty() && !valid_name(keep) {
+        std.sys.Stdio.eprintln("use letters, digits, _ and - in a snapshot name")
+        return 2
+    }
+    let done = stream_command(mut vm, move command, limit, (std.sys.Env.var("BLOODBOX_RUN_STDIN") ?? "0") == "1", mut buffer)?
+    if keep.is_empty() || !done.finished { return done.code }
+    // Keep the result of a failed command as well. It may hold useful edits.
+    let durable = (std.sys.Env.var("BLOODBOX_RUN_SYNC") ?? "1") == "1"
+    let saved = dispatch(mut vm, Request { op: "snapshot", name: move keep, durable: durable }, mut buffer)
+    if saved.ok { return done.code }
+    std.sys.Stdio.eprintln("could not save the VM: ${saved.error}")
+    if done.code == 0 { 1 } else { done.code }
 }
 
 pub fn main() -> u8 fails { std.sys.IoError } {

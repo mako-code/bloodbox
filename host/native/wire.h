@@ -52,5 +52,10 @@ _Static_assert(sizeof(struct mailbox) <= BB_MAIL_SIZE - BB_REPORT_SIZE, "mailbox
 _Static_assert(sizeof(struct mailbox) <= BB_GATE_OFFSET && BB_GATE_OFFSET + sizeof(struct bb_gate) <
                BB_MAIL_SIZE - BB_REPORT_SIZE, "mailbox gate overlap");
 
+// Raised by the host while a call runs, on its own cache line. The guest
+// only reads it, and its kernel has no part in it.
+#define BB_CANCEL(b) ((uint32_t *)((uint8_t *)(b) + BB_GATE_OFFSET + 64))
+_Static_assert(BB_GATE_OFFSET + 64 + sizeof(uint32_t) < BB_MAIL_SIZE - BB_REPORT_SIZE, "cancel flag overlap");
+
 #define BB_REPLY_OFFSET __builtin_offsetof(struct mailbox, result)
 _Static_assert(BB_REPLY_OFFSET % 512 == 0, "reply must be sector aligned");

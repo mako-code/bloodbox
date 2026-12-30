@@ -1,5 +1,13 @@
 import { Box, System, ToolError } from "../sdk/bloodbox.mjs"
 
+async function options() {
+  await using vm = await Box.open("alpine", {allowHosts:["example.com"], limits:{cpus:0.5, memory:256},
+                                             boot:"cold", restore:"copy", mitigations:"off"})
+  // @ts-expect-error Only named policies are accepted.
+  await using other = await Box.open("alpine", {mitigations:"on"})
+  return [vm, other]
+}
+
 async function borrow(vm: Box, system: System) {
   await using seed = await vm.template()
   await using pool = await seed.sessions({size:2, probe:async vm => (await vm.read("x")) === "seed"})

@@ -1,0 +1,57 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PACKAGES: >-
+    build-essential clang curl ca-certificates xz-utils bc bison flex libelf-dev
+    libssl-dev libseccomp-dev musl-tools cpio squashfs-tools python3
+jobs:
+  # Needs no virtualization. Finishes in a few minutes.
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
+      - run: make host build/bloodbox-agent
+      - run: make check
+      - run: make fuzz FUZZ_CASES=300000 FUZZ_SEED=${{ github.run_number }}00000
+      - run: python3 -m unittest -v tests.test_egress.Policy
+      - run: python3 -m compileall -q bloodbox.py sdk scripts bench tests
+      - run: bash -n bloodbox scripts/*.sh
+      - run: npm install --global typescript@5
+      - run: tsc --target es2022 --module nodenext --lib es2022,dom,esnext.disposable --noEmit --strict tests/types.mts
+  # Boots real guests. Tests of profiles which are not installed are skipped.
+  guests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
+      - name: Allow KVM for this account
+        run: |
+          test -e /dev/kvm
+          sudo setfacl -m "u:$USER:rw" /dev/kvm || sudo chmod 666 /dev/kvm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            build/vmlinux*
+            build/*.sqfs
+          key: guests-${{ hashFiles('scripts/kernel.sh', 'scripts/*image*', 'scripts/oci.sh', 'scripts/compression.sh', 'guest/device.c', 'guest/direct.h', 'host/native/layout.h') }}
+      # The cached results are complete. Do not rebuild them for a new checkout time.
+      - run: |
+          mkdir -m 700 -p build state && chmod 700 build state
+          touch -c build/vmlinux* build/*.sqfs
+      - run: make smp link python-ready
+      - run: ./bloodbox doctor alpine
+      - run: python3 -m unittest discover -s tests

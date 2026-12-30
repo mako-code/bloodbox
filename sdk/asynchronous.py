@@ -172,6 +172,9 @@ class AsyncBox:
     async def diff(self, **options):
         return await self._run("diff", **options)
 
+    async def network_log(self):
+        return await self._run("network_log")
+
     async def edit(self, path, old, new):
         return await self._run("edit", path, old, new)
 

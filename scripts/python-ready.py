@@ -125,7 +125,7 @@ def main():
         with (subprocess.Popen(["sqfs2tar", "-r", ".", "-s", "-X", original],
                                stdout=subprocess.PIPE) as reader,
               subprocess.Popen(["mksquashfs", "-", path, "-tar", "-noappend", "-no-progress",
-                                "-comp", "zstd", "-b", "32768", "-processors", "4", "-no-xattrs",
+                                "-comp", "lz4", "-Xhc", "-b", "32768", "-processors", "4", "-no-xattrs",
                                 "-mkfs-time", "0", "-root-time", "0", "-root-mode", "0700",
                                 "-root-uid", "0", "-root-gid", "0"], stdin=subprocess.PIPE) as writer):
             with (reader.stdout, writer.stdin,

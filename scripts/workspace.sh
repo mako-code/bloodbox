@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Offline project import. Never bind a host path into an untrusted VM.
 set -euo pipefail
+. "$(dirname "$0")/compression.sh"
 umask 077
 usage() {
     echo "usage: bloodbox pack NAME GIT_REPOSITORY [REV] | bloodbox pack NAME --directory DIRECTORY" >&2
@@ -15,7 +16,7 @@ mkdir -p "$out"
 tmp=$(mktemp -d "$out/.pack-XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 options=(-noappend -no-progress -no-xattrs -no-exports -exit-on-error
-         -comp zstd -b 32768 -processors 4 -force-uid 1000 -force-gid 1000 -root-mode 0755)
+         "${compression[@]}" -b 32768 -processors 4 -force-uid 1000 -force-gid 1000 -root-mode 0755)
 if [[ $2 == --directory ]]; then
     [[ $# == 3 && -d $3 ]] || usage
     dir=$(cd -- "$3" && pwd -P)
@@ -41,3 +42,9 @@ fi
 chmod 0400 "$tmp/files"
 mv -T "$tmp/files" "$out/$name.sqfs"
 echo "BLOODBOX_WORKSPACE=$name"
+
+# A cached startup of a workspace which no longer exists has no further use.
+for cache in "$root"/state/.boot.*.*.*.*; do
+    [[ -f $cache && ! -e $out/${cache##*.}.sqfs ]] || continue
+    rm -f -- "$cache"
+done

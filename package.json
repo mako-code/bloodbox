@@ -1,0 +1,13 @@
+{
+  "name": "bloodbox",
+  "version": "0.1.0",
+  "description": "Local microVMs for coding agents. Install from a prepared checkout.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./sdk/bloodbox.d.mts", "default": "./sdk/bloodbox.mjs" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "bloodbox": "./bloodbox" }
+}

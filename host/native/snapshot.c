@@ -267,6 +267,132 @@ int bb_load(struct machine *m) {
     return state(m, &s, 1);
 }
 
+// Walk the occupied RAM extents of a checkpoint. SIZE_MAX means that they
+// cannot be enumerated cheaply or exceed the limit.
+size_t bb_checkpoint_data(int fd, size_t ram, size_t limit) {
+    size_t total = 0;
+    off_t pos = RAM_OFFSET, end = RAM_OFFSET + ram;
+    for (unsigned i = 0; i < 4096 && pos < end; i++) {
+        off_t data = lseek(fd, pos, SEEK_DATA);
+        if (data < 0) return errno == ENXIO ? total : SIZE_MAX;
+        off_t hole = lseek(fd, data, SEEK_HOLE);
+        if (data < pos || hole <= data) return SIZE_MAX;
+        if (data >= end) return total;
+        if (hole > end) hole = end;
+        total += hole - data;
+        if (total > limit) return SIZE_MAX;
+        pos = hole;
+    }
+    return pos >= end ? total : SIZE_MAX;
+}
+
+// A whole 2 MiB page for a few KiB of data wastes most of its memory. Give
+// such blocks small pages before the first touch decides. Dense blocks keep
+// huge ones, which are cheaper to fill and to translate.
+#define DENSE (MIB / 2)
+
+static int next_extent(const struct machine *m, off_t pos, size_t *start, size_t *past) {
+    off_t end = RAM_OFFSET + m->size;
+    off_t data = pos < end ? lseek(m->origin, pos, SEEK_DATA) : end;
+    if (data >= end || (data < 0 && errno == ENXIO)) return 0;
+    off_t hole = data < pos ? -1 : lseek(m->origin, data, SEEK_HOLE);
+    if (hole <= data) return -1;
+    if (hole > end) hole = end;
+    *start = data - RAM_OFFSET;
+    *past = hole - RAM_OFFSET;
+    return 1;
+}
+
+static void thin_blocks(struct machine *m, uint64_t *thin) {
+    const size_t block = 2 * MIB;
+    size_t start, past, current = SIZE_MAX, used = 0;
+    off_t pos = RAM_OFFSET;
+    for (;;) {
+        int more = next_extent(m, pos, &start, &past) > 0;
+        size_t at = more ? start : m->size;
+        do {
+            size_t index = more ? at / block : SIZE_MAX - 1;
+            if (index != current) {
+                if (current != SIZE_MAX && used < DENSE && (current + 1) * block <= m->size &&
+                    !madvise(m->ram + current * block, block, MADV_NOHUGEPAGE)) {
+                    thin[current / 64] |= 1ull << (current % 64);
+                    m->torn = 2;
+                }
+                current = index;
+                used = 0;
+            }
+            if (!more) return;
+            size_t stop = (index + 1) * block < past ? (index + 1) * block : past;
+            used += stop - at;
+            at = stop;
+        } while (at < past);
+        pos = RAM_OFFSET + past;
+    }
+}
+
+int bb_copy_origin(struct machine *m) {
+    const size_t block = 2 * MIB;
+    uint64_t thin[MAX_MIB / 2 / 64 + 1] = {0};
+    size_t mapped = 0, start, past;
+    off_t pos = RAM_OFFSET;
+    int more;
+    if (m->huge) thin_blocks(m, thin);
+    while ((more = next_extent(m, pos, &start, &past)) > 0) {
+        for (size_t at = start; at < past;) {
+            ssize_t n = pread(m->origin, m->ram + at, past - at, RAM_OFFSET + at);
+            if (n < 0 && errno == EINTR) continue;
+            if (n <= 0) return -1;
+            at += n;
+        }
+        // The first touch above already allocated these windows. In a thin
+        // block only the copied pages exist, so map no others.
+        if (m->huge) for (size_t at = start & ~(block-1); at < past; at += block) {
+            size_t first = at, n = m->size - at < block ? m->size - at : block;
+            if (thin[at / block / 64] & (1ull << (at / block % 64))) {
+                if (first < start) first = start;
+                n = (past < at + block ? past : at + block) - first;
+            } else if (at < mapped) {
+                continue;
+            } else {
+                mapped = at + n;
+            }
+            bb_prefetch(m, 0, first < LOW_RAM ? first : first + BB_HIGH_RAM - LOW_RAM, n);
+        }
+        pos = RAM_OFFSET + past;
+    }
+    if (more < 0) return -1;
+    m->base = m->origin;
+    int rc = bb_load(m);
+    m->base = -1;
+    return rc;
+}
+
+// The first rewind without a mark shows that this VM will be reused. Map
+// its checkpoint underneath, as a sealed live VM does, and log writes from
+// here on. Later rewinds then touch only the pages which have changed.
+static int share_origin(struct machine *m) {
+    bb_end_series(m);
+    if (mmap(m->ram, m->size, PROT_READ | PROT_WRITE,
+             MAP_PRIVATE | MAP_FIXED, m->origin, RAM_OFFSET) != m->ram) return -1;
+    madvise(m->ram, m->size, MADV_NOHUGEPAGE);
+    m->base = m->origin;
+    m->origin = -1;
+    m->huge = 0;
+    // The anonymous slots held checkpoint data and need a log as well.
+    for (unsigned i = 0; i < m->regions; i++) m->region[i].sparse = 0;
+    m->sparse = 0;
+    free(m->sample);
+    m->sample = NULL;
+    free(m->activity);
+    m->activity = NULL;
+    m->predicted = m->ahead = m->misses = 0;
+    m->previous[0] = 0;
+    memset(m->dirty, 0, m->size / (4096 * 8));
+    if (bb_tracking(m, 1) || bb_load(m)) return -1;
+    bb_apply_hints(m, "");
+    return 0;
+}
+
 // One public rollback point, up to 16 user levels and a private mark for
 // an agent transaction.
 // Never use rewind to hand a VM to a different tenant.
@@ -528,7 +654,8 @@ static int copy_pages(struct machine *m, enum page_copy op, int fd, int delta) {
     if (occupied(m, resident, pages)) {
         rc = copy_run(m, op, fd, 0, pages);
     } else {
-        if ((op == SAVE_TO_FILE || op == SAVE_TO_MARK) && m->base < 0 && m->size >= 96*MIB)
+        // Zeroes in a file cost space, and time in every later copied restore.
+        if (m->base < 0 && (op == SAVE_TO_FILE || (op == SAVE_TO_MARK && m->size >= 96*MIB)))
             skip_zero_runs(m, resident, 0, pages);
         for (size_t at = 0; at < pages && !rc;) {
             while (at < pages && !resident[at]) at++;
@@ -1043,10 +1170,12 @@ int bb_reset(struct machine *m) {
         memcpy(&s, &m->mark->cpu, header_size(m));
         if (extra_bytes(m)) memcpy(m->extra_cpu, m->mark->extra_cpu, extra_bytes(m));
         if ((m->mark->packed ? unpack_mark(m) : copy_pages(m, RESET_FROM_MARK, -1, 1)) || state(m, &s, 1)) return -1;
+    } else if (m->origin >= 0) {
+        if (share_origin(m)) return -1;
     } else {
         if (copy_pages(m, RESET_FROM_FILE, m->base, 1) || bb_load(m)) return -1;
     }
-    if (!m->system && bb_reset_mail(m)) return -1;
+    if (bb_net_reset(m) || (!m->system && bb_reset_mail(m))) return -1;
     m->reseed = 1;
     return 0;
 }

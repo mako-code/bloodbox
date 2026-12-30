@@ -22,6 +22,7 @@ static struct timespec started;
 static timer_t deadline;
 static _Thread_local struct kvm_run *volatile running;
 static _Thread_local volatile sig_atomic_t fired;
+static _Thread_local uint64_t call_limit; // microseconds, 0 if the timer itself is the limit
 static int page_policy;
 static unsigned long huge_frames = ~0ul;
 static int wall_clock;
@@ -34,6 +35,7 @@ static timer_t boot_timer;
 static int boot_timer_ok;
 static _Thread_local volatile sig_atomic_t boot_tick;
 static int heap_scan;
+static int mending;
 static struct {
     uint8_t *map;
     uint8_t seen[512];
@@ -140,6 +142,7 @@ static void destroy(struct machine *m) {
     }
     if (m->vm >= 0) close(m->vm);
     if (m->base >= 0) close(m->base);
+    if (m->origin >= 0) close(m->origin);
     if (m->seed_ram) close(m->seed_ram);
     bb_volume_close(m);
     if (m->ram && m->ram != MAP_FAILED) munmap(m->ram, m->size);
@@ -426,7 +429,7 @@ struct memory_preparation {
 int bb_populate_memory(uint32_t first_mib, uint32_t mib, uint32_t workers,
                        struct memory_preparation *done) {
     struct machine *m = active;
-    if (!m || m->base >= 0 || m->code_end || m->mark || !mib || !workers || workers > MAX_CPUS ||
+    if (!m || m->base >= 0 || m->origin >= 0 || m->code_end || m->mark || !mib || !workers || workers > MAX_CPUS ||
         (uint64_t)first_mib + mib > m->size / MIB) return -1;
 #ifdef MADV_POPULATE_WRITE
     if (!m->prefetch || m->tracing) return -2;
@@ -465,7 +468,9 @@ static int prepare_run(struct machine *m, uint64_t offset, size_t bytes, unsigne
 int bb_prefetch_memory(uint32_t limit_mib, uint32_t workers, int writable, int resident_only,
                        struct memory_preparation *done) {
     struct machine *m = active;
-    if (!m || m->base < 0 || !limit_mib || limit_mib > MAX_MIB ||
+    // Copied RAM has the same layout. Its checkpoint still names the extents.
+    int file = !m ? -1 : m->base >= 0 ? m->base : m->origin;
+    if (file < 0 || !limit_mib || limit_mib > MAX_MIB ||
         !workers || workers > MAX_CPUS) return -1;
     if (!m->prefetch || m->tracing) return -2;
     size_t left = (size_t)limit_mib * MIB;
@@ -476,11 +481,11 @@ int bb_prefetch_memory(uint32_t limit_mib, uint32_t workers, int writable, int r
         if (span->sparse) continue;
         off_t pos = RAM_OFFSET + span->offset, end = pos + span->size;
         while (pos < end && left && ++walks <= 65536) {
-            off_t data = lseek(m->base, pos, SEEK_DATA);
+            off_t data = lseek(file, pos, SEEK_DATA);
             if (data < 0 && errno == ENXIO) break;
             if (data >= end) break;
             if (data < pos) return -3;
-            off_t hole = lseek(m->base, data, SEEK_HOLE);
+            off_t hole = lseek(file, data, SEEK_HOLE);
             if (hole <= data) return -3;
             if (hole > end) hole = end;
             data &= ~(off_t)4095;
@@ -589,6 +594,7 @@ int bb_code_file(struct machine *m, size_t *bytes) {
 int bb_share_code(void) {
     struct machine *m = active;
     if (m && m->code_end && !m->mark) return 0;
+    if (m && m->origin >= 0) return -1; // the checkpoint has its own text
     size_t n;
     const size_t start = 2 * MIB;
     int fd = bb_code_file(m, &n);
@@ -764,6 +770,7 @@ static void discard_free(struct machine *m) {
         start = i + 1;
     }
     m->refresh_ram = 1;
+    m->torn = m->huge;
 }
 
 #ifdef MADV_POPULATE_WRITE
@@ -785,10 +792,10 @@ static void start_scan(struct machine *m, int program) {
 }
 
 static void end_scan(struct machine *m) {
-    if (!boot_scan.map && !heap_scan) return;
+    if (!boot_scan.map && !heap_scan && !mending) return;
     timer_settime(boot_timer, 0, &(struct itimerspec){0}, NULL);
     boot_tick = 0;
-    heap_scan = 0;
+    heap_scan = mending = 0;
     if (!boot_scan.map) return;
     munmap(boot_scan.map, m->size / 4096);
     boot_scan.map = NULL;
@@ -797,6 +804,40 @@ static void end_scan(struct machine *m) {
 static void arm_sampler(uint32_t us) {
     struct itimerspec ts = {.it_value = {0, us*1000}};
     if (!timer_settime(boot_timer, 0, &ts, NULL)) heap_scan = 1;
+}
+
+// Released free pages leave holes in huge pages. Quick calls never notice,
+// and an idle VM keeps the memory saved. A longer program would fill those
+// holes with one slow nested fault per 4 KiB page. Rebuild the huge pages
+// once it has run for a moment. This changes no guest byte.
+// The first command of a copied VM faults in its own pages and is slow anyway.
+#define MEND_AFTER_US 3000
+#define MEND_FIRST_US 20000
+#define MEND_BLOCKS 16
+static void mend_ram(struct machine *m) {
+#ifdef MADV_COLLAPSE
+    const size_t block = 2 * MIB;
+    uint8_t map[32 * MIB / 4096];
+    unsigned budget = MEND_BLOCKS;
+    m->torn = 0;
+    for (size_t off = 0; off < m->size; off += sizeof map * 4096) {
+        size_t n = m->size - off;
+        if (n > sizeof map * 4096) n = sizeof map * 4096;
+        if (mincore(m->ram + off, n, map)) return;
+        for (size_t at = 0; at + block <= n; at += block) {
+            unsigned present = 0;
+            for (size_t i = 0; i < 512; i++) present += map[at / 4096 + i] & 1;
+            if (!present || present == 512) continue;
+            if (!budget-- || fired) return;
+            uint8_t *p = m->ram + off + at;
+            if (madvise(p, block, MADV_HUGEPAGE) || madvise(p, block, MADV_COLLAPSE)) continue;
+            size_t gpa = off + at;
+            bb_prefetch(m, 0, gpa < LOW_RAM ? gpa : gpa + BB_HIGH_RAM - LOW_RAM, block);
+        }
+    }
+#else
+    m->torn = 0;
+#endif
 }
 
 static void sample_heap(struct machine *m) {
@@ -867,6 +908,7 @@ static void sample_heap(struct machine *m) {
 // both extra CPU work and peak allocation, even on a very slow boot.
 static void sample_boot(struct machine *m) {
     boot_tick = 0;
+    if (mending) { mending = 0; mend_ram(m); return; }
     if (!boot_scan.map && heap_scan) { sample_heap(m); return; }
     if (!boot_scan.map) return;
     uint64_t start = microseconds();
@@ -895,11 +937,29 @@ static void sample_boot(struct machine *m) {
 }
 #endif
 
+// Most calls finish before the first tick and pay nothing for it.
+#define TICK_US 250000
+static int arm_call(uint64_t now) {
+    uint64_t us = call_limit - now;
+    if (us > TICK_US) us = TICK_US;
+    struct itimerspec ts = {.it_value = {us / 1000000, (us % 1000000) * 1000}};
+    return timer_settime(deadline, 0, &ts, NULL);
+}
+
+static int expired(struct machine *m) {
+    if (!call_limit) return 1;
+    uint64_t now = microseconds();
+    if (now >= call_limit || bb_attend(m)) return 1;
+    m->cpu[0].run->immediate_exit = 0;
+    fired = 0;
+    return arm_call(now) != 0;
+}
+
 int bb_run(struct machine *m, unsigned id) {
     struct bb_vcpu *v = &m->cpu[id];
     struct kvm_run *r = v->run;
     for (;;) {
-        if (!id && fired) return -2;
+        if (!id && fired && expired(m)) { fired = 1; return -2; }
 #ifdef MADV_POPULATE_WRITE
         if (!id && boot_tick) sample_boot(m);
 #endif
@@ -992,11 +1052,12 @@ static int enter(struct machine *m, uint32_t ms) {
     if (m->refresh_ram) refresh_ram(m);
     if (bb_clock_resume(m)) return -1;
     struct kvm_run *r = m->cpu[0].run;
-    struct itimerspec ts = {.it_value = {ms / 1000, (ms % 1000) * 1000000L}};
     fired = r->immediate_exit = 0;
     if (m->compat && bb_mmio_resume(m)) return -1;
     running = r;
-    if (timer_settime(deadline, 0, &ts, NULL)) { running = NULL; return -1; }
+    uint64_t now = microseconds();
+    call_limit = now + (uint64_t)ms * 1000;
+    if (arm_call(now)) { running = NULL; call_limit = 0; return -1; }
     if (m->side) bb_net_run(m);
     if (m->count > 1) bb_resume_workers(m);
     int rc = bb_run(m, 0);
@@ -1005,6 +1066,8 @@ static int enter(struct machine *m, uint32_t ms) {
     bb_clock_stop(m);
     timer_settime(deadline, 0, &(struct itimerspec){0}, NULL);
     running = NULL;
+    call_limit = 0;
+    if (fired && rc >= 0) fired = 0; // a late tick, the guest has answered
     if (fired && rc != -1) {
         // A UART completion is a device event, not the agent deadline.
         // The agent checks its absolute deadline before each new slice.
@@ -1085,6 +1148,29 @@ static uint8_t *map_disk(const char *path, uint64_t bytes, struct bb_file_id *id
     return ptr;
 }
 
+// Stage-two faults dominate the first program of a small restored guest,
+// above all on a nested host. Copy the occupied extents into huge pages
+// instead of sharing them when that is only a few MiB. Larger guests, disks
+// and trained working sets keep file-backed copy-on-write. A short trained
+// list is both faster and smaller than a complete copy.
+#define EAGER_LIMIT (48 * MIB)
+// A saved boot of the same kernel, image and shape replaces a cold boot.
+// It must end up as an ordinary fresh machine or not be used at all.
+static int pristine;
+void bb_pristine(int enabled) { pristine = enabled; }
+
+static int eager_restore(struct machine *m, const char *profile) {
+    if (pristine) return bb_checkpoint_data(m->base, m->size, EAGER_LIMIT) != SIZE_MAX;
+    if (m->base < 0 || m->system || m->drive_count || m->tracing || bb_planned()) return 0;
+    const char *opt = getenv("BLOODBOX_RESTORE"), *prefetch = getenv("BLOODBOX_PREFETCH");
+    if (opt && !strcmp(opt, "shared")) return 0;
+    int forced = opt && !strcmp(opt, "copy");
+    if (!forced && ((prefetch && !strcmp(prefetch, "0")) || bb_trained(m, m->side ? "" : profile))) return 0;
+    unsigned long needed = 16 + m->size / (128 * MIB);
+    if (!forced && (page_policy < 0 || (!page_policy && huge_frames < needed))) return 0;
+    return bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : EAGER_LIMIT) != SIZE_MAX;
+}
+
 int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_len,
              const char *project, uint64_t project_len, const char *volume,
              const char *extra, const char *cmdline, const char *profile, const char *kernel,
@@ -1101,7 +1187,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
             != strlen(kernel))) return -1;
     struct machine *m = calloc(1, sizeof *m);
     if (!m) return -1;
-    m->vm = m->base = -1;
+    m->vm = m->base = m->origin = -1;
     m->count = count;
     m->engine = engine;
     m->system = system;
@@ -1169,8 +1255,25 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         for (unsigned i = 0; i < m->drive_count; i++)
             m->drive[i].size = active->drive[i].size;
     } else if (bb_volume_start(m, volume, extra)) { rc = -7; goto fail; }
+    int copied = eager_restore(m, profile);
+    if (pristine && !copied) { rc = -4; goto fail; }
+    if (copied) {
+        // From here on this is an ordinary fresh machine with known
+        // contents. The descriptor serves only a rewind without a mark.
+        m->origin = m->base;
+        m->base = -1;
+    }
     if (setup(m)) { rc = -3; goto fail; }
-    if (m->base >= 0) {
+    if (m->origin >= 0) {
+        uint64_t mapped = microseconds();
+        if (bb_copy_origin(m)) { rc = -4; goto fail; }
+        m->setup_us = mapped - begin;
+        m->hint_us = microseconds() - mapped;
+        if (pristine) {
+            close(m->origin);
+            m->origin = -1;
+        }
+    } else if (m->base >= 0) {
         if (bb_load(m)) { rc = -4; goto fail; }
         uint64_t loaded = microseconds();
         m->setup_us = loaded - begin;
@@ -1189,6 +1292,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         if (failed) { rc = -6; goto fail; }
     }
     if (cycle && bb_volume_adopt(m, active)) { rc = -8; goto fail; }
+    if (bb_net_reset(m)) goto fail; // this machine replaces an earlier one
     m->reseed = 1;
     bb_stop();
     active = m;
@@ -1218,6 +1322,33 @@ static int finish_io(void) {
     return 0;
 }
 
+// Publish the state right after boot, before any request of the caller. An
+// empty shell command loads the shell and makes the guest report its free
+// pages, so no later VM repeats either step. This is only a cache: a stale
+// file is replaced and a lost race is harmless. On -2 the VM has stopped.
+int bb_cache_boot(const char *path) {
+    struct machine *m = active;
+    if (!m || m->base >= 0 || m->origin >= 0 || m->seed_ram || m->mark || m->system ||
+        m->drive_count || (m->side && m->side != BB_EGRESS) || m->engine || finish_io()) return -1;
+    struct result res;
+    uint8_t bytes[64];
+    if (bb_call(EXEC, NULL, 0, (const uint8_t *)":", 1, 5000, 64, 0, &res, bytes, sizeof bytes) ||
+        bb_call(PING, NULL, 0, NULL, 0, 1000, 64, 0, &res, bytes, sizeof bytes) || finish_io()) {
+        if (active != m) return -2;
+        return -1;
+    }
+    m->reseed = 1; // the copy must not share later random numbers
+    size_t pages = m->size / 4096, used = 0;
+    uint8_t *map = malloc(pages);
+    if (!map || bb_present(m, map, pages)) { free(map); return -1; }
+    for (size_t i = 0; i < pages; i++) used += map[i] != 0;
+    free(map);
+    if (used > EAGER_LIMIT / 4096) return -1;
+    const struct training none = {0};
+    (void)unlink(path);
+    return bb_save(m, path, &none, 0, "", 0) < 0 ? -1 : 0;
+}
+
 // Profile an explicitly requested command on a disposable, private restore.
 // The original VM remains stopped, with its registers, page tables, pending
 // timers, entropy and memory untouched. All workers are idle at both swaps.
@@ -1228,6 +1359,7 @@ int bb_train(struct machine *source, int fd, const struct training *opt) {
     struct machine *trial = calloc(1, sizeof *trial);
     if (!trial) return -1;
     trial->vm = -1;
+    trial->origin = -1;
     trial->base = fcntl(fd, F_DUPFD_CLOEXEC, 3);
     trial->training = trial->reseed = 1;
     trial->size = source->size;
@@ -1330,7 +1462,7 @@ static int memory_checkpoint(int op) {
     if (finish_io()) return -1;
     if (op == 1 || op == 4) return bb_mark(active, op == 4);
     if (op == 2) {
-        if (!active->mark && active->base < 0) return -2;
+        if (!active->mark && active->base < 0 && active->origin < 0) return -2;
         if (bb_reset(active)) {
             // A partial CPU state update must never be resumed.
             bb_stop();
@@ -1532,6 +1664,7 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
     b->arg[arg_len] = 0;
     if (size) memcpy(b->data, data, size);
     b->realtime_ns = 0;
+    __atomic_store_n(BB_CANCEL(b), bb_cancelled() != 0, __ATOMIC_RELAXED);
     if (active->reseed && !active->system) {
         struct timespec now;
         if (getrandom(b->seed, sizeof b->seed, 0) != sizeof b->seed ||
@@ -1551,6 +1684,12 @@ int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
         !active->rolling && !active->mark &&
         (process || cell || job || op == EXEC || op == SPAWN || op == EXEC_MANY))
         arm_sampler(4000);
+    long mend_us = active->torn == 2 ? MEND_FIRST_US : MEND_AFTER_US;
+    if (active->torn == 2) active->torn = 1;
+    if (active->torn && active->prefetch && boot_timer_ok && active->base < 0 &&
+        active->size <= 4096ull * MIB && !active->code_end && !active->rolling && !active->mark &&
+        !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, mend_us * 1000}}, NULL))
+        mending = 1;
 #endif
     int rc = quick ? burst_call(active) :
              active->system ? agent_exchange(active, b, ms + 1000) : enter(active, ms + 1000);

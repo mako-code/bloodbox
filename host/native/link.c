@@ -33,14 +33,15 @@ static pthread_cond_t available = PTHREAD_COND_INITIALIZER;
 int bb_link_open(void) {
     const char *opt = getenv("BLOODBOX_LINK_SIDE");
     if (opt && strcmp(opt, "0")) {
-        // 1 and 2 form a /30 pair. 3..34 belong to a private switch.
+        // 1 and 2 form a /30 pair. 3..34 belong to a private switch. 35 is
+        // the only guest on a segment with the allowlisting proxy.
         if (opt[0] < '1' || opt[0] > '9') return -2;
         unsigned value = opt[0] - '0';
         if (opt[1]) {
             if (opt[1] < '0' || opt[1] > '9' || opt[2]) return -2;
             value = value * 10 + (opt[1] - '0');
         }
-        if (value > 34) return -2;
+        if (value > BB_EGRESS) return -2;
         side = value;
     }
     const char *text = getenv("BLOODBOX_LINK_FD");
@@ -260,6 +261,32 @@ int bb_net_pause(void) {
     pthread_mutex_lock(&bb_device_lock);
     current = NULL;
     int rc = failed ? -1 : 0;
+    pthread_mutex_unlock(&bb_device_lock);
+    return rc;
+}
+
+// The guest has gone back in time, but its proxy has not. Discard answers to
+// the abandoned timeline, then tell the proxy to drop every connection. An
+// ordinary peer link has no such party, and its group restores all members.
+// The VM must not continue unless the proxy is certain to get this frame.
+int bb_net_reset(struct machine *m) {
+    if (m->side != BB_EGRESS || endpoint < 0 || m->training) return 0;
+    static const uint8_t order[60] = {2, 0xbb, 0, 0, 0, 2, 2, 0xbb, 0, 0, 0, BB_EGRESS, 0x88, 0xb5};
+    int rc = -1;
+    pthread_mutex_lock(&bb_device_lock);
+    uint8_t frame[FRAME_MAX];
+    for (unsigned i = 0; i < 65536; i++) {
+        ssize_t n = read(endpoint, frame, sizeof frame);
+        if (n < 0 && errno != EINTR) break;
+    }
+    for (unsigned tries = 0; rc && tries < 100; tries++) {
+        ssize_t n = write(endpoint, order, sizeof order);
+        if (n == (ssize_t)sizeof order) rc = 0;
+        else if (n < 0 && errno == EAGAIN) {
+            struct pollfd fds[] = {{endpoint, POLLOUT, 0}, {-1, 0, 0}};
+            (void)poll(fds, 2, 20);
+        } else if (n < 0 && errno != EINTR) break;
+    }
     pthread_mutex_unlock(&bb_device_lock);
     return rc;
 }

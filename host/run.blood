@@ -1,0 +1,65 @@
+namespace bloodbox
+
+// Whether the command itself ended, rather than its time or its VM.
+@derive(Copy)
+struct Outcome { code: u8, finished: bool }
+
+// One command with live output, for a terminal or a pipeline. It has no
+// deadline unless the operator sets one. A closed output pipe ends the VM.
+fn stream_command(mut vm: Session, move start: Request, seconds: u64, input: bool,
+                  mut buffer: Vec<u8>) -> Outcome needs { Kvm, std.sys.Stdio } fails { std.sys.IoError } {
+    let began = std.perf.now_ns()
+    start.op = "process_start"
+    start.process = 1
+    start.timeout_ms = 10000
+    let opened = process_call(mut vm, start, mut buffer, true, "")
+    if !opened.ok {
+        let n = opened.stderr_bytes.to_u64()
+        if n > 0 && n <= buffer.len() {
+            std.sys.Stdio.write_err_bytes(buffer[0..n])?
+            std.sys.Stdio.write_err_bytes("\n")?
+        } else { std.sys.Stdio.eprintln(opened.error) }
+        return Outcome { code: if opened.code > 0 { opened.code.to_u8() } else { 1 }, finished: false }
+    }
+    let pending = std.bytes.Bytes.new()
+    let sent: u64 = 0
+    let ended = !input
+    let closed = false
+    loop {
+        // Read the next block only after the guest has accepted the last.
+        if !ended && !closed && sent == pending.len() {
+            pending.clear()
+            sent = 0
+            if std.sys.Stdio.read_in(mut pending)? == 0 { ended = true }
+        }
+        let wait: u64 = 1000
+        if seconds > 0 {
+            let spent = (std.perf.now_ns() - began) / 1000000
+            if spent >= seconds * 1000 {
+                std.sys.Stdio.eprintln("timed out after $seconds seconds")
+                return Outcome { code: 124, finished: false }
+            }
+            if seconds * 1000 - spent < wait { wait = seconds * 1000 - spent }
+        }
+        let left = pending.len() - sent
+        let size = if closed { 0u64 } else if left > 65536 { 65536u64 } else { left }
+        // More input is already waiting on the host. Do not sleep for output.
+        if !ended && !closed { wait = if size > 0 { 25 } else { 0 } }
+        let last = ended && size == left
+        let request = Request { op: "process_io", process: 1, wait_ms: wait, limit: 131072,
+            max_bytes: 262144, shutdown: last }
+        let reply = process_call(mut vm, request, mut buffer, true, pending.view_of()[sent..sent + size])
+        if !reply.ok {
+            std.sys.Stdio.eprintln(if reply.error.is_empty() { "the command lost its VM" } else { reply.error })
+            return Outcome { code: 1, finished: false }
+        }
+        sent += (reply.input_bytes ?? 0).to_u64()
+        closed = reply.stdin_closed ?? false
+        let out = reply.stdout_bytes.to_u64()
+        let end = out + reply.stderr_bytes.to_u64()
+        if out > 0 { std.sys.Stdio.write_out(buffer[0..out])? }
+        if end > out { std.sys.Stdio.write_err_bytes(buffer[out..end])? }
+        let drained = (reply.stdout_eof ?? false) && (reply.stderr_eof ?? false)
+        if !(reply.running ?? false) && (drained || end == 0) { return Outcome { code: reply.code.to_u8(), finished: true } }
+    }
+}

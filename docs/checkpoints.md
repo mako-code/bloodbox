@@ -346,6 +346,16 @@ try {
 
 The callback runs once. Throw, return `false` or return a failed tool result to discard the plan. To train with coarse page tracking, pass `{precise:false}` as the second argument. Repeated training starts from the original guest state and produces independent plans. A read or write inside the callback can warm the host file cache. Include that work when evaluating a short-lived template.
 
+### Cached startup
+
+The first launch of an image, memory size and CPU count boots a kernel and saves the state right after boot in `state/.boot.*`. Later launches copy that state, which takes about 23 ms on the test host. The cache applies to compact one-disk guests of up to 512 MiB. It is replaced when the kernel, guest or image changes, and deleting it is always safe.
+
+VMs started from one cache share what the guest kernel chose at boot, such as its address layout, stack canaries and allocator secrets. Random number generators and the clock are reseeded in each VM. An attacker who learns kernel addresses in one VM therefore knows them in others of the same image. Use `boot="cold"` or `--cold` for a separate kernel startup, at about 80 ms.
+
+`mitigations="off"` or `--no-mitigations` starts the guest kernel without its defences against speculative execution attacks. On the test host this shortened a small command by 15–20% and a five-command loop by 20–25%. It removes the barrier between an ordinary guest process and its guest kernel. The host kernel keeps its own defences. Use it when everything inside the VM belongs to one trust domain. The default is unchanged.
+
+`restore="copy"` and `restore="shared"` choose how a fork gets its memory. Copying is faster for a small checkpoint with much work ahead. Sharing keeps unchanged pages common to all branches and suits many idle branches. `auto` decides by size and shares for reusable workers.
+
 ### Prepare a large fresh heap
 
 Linux can [populate writable pages](https://man7.org/linux/man-pages/man2/madvise.2.html) and [prepare KVM translations](https://docs.kernel.org/virt/kvm/api.html#kvm-pre-fault-memory) before a guest starts a large allocation. For a fresh, unmarked VM with `info()["prefetch"]` enabled, call `vm.populate_memory(256, offset_mib=0, workers=4)` or `await vm.populateMemory(256, {offset_mib:0, workers:4})`. Offsets count RAM and skip the x86 device hole. `populated_kib` includes existing pages and `prefetched_kib` counts translations completed by KVM. A later guest free-page report can release unused memory. Reserve enough host RAM for the entire range. A failed operation may have already populated part of the range.

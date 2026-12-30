@@ -12,7 +12,7 @@ Start a controller once for each working session. A VM serializes foreground req
 | Python asyncio | `from bloodbox import AsyncBox, AsyncSystem` | Task-aware serialization, bounded fan-out, async process and TCP streams |
 | Node and Bun | [ES module](../sdk/bloodbox.mjs) and [TypeScript declarations](../sdk/bloodbox.d.mts) | Promise-based controllers over JSON Lines or shared memory, including cancellation, templates, PTYs, processes, streams and serial guests |
 | JSON Lines | `./bloodbox serve IMAGE [SNAPSHOT]` | Trusted local clients that manage VM lifetime |
-| Model Context Protocol | `./bloodbox mcp IMAGE [SNAPSHOT]` | A model's tools in one offline guest, with no host lifecycle namespace |
+| Model Context Protocol | `./bloodbox mcp IMAGE [SNAPSHOT]` | A model's tools in one guest, or in a limited number of copies, with no host lifecycle namespace |
 
 For a guest booted from a writable root disk, provision [the system service](machines.md#unprivileged-system-tools), choose `System(..., port="agent")` and call `wait_agent()`. The service runs file and process tools in `/workspace` as `bb-agent`. Use `agent_shell()` for its persistent shell. `System.shell()` remains a separate operator console. Command timeouts terminate the command's cgroup, leaving init and unrelated services running. JavaScript uses `waitAgent()` and `agentShell()`.
 
@@ -81,6 +81,17 @@ For a tight loop of `read`, `write` and `ping` calls, try `Box("alpine", transpo
 
 Use the built-in Linux kernel with one vCPU, no attached volume, no private link and no Docker engine. Check `vm.info()["burst_us"]` for the active setting. Other operations wait for the worker to stop before accessing guest state. Template branches inherit the interval. Training disables it. Compare latency through the final reply, CPU per call and time through the next barrier with `python3 bench/bursts.py`. `python3 bench/burst_stress.py` checks the handoff around idle gaps, forks, pauses and rewinds.
 
+### Install the clients
+
+The kernel, guest and images stay in the checkout, so install from there after `make`.
+
+```text
+pip install -e /path/to/bloodbox      # Python module and the bloodbox command
+npm install /path/to/bloodbox         # import { Box } from "bloodbox"
+```
+
+Neither package is published or works without the checkout.
+
 ## Requests and errors
 
 A JSON Lines session takes one UTF-8 object with an `op` field per line, up to 1 MiB per request. It returns one JSON object per request in order. Python `vm.call(op, **fields)` and JavaScript `vm.call(op, fields)` send ordinary requests. `checked` raises a `ToolError` with the operation and full result when `ok` is false. Use `exec` or `call` when nonzero results are normal. File helpers such as `read` and `write` check their results.
@@ -137,6 +148,28 @@ with Box() as vm:
     assert vm.shell('echo "$x"')["stdout"] == "41\n"
     assert vm.read("answer") == "42\n"
 ```
+
+### One command from a terminal
+
+`./bloodbox run [OPTIONS] IMAGE 'COMMAND'` streams output as it arrives and exits with the command's status. Use `IMAGE -- PROGRAM ARG...` to skip the shell. The VM ends when the command does, or when its reader goes away.
+
+| Option | Effect |
+| --- | --- |
+| `--memory MIB`, `--cpus N` | Size of the guest |
+| `--timeout SECONDS` | Stop with status 124. There is no limit by default |
+| `--env NAME=VALUE`, `--cwd PATH`, `-i` | Variables, directory below `/workspace`, standard input |
+| `--workspace NAME`, `--volume NAME`, `--kernel NAME` | [Packed project](machines.md#bring-a-project), data volume, kernel profile |
+| `--patch FILE` | Write the changes in `/workspace` as a Git patch, whatever the exit status |
+| `--save NAME` | Keep the VM as a [durable snapshot](checkpoints.md#durable-snapshots) after the command |
+| `--allow HOST`, `--network-log FILE` | [Limited network access](network.md) |
+| `--limit-cpus N`, `--limit-memory MIB` | [Host limits](#limit-host-resources) |
+| `--no-mitigations`, `--cold` | [Launch and system call speed](checkpoints.md#cached-startup) |
+
+An image's own variables, such as `PATH` and toolchain locations, apply to every command. Images imported by an earlier version need another `scripts/oci.sh` run for that.
+
+### Limit host resources
+
+`limits={"cpus": 0.5, "memory": 512}` in Python and JavaScript, or `--limit-cpus` and `--limit-memory`, put the VM process into a systemd user scope of its own. `cpus` counts host CPUs. `memory` counts MiB for the whole process, including guest RAM, and allows no swap. Leave about 32 MiB above the guest size. A VM that exceeds its memory limit is killed and other VMs continue. Forks get the same limits in separate scopes. Starting a scope adds roughly 50 ms to a launch. A network proxy runs outside the limit.
 
 ### Combine files and commands
 
@@ -375,6 +408,27 @@ This is a tool allowlist. It does not constrain what an exposed tool can do insi
 
 Full-system MCP requires a [provisioned guest service](machines.md#unprivileged-system-tools). The first valid tool request waits for the greeting, by default for up to 180 seconds. Set `--boot-timeout-ms` from 1 to 600000. Discovery and protocol pings can complete before the OS starts its tools. If startup fails, restart the session after checking the image and seed. The server does not retry commands. Only the operator can select a boot disk, give the guest more drives or choose a saved snapshot at startup. The full-system catalog omits `changes` and `original`. Its `shell` tool uses the unprivileged interpreter. The model never gets console access through this interface.
 
+### Let the model fork its VM
+
+`./bloodbox mcp --forks 4 alpine` adds four tools and a `vm` argument on every other tool. The model can copy its VM with all files, memory and processes, try a different fix in each copy and continue with the best one. Launcher options come before the image.
+
+| Tool | Effect |
+| --- | --- |
+| `fork` | Copy a VM, or make `count` copies at once. Returns their numbers |
+| `forks` | List the VMs in use and the limit |
+| `adopt_fork` | Make a copy the main VM and discard the previous one |
+| `close_fork` | Discard a copy |
+
+The number after `--forks` is the most copies that can exist at once, up to 64. Calls to different VMs run at the same time and calls to one VM run in order. Tool selection, network rules and host limits apply to every copy. Copies use host memory for what they change, so choose the limit accordingly.
+
+### Get the edits back
+
+`./bloodbox mcp --patch FILE IMAGE` writes the main VM's workspace changes as a Git patch when the session ends, also after a disconnect or SIGTERM. `FILE` must not exist yet. Review the patch before applying it. A client that kills the server outright leaves no patch.
+
+### Cancel a call
+
+The server answers pings during a call and accepts `notifications/cancelled`. The guest then ends that command's process tree and the VM stays usable. This works in the ordinary guest. With a distribution kernel or a full-system guest, a cancelled command runs on until its timeout.
+
 ### Use the protocol
 
 Try a speculative edit over stdio. The trial reads its own change. The final read returns `base` after the automatic rewind. In a long-lived client, wait for initialization to complete before sending the initialized notification and match each response by ID.
@@ -399,4 +453,4 @@ JSON
 | Pipes | `process_start`, `processes`, `process_io`, `process_signal`, `process_close` |
 | Guest loopback | `connect`, `connections`, `stream`, `disconnect`, `tcp` |
 
-Tool replies omit common empty fields to reduce context cost. MCP uses text payloads and validates allowed keys. Models can rewind their own mark and create [nested savepoints](checkpoints.md#nested-savepoints). Offer all three savepoint tools together. Pass the integer `ticket` returned by `savepoint` to either `rollback` or `release`, newest first. The operator controls image selection, host files, branch creation, snapshot names and deletion. An agent with shell access can still read and change anything its guest identity permits. Keep secrets and privileged guest sockets outside model-facing sessions.
+Tool replies omit common empty fields to reduce context cost. MCP uses text payloads and validates allowed keys. Models can rewind their own mark and create [nested savepoints](checkpoints.md#nested-savepoints). Offer all three savepoint tools together. Pass the integer `ticket` returned by `savepoint` to either `rollback` or `release`, newest first. The operator controls image selection, host files, the number of forks, snapshot names and deletion. An agent with shell access can still read and change anything its guest identity permits. Keep secrets and privileged guest sockets outside model-facing sessions.

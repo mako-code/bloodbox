@@ -129,10 +129,10 @@ static void process_transfer(unsigned slot, unsigned mode) {
         };
         // Once any output is ready, drain only immediately available
         // bytes. Do not penalize short interactive exchanges with a timer.
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left < 0 || jobs[slot].paused || r->out_len || r->err_len ||
             (b->length > r->accepted && p->fd[0] < 0)) left = 0;
-        int n = poll(fds, 4, (int)left);
+        int n = poll_for(fds, 4, left);
         if (!n) break;
         if (n < 0 && errno == EINTR) continue;
         CHECK(n);

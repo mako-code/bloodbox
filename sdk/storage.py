@@ -16,7 +16,7 @@ STATE = Path(__file__).resolve().parents[1] / "state"
 NAME = r"[A-Za-z0-9_-]{1,48}"
 SNAPSHOT = re.compile(
     rf"(?P<image>{NAME})\.(?P<memory>[0-9]{{2,5}})(?:\+(?P<cpus>[2-9]|[12][0-9]|3[0-2]))?(?P<docker>\+docker)?"
-    rf"(?P<system>\+os)?(?:\+n(?P<side>[1-9]|[12][0-9]|3[0-4]))?"
+    rf"(?P<system>\+os)?(?:\+n(?P<side>[1-9]|[12][0-9]|3[0-5]))?"
     rf"(?:\+k-(?P<kernel>{NAME}))?(?:~(?P<volume>{NAME}))?(?P<drives>(?:~{NAME}){{0,3}})"
     rf"(?:\.(?P<workspace>{NAME}))?\.(?P<name>{NAME})\.bb"
 )
@@ -291,8 +291,9 @@ class Snapshot(_Item):
         if (type(self.memory) is not int or not 32 <= self.memory <= 65536
                 or type(self.cpus) is not int or not 1 <= self.cpus <= 32
                 or type(self.docker) is not bool or (self.kernel and (self.docker or self.memory < 256))
-                or type(self.link_side) is not int or not 0 <= self.link_side <= 34
+                or type(self.link_side) is not int or not 0 <= self.link_side <= 35
                 or (self.link_side and (self.docker or self.memory < 64))
+                or (self.link_side == 35 and self.system)
                 or type(self.system) is not bool or (self.system and
                    (self.image != "system" or self.docker or self.workspace or not self.volume or self.memory < 64))):
             raise ValueError("invalid snapshot configuration")
@@ -335,8 +336,12 @@ class Snapshot(_Item):
                 items.append(item)
         return items
 
-    def branch(self, *, link=None, disk_mode="auto", clock=None):
-        """Restore independently. Use disk_mode='memory' for a private RAM overlay on each disk."""
+    def branch(self, *, link=None, disk_mode="auto", clock=None, allow_hosts=None, limits=None):
+        """Restore independently. Use disk_mode='memory' for a private RAM overlay on each disk.
+
+        A checkpoint never stores network permission. Pass allow_hosts again
+        for a VM saved with it, or the restored guest stays offline.
+        """
         from bloodbox import Box, Endpoint, System
         if link is not None and (not self.link_side or not isinstance(link, Endpoint)
                                  or link.side != self.link_side):
@@ -344,13 +349,19 @@ class Snapshot(_Item):
         opts = asdict(self)
         opts["snapshot"] = opts.pop("name")
         opts["_link_side"] = opts.pop("link_side")
+        opts["limits"] = limits
+        if allow_hosts is not None:
+            if self.link_side != 35:
+                raise ValueError("allow_hosts requires a checkpoint of a VM created with it")
+            opts["allow_hosts"] = allow_hosts
         opts.pop("drives")
         opts["link"] = link
         opts["disk_mode"] = disk_mode
         opts["clock"] = clock
         if opts.pop("system"):
             box = System(self.volume, drives=self.drives, memory=self.memory, cpus=self.cpus, kernel=self.kernel,
-                         snapshot=self.name, _link_side=self.link_side, link=link, disk_mode=disk_mode, clock=clock)
+                         snapshot=self.name, _link_side=self.link_side, link=link, disk_mode=disk_mode, clock=clock,
+                         limits=limits)
         else:
             box = Box(**opts)
         try:

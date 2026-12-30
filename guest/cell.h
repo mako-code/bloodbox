@@ -149,7 +149,7 @@ static void run_cell(void) {
         {cell.control, POLLIN, 0}, {cell.event, POLLIN, 0}
     };
     for (;;) {
-        int64_t left = end - now_ms();
+        int64_t left = remaining(end);
         if (left <= 0) {
             b->result.flags |= 4;
             b->result.code = 124;
@@ -202,7 +202,7 @@ static void run_cell(void) {
             if (cell_scope.exited) left = 0;
             else if (left > 5) left = 5;
         }
-        int rc = poll(fds, 4, (int)left);
+        int rc = poll_for(fds, 4, left);
         if (rc < 0 && errno != EINTR) failed = 1;
         if (rc < 0 || (!rc && !cell_scope.exited)) continue;
         for (int i = 0; i < 2; i++)
