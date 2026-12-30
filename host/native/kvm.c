@@ -1284,7 +1284,10 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         if (bb_boot(m, system ? m->system_cmd : cmdline)) { rc = -5; goto fail; }
         m->setup_us = microseconds() - begin;
         boot_hints(m);
-        uint32_t boot_ms = engine || m->compat || BB_WIDE(m) || count > 16 ? 30000 : 5000;
+        // Large guests, and hosts which cannot prepare translations, take
+        // seconds to boot when the host is busy.
+        uint32_t boot_ms = engine || m->compat || BB_WIDE(m) || count > 16 ||
+            m->size > 1024 * MIB || !m->prefetch ? 30000 : 5000;
         int failed = !system && enter(m, boot_ms);
 #ifdef MADV_POPULATE_WRITE
         end_scan(m);
