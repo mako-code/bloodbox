@@ -25,7 +25,7 @@ from sdk.lsp import AsyncLanguageServer, LanguageServer, LanguageServerError, Pr
 from sdk.link import Endpoint, Link, Runner
 from sdk.cluster import Cluster, ClusterTemplate
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 ROOT = Path(__file__).resolve().parent
 DARWIN = sys.platform == "darwin"
 _CELLS = ("shell", "python", "javascript")

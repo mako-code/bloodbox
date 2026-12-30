@@ -17,7 +17,7 @@
 > [!WARNING]
 > **Experimental software.** Bloodbox has no independent security audit. Use trusted images and a trusted operator. Keep it off public networks and out of shared production environments. Treat snapshots as sensitive data. Read the [security notes](SECURITY.md) before running unfamiliar code.
 
-The [v0.1.4 prerelease](https://github.com/mako-code/bloodbox/releases/tag/v0.1.4) ships as source. APIs and checkpoint formats may change between builds.
+The [v0.1.5 prerelease](https://github.com/mako-code/bloodbox/releases/tag/v0.1.5) ships as source. APIs and checkpoint formats may change between builds.
 
 ## Start a VM
 

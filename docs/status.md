@@ -46,6 +46,19 @@ The table above predates [cached startup](checkpoints.md#cached-startup). A run 
 
 The Ubuntu gain comes from [answering `CPUID` in the guest](design.md#memory-and-devices). The other two runtimes booted the guest kernel of v0.1.3 without this change. In Alpine the lead over Cloud Hypervisor is small and v0.1.3 was as fast. The table shows saves that wait for the disk, which is the default in Bloodbox. In a separate run without this wait, a Bloodbox save took 7.7 / 9.6 ms with `durable=False` (30 VMs per image) and a Cloud Hypervisor save about 16 / 17 ms. A host crash can lose such a save. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. A VM from saved boot state keeps blocks that are 25 to 50% full in small pages until its second command. This saves about 6 MiB with Ubuntu and 2.5 MiB with Alpine. In exchange, the first coding loop with Ubuntu takes 6 to 8 ms longer, once per VM. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
+### First Node and Python command
+
+Starting with v0.1.5, the saved boot state contains the image's [loaded interpreter](checkpoints.md#cached-startup) and the Python image has a [compiled standard library](testing.md#python-startup). These are medians in milliseconds from 30 December 2026 on the same nested host. The Node rows compare v0.1.4 with a development build of v0.1.5 in alternating processes, with 12 VMs each. The Python rows compare the official image with the new one on that build, with 10 VMs each. Treat them as development measurements.
+
+| Command | Before | v0.1.5 development build |
+| --- | ---: | ---: |
+| First `node -e` in a new VM | 498 | 167 |
+| First `node -e` in a fork | 806 | 201 |
+| `import json, re, subprocess`, first / later | 548 / 387 | 171 / 76 |
+| `import asyncio, http.client, unittest, argparse, dataclasses`, first / later | 1,725 / 1,415 | 519 / 233 |
+
+An idle Node VM uses 80 MiB instead of 18, and 82 instead of 108 after its first Node command.
+
 ### First command in a fork
 
 A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.
