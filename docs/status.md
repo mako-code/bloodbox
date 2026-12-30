@@ -39,11 +39,11 @@ The table above predates [cached startup](checkpoints.md#cached-startup). A run 
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 24.82 / 25.87 | 0.56 / 1.41 | 5.15 / 14.21 | 0.05 / 0.06 | 26.46 / 28.05 | 45.77 / 46.78 | 19.68 / 26.28 |
-| Cloud Hypervisor | 168.48 / 177.34 | 0.71 / 1.39 | 5.95 / 13.47 | 0.23 / 0.22 | 62.77 / 66.79 | 94.04 / 86.68 | 35.26 / 35.26 |
-| Firecracker | 405.49 / 425.92 | 0.85 / 1.58 | 6.20 / 14.55 | 0.26 / 0.33 | 46.76 / 55.84 | 88.08 / 86.38 | 22.43 / 22.65 |
+| Bloodbox | 27.75 / 28.17 | 0.61 / 1.43 | 5.56 / 13.27 | 0.06 / 0.05 | 28.47 / 30.07 | 48.74 / 48.31 | 16.37 / 17.43 |
+| Cloud Hypervisor | 171.03 / 178.55 | 0.75 / 1.46 | 5.94 / 14.37 | 0.22 / 0.23 | 71.94 / 72.62 | 89.29 / 86.88 | 34.43 / 34.44 |
+| Firecracker | 440.75 / 445.82 | 0.88 / 1.59 | 6.64 / 15.44 | 0.30 / 0.30 | 52.10 / 65.00 | 81.46 / 82.48 | 21.90 / 22.12 |
 
-Cloud Hypervisor was about 5% faster in the Ubuntu coding loop. It acknowledged a save in about 16 ms when it did not sync, while Bloodbox always syncs. Firecracker used less idle memory with Ubuntu. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
+An earlier run on the same day had Cloud Hypervisor about 5% ahead in the Ubuntu coding loop, so treat the two as equal there. It acknowledged a save in about 16 ms when it did not sync, while Bloodbox always syncs. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. A VM from saved boot state keeps blocks that are 25 to 50% full in small pages until its second command. This saves about 6 MiB with Ubuntu and 2.5 MiB with Alpine. In exchange, the first coding loop with Ubuntu takes 6 to 8 ms longer, once per VM. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
 ### First command in a fork
 

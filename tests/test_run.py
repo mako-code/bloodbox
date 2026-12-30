@@ -79,6 +79,47 @@ class BootState(unittest.TestCase):
             self.assertFalse(second.exec("test -e x")["ok"])
         self.assertEqual(Box.__init__.__kwdefaults__["boot"], "auto")
 
+    def test_saved_boot_has_no_long_runs_of_zeroes(self):
+        path = ROOT / "state/.boot.ubuntu.69.1"
+        path.unlink(missing_ok=True)
+        self.addCleanup(path.unlink, missing_ok=True)
+        with Box("ubuntu", memory=69) as vm:
+            vm.checked("exec", cmd="true")
+        with path.open("rb") as f:
+            at, longest = 256 << 10, 0  # RAM follows the header
+            while at < (256 << 10) + (69 << 20):
+                try:
+                    at = os.lseek(f.fileno(), at, os.SEEK_DATA)
+                except OSError:
+                    break
+                end, run = os.lseek(f.fileno(), at, os.SEEK_HOLE), 0
+                for page in range(at, end, 4096):
+                    run = 0 if any(os.pread(f.fileno(), 4096, page)) else run + 1
+                    longest = max(longest, run)
+                at = end
+        self.assertLess(longest, 32)
+
+    def test_memory_is_filled_for_the_second_command(self):
+        def memory(vm):
+            rows = Path(f"/proc/{vm.process.pid}/smaps_rollup").read_text().splitlines()
+            return [int(line.split()[1]) / 1024 for line in rows if line.startswith(("Anonymous:", "AnonHugePages:"))]
+
+        self.addCleanup((ROOT / "state/.boot.ubuntu.70.1").unlink, missing_ok=True)
+        with Box("ubuntu", memory=70) as vm:
+            vm.checked("exec", cmd="true")
+        with Box("ubuntu", memory=70) as vm:
+            vm.checked("exec", cmd="seq 5 >a")
+            first, huge = memory(vm)
+            if not huge:
+                self.skipTest("the host has too few huge pages")
+            for _ in range(3):
+                self.assertEqual(vm.checked("exec", cmd="cat a | wc -l; sha256sum /bin/ls | wc -l")["stdout"], "5\n1\n")
+            self.assertGreater(memory(vm)[0], first + 2)
+            vm.mark()
+            vm.write("a", "x")
+            vm.rewind()
+            self.assertEqual(vm.read("a"), "1\n2\n3\n4\n5\n")
+
     def test_damaged_or_stale_state_is_replaced(self):
         path = ROOT / "state/.boot.alpine.68.1"
         self.addCleanup(path.unlink, missing_ok=True)

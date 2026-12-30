@@ -123,6 +123,9 @@ struct machine {
     uint32_t late_us; // when to replace shared RAM by a copy, 0 for never
     size_t warmed;
     uint64_t *extents; // saved pages of a checkpoint with late_us
+#define MAX_HALVES 16
+    unsigned halves; // partly saved blocks that bb_call fills later
+    uint16_t half[MAX_HALVES];
     int owned; // RAM was replaced by a copy, and origin and extents describe it
     struct ram_run *blank; // free pages that the template left out
     unsigned blanks;
@@ -215,6 +218,7 @@ uint8_t *bb_aligned_ram(size_t bytes, int fd);
 int bb_map_ram(struct machine *m, int large);
 int bb_own_ram(struct machine *m);
 int bb_restore_owned(struct machine *m);
+void bb_fill_halves(struct machine *m);
 int bb_find_blanks(struct machine *m);
 const uint64_t *bb_free_map(const struct machine *m);
 int bb_tracking(struct machine *m, int enabled);
