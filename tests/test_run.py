@@ -107,11 +107,20 @@ class BootState(unittest.TestCase):
         self.addCleanup((ROOT / "state/.boot.ubuntu.70.1").unlink, missing_ok=True)
         with Box("ubuntu", memory=70) as vm:
             vm.checked("exec", cmd="true")
-        with Box("ubuntu", memory=70) as vm:
+        # A first command that takes long on a busy host fills the memory itself.
+        for _ in range(20):
+            vm = Box("ubuntu", memory=70)
+            self.addCleanup(vm.close)
             vm.checked("exec", cmd="seq 5 >a")
             first, huge = memory(vm)
             if not huge:
                 self.skipTest("the host has too few huge pages")
+            if first < 22:
+                break
+            vm.close()
+        else:
+            self.skipTest("the host is too busy")
+        with vm:
             for _ in range(3):
                 self.assertEqual(vm.checked("exec", cmd="cat a | wc -l; sha256sum /bin/ls | wc -l")["stdout"], "5\n1\n")
             self.assertGreater(memory(vm)[0], first + 2)

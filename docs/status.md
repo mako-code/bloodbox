@@ -35,7 +35,7 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Current tree
 
-The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared the current tree, after v0.1.2, with the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
+The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.3 with the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -65,9 +65,9 @@ v0.1.2 also copies a fork with 96 to 256 MiB of saved data into huge pages when 
 
 Up to four threads then share these copies. In a run of 8 forks per build, a rewind of such a Go fork took 18 ms instead of 52 ms. The first build was between 1% and 15% faster in two runs. A second change matters on a host without free 2 MiB pages, where a launch from saved boot state used to fault in each small page. It now prepares these mappings in bulk. With small pages forced, an Alpine launch including one command took 26 to 28 ms instead of 59 to 73 ms. With free huge pages it took about 22 to 28 ms in both builds. v0.1.1 rewound the same Go fork in 9 ms, because it never copied the memory.
 
-After v0.1.2, small forks also rewind in place. The first rewind used to replace the copy by a mapping of the checkpoint, and the next command had to fault it in again. These are medians in milliseconds from 9 forks per build, with v0.1.2 and the new build alternating on the same host.
+Starting with v0.1.3, small forks also rewind in place. The first rewind used to replace the copy by a mapping of the checkpoint, and the next command had to fault it in again. These are medians in milliseconds from 9 forks per build, with v0.1.2 and a development build of v0.1.3 alternating on the same host.
 
-| Fork | v0.1.2 | New |
+| Fork | v0.1.2 | v0.1.3 development build |
 | --- | ---: | ---: |
 | `echo` after the first rewind | 35.1 | 1.0 |
 | Sort 60,000 lines after the first rewind | 77 | 9.3 |

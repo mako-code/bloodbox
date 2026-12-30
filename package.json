@@ -1,6 +1,6 @@
 {
   "name": "bloodbox",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Local microVMs for coding agents. Install from a prepared checkout.",
   "private": true,
   "type": "module",
