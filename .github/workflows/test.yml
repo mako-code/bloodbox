@@ -43,7 +43,13 @@ jobs:
       - name: Allow KVM for this account
         run: |
           test -e /dev/kvm
-          sudo setfacl -m "u:$USER:rw" /dev/kvm || sudo chmod 666 /dev/kvm
+          # Every VM start and stop sends a device event, after which udev
+          # resets the mode. A rule lasts, a single chmod does not.
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' |
+            sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm --settle
+          test -r /dev/kvm && test -w /dev/kvm
       - uses: actions/cache/restore@v4
         id: guests
         with:
