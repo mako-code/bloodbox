@@ -28,3 +28,7 @@ Use the [benchmark harness](bench/README.md#reproduce-the-comparison) and write 
 ## Submit a patch
 
 Explain the behavior change and how you tested it. Keep unrelated refactors and generated binaries out of the patch. Check the [file-specific license terms](README.md#license) before contributing.
+
+Open a pull request against `main`. Direct pushes are blocked. The `static` and `guests` checks must pass on the latest `main`, and review threads must be resolved. Pull requests are squashed, so the title becomes the commit subject. A maintainer has to approve CI runs for contributors from outside the project.
+
+Follow the [code of conduct](CODE_OF_CONDUCT.md).

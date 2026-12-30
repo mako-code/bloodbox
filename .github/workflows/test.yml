@@ -20,8 +20,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
@@ -38,7 +40,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
       - name: Allow KVM for this account
         run: |
@@ -50,20 +54,20 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm --settle
           test -r /dev/kvm && test -w /dev/kvm
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: guests
         with:
           path: |
             build/vmlinux*
             build/*.sqfs
-          key: guests-${{ hashFiles('scripts/kernel.sh', 'scripts/*image*', 'scripts/oci.sh', 'scripts/compression.sh', 'guest/device.c', 'guest/direct.h', 'host/native/layout.h') }}
+          key: guests-${{ hashFiles('scripts/kernel.sh', 'scripts/*image*', 'scripts/oci.sh', 'scripts/compression.sh', 'guest/device.c', 'guest/cpuid.c', 'guest/direct.h', 'host/native/layout.h') }}
       # The cached results are complete. Do not rebuild them for a new checkout time.
       - run: |
           mkdir -m 700 -p build state && chmod 700 build state
           touch -c build/vmlinux* build/*.sqfs
       - run: make smp link python-ready
       # Save before the tests, so a failed test does not cost a kernel build.
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.guests.outputs.cache-hit != 'true'
         with:
           path: |

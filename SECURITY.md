@@ -28,6 +28,10 @@ A full-system guest with the agent port and two or more vCPUs could write past t
 
 After a rewind, a guest could keep using cached address translations from before it. Programs in that guest could crash, or read and write the wrong guest memory. This affected rewinds, trials, savepoint rollbacks and reused session workers. We saw it on AMD hosts under Hyper-V. Other hosts can lack the flush too. Restoring a VM now always clears these translations. Guest memory stays separate from the host and from other VMs.
 
+## Supported versions
+
+Bloodbox is a prerelease. Security fixes go into the latest release and `main`. Older releases do not get updates.
+
 ## Reporting a concern
 
 Use [GitHub's private reporting form](https://github.com/mako-code/bloodbox/security/advisories/new) for suspected security issues. Include the commit ID, platform, guest profile, expected behavior and observed impact. If the form is unavailable, contact the maintainer privately. Keep sensitive details out of public issues and pull requests.
