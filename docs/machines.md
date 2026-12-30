@@ -34,6 +34,8 @@ Each kernel configuration has its own source tree under `.tools`. Multi-profile 
 
 Linux supports 1–32 vCPUs and up to 65,536 MiB of configured memory. Actual limits also depend on KVM capabilities, host physical-address width, host resources, guest drivers and image needs. The 64 GiB and 128 GiB disk tests run on a host with sufficient address bits. See the [capacity tests](testing.md). The minimum RAM for booting a kernel does not guarantee that a particular program can run.
 
+Some nested Intel hosts refuse to run a vCPU for a moment, mostly with many vCPUs on few host CPUs. We saw this on GitHub runners with a Xeon 6975P-C. The same vCPU runs unchanged on a later attempt, so the cause is probably the virtualization below Bloodbox. Bloodbox repeats the attempt until the time limit of the call.
+
 ## Filesystems and toolchains
 
 The root `IMAGE` selects `build/IMAGE.sqfs` or a converted `build/IMAGE.erofs`. It is independent of the kernel selection. To use the Ubuntu distribution kernel with Alpine userland, run `BLOODBOX_KERNEL=ubuntu ./bloodbox run alpine 'uname -r && cat /etc/os-release'`.
