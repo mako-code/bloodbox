@@ -11,7 +11,9 @@ concurrency:
 env:
   PACKAGES: >-
     build-essential clang curl ca-certificates xz-utils bc bison flex libelf-dev
-    libssl-dev libseccomp-dev musl-tools cpio squashfs-tools python3 skopeo umoci
+    libssl-dev libseccomp-dev musl-tools cpio squashfs-tools python3
+    e2fsprogs zstd fakeroot skopeo umoci acpica-tools erofs-utils
+    squashfs-tools-ng genisoimage qemu-utils
 jobs:
   # Needs no virtualization. Finishes in a few minutes.
   static:
