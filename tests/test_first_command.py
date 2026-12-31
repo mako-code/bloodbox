@@ -44,7 +44,7 @@ class FirstCommand(unittest.TestCase):
             before = rss(vm)
             for i in range(20):
                 self.assertEqual(vm.exec(f"echo $(({i} + 1)) | cat")["stdout"], f"{i + 1}\n")
-            # Windows of 256 KiB in the few blocks that grow, not whole blocks.
+            # Only prepare small windows in the few blocks that grow.
             self.assertLess(rss(vm) - before, 4096)
             with vm.fork() as copy:
                 self.assertEqual(copy.exec("cat kept")["stdout"], "keep")
@@ -53,6 +53,20 @@ class FirstCommand(unittest.TestCase):
             self.check(vm)
             vm.rewind()
             self.assertEqual(vm.exec("cat kept; ls /dev/shm")["stdout"], "keep")
+
+    def test_large_write_after_first_loop(self):
+        from bench.workload import STEPS
+
+        for image in ("alpine", "ubuntu"):
+            with self.subTest(image=image):
+                with Box(image) as prepare:
+                    prepare.checked("exec", cmd="true")
+                with Box(image) as vm:
+                    vm.checked("exec", cmd="printf ready")
+                    for cmd, expected in STEPS:
+                        self.assertEqual(vm.checked("exec", cmd=cmd)["stdout"], expected)
+                    self.check(vm)
+                    self.assertEqual(vm.checked("exec", cmd="sh /tmp/total.sh 7 3")["stdout"], "10\n")
 
     def test_checkpoints_of_a_repaired_vm_are_exact(self):
         with Box("alpine", memory=128, page_policy="huge") as vm:

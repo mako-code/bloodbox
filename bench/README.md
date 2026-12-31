@@ -82,6 +82,12 @@ python3 bench/developer_report.py --input build/developer.json --write
 
 Run `python3 bench/launch.py --modes small --rounds 12 --baseline previous/bloodbox` with a trusted previous build in `build/previous/bloodbox`. The [paired run](history/development/launch-small.json) alternates two VMMs against the same kernel, initrd, filesystems and controller on the same host. It checks every command, peak RSS, PSS after first use and after the next repair, and the hint counters. In this forced small-page test, large first commands benefited while using more peak memory. A short Alpine or Ubuntu command triggered no additional scanning. Host fragmentation, page policy and KVM support matter. Do not mix these measurements with the default-policy developer workload.
 
+### First coding loop
+
+Run `python3 bench/launch.py --first-loop --modes auto --rounds 40 --baseline previous/bloodbox` to compare fresh 64 MiB Alpine and Ubuntu VMs. Each build prepares its own saved boot state outside the timer and replaces it every four rounds to sample different guest memory layouts. The benchmark uses temporary directories under `build/` and leaves existing boot files alone.
+
+In `bench/results/first-loop.json`, `first_us` covers launch through `printf ready`. Then `first_loop_us` and `warm_us` time the first and second [five-command repairs](workload.py). The benchmark checks each result and records PSS after readiness and after each loop. The [runtime comparison](results/overview.md) skips the first loop when measuring warm calls.
+
 ## Mixed requests
 
 `python3 bench/steps.py --rounds 128 --compare-encoding --stock` checks file updates, a six-step repair and a resident shell workflow. With shared transport, it compares individual calls, host `batch`, `run_steps` and the same grouped request with compact frames disabled. Use `--mode direct` or `--mode atomic` to isolate the cost of rollback and `--transport pipe` without `--compare-encoding` for JSON Lines. Each case changes the files, validates the outputs, varies call order and records elapsed time, CPU and vCPU I/O exits. An individual atomic attempt uses the public mark. The guest group takes its own internal mark. Other exits can still occur during a command.

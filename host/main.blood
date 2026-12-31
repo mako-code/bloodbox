@@ -583,7 +583,7 @@ fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.s
 
 fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env, std.sys.Fs, std.sys.Random, std.sys.Clock } fails { std.sys.IoError } {
     if args.len() == 1 && args[0] == "--version" {
-        std.sys.Stdio.write_out("bloodbox 0.1.12 linux/x86_64\n")?
+        std.sys.Stdio.write_out("bloodbox 0.1.13 linux/x86_64\n")?
         return 0
     }
     if args.len() < 2 || (args[0] != "serve" && args[0] != "run" && args[0] != "mcp" && args[0] != "doctor") {

@@ -3,6 +3,7 @@
 <!-- toc -->
 - [What runs](#what-runs)
 - [Linux measurements](#linux-measurements)
+  - [First coding loop](#first-coding-loop)
   - [Durable snapshots](#durable-snapshots)
   - [Earlier development run](#earlier-development-run)
   - [First Node and Python command](#first-node-and-python-command)
@@ -51,6 +52,21 @@ All entries below are medians, with Alpine first and Ubuntu second. Images were 
 **Launch does not compare the same work.** Bloodbox copies a saved boot state, and the others boot a kernel. The first launch of an image makes that state and is not in the table. With `boot="cold"`, Bloodbox took 112 ms with Alpine and 110 ms with Ubuntu, the medians of 10 launches in a separate test on the same day.
 
 Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot in about 40% of the time, while Bloodbox completed the separately timed sync sooner. Firecracker, QEMU, libkrun and Cloud Hypervisor boot our guest kernel, so they also gain from its [`CPUID` handling](design.md#memory-and-devices) with Ubuntu. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
+
+### First coding loop
+
+The comparison above measures a repeated loop. For v0.1.13 we also [timed the first loop](../bench/README.md#first-coding-loop) after `printf ready` in a fresh VM. Each loop creates a script, reads it, checks the wrong answer, edits the script and verifies the fix. Launch and memory measurements are outside the loop timers.
+
+On 31 December 2026 we ran two sets of 40 pairs per image on the nested Linux host. Each VM had 64 MiB, one vCPU and the default page policy. The builds took turns going first and each made a new boot cache every four pairs. These are medians for the two sets separately. PSS is the VMM's proportional memory use immediately after the first loop.
+
+| Image and run | First loop ms, v0.1.12 | First loop ms, v0.1.13 | PSS MiB, v0.1.12 | PSS MiB, v0.1.13 | Second loop ms, v0.1.12 | Second loop ms, v0.1.13 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Alpine 1 | 11.9 | 11.1 | 21.1 | 16.9 | 6.7 | 6.7 |
+| Alpine 2 | 12.5 | 10.8 | 21.0 | 16.9 | 7.2 | 6.6 |
+| Ubuntu 1 | 21.7 | 18.8 | 24.4 | 19.7 | 9.3 | 9.3 |
+| Ubuntu 2 | 19.8 | 19.1 | 27.6 | 27.6 | 9.4 | 9.4 |
+
+The [smaller initial allocation and page fault check](design.md#memory-and-devices) helped most when short commands would otherwise fill several MiB of guest RAM. The first loop was faster in 49 of 80 pairs on each image. Host load matters. In the second Ubuntu run most VMs had already reached 27 MiB by the time they printed `ready`, so the change saved little. The two builds still use the same timer for that first command.
 
 ### Durable snapshots
 

@@ -203,7 +203,7 @@ static enum density density(const uint8_t *map, size_t at, size_t n) {
     return !used ? EMPTY : used < 128 ? THIN : FULL;
 }
 
-#define AHEAD_FIRST 64 // pages
+#define AHEAD_FIRST 16 // pages
 
 // The threads of bb_spread fill one block each.
 struct filling {
