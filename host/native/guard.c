@@ -34,48 +34,6 @@ int bb_can_scan(void) {
     return pagemap >= 0;
 }
 
-// Count present host PTEs in 2 MiB windows. A cached page that has not
-// been mapped into the controller does not count as a guest access.
-int bb_activity(const struct machine *m, uint16_t *counts, size_t start, size_t end) {
-#ifdef PAGEMAP_SCAN
-    uintptr_t base = (uintptr_t)m->ram;
-    size_t off = start*2*MIB, limit = end*2*MIB;
-    if (limit > m->size) limit = m->size;
-    if (off >= limit) return -1;
-    struct page_region spans[128];
-    struct pm_scan_arg scan = {
-        .size = sizeof scan, .start = base + off, .end = base + limit,
-        .vec = (uintptr_t)spans, .vec_len = 128,
-        .category_mask = PAGE_IS_PRESENT, .return_mask = PAGE_IS_PRESENT
-    };
-    memset(counts+start, 0, (end-start)*sizeof *counts);
-    for (unsigned tries = 0; scan.start < scan.end && tries < 64; tries++) {
-        int n = ioctl(pagemap, PAGEMAP_SCAN, &scan);
-        if (n < 0 || n > 128 || scan.walk_end <= scan.start || scan.walk_end > scan.end) return -1;
-        for (int i = 0; i < n; i++) {
-            if (spans[i].start < base+off || spans[i].end <= spans[i].start ||
-                spans[i].end > scan.end) return -1;
-            size_t first = (spans[i].start-base)/4096;
-            size_t past = (spans[i].end-base)/4096;
-            while (first < past) {
-                size_t stop = (first/512 + 1)*512;
-                if (stop > past) stop = past;
-                counts[first/512] += stop-first;
-                first = stop;
-            }
-        }
-        scan.start = scan.walk_end;
-    }
-    return scan.start == scan.end ? 0 : -1;
-#else
-    (void)m;
-    (void)counts;
-    (void)start;
-    (void)end;
-    return -1;
-#endif
-}
-
 void bb_flag_pages(uint64_t *bits, size_t first, size_t past) {
     while (first < past && first % 64) {
         bits[first/64] |= 1ull << (first % 64);
@@ -267,7 +225,7 @@ int bb_guard(unsigned count, int kvm) {
         SYS_mmap, SYS_munmap, SYS_mprotect, SYS_mremap, SYS_madvise,
         SYS_mincore, SYS_brk, SYS_getrandom, SYS_clock_gettime, SYS_timer_settime,
         SYS_rt_sigreturn, SYS_rt_sigprocmask, SYS_futex, SYS_getpid,
-        SYS_gettid, SYS_geteuid, SYS_exit, SYS_exit_group, SYS_sched_yield
+        SYS_gettid, SYS_geteuid, SYS_getrusage, SYS_exit, SYS_exit_group, SYS_sched_yield
     };
     scmp_filter_ctx filter = seccomp_init(SCMP_ACT_ERRNO(EPERM));
     if (!filter) return -1;

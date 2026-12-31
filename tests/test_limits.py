@@ -42,6 +42,8 @@ class Limits(unittest.TestCase):
     @unittest.skipUnless(READY, "needs a systemd user session")
     def test_memory_limit_ends_only_this_vm(self):
         with Box("alpine", memory=256, limits={"memory": 96}) as vm, Box("alpine") as other:
+            # Memory prepared for nothing could reach the limit.
+            self.assertFalse(vm.info()["ram_readahead"])
             with self.assertRaises(RuntimeError):
                 vm.exec("dd if=/dev/urandom of=/dev/shm/x bs=1M count=200 2>/dev/null || dd if=/dev/urandom of=/workspace/x bs=1M count=200")
                 vm.exec("true")

@@ -119,7 +119,7 @@ struct machine {
     uint64_t idle_ns, idle_ticks, suspended_ns;
     uint32_t hinted, tuned, observed, shared_kib, direct_hint_kib;
     uint8_t *sample;
-    // Optional RAM read-ahead. Sampling has no role in dirty tracking.
+    // RAM read-ahead. Sampling has no role in dirty tracking.
     uint16_t *activity;
     int ram_readahead;
     // Restored RAM that later commands may still have to map page by page.
@@ -135,7 +135,7 @@ struct machine {
     unsigned blanks;
     // Keep free pages in the next report. The mailbox has a current map.
     int report_only, free_known;
-    unsigned predicted, ahead, misses;
+    unsigned ahead; // blocks to prepare at once, 0 for the start value
     uint64_t scans, readahead_kib, readahead_us;
     uint64_t setup_us, hint_us, saved_bytes;
     uint64_t launch_hint_us;
@@ -316,6 +316,5 @@ int bb_run(struct machine *m, unsigned id);
 int bb_cpuid(struct machine *m, unsigned id, int kvm);
 void bb_mp_table(struct machine *m);
 int bb_present(const struct machine *m, uint8_t *map, size_t pages);
-int bb_activity(const struct machine *m, uint16_t *counts, size_t first, size_t end);
 int bb_direct_pages(const struct machine *m, uint64_t *bits);
 int bb_open_file(const char *path);

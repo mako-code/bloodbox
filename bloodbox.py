@@ -196,7 +196,7 @@ class Box:
                  cpus=1, disk=None, docker=False, volume=None, transport="auto",
                  checkpoints=None, prefetch=True, page_policy="auto", kernel=None, sparse_ram=None, link=None,
                  observe=True, disk_mode="auto", clock=None, page_reporting=None, burst_us=0,
-                 seedable=False, ram_readahead=False, restore="auto", boot="auto", mitigations="auto",
+                 seedable=False, ram_readahead=None, restore="auto", boot="auto", mitigations="auto",
                  allow_hosts=None, limits=None, remember=False, _link_side=0, _seed=None, _system=False, _boot_args="", _console="ttyS0", _port=None,
                  _copy_disk=False, _drives=(), _trace=None, _plan=None,
                  _cluster=False, _mac_seed=None):
@@ -281,7 +281,7 @@ class Box:
         if type(prefetch) is not bool or (DARWIN and not prefetch):
             raise ValueError("the prefetch toggle applies to Linux KVM only")
         self.prefetch = prefetch
-        if type(ram_readahead) is not bool or (ram_readahead and (
+        if type(ram_readahead) not in (bool, type(None)) or (ram_readahead and (
                 sys.platform != "linux" or _system or not prefetch or page_policy == "huge")):
             raise ValueError("RAM read-ahead requires a Linux agent with prefetch and auto or small pages")
         self.ram_readahead = ram_readahead
@@ -373,8 +373,10 @@ class Box:
                 env["BLOODBOX_PAGE_REPORTING"] = "1" if page_reporting else "0"
             if not prefetch:
                 env["BLOODBOX_PREFETCH"] = "0"
-            if ram_readahead:
-                env["BLOODBOX_RAM_READAHEAD"] = "1"
+            # Under a tight memory limit, memory prepared for nothing could stop the VM.
+            tight = ram_readahead is None and (self.limits or {}).get("memory", self.memory) < self.memory
+            if ram_readahead is False or tight:
+                env["BLOODBOX_RAM_READAHEAD"] = "0"
             if not observe:
                 env["BLOODBOX_OBSERVE"] = "0"
             if page_policy != "auto":
@@ -1835,7 +1837,7 @@ class Template:
     def __init__(self, image, memory, fd, workspace=None, cpus=1, docker=False, volume=None,
                  transport="pipe", prefetch=True, page_policy="auto", kernel=None, sparse_ram=None,
                  system=False, boot_args="", link_side=0, observe=True, drives=(), clock=None,
-                 storage="memory", service=False, burst_us=0, ram_readahead=False, restore="auto",
+                 storage="memory", service=False, burst_us=0, ram_readahead=None, restore="auto",
                  allow_hosts=None, limits=None):
         self.allow_hosts = allow_hosts
         self.limits = limits

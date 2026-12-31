@@ -60,7 +60,7 @@ export class ToolError extends Error {
 function launch(image, options, templates) {
   const { snapshot, workspace, volume, docker, kernel, sparseRam, cpus = 1, memory, disk, checkpoints,
           prefetch = true, observe = true, pagePolicy = "auto", diskMode = "auto", clock, pageReporting,
-          ramReadahead = false, restore = "auto", boot = "auto", mitigations = "auto", allowHosts, limits,
+          ramReadahead, restore = "auto", boot = "auto", mitigations = "auto", allowHosts, limits,
           remember = false } = options
   identifier(image)
   if (!["auto", "memory", "file"].includes(diskMode) || (diskMode !== "auto" && !volume))
@@ -77,10 +77,9 @@ function launch(image, options, templates) {
       (mitigations === "off" && (mac || kernel || options[systemGuest] || (snapshot != null))))
     throw new TypeError("mitigations takes auto, or off for a new Linux VM with the compact kernel")
   const env = Object.create(null)
-  if (typeof ramReadahead !== "boolean" ||
+  if (!["undefined", "boolean"].includes(typeof ramReadahead) ||
       (ramReadahead && (mac || options[systemGuest] || !prefetch || pagePolicy === "huge")))
     throw new TypeError("RAM read-ahead requires a Linux agent with prefetch and auto or small pages")
-  if (ramReadahead) env.BLOODBOX_RAM_READAHEAD = "1"
   const args = ["serve"]
   let binary
   if (pageReporting != null) {
@@ -129,7 +128,11 @@ function launch(image, options, templates) {
       if (docker || (memory ?? 512) < 256) throw new TypeError("Stock kernels require 256 MiB or more and no engine")
       env.BLOODBOX_KERNEL = identifier(kernel)
     }
-    env.BLOODBOX_MEMORY_MIB = String(memory ?? (docker ? 1024 : kernel ? 512 : 64))
+    const size = memory ?? (docker ? 1024 : kernel ? 512 : 64)
+    env.BLOODBOX_MEMORY_MIB = String(size)
+    // Under a tight memory limit, memory prepared for nothing could stop the VM.
+    if (ramReadahead === false || (ramReadahead === undefined && limits?.memory < size))
+      env.BLOODBOX_RAM_READAHEAD = "0"
     env.BLOODBOX_CPUS = String(cpus)
     env.BLOODBOX_PAGE_MODE = pagePolicy
     if (!["auto","copy","shared"].includes(restore)) throw new TypeError("Invalid restore policy")

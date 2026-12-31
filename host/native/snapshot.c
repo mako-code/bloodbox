@@ -442,7 +442,7 @@ static int share_origin(struct machine *m) {
     m->sample = NULL;
     free(m->activity);
     m->activity = NULL;
-    m->predicted = m->ahead = m->misses = 0;
+    m->ahead = 0;
     m->previous[0] = 0;
     memset(m->dirty, 0, m->size / (4096 * 8));
     if (bb_tracking(m, 1) || bb_load(m)) return -1;
@@ -1535,7 +1535,7 @@ int bb_seal_live_ram(struct machine *m) {
     m->sample = NULL;
     free(m->activity);
     m->activity = NULL;
-    m->predicted = m->ahead = m->misses = 0;
+    m->ahead = 0;
     m->template_base = 1;
     // A previous file can predate the seal by many writes. From here on
     // "clean" means identical to the seal, not to that older checkpoint.
