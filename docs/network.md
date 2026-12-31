@@ -1,59 +1,93 @@
 # Network access
 
-[← Bloodbox](../README.md) · [Agent API](agents.md) · [Trust boundaries](design.md#trust-boundaries)
+<!-- toc -->
+- [Allow hosts](#allow-hosts)
+  - [Rules](#rules)
+- [Inside the guest](#inside-the-guest)
+- [The network log](#the-network-log)
+- [Forks and rollback](#forks-and-rollback)
+- [How it is isolated](#how-it-is-isolated)
+<!-- /toc -->
 
-A guest has no network unless the operator names the hosts it may reach. With a list, HTTP and HTTPS to those hosts work through a proxy on the host. Everything else stays closed: other hosts, raw TCP, UDP and DNS. Linux only.
+A guest has no network. If a task needs one, you name the hosts it may reach, and HTTP and HTTPS to those hosts work. Everything else stays closed: other hosts, raw TCP, UDP and DNS.
 
-Build the network kernel once with `make link`, and the language images with `make dev-images`.
+Network access needs Linux and the guest kernel from `make link`.
 
-```sh
-./bloodbox run --allow pypi.org --allow files.pythonhosted.org --memory 256 python \
-  'python -m pip install --target /tmp/p six && ls /tmp/p'
-./bloodbox run --allow '*.example.com' --network-log decisions.jsonl alpine 'wget -qO- https://www.example.com'
-./bloodbox mcp --allow registry.npmjs.org node --tools read,write,exec
-```
+## Allow hosts
 
+This VM can install Python packages and do nothing else:
+
+<!-- needs: python link network -->
+<!-- vm: "python", memory=256, allow_hosts=["pypi.org", "files.pythonhosted.org"] -->
 ```python
 from bloodbox import Box
 
 with Box("python", memory=256, allow_hosts=["pypi.org", "files.pythonhosted.org"]) as vm:
     vm.checked("exec", cmd="python -m pip install --target /tmp/p six", timeout_ms=60000)
     for entry in vm.network_log():
-        print(entry)
+        print(entry["action"], entry["host"])
 ```
 
-JavaScript takes `allowHosts: ["pypi.org"]`.
+The same on the command line and for a model:
 
-## Rules
+```sh
+./bloodbox run --allow pypi.org --allow files.pythonhosted.org --memory 256 python \
+  'python -m pip install --target /tmp/p six && ls /tmp/p'
+./bloodbox mcp --allow registry.npmjs.org node --tools read,write,exec
+```
 
-| Entry | Permits |
+In JavaScript, the option is `allowHosts: ["pypi.org"]`.
+
+### Rules
+
+| Entry | Allows |
 | --- | --- |
 | `example.com` | This name on ports 80 and 443 |
-| `*.example.com` | Every name below it, without `example.com` itself |
+| `*.example.com` | Every name below it, but not `example.com` itself |
 | `example.com:8443` | Only this port |
-| `private:build.internal:8080` | One named service that may resolve to a private address |
+| `private:build.internal:8080` | One service that may have a private address |
 
-Names are resolved on the host. A name that resolves to a loopback, private, link-local or otherwise reserved address is refused, so a public name cannot lead into the local network or to a cloud metadata service. Use a `private:` entry for one internal service that you mean to expose.
+The host resolves the names. If a name leads to a loopback, private, link-local or reserved address, the connection is refused. A public name can therefore not be used to reach your local network or a cloud metadata service. For an internal service that you do want to expose, use a `private:` entry.
 
-An allowed host is allowed completely. A guest can send it any data, and a package registry or storage service may accept uploads. HTTPS stays encrypted end to end. The proxy sees and checks the host name of a tunnel, not the requests inside it. A shared front end such as a large CDN may therefore serve other sites over a tunnel opened for an allowed one. List as few hosts as the task needs.
+> [!IMPORTANT]
+> An allowed host is allowed completely. The guest can send any data to it, and a package registry or storage service may accept uploads. List as few hosts as the task needs.
+
+HTTPS stays encrypted from end to end. The proxy checks the host name of a connection but cannot see the requests inside. A large content delivery network may therefore serve other sites over a connection to an allowed one.
 
 ## Inside the guest
 
-`http_proxy`, `https_proxy` and `no_proxy` are set in both cases, plus `NODE_USE_ENV_PROXY=1`. Tools that honour them need no setup: curl, wget, pip, npm, Git over HTTPS, Go, Cargo and recent Node versions. Java ignores these variables and needs its own proxy properties. Guest DNS lookups fail. Plain HTTP requests with a chunked body are refused.
+`http_proxy`, `https_proxy`, `no_proxy` and `NODE_USE_ENV_PROXY=1` are set. curl, wget, pip, npm, Git over HTTPS, Go, Cargo and recent versions of Node work without any setup. Java ignores these variables and needs its own proxy properties.
 
-## The log
+DNS lookups in the guest fail, because the proxy resolves the names. Plain HTTP requests with a chunked body are refused.
 
-`vm.network_log()` in Python or `--network-log FILE` on the command line records each decision with its host, port, result and byte counts. Paths, headers and contents are never recorded. The log stops at 16 MiB. The Python method also works after the VM has closed.
+## The network log
 
-## Forks, rollback and checkpoints
+`network_log()` returns every decision of the proxy with its time, action, host, port and byte counts. Paths, headers and contents are never recorded. It also works after the VM has closed.
 
-- A fork gets a proxy of its own with the same rules.
-- Rewinding, rolling back or restoring closes every open connection. A remote server cannot be rewound, so the old streams must not continue. In a fork, a program that waits on an old connection without a timeout may keep waiting. Use client timeouts.
-- Rollback never undoes what a remote server has already received.
-- A saved checkpoint does not contain permission. Pass `allow_hosts` to `Snapshot.branch()` again, or the restored guest stays offline.
+```sh
+./bloodbox run --allow '*.example.com' --network-log decisions.jsonl alpine \
+  'wget -qO- https://www.example.com'
+```
 
-## How it is separated
+The log ends at 16 MiB.
 
-The VM process never gets network access. Its only link is one socket to a separate, unprivileged proxy process, which speaks just enough Ethernet and TCP for one guest address. The guest cannot address anything but that proxy. Each networked VM has one such Python process. It starts in parallel with the VM and ends with it.
+## Forks and rollback
 
-`allow_hosts` cannot be combined with private links, Docker or full-system guests.
+- A fork gets its own proxy with the same rules.
+- Rewinding or restoring a VM closes its connections. The server on the other side did not go back in time, so an old connection must not continue. In a fork, a program may wait forever on such a connection if it has no timeout.
+- A rollback cannot undo what a server has already received.
+- A snapshot does not contain the permission. Pass `allow_hosts` again when you open it, or it stays offline.
+
+## How it is isolated
+
+The VM process never gets network access. Its only link is a socket to a separate, unprivileged proxy process, which speaks just enough Ethernet and TCP for this one guest. The guest cannot address anything else. Each VM with a network has its own proxy, which starts and ends with it.
+
+`allow_hosts` cannot be combined with [private links](clusters.md), [Docker](docker.md) or [full systems](systems.md).
+
+<!-- nav -->
+
+---
+
+← [Processes and servers](processes.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Language servers](language-servers.md) →
+
+<!-- /nav -->

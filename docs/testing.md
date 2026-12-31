@@ -1,12 +1,25 @@
 # Verification on real machines
 
-[← Bloodbox](../README.md) · [Quick checks](#start-with-the-small-suite) · [SDKs](#javascript-transports) · [Full OS](#full-distributions-and-console-io) · [Workloads](#reproduce-the-workload-tests) · [Results](#interpret-the-evidence)
+<!-- toc -->
+- [Start with the small suite](#start-with-the-small-suite)
+- [Guest TCP and nested rollback](#guest-tcp-and-nested-rollback)
+- [JavaScript transports](#javascript-transports)
+- [Python startup](#python-startup)
+- [Full distributions and console I/O](#full-distributions-and-console-io)
+- [Reproduce the workload tests](#reproduce-the-workload-tests)
+  - [Guest OS and filesystems](#guest-os-and-filesystems)
+  - [Live state, clocks and capacity](#live-state-clocks-and-capacity)
+  - [Databases, web services and private links](#databases-web-services-and-private-links)
+  - [Docker and developer tools](#docker-and-developer-tools)
+  - [Compile a Linux kernel inside Bloodbox](#compile-a-linux-kernel-inside-bloodbox)
+- [Interpret the evidence](#interpret-the-evidence)
+<!-- /toc -->
 
 The [comparison harness](../bench/README.md) measures other runtimes on the same host. The tests below check what actually executed inside Bloodbox. A fast exit without the expected data, guest identity or device state is a failure.
 
 ## Start with the small suite
 
-Use the [Linux installation](../README.md#start-a-vm). Run as an unprivileged user with access to hardware virtualization. Build profiles before invoking individual test modules.
+Use the [Linux installation](installation.md). Run as an unprivileged user with access to hardware virtualization. Build profiles before invoking individual test modules.
 
 ```sh
 make test
@@ -14,7 +27,7 @@ make test
 PYTHONPATH=tests python3 -m unittest -v test_box test_channel test_capture
 ```
 
-`make test` discovers the installed profiles. Optional fixtures that are absent can result in skipped tests. `make verify` builds the [extended profiles](machines.md#build-profiles) and enables the large configurations. It checks the Blood package and native C, validates generated ACPI tables, type-checks TypeScript, runs JavaScript on Node and on Bun when installed, then runs the Python integration suite. Verify the summaries for each runtime and read every skip.
+`make test` discovers the installed profiles. Optional fixtures that are absent can result in skipped tests. `make verify` builds the [extended profiles](installation.md#optional-features) and enables the large configurations. It checks the Blood package and native C, validates generated ACPI tables, type-checks TypeScript, runs JavaScript on Node and on Bun when installed, then runs the Python integration suite. Verify the summaries for each runtime and read every skip.
 
 For a quicker loop, `make fast-test` builds, lints and runs the same Python and JavaScript tests on up to eight private copies of the tree. The copies need a file system with reflinks, such as XFS or Btrfs. Select suites and tests with `TEST_ARGS`, or call the runner directly.
 
@@ -128,7 +141,7 @@ python3 bench/system_tools.py --images alpine ubuntu debian13-cloud ubuntu2404-c
 
 [The COM1 run](../bench/results/cloud.json) checks both kernels with 1 and 4 vCPUs. [The Virtio run](../bench/history/development/cloud-hvc-first.json) covers both with 4 vCPUs. Each boots from a partitioned distribution disk, waits for cloud-init, verifies systemd, opens a SQLite transaction in WAL mode, rewinds, forks and restores from a named checkpoint. It checks writes and rollbacks against expected row digests, commits, reboots, verifies the rows again and powers off cleanly. A separate VM runs `e2fsck -fn` on the unmounted root partition and checks that the database persisted without an outstanding WAL.
 
-The [console tests](../tests/test_system.py) pause midway through an output descriptor. A rewind, file-backed template and named snapshot must return the exact remaining bytes. The [binary benchmark](../bench/console.py) uses a deterministic random stream and a guest digest. It accounts for the [Linux hvc control sequence](machines.md#console-io). These are end-to-end console timings, including the terminal and the guest utilities.
+The [console tests](../tests/test_system.py) pause midway through an output descriptor. A rewind, file-backed template and named snapshot must return the exact remaining bytes. The [binary benchmark](../bench/console.py) uses a deterministic random stream and a guest digest. It accounts for the [Linux hvc control sequence](systems.md#use-the-console). These are end-to-end console timings, including the terminal and the guest utilities.
 
 The [system tools run](../bench/system_tools.py) opens a separate Virtio port. It checks the unprivileged user, groups, capabilities, VM generation driver and init on every image. It compares a large file byte-for-byte, times single and grouped commands and verifies that a timed-out process tree leaves an independent pipe alive. Rewind, template branches and a durable restore after parent exit must each return the exact unread output. On the cloud images it also checks cloud-init and D-Bus, branches an active SQLite WAL transaction, tests visibility from a second connection and checks committed rows and database integrity after a forced restart following `sync`. The development images use clean ACPI poweroff. These results have different startup requirements from the compact-agent comparison.
 
@@ -235,3 +248,11 @@ The [sealed run](../bench/results/selfhost-sealed.json) used 16 vCPUs and 16 GiB
 Read the raw sample count and configuration with each result. A median of per-round medians and a median of all calls can differ. The harness keeps timing samples in microseconds, memory in KiB and explicit setup metrics where applicable. Relative gains depend on kernel configuration, VM count, host nesting, memory pressure and filesystem behavior.
 
 The [results directory](../bench/results/) contains completed measurements and selected diagnostic evidence. The [development archive](../bench/history/development/) contains earlier builds and controlled experiments. A `.partial` file indicates a run still in progress or one that failed. Check `complete`, artifact hashes and timestamps before using results. Never combine observations from different builds into one ranking.
+
+<!-- nav -->
+
+---
+
+← [Bloodbox engineering report](status.md) &nbsp;·&nbsp; [All pages](README.md)
+
+<!-- /nav -->

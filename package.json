@@ -1,7 +1,7 @@
 {
   "name": "bloodbox",
   "version": "0.1.9",
-  "description": "Local microVMs for coding agents. Install from a prepared checkout.",
+  "description": "Experimental microVM sandbox written in Blood. Install from a prepared checkout.",
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },

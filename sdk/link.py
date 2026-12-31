@@ -52,6 +52,7 @@ class Link:
         self.right = Endpoint(right, 2)
 
     def close(self):
+        """Close both ends that no VM has claimed."""
         self.left.close()
         self.right.close()
 
@@ -129,6 +130,7 @@ class Runner:
         return self
 
     def close(self):
+        """Stop running the VM between calls."""
         self._stop.set()
         if self._thread is not None and self._thread.ident is not None:
             self._thread.join()

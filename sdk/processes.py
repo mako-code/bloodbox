@@ -26,14 +26,17 @@ class ProcessChunk:
 
     @property
     def running(self):
+        """Whether the process is still there."""
         return self.code is None
 
     @property
     def returncode(self):
+        """The exit status, or None while it runs."""
         return self.code
 
     @property
     def done(self):
+        """Whether it has ended and both streams are read."""
         return not self.running and self.stdout_eof and self.stderr_eof
 
 
@@ -82,6 +85,7 @@ class Process:
 
     @classmethod
     def start(cls, vm, command, *, cwd="", env=None, slot=0):
+        """Start a program. Box.popen() calls this."""
         if type(slot) is not int or not 0 <= slot <= 8:
             raise ValueError("choose a slot from 1 to 8, or 0 for automatic allocation")
         identifier = 1 + secrets.randbelow(MAX_ID)
@@ -165,21 +169,27 @@ class Process:
         return _result(reply)
 
     def pause(self, *, timeout_ms=5000):
+        """Stop the process tree until resume()."""
         return self.signal("pause", timeout_ms=timeout_ms)
 
     def resume(self):
+        """Continue after pause()."""
         return self.signal("resume")
 
     def interrupt(self):
+        """Send SIGINT."""
         return self.signal("interrupt")
 
     def terminate(self):
+        """Send SIGTERM."""
         return self.signal("terminate")
 
     def kill(self):
+        """Send SIGKILL to the process tree."""
         return self.signal("kill")
 
     def close(self):
+        """End the process tree and free its slot."""
         if not self.vm.closed:
             self.vm.checked("process_close", process=self.id)
 

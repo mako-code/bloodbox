@@ -1,10 +1,19 @@
 # How Bloodbox executes a tool
 
-[← Bloodbox](../README.md) · [Execution](#execution) · [Memory](#memory-and-devices) · [Checkpoints](#copy-on-write-checkpoints) · [Networking](#coordinated-network-state) · [Isolation](#trust-boundaries)
+<!-- toc -->
+- [Workload choices](#workload-choices)
+- [Execution](#execution)
+  - [One request for several tools](#one-request-for-several-tools)
+- [Memory and devices](#memory-and-devices)
+- [Copy-on-write checkpoints](#copy-on-write-checkpoints)
+- [Coordinated network state](#coordinated-network-state)
+- [Clocks and clone identity](#clocks-and-clone-identity)
+- [Trust boundaries](#trust-boundaries)
+<!-- /toc -->
 
 The [Blood controller](../host/main.blood) validates requests, manages sessions and dispatches tools. The [native VMM](../host/native/kvm.c) drives Linux KVM, memory and virtual devices. Inside a compact VM, the [guest agent](../guest/init.c) runs as PID 1 and handles files, processes and connections.
 
-A full OS boots its own init. Operators can use the serial console or install an [unprivileged guest service](machines.md#unprivileged-system-tools) for agent commands. The [macOS implementation](../macos/README.md) has a separate hardware backend and checkpoint format.
+A full OS boots its own init. Operators can use the serial console or install an [unprivileged guest service](systems.md#run-commands) for agent commands. The [macOS implementation](../macos/README.md) has a separate hardware backend and checkpoint format.
 
 ## Workload choices
 
@@ -65,7 +74,7 @@ Before the VMM writes a template for a fork, it asks a compact guest of at least
 
 A checkpoint with 96 MiB to 1 GiB of data is handled differently if the VM has no extra disk. KVM can only use 4 KiB translations for shared pages and while it logs writes, and a nested host pays for each one. Once a command has run for 0.25 ms per MiB of saved data, or 0.5 ms on a host with fewer than four CPUs, the VMM parks all vCPUs and the network thread, copies the memory into private huge pages and turns the write log off. This happens at most once per VM. A later rewind copies the saved pages back in place. The VMM skips the copy if the host has few free huge pages, if more than 256 MiB of data would take over an eighth of them, if it would exceed the guest's RAM size, if data would have to come from storage, or after an earlier rewind.
 
-`vm.fork()` avoids most of this work for a VM that started from [saved boot state](checkpoints.md#cached-startup). The VM keeps that file open. Its fork is started before the template exists and copies the boot state on its own, while the source compares its memory with the same file. The [template](../host/native/layer.c) then holds only the changed pages and a map of the unchanged ones. The fork verifies the seals of the template and the identity of the boot state, adds the changes and clears whatever is in neither. It keeps both files for rewinds, and a rewind stops the VM instead of continuing with wrong memory if the file of the boot state was edited in place. A complete template is used instead if the boot state has been replaced or edited, if the VM started from a snapshot, has an extra disk or more than eight vCPUs, if more than 96 MiB would be copied, or with `restore`, `boot` or `mitigations` options. `info()["layers"]` tells whether the next fork can avoid it. If the boot state is replaced while a fork starts, the SDK makes a complete template and starts the fork again. In JavaScript, calls after `fork()` wait until then, so the fork never sees their changes. `vm.template()` is always complete.
+`vm.fork()` avoids most of this work for a VM that started from [saved boot state](performance.md#cached-startup). The VM keeps that file open. Its fork is started before the template exists and copies the boot state on its own, while the source compares its memory with the same file. The [template](../host/native/layer.c) then holds only the changed pages and a map of the unchanged ones. The fork verifies the seals of the template and the identity of the boot state, adds the changes and clears whatever is in neither. It keeps both files for rewinds, and a rewind stops the VM instead of continuing with wrong memory if the file of the boot state was edited in place. A complete template is used instead if the boot state has been replaced or edited, if the VM started from a snapshot, has an extra disk or more than eight vCPUs, if more than 96 MiB would be copied, or with `restore`, `boot` or `mitigations` options. `info()["layers"]` tells whether the next fork can avoid it. If the boot state is replaced while a fork starts, the SDK makes a complete template and starts the fork again. In JavaScript, calls after `fork()` wait until then, so the fork never sees their changes. `vm.template()` is always complete.
 
 Three helper threads share the large memory copies: the comparison for such a fork, the start of a VM from a small checkpoint, the switch to huge pages and the rewind after it. They start before the VMM closes its sandbox, which forbids new threads, and sleep between copies. Each works on whole 2 MiB blocks. The VMM starts fewer when it may use fewer than four CPUs, and does the work alone with one.
 
@@ -73,7 +82,7 @@ A fork that was copied at the start also rewinds in place, so the next command f
 
 The data disk driver requests mappings for 128 KiB ranges once. A savepoint, rollback or fork can drop or write-protect them. The VMM then clears a flag in the shared mailbox page, and the driver requests the ranges again on demand. The flag affects speed only.
 
-The optional [full-system agent](machines.md#unprivileged-system-tools) uses a separate device with two control and two data queues from the [Virtio console specification](https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html). A raw port delivers arbitrary binary messages to an operator-selected guest protocol. The service port accepts the existing request header, argument and binary payload and returns validated lengths and separate output streams. Neither requires a host path or a network listener. The guest owns time and random reseeding. The device preserves port negotiation, unread data, in-flight offsets and console backpressure at a checkpoint boundary.
+The optional [full-system agent](systems.md#run-commands) uses a separate device with two control and two data queues from the [Virtio console specification](https://docs.oasis-open.org/virtio/virtio/v1.3/virtio-v1.3.html). A raw port delivers arbitrary binary messages to an operator-selected guest protocol. The service port accepts the existing request header, argument and binary payload and returns validated lengths and separate output streams. Neither requires a host path or a network listener. The guest owns time and random reseeding. The device preserves port negotiation, unread data, in-flight offsets and console backpressure at a checkpoint boundary.
 
 ## Copy-on-write checkpoints
 
@@ -87,13 +96,13 @@ The optional [full-system agent](machines.md#unprivileged-system-tools) uses a s
 - **Durable saves** write a standalone image. They may reuse extents from a compatible backing image or preceding save. A tracked sequence includes vCPU writes and emulated device writes. An optional asynchronous commit stages the image, flushes it, creates the final name without replacement and synchronizes the directory.
 - **Training** exercises a disposable restored VM, records a bounded list of likely page indices and then discards its modified state. Automatic observation is a hint. It never decides whether two pages have equal payloads for a durable save.
 
-The [Linux pagemap scan interface](https://man7.org/linux/man-pages/man2/PAGEMAP_SCAN.2const.html) is used only on the controller's own mappings, with a pagemap read fallback. The kernel-text cache is operator prepared and compared against the stopped guest. A mismatch retains private data or declines sharing. See [checkpoint controls](checkpoints.md) for user-visible choices.
+The [Linux pagemap scan interface](https://man7.org/linux/man-pages/man2/PAGEMAP_SCAN.2const.html) is used only on the controller's own mappings, with a pagemap read fallback. The kernel-text cache is operator prepared and compared against the stopped guest. A mismatch retains private data or declines sharing. See [checkpoint controls](snapshots.md) for user-visible choices.
 
 Large savepoints reuse up to four parked vCPU threads to compare or restore disjoint page ranges. Work splits on bitmap words by the number of saved pages, so a large gap in guest addresses does not leave one worker with the entire heap. Once the bytes are immutable the VMM can represent 64 repeated or adjacent whole pages with a single record. It keeps this second index only if at least a quarter of the page records can be removed. The data mapping can use 2 MiB pages on a fresh VM with huge pages enabled. If preparing a 2 MiB page takes over 1.2 ms, the allocator requests ordinary pages for the rest and skips the next three eligible allocations. This preference is local to the mapping. A single kernel allocation can still stall.
 
 ## Coordinated network state
 
-A [cluster](machines.md#checkpoint-a-private-cluster) fences controller calls in a stable order and acquires the [switch](../sdk/switch.py) lock after every member has quiesced. This leaves guest queues in VM memory, Unix socket queues in the host, and at most one partially delivered frame per switch input. The SDK reads each datagram sequence with the [Linux peek cursor](https://man7.org/linux/man-pages/man7/socket.7.html) and restores the cursor. A blocked multicast delivery retains the remaining recipients, so replay avoids sending a duplicate to the recipients that already accepted the frame.
+A [cluster](clusters.md) fences controller calls in a stable order and acquires the [switch](../sdk/switch.py) lock after every member has quiesced. This leaves guest queues in VM memory, Unix socket queues in the host, and at most one partially delivered frame per switch input. The SDK reads each datagram sequence with the [Linux peek cursor](https://man7.org/linux/man-pages/man7/socket.7.html) and restores the cursor. A blocked multicast delivery retains the remaining recipients, so replay avoids sending a duplicate to the recipients that already accepted the frame.
 
 The switch uses fixed port MAC addresses and an unnamed Unix datagram pair per member. A two-member group bypasses the software switch. There is no host tap or IP routing. A full receiver applies backpressure to a sender. A slow member can delay broadcasts and subsequent traffic from that sender. All members belong to one trust domain.
 
@@ -110,9 +119,17 @@ Whole-system VMs have an ACPI VM generation ID device. A restored branch or rewi
 ## Trust boundaries
 
 - **Host operator.** The checkout, builds, images, system disks and controller are trusted. The VMM requires a non-root identity and a private, operator-owned `state` directory with no group or other access. It drops unrelated inherited descriptors, sets no-new-privileges and applies [Landlock](https://docs.kernel.org/userspace-api/landlock.html) and a synchronized [seccomp](https://docs.kernel.org/userspace-api/seccomp_filter.html) filter before guest code runs. Startup fails if required confinement cannot be installed. Review the [actual policy](../host/native/guard.c) when changing devices.
-- **Available host authority.** Landlock permits file reads under `build` and the required file operations under `state`. Previously opened KVM, stdio and self-pagemap descriptors, selected local channels and a private link may remain usable. The filter permits the KVM ioctl class, filesystem clone operations and selected controller calls. It also permits the calls of an atomic file write, for [remembered commands](checkpoints.md#remember-slow-commands). It does not isolate different workloads sharing the same host identity and storage directory.
+- **Available host authority.** Landlock permits file reads under `build` and the required file operations under `state`. Previously opened KVM, stdio and self-pagemap descriptors, selected local channels and a private link may remain usable. The filter permits the KVM ioctl class, filesystem clone operations and selected controller calls. It also permits the calls of an atomic file write, for [remembered commands](remember.md). It does not isolate different workloads sharing the same host identity and storage directory.
 - **Guest authority.** There is no NIC by default, no host filesystem mount and no host Docker socket. With an [allowlist](network.md), a separate proxy process makes HTTP and HTTPS connections for the guest and the VMM still has no network rights. The optional private link communicates with its peer. The Docker guest's engine and whole-system fixture consoles confer guest-root authority. Use a separate trust domain for them. A shell can access anything its guest identity permits, including other state in the session.
 - **Model boundary.** Expose only the MCP tool interface to an agent that should not manage host lifecycle. Treat all output, patches, filenames, terminal sequences, HTTP and JSON replies as untrusted. Review exported artifacts before using them on the host. Keep import, kernel selection, controller callbacks, credentials and snapshot administration under operator control.
-- **Shared boot state.** VMs launched from one [cached startup](checkpoints.md#cached-startup) share kernel addresses and canaries until a cold boot. Forks always share the state of their source.
+- **Shared boot state.** VMs launched from one [cached startup](performance.md#cached-startup) share kernel addresses and canaries until a cold boot. Forks always share the state of their source.
 - **Stored state.** Checkpoints, logs and volumes can contain plaintext secrets. File identities help detect incompatible inputs. They do not authenticate artifacts against malicious writers. Do not mount untrusted guest disks or load untrusted checkpoint files on the host. Use a separate directory and host identity for unrelated workloads.
 - **Operational limits.** This implementation includes native C and a pre-release compiler. The test suite checks behavior. It cannot certify resistance to escapes, side channels or denial of service. Apply host cgroup limits and disk quotas, keep the host and guest kernels current, restrict operator access and keep the protocol private. The project includes no tenant authentication, encrypted snapshot storage, public API gateway or independent security audit.
+
+<!-- nav -->
+
+---
+
+← [Python API reference](api.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Bloodbox engineering report](status.md) →
+
+<!-- /nav -->

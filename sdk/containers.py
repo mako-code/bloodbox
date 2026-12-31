@@ -50,9 +50,11 @@ class Containers:
         return result["stdout"].strip()
 
     def info(self):
+        """Return the engine's own description."""
         return json.loads(self._checked("info", "--format", "{{json .}}"))
 
     def images(self):
+        """List the images in this VM."""
         result = self._checked("image", "ls", "--format", "{{json .}}")
         return [json.loads(row) for row in result.splitlines()]
 
@@ -74,6 +76,7 @@ class Containers:
                              timeout_ms=timeout_ms, limit=limit)
 
     def remove_image(self, image):
+        """Remove an image."""
         self._checked("image", "rm", _identifier(image))
 
     def load(self, distribution):
@@ -92,10 +95,12 @@ class Containers:
         return tag
 
     def list(self, *, all=False):
+        """List running containers, or all of them."""
         result = self._checked("ps", *(["-a"] if all else []), "--format", "{{json .}}")
         return [json.loads(row) for row in result.splitlines()]
 
     def get(self, identifier):
+        """Return a handle to an existing container."""
         return Container(self, _identifier(identifier))
 
     def _run_args(self, image, command, *, name=None, cpus=None, memory=None, pids=128,
@@ -187,6 +192,8 @@ class Containers:
 
 
 class Container:
+    """A container in the guest's engine. A with block removes it at the end."""
+
     def __init__(self, engine, identifier):
         self.engine = engine
         self.id = identifier
@@ -203,24 +210,31 @@ class Container:
         return result
 
     def inspect(self):
+        """Return the engine's full description of the container."""
         return json.loads(self.engine._checked("inspect", "--type=container", self.id))[0]
 
     def pause(self):
+        """Freeze all processes."""
         self.engine._checked("pause", self.id)
 
     def resume(self):
+        """Continue after pause()."""
         self.engine._checked("unpause", self.id)
 
     def logs(self, tail=100):
+        """Return the last lines of output."""
         return self.engine.box.exec(["docker", "logs", "--tail", str(tail), self.id])
 
     def stats(self):
+        """Return the current resource usage."""
         return json.loads(self.engine._checked("stats", "--no-stream", "--format", "{{json .}}", self.id))
 
     def restart(self):
+        """Stop and start the container."""
         self.engine._checked("restart", "--timeout", "2", self.id)
 
     def remove(self):
+        """Remove the container, also while it runs."""
         self.engine._checked("rm", "--force", self.id)
         self._removed = True
 

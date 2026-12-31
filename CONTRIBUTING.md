@@ -10,16 +10,27 @@ Remove identifying paths, usernames, credentials and private addresses. Leave ou
 
 ## Test a change
 
-Follow the [quick start](README.md#start-a-vm) on the platform you changed. Add a focused regression test. If a change affects live state, check the original VM, a fork and a restored checkpoint independently.
+Follow the [quickstart](docs/quickstart.md) on the platform you changed. Add a focused regression test. If a change affects live state, check the original VM, a fork and a restored checkpoint independently.
 
 | Scope | Checks |
 | --- | --- |
 | Linux base build | `make test` |
 | Node, Bun and TypeScript on Linux | `make check-js` with the tools installed |
-| Additional Linux guests and devices | [Build the profiles](docs/machines.md#build-profiles), then run `make verify` |
+| Additional Linux guests and devices | [Build the profiles](docs/installation.md#optional-features), then run `make verify` |
 | Apple silicon | `make setup` and `make test` on a Mac with hardware virtualization |
 
 Report test failures and skips, including profiles you could not run. The [verification guide](docs/testing.md) covers individual workloads.
+
+## Change the documentation
+
+The pages are in `docs/`. The contents and links at the top and bottom of a page, the [index](docs/README.md) and the [Python reference](docs/api.md) are generated. After you change a heading, a page or a docstring, run:
+
+```sh
+python3 scripts/docs.py
+PYTHONPATH=tests BLOODBOX_TEST_PAGES="commands files" python3 -m unittest test_guide
+```
+
+The second command runs the examples of the pages you name against real VMs. Start with the simplest example, write a comment such as `# => 42` behind a line to check its output, and put limits and details further down. [The test](tests/test_guide.py) lists the comments that give an example another image or skip it without an optional build.
 
 ## Share performance results
 

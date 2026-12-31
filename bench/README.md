@@ -13,7 +13,7 @@ The [development archive](history/development) preserves individual experiments,
 
 ## Reproduce the comparison
 
-Use an unprivileged x86-64 Linux account with KVM, rootless user namespaces and the [build dependencies](../docs/machines.md#build-profiles). Install `qemu-system-x86`, `bubblewrap`, `crun`, `runc`, `uv`, a recent Rust toolchain for libkrun, `skopeo`, `umoci` and the development tools used by [the build scripts](competitors.sh). The first build fetches pinned tools and images. Allow space for Linux builds, OCI archives and checkpoint files. Run one timed benchmark at a time. The machine used for these tests has XFS with reflinks enabled.
+Use an unprivileged x86-64 Linux account with KVM, rootless user namespaces and the [build dependencies](../docs/installation.md#optional-features). Install `qemu-system-x86`, `bubblewrap`, `crun`, `runc`, `uv`, a recent Rust toolchain for libkrun, `skopeo`, `umoci` and the development tools used by [the build scripts](competitors.sh). The first build fetches pinned tools and images. Allow space for Linux builds, OCI archives and checkpoint files. Run one timed benchmark at a time. The machine used for these tests has XFS with reflinks enabled.
 
 ```sh
 # Validate and display the checked-in run without launching a VM
