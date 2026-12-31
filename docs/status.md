@@ -81,7 +81,7 @@ A development build [kept the result](checkpoints.md#remember-slow-commands) of 
 | `npm test` | 4,730 | 32 |
 | Another `npm test`, not remembered | 1,430 | 2,161 |
 
-The first VM's times include saving 377 and 322 MiB. The next real command is slower in the later VMs, because they load the saved memory only when it is used.
+The first VM's times include saving 377 and 322 MiB. The next real command is slower in the later VMs. In a second test with 4 vCPUs it took about 0.6 s longer, once per VM. Copying all memory before the command (`restore="copy"`) did not help, and KVM handled fewer than 20 page faults during it. The rest of the delay is outside the VMM, probably in the outer hypervisor of this nested host. It has not been measured on bare metal.
 
 ### First command in a fork
 
