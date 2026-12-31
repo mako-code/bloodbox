@@ -24,6 +24,11 @@ static struct {
     unsigned scans, windows, program;
 } boot_scan;
 
+static uint64_t fault_count(void) {
+    struct rusage use;
+    return getrusage(RUSAGE_SELF, &use) ? 0 : (uint64_t)use.ru_minflt;
+}
+
 static void boot_alarm(int signo) {
     (void)signo;
     boot_tick = 1;
@@ -80,6 +85,14 @@ void bb_sampler_end(struct machine *m) {
 #define MEND_AFTER_US 4500
 #define MEND_FIRST_US 20000
 #define MEND_BLOCKS 16
+// Fill partly used blocks first, or the repair has to replace them.
+#define PARTIAL_AFTER_US 2500
+static long mend_us; // what remains until the repair
+static void arm_mend(long us, long more) {
+    mend_us = more;
+    mending = !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, us * 1000}}, NULL);
+}
+
 static void mend_ram(struct machine *m) {
 #ifdef MADV_COLLAPSE
     const size_t block = 2 * MIB;
@@ -210,11 +223,6 @@ static struct {
     size_t block[FILL_BLOCKS];
 } fill;
 
-static uint64_t fault_count(void) {
-    struct rusage use;
-    return getrusage(RUSAGE_SELF, &use) ? 0 : (uint64_t)use.ru_minflt;
-}
-
 static void arm_fill(uint64_t us) {
     struct itimerspec ts = {.it_value = {us / 1000000, us % 1000000 * 1000}};
     fill.delay = us < FILL_CALM_US ? (uint32_t)us : FILL_CALM_US;
@@ -337,6 +345,11 @@ static void fill_ram(struct machine *m) {
 // both extra CPU work and peak allocation, even on a very slow boot.
 void bb_sampler_tick(struct machine *m) {
     boot_tick = 0;
+    if (mending && mend_us) {
+        bb_fill_halves(m);
+        arm_mend(mend_us, 0);
+        return;
+    }
     if (mending) { mending = 0; mend_ram(m); begin_fill(m); return; }
     if (warm_clock) { warm_ram(m); if (!m->warm) begin_fill(m); return; }
     if (!boot_scan.map) { if (filling) fill_ram(m); return; }
@@ -389,9 +402,14 @@ void bb_sampler_begin(struct machine *m, int program, int starts, int quick) {
     if (first) m->torn = 1;
     if (m->torn && m->prefetch && boot_timer_ok && m->base < 0 &&
         m->size <= 4096ull * MIB && !m->code_end && undisturbed && !quick) {
-        if (!first && m->halves) bb_fill_halves(m);
-        long us = first ? MEND_FIRST_US : MEND_AFTER_US;
-        mending = !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, us * 1000}}, NULL);
+        static uint64_t faults;
+        // Without a fault since then, the guest has not touched a new page.
+        if (first) bb_note_growth(m);
+        else if (fault_count() != faults) bb_follow_growth(m);
+        faults = fault_count();
+        if (first) arm_mend(MEND_FIRST_US, 0);
+        else if (m->partial) arm_mend(PARTIAL_AFTER_US, MEND_AFTER_US - PARTIAL_AFTER_US);
+        else arm_mend(MEND_AFTER_US, 0);
     }
     if (!mending && undisturbed && starts) begin_fill(m);
 }

@@ -28,7 +28,7 @@ These habits matter more than any option:
 
 The first launch of an image boots a kernel and stores the state right after it. Later launches with the same image, memory size and CPU count copy that state, which takes about 23 ms, or 27 ms if the host has no free huge pages.
 
-The cache is in `state/.boot.*`. It is used for images with one disk and up to 512 MiB of memory. A changed kernel, guest or image replaces it, and you can delete it at any time. Partly used memory is prepared at the second command, which adds a few milliseconds once.
+The cache is in `state/.boot.*`. It is used for images with one disk and up to 512 MiB of memory. A changed kernel, guest or image replaces it, and you can delete it at any time. Partly used memory is prepared in small steps as later commands need it.
 
 If an image contains `node` or `python3`, the first boot also starts it once, so its files are already in memory. The first `node -e` then takes about 170 ms instead of 490, and the first `python3 -c` 105 instead of 235. In exchange, an idle Node VM uses about 71 MiB instead of 18, and saving it takes longer.
 
