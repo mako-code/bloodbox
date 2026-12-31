@@ -15,8 +15,8 @@ def eq(a, b): assert a == b, f"{a!r:.600} != {b!r:.600}"
 
 class Box:
     """A VM with the controller's end of a template socket."""
-    def __init__(self, image, *opts, fds=(), socket_fd=True, err=None):
-        self.image, env, give = image, dict(os.environ), list(fds)
+    def __init__(self, image, *opts, fds=(), socket_fd=True, err=None, home=None):
+        self.image, env, give = image, dict(os.environ, **({"BLOODBOX_HOME": str(home)} if home else {})), list(fds)
         self.sock = None
         if socket_fd:
             self.sock, end = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM); self.sock.settimeout(5)
@@ -225,6 +225,65 @@ def wrong_descriptors_do_not_start():
         cut = os.open(TOP / f"build/tmp/c{os.getpid()}", os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600); os.write(cut, os.pread(a[0], 10**8, 0)[:-1]); ro = os.open(TOP / f"build/tmp/c{os.getpid()}", os.O_RDONLY); os.unlink(TOP / f"build/tmp/c{os.getpid()}") # a state file that lost its last byte
         eq(start([ro] + a[1:]).returncode, 125); [os.close(q) for q in (w, r, _w, d, z, cut, ro)]
         eq(json.loads(start(a, "--checkpoints").stdout)["stdout"], "a\n"); [q.close() for q in (t, t2, o)]
+
+
+@test()
+def files_can_come_later(vm):
+    vm.sh("echo a > f"); early = Box(vm.image, "--from-template", "-"); time.sleep(.1); eq(early.p.poll(), None)
+    with vm.template() as t: vm.sh("echo b > f"); socket.send_fds(early.sock, [b"T"], t.fds)
+    r = early.ok("info"); eq((r["start"], r["cpus"], r["templates"]), ("template", vm.ok("info")["cpus"], True)); eq(early.sh("cat f"), "a\n"); early.sh("echo c > f"); early.ok("rewind"); eq(early.sh("cat f"), "a\n")
+    with early.template() as u, u.box() as b: eq(b.sh("cat f"), "a\n")
+    early.__exit__(None)
+
+
+@alone
+def later_files_are_checked_too():
+    with Box("alpine") as vm, vm.template() as t, vm.template() as t2:
+        a, b = t.fds, t2.fds; w = os.open(BB, os.O_RDONLY)
+        for tag, fds in ((b"T", a[:3]), (b"T", a[:2]), (b"T", a[::-1]), (b"T", b[:1] + a[1:]), (b"T", a[:3] + [w]), (b"T", a + [w]), (b"T", []), (b"X", a)):
+            x = Box("alpine", "--from-template", "-", err=subprocess.PIPE); socket.send_fds(x.sock, [tag], fds); out, err = x.p.communicate(timeout=20); x.sock.close()
+            eq((tag, fds, x.p.returncode, out), (tag, fds, 125, b"")); assert b"--from-template" in err, err
+        os.close(w)
+    for opts, socket_fd, code in (((), False, 125), (("--mem", "256"), True, 125), (("--snapshot",), True, 125), (("--from-template", "3,4,5"), True, 2), (("--from-template", "-"), True, 2)):
+        x = Box("alpine", *opts, "--from-template", "-", socket_fd=socket_fd, err=subprocess.PIPE); eq((opts, x.p.communicate(timeout=20)[0], x.p.returncode), (opts, b"", code)); x.sock and x.sock.close()
+
+
+@alone
+def a_waiting_branch_ends_with_its_controller():
+    children = lambda pid: subprocess.run(["pgrep", "-P", str(pid)], capture_output=True, text=True).stdout.split()
+    def gone(pids):
+        end = time.monotonic() + 3
+        while any(subprocess.run(["ps", "-p", p], capture_output=True).returncode == 0 for p in pids) and time.monotonic() < end: time.sleep(.01)
+        eq([p for p in pids if subprocess.run(["ps", "-p", p], capture_output=True).returncode == 0], [])
+    def wait(pid):
+        end = time.monotonic() + 5
+        while not children(pid) and time.monotonic() < end: time.sleep(.01)
+        eq(len(children(pid)), 1); return children(pid)
+    for how in ("stdin", "socket"):
+        x = Box("alpine", "--from-template", "-"); helper = wait(x.p.pid); (x.p.stdin if how == "stdin" else x.sock).close(); eq((how, x.p.wait(3)), (how, 0)); gone(helper); x.p.stdin.close(); x.p.stdout.close(); x.sock.close()
+    x = Box("alpine", "--from-template", "-"); helper = wait(x.p.pid); x.p.kill(); x.p.wait(); gone(helper); x.p.stdin.close(); x.p.stdout.close(); x.sock.close()
+    code = f"import socket, subprocess, time\na, b = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)\np = subprocess.Popen([{BB!r}, 'serve', '--checkpoints', '--from-template', '-', 'alpine'], stdin=-1, stdout=-1, env={{'BLOODBOX_TEMPLATE_CHAN_FD': str(b.fileno())}}, pass_fds=[b.fileno()])\nb.close(); print(p.pid, flush=True); time.sleep(100)"
+    owner = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True); pid = owner.stdout.readline().strip(); helper = wait(pid); owner.kill(); owner.wait(); owner.stdout.close(); gone([pid, *helper])
+
+
+@alone
+def the_saved_sandbox_is_as_good_as_a_new_one():
+    import ctypes, tempfile; lib = ctypes.CDLL("/usr/lib/libsandbox.1.dylib")
+    with tempfile.TemporaryDirectory(dir=TOP / "build") as d:
+        home, f = pathlib.Path(d), pathlib.Path(d) / "sandbox"
+        for n in ("Image", "initramfs.cpio", "images", "snapshots"): (home / n).symlink_to(TOP / "build" / n)
+        def locked():
+            with Box("alpine", home=home) as x:
+                x.sh("true")
+                for op in (b"file-read-data", b"file-read-metadata", b"file-write-create", b"network-outbound", b"process-fork", b"process-exec*", b"mach-lookup"): assert lib.sandbox_check(x.p.pid, op, 0) != 0, op
+                eq(lib.sandbox_check(x.p.pid, b"sysctl-read", 0), 0)
+        locked(); good, was = f.read_bytes(), f.stat(); eq(was.st_mode & 0o777, 0o600); assert 96 < len(good) < 5000
+        locked(); eq((f.read_bytes(), f.stat().st_ino), (good, was.st_ino)) # used, not made again
+        for bad in (b"", good[:50], good[:96], good[:-1], good + b"x", b"26A1" + good[4:], good[:30] + b"x" + good[31:], good[:96] + bytes(len(good) - 96), good[:96] + b"\xff" * (len(good) - 96)):
+            f.unlink(); f.write_bytes(bad); f.chmod(0o600); locked(); eq((bad[:8], len(bad), f.read_bytes()), (bad[:8], len(bad), good))
+        f.chmod(0o666); locked(); eq((f.stat().st_mode & 0o777, f.read_bytes()), (0o600, good)) # others could have changed it
+        f.rename(home / "x"); f.symlink_to(home / "x"); locked(); eq((f.is_symlink(), f.read_bytes()), (False, good))
+        f.unlink(); f.mkdir(); locked(); eq(sorted(p.name for p in home.iterdir() if p.name.startswith("sandbox")), ["sandbox"]) # it cannot be saved, and nothing is left
 
 
 @alone

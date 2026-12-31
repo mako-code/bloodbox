@@ -5,6 +5,7 @@
 #include <dispatch/dispatch.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <mach/mach_time.h>
 #include <mach/mach.h>
 #include <mach/mach_vm.h>
@@ -62,7 +63,7 @@ struct cpu_state {
 struct snap_header {
     char magic[8], host[64];
     uint64_t mem, cpus, ndev, gic_size, cpu_size, proto, cow_len;
-    uint64_t gic_partial; /* 0: the GIC state is exact. 1: from an earlier moment, to be completed from spis and cpu_state */
+    uint64_t gic_partial; /* 0: the GIC state is exact. Else it is to be completed from spis and cpu_state, and is 1: from an earlier moment, 2: a struct gic_rest */
     struct gic_spis spis;
     uint8_t chunks[MAX_CHUNKS / 8]; /* which chunks have data in the ram file */
     struct vdev dev[MAX_DEVS];
@@ -94,24 +95,73 @@ void *gpa(uint64_t a, uint64_t len)
 }
 void *gpa_w(uint64_t a, uint64_t len) { void *p = gpa(a, len); if (p) undo_host(p, len); return p; }
 static pthread_t seal_th;
-/* From sandbox.h, whose prototype is marked deprecated although macOS itself still relies on the call. */
-int sandbox_init(const char *profile, uint64_t flags, char **err);
+/* A guest escape lands in a process that cannot open files, use the network, start programs or look up system services. */
+#define PROFILE "(version 1)(deny default)(allow sysctl-read)"
+/* The two halves of sandbox_init, which are not in sandbox.h. Compiling these few words takes 4 ms, all the rest nothing, so the result is
+ * kept in a file next to the images and as well protected as this program itself. It is only used with the macOS that it was made by. */
+struct sandbox { char *builtin; const void *code; size_t len; };
+struct sandbox *sandbox_compile_string(const char *profile, void *params, char **err);
+int sandbox_apply(const struct sandbox *s);
+struct sandbox_file { char made_by[24], profile[64]; uint64_t len; uint8_t code[4096]; };
+static void sandbox_key(struct sandbox_file *f)
+{
+    size_t n = sizeof f->made_by - 1;
+    sysctlbyname("kern.osversion", f->made_by, &n, NULL, 0);
+    memcpy(f->profile, PROFILE, sizeof PROFILE);
+}
+static void sandbox_works(void)
+{
+    int fd = open("/", O_RDONLY | O_CLOEXEC);
+    if (fd >= 0) fatal("sandbox: not in force");
+}
+static bool sandbox_saved(void)
+{
+    struct sandbox_file f, want = {0};
+    struct stat s;
+    if (!vm.cfg.sandbox) return false;
+    int fd = open(vm.cfg.sandbox, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0) return false;
+    ssize_t n = fstat(fd, &s) || !S_ISREG(s.st_mode) || s.st_uid != geteuid() || (s.st_mode & 022) ? 0 : pread(fd, &f, sizeof f, 0);
+    close(fd);
+    sandbox_key(&want);
+    if (n < (ssize_t)offsetof(struct sandbox_file, code) || memcmp(&f, &want, offsetof(struct sandbox_file, len)) || !f.len || f.len != (uint64_t)n - offsetof(struct sandbox_file, code)) return false;
+    return !sandbox_apply(&(struct sandbox){NULL, f.code, f.len});
+}
+static void sandbox_save(const struct sandbox *s) /* without it the next VM only starts later */
+{
+    struct sandbox_file f = {.len = s->len};
+    char tmp[PATH_MAX];
+    if (!vm.cfg.sandbox || s->builtin || s->len > sizeof f.code) return;
+    sandbox_key(&f);
+    memcpy(f.code, s->code, s->len);
+    size_t n = offsetof(struct sandbox_file, code) + s->len;
+    snprintf(tmp, sizeof tmp, "%.*s/tmp/ck.%d.%08x", (int)(strrchr(vm.cfg.sandbox, '/') - vm.cfg.sandbox), vm.cfg.sandbox, getpid(), arc4random()); /* the helper removes it after a crash */
+    int fd = open(tmp, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
+    if (fd < 0) return;
+    bool ok = write(fd, &f, n) == (ssize_t)n && !fsync(fd);
+    close(fd);
+    if (!ok || rename(tmp, vm.cfg.sandbox)) unlink(tmp);
+}
 static void *seal_main(void *unused)
 {
-    /* A guest escape lands in a process that cannot open files, use the network, start programs or
-     * look up system services. */
     char *err = NULL;
     pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
-    if (sandbox_init("(version 1)(deny default)(allow sysctl-read)", 0, &err)) fatal("sandbox: %s", err ? err : "failed");
+    struct sandbox *s = sandbox_compile_string(PROFILE, NULL, &err);
+    if (!s) fatal("sandbox: %s", err ? err : "failed");
+    sandbox_save(s);
+    if (sandbox_apply(s)) fatal("sandbox: %s", strerror(errno));
+    sandbox_works();
     return unused;
 }
-/* Call once every file is open. The sandbox compiles on its own thread while the machine is set up and
- * the trusted kernel boots; vm_sealed() joins it before the guest receives any user input. */
+/* Call once every file is open. A sandbox that has to be compiled is so on its own thread while the machine is set up and
+ * the trusted kernel boots; vm_sealed() joins it before the guest receives any user input, or before a restored guest runs at all. */
 static void seal_begin(void)
 {
-    if (vm.cfg.lockdown && pthread_create(&seal_th, NULL, seal_main, NULL)) fatal("cannot create sandbox thread");
+    if (!vm.cfg.lockdown) return;
+    if (sandbox_saved()) sandbox_works();
+    else if (pthread_create(&seal_th, NULL, seal_main, NULL)) fatal("cannot create sandbox thread");
 }
-void vm_sealed(void) { if (vm.cfg.lockdown && pthread_join(seal_th, NULL)) fatal("sandbox thread"); }
+void vm_sealed(void) { if (seal_th && pthread_join(seal_th, NULL)) fatal("sandbox thread"); seal_th = NULL; }
 
 /* Guest RAM is a row of separately created mappings. macOS frees the pages of a memory object only with
  * the whole object, and the hypervisor holds a reference to each object it maps, so unmapping or
@@ -505,9 +555,9 @@ static int save_chunk(int fd, uint64_t off, bool *any)
 }
 
 /* Apple's calls for the complete GIC state take about 2 ms to save and 1.2 ms to load, for the thousand interrupts it supports. Of
- * these only the ones of the vCPUs and of our few devices ever change after the guest kernel has set up the controller at boot, so a
- * template combines a complete state from an earlier moment of this VM with the current registers of just these. A mark needs no
- * complete state at all: for the other interrupts Linux only chooses group, priority and trigger, and struct gic_rest has these. */
+ * these only the ones of the vCPUs and of our few devices ever change after the guest kernel has set up the controller at boot. For
+ * the others Linux only chooses group, priority and trigger, and struct gic_rest has these: with it a mark or a template needs no complete
+ * state. Should a guest have done more, they combine a complete state from an earlier moment of this VM with the current registers. */
 static uint8_t *gic_base; /* that state, or NULL */
 static size_t gic_base_len;
 static void gic_remember(const uint8_t *p, size_t n)
@@ -577,27 +627,26 @@ static void spis_load(const struct gic_spis *s)
     HV(hv_gic_set_distributor_reg(GICD(ISENABLER1), s->b.enabled & SPI_MASK));
 }
 
-/* Everything but RAM in one buffer: header, GIC, vCPUs, map of disk blocks. NULL on failure. With brief there is no
- * complete GIC state in it, if gic_rest is enough. */
-static uint8_t *pack(size_t *len, const uint8_t *chunks, const uint8_t *cow, size_t cow_len, bool exact, bool brief)
+/* Everything but RAM in one buffer: header, GIC, vCPUs, map of disk blocks. NULL on failure. */
+static uint8_t *pack(size_t *len, const uint8_t *chunks, const uint8_t *cow, size_t cow_len, bool exact)
 {
     struct gic_spis spis = {0};
     hv_gic_state_t g = NULL;
     size_t gs = gic_base_len, cs = (size_t)vm.cfg.cpus * sizeof(struct cpu_state);
     uint8_t *p = NULL;
-    if (!spis_save(&spis)) { exact = true; brief = false; }
-    else if (brief) { rest_save(); if (rest_is == REST_PLAIN) gs = 0; else brief = false; }
-    if (!gic_base && !brief) exact = true;
+    bool brief = false;
+    if (!spis_save(&spis)) exact = true;
+    if (!exact) { rest_save(); if ((brief = rest_is == REST_PLAIN)) gs = sizeof rest; else exact = !gic_base; }
     if (exact && (!(g = hv_gic_state_create()) || hv_gic_state_get_size(g, &gs))) goto out;
     if (!(p = calloc(1, *len = sizeof(struct snap_header) + gs + cs + cow_len))) goto out;
     struct snap_header *h = (struct snap_header *)p;
     *h = (struct snap_header){.magic = SNAP_MAGIC, .mem = vm.cfg.mem, .cpus = (uint64_t)vm.cfg.cpus, .ndev = (uint64_t)vm.ndev,
-        .gic_size = gs, .cpu_size = sizeof(struct cpu_state), .proto = BB_MAGIC, .cow_len = cow_len, .gic_partial = !exact, .spis = spis};
+        .gic_size = gs, .cpu_size = sizeof(struct cpu_state), .proto = BB_MAGIC, .cow_len = cow_len, .gic_partial = exact ? 0 : brief ? 2 : 1, .spis = spis};
     host_id(h->host);
     if (chunks) memcpy(h->chunks, chunks, sizeof h->chunks);
     memcpy(h->dev, vm.dev, sizeof h->dev);
     uint8_t *at = p + sizeof *h;
-    if (!exact) { if (gs) memcpy(at, gic_base, gs); }
+    if (!exact) memcpy(at, brief ? (const void *)&rest : gic_base, gs);
     else if (hv_gic_state_get_data(g, at)) { free(p); p = NULL; goto out; }
     else gic_remember(at, gs);
     at += gs;
@@ -618,11 +667,10 @@ static bool ram_clone(mach_vm_address_t from, mach_vm_address_t *to, uint64_t le
 int vm_keep(struct vm_image *m, int as)
 {
     bool level = as != AS_MARK;
-    *m = (struct vm_image){.mem = vm.cfg.mem, .window = vm.cfg.mem + chunk_size(), .from_file = malloc(sizeof file_backed), .rest = malloc(sizeof rest)};
-    if (!m->from_file || !m->rest || !(m->state = pack(&m->len, NULL, NULL, 0, false, true)) || (cow_on() && !(m->disk = cow_keep())) || (level ? !undo_push(as == AS_ATTEMPT) : !(m->ram = ram_window(&m->raw)))) { vm_drop(m); return ENOMEM; }
+    *m = (struct vm_image){.mem = vm.cfg.mem, .window = vm.cfg.mem + chunk_size(), .from_file = malloc(sizeof file_backed)};
+    if (!m->from_file || !(m->state = pack(&m->len, NULL, NULL, 0, false)) || (cow_on() && !(m->disk = cow_keep())) || (level ? !undo_push(as == AS_ATTEMPT) : !(m->ram = ram_window(&m->raw)))) { vm_drop(m); return ENOMEM; }
     m->level = level;
     memcpy(m->from_file, file_backed, sizeof file_backed);
-    memcpy(m->rest, &rest, sizeof rest);
     if (level) return 0;
     mach_vm_address_t ram = (mach_vm_address_t)(uintptr_t)m->ram;
     if (!ram_clone((mach_vm_address_t)(uintptr_t)vm.ram, &ram, m->mem, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE)) { vm_drop(m); return ENOMEM; }
@@ -632,7 +680,7 @@ void vm_drop(struct vm_image *m)
 {
     if (m->level) undo_commit();
     if (m->raw) munmap(m->raw, m->window);
-    free(m->state); free(m->from_file); free(m->rest);
+    free(m->state); free(m->from_file);
     pthread_mutex_lock(&vm.mu); /* the guest may be writing */
     cow_drop(m->disk);
     pthread_mutex_unlock(&vm.mu);
@@ -659,7 +707,7 @@ int vm_save(int state_fd, int ram_fd, const uint8_t *map, size_t map_len, bool e
     if (err) return err;
     for (uint64_t i = 0; i < count; i++) if (any[i]) chunks[i / 8] |= (uint8_t)(1 << (i % 8));
     size_t len;
-    uint8_t *p = pack(&len, chunks, map, map_len, exact, false);
+    uint8_t *p = pack(&len, chunks, map, map_len, exact);
     if (!p) return EIO;
     ssize_t w = pwrite(state_fd, p, len, 0);
     int e = w == (ssize_t)len ? 0 : w < 0 ? errno : ENOSPC;
@@ -693,7 +741,7 @@ static void rebuild(const struct vm_config *c, const uint8_t *st, size_t len, in
     vm.cfg = cfg;
     vm.cfg.mem = h->mem; vm.cfg.cpus = (int)h->cpus;
     const uint8_t *gic = st + sizeof *h, *cpus = gic + h->gic_size, *map = cpus + h->cpus * sizeof(struct cpu_state);
-    if (h->cow_len > len || len != sizeof *h + h->gic_size + h->cpus * sizeof(struct cpu_state) + h->cow_len) fatal("snapshot is truncated");
+    if (h->cow_len > len || len != sizeof *h + h->gic_size + h->cpus * sizeof(struct cpu_state) + h->cow_len || (h->gic_partial == 2 && h->gic_size != sizeof rest)) fatal("snapshot is truncated");
     for (int i = 0; i < vm.cfg.cpus; i++) { memcpy(&cpu[i].st, cpus + (size_t)i * sizeof(struct cpu_state), sizeof cpu[i].st); cpu[i].on = (int)cpu[i].st.on; }
     seal_begin();
     if (m) {
@@ -719,16 +767,15 @@ static void rebuild(const struct vm_config *c, const uint8_t *st, size_t len, in
     if (e) fatal("snapshot disk: %s", strerror(e));
     memcpy(vm.dev, h->dev, sizeof vm.dev);
     machine();
-    if (h->gic_size) {
+    if (h->gic_partial == 2) {
+        if (rest_is != REST_PLAIN || memcmp(&rest, gic, sizeof rest)) { free(gic_base); gic_base = NULL; } /* it was from another guest */
+        memcpy(&rest, gic, sizeof rest);
+        rest_load(&rest);
+        rest_is = REST_PLAIN;
+    } else {
         HV(hv_gic_set_state(gic, h->gic_size));
         gic_remember(gic, h->gic_size);
         rest_is = REST_UNKNOWN;
-    } else {
-        if (!m) fatal("snapshot is truncated");
-        rest_load(m->rest);
-        if (rest_is != REST_PLAIN || memcmp(&rest, m->rest, sizeof rest)) { free(gic_base); gic_base = NULL; } /* it was from another guest */
-        memcpy(&rest, m->rest, sizeof rest);
-        rest_is = REST_PLAIN;
     }
     gic_partial = h->gic_partial;
     if (gic_partial) spis_load(&h->spis);

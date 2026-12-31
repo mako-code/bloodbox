@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from bloodbox import _mac_options
-from sdk.darwin import capture
+from sdk.darwin import capture, give
 
 
 class Peer:
@@ -57,6 +57,24 @@ class NativeTemplateChannel(unittest.TestCase):
                 with self.assertRaises(NotImplementedError):
                     capture(peer)
 
+    def test_give(self):
+        with ExitStack() as stack:
+            peer = Peer(stack)
+            files = self.files(stack)
+            socket.send_fds(peer.other, [b"T"], files)
+            made = capture(peer)
+            for seed in (files, lambda: made):
+                self.assertTrue(give(peer._mac_templates, seed))
+                tag, got, _, _ = socket.recv_fds(peer.other, 1, 7)
+                self.assertEqual((tag, [os.pread(fd, 1, 0) for fd in got]), (b"T", [b"\0", b"\1", b"\2"]))
+                for fd in got:
+                    os.close(fd)
+            self.assertTrue(all(file.closed for file in made._parts))
+            with self.assertRaises(ZeroDivisionError):
+                give(peer._mac_templates, lambda: 1 // 0)
+            peer.other.close()
+            self.assertFalse(give(peer._mac_templates, files))
+
     def test_parts_are_independent(self):
         with ExitStack() as stack:
             peer = Peer(stack)
@@ -74,8 +92,7 @@ class NativeTemplateChannel(unittest.TestCase):
             self.assertEqual([os.pread(fd, 1, 0) for fd in _mac_seed],
                              [bytes([n]) for n in range(7)])
             args = _mac_options(image, None, None, None, 1, None, checkpoints, _mac_seed)
-            self.assertEqual(args[2:], ["--checkpoints", "--from-template",
-                                        ",".join(map(str, _mac_seed)), "alpine"])
+            self.assertEqual(args[2:], ["--checkpoints", "--from-template", "-", "alpine"])
             for fd in _mac_seed:
                 self.assertFalse(os.get_inheritable(fd))
             return _mac_seed

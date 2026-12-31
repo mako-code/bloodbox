@@ -110,7 +110,7 @@ def _mac_options(image, memory, snapshot, workspace, cpus, disk, checkpoints, se
         raise NotImplementedError("project disks require the Linux backend")
     if not isinstance(image, str) or not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]{0,47}", image):
         raise ValueError("invalid image name")
-    command = ["macos/build/bloodbox", "serve"]
+    command = [str(ROOT / "macos/build/bloodbox"), "serve"]
     if docker:
         command.append("--docker")
     if checkpoints:
@@ -120,7 +120,7 @@ def _mac_options(image, memory, snapshot, workspace, cpus, disk, checkpoints, se
     if seed is not None:
         if snapshot is not None or not checkpoints or memory is not None or cpus != 1:
             raise ValueError("a private template fixes the machine configuration")
-        command.extend(["--from-template", ",".join(map(str, seed))])
+        command.extend(["--from-template", "-"])
     elif snapshot is not None:
         if disk is not None or memory is not None or cpus != 1:
             raise ValueError("a macOS snapshot fixes the memory, disk and CPU count")
@@ -315,6 +315,7 @@ class Box:
         self._pty_checked = not DARWIN
         self._loopback_checked = not DARWIN
         self._jobs_checked = not DARWIN
+        self._forks_checked = False
         self._channel = self._mac_templates = remote = None
         if transport == "auto":
             shared = (sys.platform == "linux" and len(os.sched_getaffinity(0)) > 1
@@ -336,15 +337,13 @@ class Box:
         if DARWIN:
             command = _mac_options(image, memory, snapshot, workspace, cpus, disk, self.checkpoints, _mac_seed,
                                    docker)
-            if _mac_seed is not None:
-                descriptors.extend(_mac_seed)
             if self.checkpoints:
                 self._mac_templates, remote = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                 self._mac_templates.setblocking(False)
-                descriptors.append(remote.fileno())
+                remote.set_inheritable(True)
                 env["BLOODBOX_TEMPLATE_CHAN_FD"] = str(remote.fileno())
             if "BLOODBOX_HOME" in os.environ:
-                env["BLOODBOX_HOME"] = os.environ["BLOODBOX_HOME"]
+                env["BLOODBOX_HOME"] = str(ROOT / os.environ["BLOODBOX_HOME"])
         elif sys.platform == "linux":
             if disk is not None:
                 raise NotImplementedError("persistent root disks require macOS")
@@ -447,9 +446,11 @@ class Box:
                 from sdk.limits import environment, wrap
                 command = wrap(self.limits, command)
                 env.update(environment(self.limits))
+            # On macOS only a call without cwd and pass_fds avoids a fork of this
+            # process. The controller closes whatever else it inherits.
+            inherit = dict(close_fds=False) if DARWIN else dict(cwd=ROOT, pass_fds=descriptors)
             self.process = subprocess.Popen(
-                command, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                env=env, pass_fds=descriptors,
+                command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env, **inherit,
             )
             if outer is not None:
                 try:
@@ -479,8 +480,14 @@ class Box:
                 remote.close()
         if DARWIN and (snapshot is not None or _mac_seed is not None):
             try:
+                if _mac_seed is not None:
+                    from sdk.darwin import give
+                    if not give(self._mac_templates, _mac_seed):
+                        self.process.stdin.close()
+                        raise RuntimeError(f"bloodbox disconnected (status {self.process.wait()})")
                 config = self.info()
                 self.cpus, self.memory = config["cpus"], config["mem_mib"]
+                self._forks_checked = config.get("templates") is True
             except BaseException:
                 self.close()
                 raise
@@ -1645,9 +1652,11 @@ class Box:
             name = "branch-" + token_hex(16)
             child = None
             with self._lock:
-                if self.checkpoints and self.info().get("templates") is True:
-                    with self.template() as seed:
-                        return seed.branch()
+                if self.checkpoints and not self._forks_checked:
+                    self._forks_checked = self.info().get("templates") is True
+                if self._forks_checked:
+                    # The branch starts while its template is being written.
+                    return Box(self.image, checkpoints=True, docker=self.docker, _mac_seed=self.template)
                 if storage == "file":
                     raise NotImplementedError("this controller does not support private templates")
                 self.snapshot(name)
