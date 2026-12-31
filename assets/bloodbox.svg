@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-labelledby="name description">
   <title id="name">bloodbox</title>
-  <desc id="description">Experimental Linux microVMs for coding agents. A cut ruby floats above three layers of a virtual machine.</desc>
+  <desc id="description">Experimental microVM sandbox written in Blood. A cut ruby floats above three layers of a virtual machine.</desc>
   <style>
     @media (max-width: 830px) {
       #stage { transform: translate(67px, 50px) scale(1.3); }
@@ -150,6 +150,6 @@
       </g>
     </g>
     <text id="tagline" x="69" y="276" font-family="Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-size="32"
-          letter-spacing="-.45" fill="#dbdbe3">Linux microVMs for coding agents</text>
+          letter-spacing="-.45" fill="#dbdbe3">MicroVM sandbox written in Blood</text>
   </g>
 </svg>
