@@ -199,6 +199,7 @@ def ask(f, text):
 
 
 @unittest.skipUnless(sys.platform == "linux" and (ROOT / "build/python.sqfs").is_file(), "requires the Python image")
+@unittest.skipUnless((ROOT / "build/vmlinux-link").exists(), "run make link")
 class Network(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

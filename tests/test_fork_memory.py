@@ -24,6 +24,9 @@ test "$(tr -d %s </tmp/new | wc -c)" = 0
 rm /tmp/new"""
 
 
+SMP = (ROOT/"build/vmlinux-smp").exists()
+
+
 def output(vm, command):
     result = vm.checked("exec", cmd=command, timeout_ms=60000)
     return result["stdout"]
@@ -44,7 +47,7 @@ class ForkMemory(unittest.TestCase):
                     self.assertLess(self.saved_mib(seed), empty + 24)
 
     def test_contents_survive_nested_forks_and_rewinds(self):
-        for memory, cpus in ((256, 1), (512, 4)):
+        for memory, cpus in ((256, 1), (512, 4))[:1 + SMP]:
             with self.subTest(memory=memory, cpus=cpus), Box("alpine", memory=memory, cpus=cpus) as vm:
                 digest = output(vm, CHURN % 60)
                 with vm.fork() as child:
@@ -68,7 +71,7 @@ class ForkMemory(unittest.TestCase):
     def test_fork_during_a_background_job(self):
         job = "i=0; while :; do i=$((i+1)); head -c 3000000 /dev/zero | tr '\\000' y | " \
               "tr -d y | wc -c | grep -qx 0 || touch /tmp/bad; echo $i >/tmp/turn; done"
-        for cpus in (1, 4):
+        for cpus in (1, 4)[:1 + SMP]:
             with self.subTest(cpus=cpus), Box("alpine", memory=256, cpus=cpus) as vm:
                 digest = output(vm, CHURN % 30)
                 vm.start_job(job)
@@ -228,7 +231,7 @@ class ForkCopy(LargeFork):
             self.assertLess(anonymous_mib(child), 90)
 
 
-@unittest.skipUnless((ROOT/"build/vmlinux-smp").exists(), "run make smp")
+@unittest.skipUnless(SMP, "run make smp")
 class ForkCopyParallel(ForkCopy):
     """The other vCPUs have to stop in the middle of the command."""
     OPTIONS = {"cpus": 4}
@@ -274,9 +277,8 @@ class SmallRewind(unittest.TestCase):
         self.assertEqual(output(vm, DIGEST), digest)
 
     def test_repeated_rewinds(self):
-        smp = (2,) if (ROOT/"build/vmlinux-smp").exists() else ()
         for policy in ("auto", "small"):
-            for cpus in (1, *smp):
+            for cpus in (1, 2)[:1 + SMP]:
                 with self.subTest(policy=policy, cpus=cpus), \
                         Box("alpine", memory=256, cpus=cpus, page_policy=policy, checkpoints=True) as vm:
                     self.check(vm, (1000, 20000000, 90000000, 3000000))

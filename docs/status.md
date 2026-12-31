@@ -61,7 +61,7 @@ An idle Node VM uses 80 MiB instead of 18, and 82 instead of 108 after its first
 
 ### Restore a large snapshot
 
-The next version also copies checkpoints with 256 MiB to 1 GiB of data while a command runs, if the host has plenty of free huge pages. The test restores a Node project after `npm install` with 370 MiB of saved data, 4 vCPUs and a network. These are medians in milliseconds from 30 December 2026 on the same nested host, with 4 alternating restores per build. Both builds had the smaller read-ahead of images. Treat them as development measurements.
+Starting with v0.1.6, Bloodbox also copies checkpoints with 256 MiB to 1 GiB of data while a command runs, if the host has plenty of free huge pages. The test restores a Node project after `npm install` with 370 MiB of saved data, 4 vCPUs and a network. These are medians in milliseconds from 30 December 2026 on the same nested host, with 4 alternating restores per build. Both builds had the smaller read-ahead of images. Treat them as development measurements.
 
 | Step | Before | Development build |
 | --- | ---: | ---: |
