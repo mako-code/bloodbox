@@ -239,7 +239,7 @@ class Server:
             self.initialized = True
             return self.send(_result(id, {
                 "protocolVersion": "2025-11-25", "capabilities": {"tools": {}},
-                "serverInfo": {"name": "bloodbox", "version": "0.1.10"}}))
+                "serverInfo": {"name": "bloodbox", "version": "0.1.11"}}))
         if method == "ping":
             return self.send(_result(id, {}))
         if not self.initialized:
