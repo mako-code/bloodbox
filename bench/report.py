@@ -163,11 +163,16 @@ def render(folder):
                     "95th percentiles by nearest rank", "", *table(group, keys, True)]
         saved = ["snapshot_us", "synced_us", "restore_us", "checkpoint_kib"]
         if any("snapshot_us" in r for r in samples.values()):
+            timing = ""
+            if samples.get("bloodbox", {}).get("checkpoint_timing") == "separate":
+                timing = ("Bloodbox measures Save with `durable=False` and Synced with the default durable "
+                          "save in a separate VM. Restore and Stored use the durable snapshot. ")
+            elif "bloodbox" in samples:
+                timing = "Bloodbox’s default save already includes those flushes. "
             out += [
                 "### Live checkpoints", "",
                 "Save ends at the runtime’s acknowledgement. Synced includes file and directory flushes "
-                "where measured. Bloodbox’s default save already includes those flushes. "
-                "Restore is checked for live state continuity.", "",
+                f"where measured. {timing}Restore is checked for live state continuity.", "",
                 "Medians", "", *table(samples, saved),
                 "95th percentiles by nearest rank", "", *table(samples, saved, True),
             ]

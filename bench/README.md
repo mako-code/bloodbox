@@ -44,8 +44,8 @@ python3 bench/run.py --tools bloodbox firecracker cloud-hypervisor \
 | Coding loop | [Five independent scripts](workload.py) create a broken program, read it, verify the wrong answer, apply a change with `sed` and verify two corrected answers. The timer spans all five calls. |
 | Read | A small direct guest-file read through a supported API or the comparison agent. Reading with a shell is a different operation. |
 | Idle PSS | Linux proportional set size of the live VMM process tree after the initial command and a short idle period. Includes charged fractions of shared process mappings. Excludes SDK-client memory, host kernel allocations, inactive daemons and much of the file cache. |
-| Save | Time until the runtime reports its live checkpoint complete. Some APIs include pause or teardown. |
-| Synced | Total time through file and directory synchronization when the adapter has access to the saved files. Bloodbox already performs those operations during a durable save. |
+| Save | Time until the runtime reports its live checkpoint complete. Bloodbox uses `durable=False`. Some APIs include pause or teardown. |
+| Synced | Total time through file and directory synchronization when the adapter has access to the saved files. Bloodbox uses its default durable save. |
 | Restore | Resume the saved machine in a new VMM and complete the first checked shell command. The run verifies a saved token and the same Linux boot ID. |
 | Stored | Allocated checkpoint file blocks. Sparse files and shared extents make this different from logical file length and exclusive disk use. |
 
@@ -53,7 +53,10 @@ All times include their client round trip and exclude model inference. Values in
 
 ## Runtimes and differences
 
-- **[Bloodbox](run.py)** uses the Python SDK, shared local channel and compact guest. The process starts from the requested distribution for every launch. The main tables use ordinary fresh processes, durable snapshots and no interpreter pool. Incremental saves, pings and clone memory have their own fields. Rollbacks, trained forks and disposable interpreters have separate benchmarks.
+- **[Bloodbox](run.py)** uses the Python SDK, shared local channel and compact guest. Each launch starts a fresh process without an interpreter pool. Incremental saves, pings and clone memory have their own fields. Rollbacks, trained forks and disposable interpreters have separate benchmarks.
+
+  Save and Synced each measure the first snapshot of a separate VM after the same commands and idle interval. The adapter alternates which runs first within a block and verifies the boot ID and saved token on both restores. Restore, Stored, launch and memory measurements come from the durable trial. The two saves can use different storage methods, so subtracting their times cannot isolate the cost of flushing. Raw rows with `checkpoint_timing="separate"` use this method. Older results, including the v0.1.10 comparison, used the same durable save for both columns.
+
 - **[Firecracker](https://github.com/firecracker-microvm/firecracker/releases/tag/v1.19.0), [Cloud Hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor/releases/tag/v55.0), [QEMU](https://www.qemu.org/) and [libkrun](https://github.com/krunvm/libkrun/releases/tag/v2.0.0)** use a [small comparison agent](firecracker_init.c) and the same SquashFS userspace as Bloodbox. The [adapter](firecracker_bench.py) uses virtio block devices and a persistent vsock or virtio-serial channel. Firecracker, QEMU and [the libkrun launcher](krun.c) use the compact kernel. Cloud Hypervisor uses its PCI-enabled build. The comparison agent supplies a narrower API than a general-purpose sandbox. API or monitor sockets required for lifecycle operations are set up in a separate series so they do not inflate first-command timings.
 - **[Live checkpoint adapters](checkpoints.py)** use Firecracker's full snapshot, Cloud Hypervisor's snapshot and copy-on-write resume, and QEMU file migration. Each adapter records the runtime acknowledgement separately from the additional sync work. The libkrun adapter covers launch, command and memory measurements.
 - **[microsandbox](microsandbox.md)** uses the Python SDK, its bundled kernel, cached Docker Hub images `alpine:3.25` and `ubuntu:24.04`, and a deny-all network policy. Its startup includes NIC setup. These images match release families and may differ in contents. Its full snapshot includes memory and storage. The SDK provides no separately timed file-sync step here.
