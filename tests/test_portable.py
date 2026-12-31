@@ -291,19 +291,19 @@ class Portable(unittest.TestCase):
                     self.assertEqual(child.read("turn"), str(turn))
                 self.assertEqual(len(started), turn + 3)
                 self.assertIsNone(started[-1].poll())
-            started[-1].kill()
-            started[-1].wait()
+            started[-1].kill() # and nobody has noticed yet
             with vm.fork() as child:
-                self.assertIs(child.process, started[-2])
+                self.assertIsNot(child.process, started[4])
                 self.assertEqual(child.read("turn"), "2")
+            vm.fork().close()  # the last process that started is the waiting one again
             with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, BLOODBOX_HOME=home):
                 stale = started[-1]
                 with vm.fork() as child:
                     self.assertIsNot(child.process, stale)
                     self.assertEqual(child.read("turn"), "2")
-                self.assertEqual(stale.wait(10), 0)
+                self.assertIsNotNone(stale.wait(10))
             with patch("sdk.darwin.SPARE_SECONDS", .01), vm.fork():
-                self.assertEqual(started[-1].wait(10), 0)
+                self.assertIsNotNone(started[-1].wait(10))
             with vm.fork() as child:
                 self.assertEqual(child.read("turn"), "2")
         self.assertTrue(all(p.returncode is not None for p in started))

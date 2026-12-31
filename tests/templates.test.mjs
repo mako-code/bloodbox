@@ -106,8 +106,7 @@ test("the process for the next fork has started, and ends with its source", {ski
     assert.equal(second.pid, spare)
     assert.equal(await second.read("token"),"later")
     const [idle] = next([vm.pid, first.pid, second.pid])
-    process.kill(idle, "SIGKILL")
-    while (pids().includes(idle)) await new Promise(resolve => setTimeout(resolve, 5))
+    process.kill(idle, "SIGKILL") // and nobody has noticed yet
     const third = await vm.fork()
     assert.equal(await third.read("token"),"later")
     await Promise.all([first, second, third].map(c => c.close()))

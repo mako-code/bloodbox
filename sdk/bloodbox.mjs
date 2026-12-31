@@ -862,7 +862,7 @@ class Controller {
   // Starting a process takes most of a fork, above all on a Mac that was idle.
   // So one without a guest waits for the next, and ends after a while without a fork.
   #startSpare() {
-    if (this.closed) return
+    if (this.closed || this.#spare) return
     try {
       const vm = this.#waitingBranch()
       this.#spare = {vm, home:process.env.BLOODBOX_HOME, timer:setTimeout(() => this.#endSpare(), spareTime).unref()}
@@ -874,9 +874,9 @@ class Controller {
     clearTimeout(spare?.timer)
     if (!spare || spare.vm.closed) return
     if (spare.home === process.env.BLOODBOX_HOME) return spare.vm
-    spare.vm.close()
+    spare.vm.abort()
   }
-  async #endSpare() { await this.#takeSpare()?.close() }
+  async #endSpare() { await this.#takeSpare()?.abort() } // it has no state to lose
   // The branch loads the boot state while this VM is still writing its changes.
   async #forkEarly() {
     const branch = branching(this.image, this.#options)
@@ -929,14 +929,26 @@ class Controller {
         const info = result("info", await call("info"))
         if (info.templates === true) {
           // The first branch starts while its template is being written, the next ones have started already.
-          const child = this.#takeSpare() ?? this.#waitingBranch()
+          const spare = this.#takeSpare()
+          let child = spare ?? this.#waitingBranch()
           try {
             const seed = await this.#capture(call, options, info)
-            // A controller that has ended tells how with its next reply.
-            try { child.#templates.give(seed[inherited]) } catch {} finally { seed.close() }
-            const ready = child.info()
-            this.#startSpare()
-            await ready
+            const start = () => {
+              // A controller that has ended tells how with its next reply.
+              try { child.#templates.give(seed[inherited]) } catch {}
+              return child.info()
+            }
+            try {
+              const ready = start()
+              this.#startSpare()
+              try { await ready } catch (error) {
+                if (!spare || this.closed) throw error
+                // The waiting process had just ended.
+                await child.abort(error)
+                child = this.#waitingBranch()
+                await start()
+              }
+            } finally { seed.close() }
             return child
           } catch (error) {
             await child.abort(error)

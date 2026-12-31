@@ -259,7 +259,7 @@ int ck_receive(int controller, int fd[CK_FDS])
     struct pollfd p[2] = {{controller, POLLIN, 0}, {0, POLLIN, 0}};
     char tag = 0;
     int n;
-    for (int r = 0, ms = 500; r <= 0; ms = ms < 60000 ? 2 * ms : ms) if ((r = poll(p, 2, ms)) < 0 && errno != EINTR) return -1;
+    for (int r = 0, ms = 500; r <= 0; ms = ms < 4000 ? 2 * ms : ms) if ((r = poll(p, 2, ms)) < 0 && errno != EINTR) return -1;
     if (!p[0].revents) return -1;
     if (recv_msg(controller, &tag, 1, fd, &n) && tag == 'T') return n;
     return tag || n ? 0 : -1;

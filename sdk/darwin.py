@@ -43,6 +43,8 @@ class Spare:
         self._held = []  # at most one, and whoever pops it owns it
 
     def start(self, vm):
+        if self._held:
+            return
         home = os.environ.get("BLOODBOX_HOME")
         try:
             box = Box(vm.image, checkpoints=True, docker=vm.docker, _mac_seed=())
@@ -65,13 +67,13 @@ class Spare:
         timer.cancel()
         if not box.closed and home == os.environ.get("BLOODBOX_HOME"):
             return box
-        box.close()
+        box._kill()
         return None
 
     def close(self):
         box = self.take()
         if box is not None:
-            box.close()
+            box._kill()  # it has no state to lose
 
 
 class AppleTemplate(Template):

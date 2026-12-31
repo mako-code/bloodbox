@@ -1672,8 +1672,18 @@ class Box:
                     from sdk.darwin import Spare
                     self._spare = self._spare or Spare()
                     # The first branch starts while its template is being written, the next ones have started already.
-                    child = self._spare.take() or Box(self.image, checkpoints=True, docker=self.docker, _mac_seed=())
-                    child._restored(self.template, lambda: self._spare.start(self))
+                    prepare_next = lambda: self._spare.start(self)
+                    child = self._spare.take()
+                    if child is not None:
+                        try:
+                            child._restored(self.template, prepare_next)
+                            return child
+                        except (OSError, RuntimeError):
+                            # That process had just ended, unless this VM has a problem.
+                            if self.closed:
+                                raise
+                    child = Box(self.image, checkpoints=True, docker=self.docker, _mac_seed=())
+                    child._restored(self.template, prepare_next)
                     return child
                 if storage == "file":
                     raise NotImplementedError("this controller does not support private templates")
