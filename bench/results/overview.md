@@ -1,12 +1,10 @@
-# Local comparison on 2026-12-29
+# Local comparison on 2026-12-31
 
 One Linux 7.3.0-23-generic host with an AMD EPYC 7763 64-Core Processor and 32 available CPUs. The [run manifest](matrix.json) records the artifact hashes, order and load. Each runtime and image has 20 fresh launches, 20 five-command loops and 200 samples per warm operation over 4 blocks.
 
 Times are in milliseconds. Idle PSS and allocated checkpoint storage are in MiB. Lower values are better. A dash means no comparable sample. Launch and restore end at the first checked shell output. Cold here means a new sandbox with the image already available locally. See the [method and differences between runtimes](../README.md) before comparing rows.
 
 The first tables separate VMs from process and userspace-kernel sandboxes. Each coding loop creates a script, reads it, checks a failing test, fixes the script and tests again. All five steps use separate shells. Every output is checked.
-
-This older manifest predates output digests. Sample counts and order were checked.
 
 ## Alpine
 
@@ -16,27 +14,27 @@ Medians
 
 | Runtime | Launch | Shell | Write + cat | Coding loop | Read | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 74.523 | 0.604 | 0.964 | 5.441 | 0.061 | 15.27 |
-| Cloud Hypervisor | 152.889 | 0.654 | 0.915 | 5.213 | 0.199 | 34.05 |
-| QEMU | 181.012 | 0.836 | 1.080 | 6.071 | 0.406 | 65.51 |
-| libkrun | 382.124 | 1.223 | 1.607 | 8.211 | 0.558 | 20.88 |
-| Firecracker | 419.695 | 0.876 | 1.110 | 6.759 | 0.299 | 21.94 |
-| BoxLite | 1231.520 | 4.565 | 4.809 | 26.618 | — | 102.09 |
-| microsandbox | 2084.277 | 10.427 | 21.173 | 87.353 | 6.999 | 69.97 |
-| SmolVM | 2117.235 | 1.354 | 2.110 | 11.586 | — | 108.18 |
+| Bloodbox | 29.467 | 0.590 | 0.887 | 5.553 | 0.061 | 16.35 |
+| Cloud Hypervisor | 182.518 | 0.707 | 0.961 | 5.216 | 0.204 | 34.43 |
+| QEMU | 242.803 | 0.914 | 1.163 | 6.590 | 0.485 | 61.58 |
+| Firecracker | 435.695 | 0.856 | 1.133 | 6.620 | 0.294 | 21.90 |
+| libkrun | 446.463 | 1.161 | 1.464 | 7.921 | 0.545 | 20.85 |
+| BoxLite | 1447.281 | 5.198 | 5.779 | 30.251 | — | 102.72 |
+| microsandbox | 2115.750 | 10.888 | 11.546 | 87.440 | 6.229 | 70.02 |
+| SmolVM | 2183.089 | 1.460 | 2.251 | 12.118 | — | 108.30 |
 
 95th percentiles by nearest rank
 
 | Runtime | Launch | Shell | Write + cat | Coding loop | Read | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 84.289 | 1.165 | 1.508 | 9.209 | 0.111 | 15.29 |
-| Cloud Hypervisor | 177.004 | 0.893 | 1.060 | 6.116 | 0.331 | 34.05 |
-| QEMU | 200.581 | 1.186 | 1.281 | 6.835 | 0.579 | 65.65 |
-| libkrun | 450.524 | 2.414 | 2.696 | 15.968 | 1.682 | 20.88 |
-| Firecracker | 467.926 | 1.264 | 1.331 | 7.443 | 0.499 | 21.95 |
-| BoxLite | 1425.584 | 6.242 | 7.088 | 31.964 | — | 102.39 |
-| microsandbox | 2422.505 | 25.988 | 26.386 | 126.671 | 9.733 | 70.34 |
-| SmolVM | 2372.227 | 2.503 | 3.118 | 14.096 | — | 108.58 |
+| Bloodbox | 42.943 | 0.763 | 1.228 | 7.332 | 0.109 | 16.45 |
+| Cloud Hypervisor | 208.323 | 0.949 | 1.182 | 6.281 | 0.348 | 34.43 |
+| QEMU | 278.497 | 2.008 | 2.384 | 9.671 | 1.260 | 62.41 |
+| Firecracker | 510.580 | 1.122 | 1.520 | 7.961 | 0.557 | 21.90 |
+| libkrun | 520.271 | 1.700 | 1.860 | 8.988 | 0.782 | 20.86 |
+| BoxLite | 1705.984 | 7.354 | 7.191 | 35.675 | — | 102.99 |
+| microsandbox | 2372.848 | 24.700 | 24.469 | 120.364 | 9.027 | 70.32 |
+| SmolVM | 2335.800 | 2.535 | 3.721 | 14.545 | — | 108.57 |
 
 ### Other isolation models
 
@@ -44,19 +42,19 @@ Medians
 
 | Runtime | Launch | Shell | Write + cat | Coding loop |
 | --- | ---: | ---: | ---: | ---: |
-| Bubblewrap | 14.598 | 1.102 | 1.880 | 11.683 |
-| crun | 16.767 | 0.895 | 1.696 | 12.877 |
-| runc | 59.422 | 1.128 | 1.909 | 13.653 |
-| gVisor | 83.937 | 6.764 | 12.472 | 91.342 |
+| Bubblewrap | 14.993 | 1.156 | 2.148 | 14.343 |
+| crun | 16.323 | 1.040 | 1.751 | 11.378 |
+| runc | 62.993 | 1.308 | 2.201 | 13.385 |
+| gVisor | 88.601 | 7.047 | 13.694 | 88.775 |
 
 95th percentiles by nearest rank
 
 | Runtime | Launch | Shell | Write + cat | Coding loop |
 | --- | ---: | ---: | ---: | ---: |
-| Bubblewrap | 17.129 | 1.758 | 2.656 | 14.363 |
-| crun | 23.094 | 1.711 | 2.661 | 14.826 |
-| runc | 77.009 | 1.825 | 2.751 | 16.246 |
-| gVisor | 111.737 | 10.421 | 17.977 | 102.395 |
+| Bubblewrap | 26.201 | 1.857 | 3.060 | 17.365 |
+| crun | 18.747 | 1.683 | 2.663 | 16.177 |
+| runc | 93.335 | 1.810 | 2.973 | 15.765 |
+| gVisor | 108.851 | 10.580 | 19.154 | 110.635 |
 
 ### Live checkpoints
 
@@ -66,23 +64,23 @@ Medians
 
 | Runtime | Save | Synced | Restore | Stored |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 43.219 | 43.219 | 32.260 | 20.80 |
-| Cloud Hypervisor | 15.496 | 90.279 | 56.271 | 64.04 |
-| QEMU | 210.937 | 267.049 | 81.586 | 26.07 |
-| Firecracker | 93.392 | 93.950 | 48.549 | 64.02 |
-| microsandbox | 632.839 | — | 488.983 | — |
-| SmolVM | 1227.680 | — | 570.488 | — |
+| Bloodbox | 39.698 | 39.698 | 31.857 | 27.96 |
+| Cloud Hypervisor | 17.589 | 89.264 | 72.352 | 64.04 |
+| QEMU | 212.948 | 260.286 | 103.516 | 26.03 |
+| Firecracker | 83.487 | 84.212 | 50.467 | 64.02 |
+| microsandbox | 540.820 | — | 487.191 | — |
+| SmolVM | 1246.884 | — | 568.901 | — |
 
 95th percentiles by nearest rank
 
 | Runtime | Save | Synced | Restore | Stored |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 118.227 | 118.227 | 34.694 | 20.86 |
-| Cloud Hypervisor | 17.846 | 116.600 | 65.261 | 64.04 |
-| QEMU | 215.476 | 281.795 | 90.989 | 26.07 |
-| Firecracker | 211.719 | 217.288 | 61.525 | 64.02 |
-| microsandbox | 825.736 | — | 592.661 | — |
-| SmolVM | 1505.686 | — | 716.050 | — |
+| Bloodbox | 80.832 | 80.832 | 46.035 | 27.96 |
+| Cloud Hypervisor | 49.523 | 106.334 | 86.659 | 64.04 |
+| QEMU | 227.632 | 290.724 | 147.388 | 26.07 |
+| Firecracker | 283.048 | 283.640 | 69.124 | 64.02 |
+| microsandbox | 678.485 | — | 576.529 | — |
+| SmolVM | 1352.734 | — | 636.239 | — |
 
 ### Separate operations
 
@@ -90,8 +88,8 @@ Medians for cold disk recovery and for CLI overhead. Disk restore starts a new k
 
 | Runtime | Disk save | Disk restore | CLI shell | Stream setup |
 | --- | ---: | ---: | ---: | ---: |
-| BoxLite | 74.783 | 1247.926 | — | — |
-| SmolVM | — | — | 42.922 | 39.066 |
+| BoxLite | 69.229 | 1400.409 | — | — |
+| SmolVM | — | — | 44.099 | 40.603 |
 
 ### Block comparisons
 
@@ -99,16 +97,16 @@ A ratio above 1 favors Bloodbox. The rival for each row has the lowest overall m
 
 | Measure | Lowest other VM median | Other ÷ Bloodbox | Blocks favoring Bloodbox |
 | --- | --- | ---: | ---: |
-| Launch | Cloud Hypervisor | 2.05× | 4/4 |
-| Shell | Cloud Hypervisor | 1.08× | 2/4 |
-| Write + cat | Cloud Hypervisor | 0.95× | 2/4 |
-| Coding loop | Cloud Hypervisor | 0.96× | 2/4 |
-| Read | Cloud Hypervisor | 3.27× | 4/4 |
-| Idle PSS | libkrun | 1.37× | 4/4 |
-| Save | Cloud Hypervisor | 0.36× | 0/4 |
-| Synced | Cloud Hypervisor | 2.09× | 4/4 |
-| Restore | Firecracker | 1.50× | 4/4 |
-| Stored | QEMU | 1.25× | 4/4 |
+| Launch | Cloud Hypervisor | 6.19× | 4/4 |
+| Shell | Cloud Hypervisor | 1.20× | 4/4 |
+| Write + cat | Cloud Hypervisor | 1.08× | 4/4 |
+| Coding loop | Cloud Hypervisor | 0.94× | 0/4 |
+| Read | Cloud Hypervisor | 3.36× | 4/4 |
+| Idle PSS | libkrun | 1.28× | 4/4 |
+| Save | Cloud Hypervisor | 0.44× | 0/4 |
+| Synced | Firecracker | 2.12× | 4/4 |
+| Restore | Firecracker | 1.58× | 4/4 |
+| Stored | QEMU | 0.93× | 0/4 |
 
 ## Ubuntu
 
@@ -118,27 +116,27 @@ Medians
 
 | Runtime | Launch | Shell | Write + cat | Coding loop | Read | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 81.644 | 1.370 | 2.460 | 14.182 | 0.054 | 16.21 |
-| Cloud Hypervisor | 167.946 | 1.339 | 2.344 | 12.325 | 0.214 | 34.05 |
-| QEMU | 208.841 | 1.697 | 2.905 | 14.816 | 0.388 | 65.54 |
-| libkrun | 389.810 | 1.841 | 3.067 | 15.191 | 0.470 | 21.24 |
-| Firecracker | 453.683 | 1.822 | 2.956 | 16.183 | 0.332 | 22.16 |
-| BoxLite | 1273.255 | 5.705 | 7.720 | 35.462 | — | 103.38 |
-| microsandbox | 2033.119 | 11.469 | 23.700 | 105.445 | 6.719 | 70.16 |
-| SmolVM | 2143.804 | 2.349 | 3.950 | 21.617 | — | 108.85 |
+| Bloodbox | 28.806 | 0.810 | 1.368 | 7.919 | 0.063 | 17.38 |
+| Cloud Hypervisor | 197.331 | 0.907 | 1.478 | 9.166 | 0.286 | 34.44 |
+| QEMU | 266.285 | 1.081 | 1.679 | 9.183 | 0.434 | 61.57 |
+| Firecracker | 446.495 | 1.043 | 1.672 | 8.745 | 0.306 | 22.12 |
+| libkrun | 486.444 | 1.374 | 1.918 | 10.370 | 0.532 | 21.22 |
+| BoxLite | 1467.599 | 6.337 | 7.836 | 40.837 | — | 103.95 |
+| microsandbox | 2035.626 | 19.916 | 23.980 | 113.061 | 6.730 | 70.33 |
+| SmolVM | 2312.098 | 2.205 | 4.127 | 21.148 | — | 109.02 |
 
 95th percentiles by nearest rank
 
 | Runtime | Launch | Shell | Write + cat | Coding loop | Read | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bloodbox | 94.762 | 1.860 | 3.304 | 15.815 | 0.098 | 16.23 |
-| Cloud Hypervisor | 198.235 | 1.721 | 3.057 | 15.711 | 0.324 | 34.06 |
-| QEMU | 252.555 | 2.026 | 3.366 | 15.973 | 0.491 | 65.60 |
-| libkrun | 412.621 | 2.280 | 3.661 | 17.724 | 0.685 | 21.25 |
-| Firecracker | 530.262 | 2.876 | 4.041 | 18.769 | 1.350 | 22.17 |
-| BoxLite | 1373.976 | 7.643 | 9.471 | 39.242 | — | 103.60 |
-| microsandbox | 2867.835 | 24.386 | 27.495 | 117.501 | 8.516 | 70.59 |
-| SmolVM | 2640.091 | 3.367 | 4.736 | 24.427 | — | 110.14 |
+| Bloodbox | 41.803 | 1.026 | 1.793 | 10.170 | 0.103 | 17.40 |
+| Cloud Hypervisor | 263.936 | 1.718 | 2.773 | 13.327 | 1.159 | 34.44 |
+| QEMU | 291.150 | 1.430 | 2.094 | 11.328 | 0.740 | 61.62 |
+| Firecracker | 573.942 | 1.356 | 2.048 | 9.387 | 0.561 | 22.13 |
+| libkrun | 632.025 | 1.699 | 2.423 | 12.727 | 0.757 | 21.23 |
+| BoxLite | 1683.031 | 9.193 | 9.049 | 46.940 | — | 104.27 |
+| microsandbox | 2454.642 | 25.013 | 27.810 | 127.175 | 8.669 | 70.48 |
+| SmolVM | 2760.416 | 2.880 | 5.067 | 32.376 | — | 110.09 |
 
 ### Other isolation models
 
@@ -146,19 +144,19 @@ Medians
 
 | Runtime | Launch | Shell | Write + cat | Coding loop |
 | --- | ---: | ---: | ---: | ---: |
-| Bubblewrap | 14.148 | 1.357 | 2.766 | 17.036 |
-| crun | 17.046 | 1.103 | 2.521 | 14.438 |
-| runc | 60.600 | 1.835 | 3.382 | 16.541 |
-| gVisor | 92.281 | 8.239 | 19.067 | 116.290 |
+| Bubblewrap | 15.411 | 1.437 | 3.191 | 19.224 |
+| crun | 17.667 | 1.229 | 2.756 | 16.382 |
+| runc | 62.048 | 1.448 | 3.158 | 17.373 |
+| gVisor | 98.977 | 9.127 | 19.393 | 110.127 |
 
 95th percentiles by nearest rank
 
 | Runtime | Launch | Shell | Write + cat | Coding loop |
 | --- | ---: | ---: | ---: | ---: |
-| Bubblewrap | 16.289 | 1.957 | 4.042 | 19.703 |
-| crun | 23.570 | 1.803 | 3.684 | 17.712 |
-| runc | 81.104 | 3.755 | 5.022 | 21.674 |
-| gVisor | 124.323 | 12.271 | 25.458 | 138.073 |
+| Bubblewrap | 20.368 | 2.525 | 4.523 | 22.366 |
+| crun | 21.149 | 1.796 | 4.221 | 20.169 |
+| runc | 68.882 | 2.320 | 4.280 | 22.853 |
+| gVisor | 140.364 | 13.553 | 29.226 | 167.675 |
 
 ### Live checkpoints
 
@@ -168,23 +166,23 @@ Medians
 
 | Runtime | Save | Synced | Restore | Stored |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 53.520 | 53.520 | 36.147 | 21.29 |
-| Cloud Hypervisor | 15.853 | 91.737 | 62.155 | 64.04 |
-| QEMU | 210.842 | 269.542 | 86.554 | 26.34 |
-| Firecracker | 127.295 | 128.854 | 58.854 | 64.02 |
-| microsandbox | 619.301 | — | 483.028 | — |
-| SmolVM | 1565.047 | — | 896.051 | — |
+| Bloodbox | 41.160 | 41.160 | 34.486 | 27.96 |
+| Cloud Hypervisor | 20.258 | 87.142 | 76.756 | 64.04 |
+| QEMU | 213.476 | 264.501 | 102.059 | 26.31 |
+| Firecracker | 92.505 | 93.332 | 65.220 | 64.02 |
+| microsandbox | 545.558 | — | 486.701 | — |
+| SmolVM | 1585.382 | — | 878.770 | — |
 
 95th percentiles by nearest rank
 
 | Runtime | Save | Synced | Restore | Stored |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 96.916 | 96.916 | 42.570 | 22.64 |
-| Cloud Hypervisor | 26.354 | 123.185 | 78.387 | 64.04 |
-| QEMU | 219.781 | 292.770 | 99.310 | 26.34 |
-| Firecracker | 247.251 | 250.890 | 71.958 | 64.02 |
-| microsandbox | 814.984 | — | 623.730 | — |
-| SmolVM | 1849.334 | — | 1060.831 | — |
+| Bloodbox | 80.931 | 80.931 | 47.963 | 27.96 |
+| Cloud Hypervisor | 138.178 | 213.404 | 102.838 | 64.04 |
+| QEMU | 229.305 | 285.778 | 185.745 | 26.32 |
+| Firecracker | 140.752 | 141.404 | 73.064 | 64.02 |
+| microsandbox | 787.335 | — | 738.214 | — |
+| SmolVM | 2021.948 | — | 993.259 | — |
 
 ### Separate operations
 
@@ -192,8 +190,8 @@ Medians for cold disk recovery and for CLI overhead. Disk restore starts a new k
 
 | Runtime | Disk save | Disk restore | CLI shell | Stream setup |
 | --- | ---: | ---: | ---: | ---: |
-| BoxLite | 72.823 | 1226.411 | — | — |
-| SmolVM | — | — | 44.980 | 40.608 |
+| BoxLite | 71.731 | 1428.217 | — | — |
+| SmolVM | — | — | 44.589 | 41.680 |
 
 ### Block comparisons
 
@@ -201,29 +199,29 @@ A ratio above 1 favors Bloodbox. The rival for each row has the lowest overall m
 
 | Measure | Lowest other VM median | Other ÷ Bloodbox | Blocks favoring Bloodbox |
 | --- | --- | ---: | ---: |
-| Launch | Cloud Hypervisor | 2.06× | 4/4 |
-| Shell | Cloud Hypervisor | 0.98× | 2/4 |
-| Write + cat | Cloud Hypervisor | 0.95× | 1/4 |
-| Coding loop | Cloud Hypervisor | 0.87× | 0/4 |
-| Read | Cloud Hypervisor | 3.93× | 4/4 |
-| Idle PSS | libkrun | 1.31× | 4/4 |
-| Save | Cloud Hypervisor | 0.30× | 0/4 |
-| Synced | Cloud Hypervisor | 1.71× | 4/4 |
-| Restore | Firecracker | 1.63× | 4/4 |
-| Stored | QEMU | 1.24× | 4/4 |
+| Launch | Cloud Hypervisor | 6.85× | 4/4 |
+| Shell | Cloud Hypervisor | 1.12× | 3/4 |
+| Write + cat | Cloud Hypervisor | 1.08× | 2/4 |
+| Coding loop | Firecracker | 1.10× | 3/4 |
+| Read | Cloud Hypervisor | 4.55× | 4/4 |
+| Idle PSS | libkrun | 1.22× | 4/4 |
+| Save | Cloud Hypervisor | 0.49× | 1/4 |
+| Synced | Cloud Hypervisor | 2.12× | 4/4 |
+| Restore | Firecracker | 1.89× | 4/4 |
+| Stored | QEMU | 0.94× | 0/4 |
 
 ## Runtime builds and samples
 
 | Runtime | Alpine | Ubuntu |
 | --- | --- | --- |
-| Bloodbox | [0.3.0](bloodbox-alpine.json) | [0.3.0](bloodbox-ubuntu.json) |
+| Bloodbox | [0.1.9](bloodbox-alpine.json) | [0.1.9](bloodbox-ubuntu.json) |
 | microsandbox | [0.8.7](microsandbox-alpine.json) | [0.8.7](microsandbox-ubuntu.json) |
 | Firecracker | [1.19.0](firecracker-alpine.json) | [1.19.0](firecracker-ubuntu.json) |
 | QEMU | [10.2.1](qemu-alpine.json) | [10.2.1](qemu-ubuntu.json) |
 | Cloud Hypervisor | [55.0](cloud-hypervisor-alpine.json) | [55.0](cloud-hypervisor-ubuntu.json) |
 | libkrun | [2.0.0](libkrun-alpine.json) | [2.0.0](libkrun-ubuntu.json) |
-| BoxLite | [0.18.0](boxlite-alpine.json) | [0.18.0](boxlite-ubuntu.json) |
-| SmolVM | [1.46.2](smolvm-alpine.json) | [1.46.2](smolvm-ubuntu.json) |
+| BoxLite | [0.19.0](boxlite-alpine.json) | [0.19.0](boxlite-ubuntu.json) |
+| SmolVM | [1.47.1](smolvm-alpine.json) | [1.47.1](smolvm-ubuntu.json) |
 | Bubblewrap | [0.11.1](bubblewrap-alpine.json) | [0.11.1](bubblewrap-ubuntu.json) |
 | crun | [1.21](crun-alpine.json) | [1.21](crun-ubuntu.json) |
 | runc | [1.4.0-0ubuntu1](runc-alpine.json) | [1.4.0-0ubuntu1](runc-ubuntu.json) |

@@ -127,7 +127,7 @@ async def machine(args, first, label, resources):
             await box.start()
 
             async def shell(line):
-                out = await box.exec_sync("/bin/sh", ["-c", line], timeout_secs=30)
+                out = await box.exec("/bin/sh", ["-c", line], timeout_secs=30, sync=True)
                 require(out.exit_code == 0 and not out.error_message and not out.stderr
                         and not out.stdout_truncated and not out.stderr_truncated, out)
                 return out.stdout
