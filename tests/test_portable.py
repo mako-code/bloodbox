@@ -269,8 +269,7 @@ class Portable(unittest.TestCase):
                     vm.fork()
                 with patch.object(vm, "template", late), self.assertRaisesRegex(RuntimeError, "status -9"):
                     vm.fork()
-            # 125: the socket was closed before the controller looked at it.
-            self.assertIn(started[0].returncode, (0, 125))
+            self.assertEqual(started[0].returncode, 0)
             self.assertEqual(started[1].returncode, -9)
             with vm.fork() as child:
                 self.assertEqual(child.read("token"), "kept")
@@ -283,7 +282,7 @@ class Portable(unittest.TestCase):
                 controller = str(child.process.pid)
                 helper = subprocess.run(["pgrep", "-P", controller], capture_output=True, text=True, check=True).stdout.strip()
                 files = subprocess.run(["lsof", "-p", controller + "," + helper], capture_output=True, text=True).stdout
-                self.assertIn("alpine.img", files)
+                self.assertRegex(files, r"alpine\.img|disk\.img")  # a named snapshot is another link to it
                 self.assertNotIn(os.path.basename(secret.name), files)
 
     def test_attempt(self):

@@ -414,7 +414,7 @@ Without `--disk`, everything is discarded at exit.
 Commands run as uid 1000 with no capabilities, an empty bounding set and `no_new_privs`, on a `nosuid,nodev`
 root. File operations use the same uid and `openat2(RESOLVE_BENEATH)`. The host treats the agent as
 untrusted. It checks guest addresses, descriptors and message lengths, then closes unrelated inherited descriptors.
-Before the guest receives user input, the VMM enters a macOS sandbox that restricts file opens, network access, process creation and service lookup.
+Before the guest receives user input, and before a restored guest runs at all, the VMM enters a macOS sandbox that restricts file opens, network access, process creation and service lookup.
 Compiling its rules takes 4 ms. The first VM keeps the result in `build/sandbox`, readable and writable for you only. It is used with the same rules and the same macOS build only, else it is made again; delete it at any time.
 A separate helper forked before sandboxing validates checkpoint names, creates files and passes descriptors.
 Treat that helper, its storage and all VMs using the same snapshots as one trust domain.

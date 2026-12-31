@@ -135,7 +135,7 @@ static void sandbox_save(const struct sandbox *s) /* without it the next VM only
     sandbox_key(&f);
     memcpy(f.code, s->code, s->len);
     size_t n = offsetof(struct sandbox_file, code) + s->len;
-    snprintf(tmp, sizeof tmp, "%s.%d", vm.cfg.sandbox, getpid());
+    snprintf(tmp, sizeof tmp, "%.*s/tmp/ck.%d.%08x", (int)(strrchr(vm.cfg.sandbox, '/') - vm.cfg.sandbox), vm.cfg.sandbox, getpid(), arc4random()); /* the helper removes it after a crash */
     int fd = open(tmp, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
     if (fd < 0) return;
     bool ok = write(fd, &f, n) == (ssize_t)n && !fsync(fd);
@@ -154,14 +154,14 @@ static void *seal_main(void *unused)
     return unused;
 }
 /* Call once every file is open. A sandbox that has to be compiled is so on its own thread while the machine is set up and
- * the trusted kernel boots; vm_sealed() joins it before the guest receives any user input. */
+ * the trusted kernel boots; vm_sealed() joins it before the guest receives any user input, or before a restored guest runs at all. */
 static void seal_begin(void)
 {
     if (!vm.cfg.lockdown) return;
     if (sandbox_saved()) sandbox_works();
     else if (pthread_create(&seal_th, NULL, seal_main, NULL)) fatal("cannot create sandbox thread");
 }
-void vm_sealed(void) { if (seal_th && pthread_join(seal_th, NULL)) fatal("sandbox thread"); }
+void vm_sealed(void) { if (seal_th && pthread_join(seal_th, NULL)) fatal("sandbox thread"); seal_th = NULL; }
 
 /* Guest RAM is a row of separately created mappings. macOS frees the pages of a memory object only with
  * the whole object, and the hypervisor holds a reference to each object it maps, so unmapping or

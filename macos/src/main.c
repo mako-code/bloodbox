@@ -268,6 +268,7 @@ static void start(const char *image)
         vm_boot(&c);
     }
     t_vm = now_ns();
+    if (opt.snapshot || opt.from || opt.ntemplate) vm_sealed(); /* the programs of a restored guest go on at once */
     vm_start();
     seed();
     vm_sealed();
@@ -1681,7 +1682,9 @@ static void controller_socket(const char *v)
     int fd = fd_number(&v), type = 0;
     if (fd < 0 || *v) fatal("BLOODBOX_TEMPLATE_CHAN_FD must be a descriptor number above 2");
     if (wanted(fd)) fatal("BLOODBOX_TEMPLATE_CHAN_FD is also in --from-template");
-    if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &m) || type != SOCK_DGRAM || getpeername(fd, (struct sockaddr *)&a, &n) || a.ss_family != AF_UNIX)
+    bool datagram = !getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &m) && type == SOCK_DGRAM, peer = !getpeername(fd, (struct sockaddr *)&a, &n);
+    if (opt.receive && datagram && !peer) exit(0); /* the controller has given up already */
+    if (!datagram || !peer || a.ss_family != AF_UNIX)
         fatal("BLOODBOX_TEMPLATE_CHAN_FD: descriptor %d is not one end of a Unix datagram socket pair", fd);
     fcntl(fd, F_SETFD, FD_CLOEXEC);
     opt.controller = fd; opt.templates = true;
