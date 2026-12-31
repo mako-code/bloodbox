@@ -808,6 +808,7 @@ static long run_cell(uint32_t lang, int forked, const char *src, size_t len, lon
     size_t hn = shell ? forked ? 2 : 1 : sizeof word, sent = 0, total = hn + (shell ? 0 : len), want = shell ? 4 : 1, got = 0;
     char ack[5];
     r = sys(N_read, cell.control, ack, sizeof ack);
+    if (!r) { cell_end(so, se); return cell_lost(bb_language(lang), se); } /* it is ending, and its exit has not been seen yet */
     if (r != -EAGAIN) broken = r > 0 ? "sent something nobody asked for" : "closed its control channel";
     if (shell && !broken) {
         r = sys(N_ftruncate, cell.script, 0);
