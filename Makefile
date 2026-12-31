@@ -98,8 +98,8 @@ build state:
 	mkdir -m 700 -p $@
 
 # The compiler has no version in its path. The stamp replaces an older one.
-BLOOD_VERSION := 0.0.28
-BLOOD_SHA := 6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b
+BLOOD_VERSION := 0.0.29
+BLOOD_SHA := 9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083
 BLOOD_STAMP := .tools/.blood-$(BLOOD_VERSION)
 $(BLOOD_STAMP):
 	mkdir -p .tools
