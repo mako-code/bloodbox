@@ -1,4 +1,4 @@
-# The clients have no package dependencies. Only the pinned actions need updates.
+# The clients have no package dependencies, only the website does.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -7,4 +7,11 @@ updates:
       interval: monthly
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly
+    groups:
+      site:
         patterns: ["*"]

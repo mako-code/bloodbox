@@ -44,3 +44,8 @@ __pycache__/
 # Editable installs
 /*.egg-info/
 node_modules/
+
+# Built website
+/site/pages/
+/site/.vitepress/cache/
+/site/.vitepress/dist/

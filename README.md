@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="docs/quickstart.md">Quickstart</a> &nbsp;·&nbsp;
-  <a href="docs/README.md">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://mako-code.github.io/bloodbox/">Documentation</a> &nbsp;·&nbsp;
   <a href="docs/mcp.md">MCP</a> &nbsp;·&nbsp;
   <a href="docs/cookbook.md">Cookbook</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
@@ -132,7 +132,7 @@ Medians with Alpine on one AMD EPYC 7763 host, measured on 31 December 2026 with
 
 ## Documentation
 
-The [documentation](docs/README.md) starts with the simplest example on each page, and its examples run in the tests.
+Read it [on the website](https://mako-code.github.io/bloodbox/), with search, or [in this repository](docs/README.md). Each page starts with the simplest example, and the examples run in the tests.
 
 | Topic | Pages |
 | --- | --- |

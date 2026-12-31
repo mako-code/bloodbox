@@ -1,0 +1,18 @@
+{
+  "name": "bloodbox-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node prepare.mjs && vitepress dev",
+    "build": "node prepare.mjs && vitepress build && node check.mjs",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.2.8",
+    "@fontsource-variable/geist-mono": "^5.2.7",
+    "vitepress": "1.6.4"
+  },
+  "overrides": {
+    "vite": "^6.4.6"
+  }
+}

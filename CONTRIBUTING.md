@@ -32,6 +32,8 @@ PYTHONPATH=tests BLOODBOX_TEST_PAGES="commands files" python3 -m unittest test_g
 
 The second command runs the examples of the pages you name against real VMs. Start with the simplest example, write a comment such as `# => 42` behind a line to check its output, and put limits and details further down. [The test](tests/test_guide.py) lists the comments that give an example another image or skip it without an optional build.
 
+The [website](https://mako-code.github.io/bloodbox/) is built from the same files and updated from `main`. To see it on your computer, run `npm ci --ignore-scripts` and `npm run dev` in `site/`.
+
 ## Share performance results
 
 Use the [benchmark harness](bench/README.md#reproduce-the-comparison) and write new runs under `build/`. Keep the checked-in reference measurements intact. Compare the same guest, resources and workload. Include sample counts, median and tail latency, memory accounting and any differences in isolation or durability. Review raw results for identifying data before sharing them.
