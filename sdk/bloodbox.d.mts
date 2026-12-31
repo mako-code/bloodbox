@@ -23,6 +23,7 @@ export type ImageOptions = {
   limits?: {cpus?: number, memory?: number}
   /** Keep the results of slow commands for later VMs, up to a limit in MiB (true: 8192). Linux only. */
   remember?: boolean | number
+  /** Prepare new guest memory in bulk while a command fills it. On by default where possible. Linux only. */
   ramReadahead?: boolean
   seedable?: boolean
   pageReporting?: boolean

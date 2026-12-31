@@ -102,6 +102,21 @@ The template that every live fork keeps for its rewinds holds 0.4 to 0.7 MiB ins
 
 These runs were made before the last fixes of this change. Single Alpine and Node forks took as long afterwards. On a host whose KVM cannot prefault memory, a Python fork took 13 ms instead of 45 and an Alpine fork 13 instead of 53. That was measured with a build that ignored the feature.
 
+### New memory without huge pages
+
+A busy host can run out of free 2 MiB pages. Each new 4 KiB page of a guest then costs a fault, up to 0.1 ms on a nested host. The next version after v0.1.8 [prepares new memory in bulk](design.md) while a command fills it. These are milliseconds from 31 December 2026 on the same nested host, with v0.1.8 and a development build alternating, small pages forced and 512 MiB of guest RAM. Each value is the mean of the medians of two series with 3 VMs per build. Other work was running on the host. Treat them as development measurements.
+
+| Second command in a new VM | v0.1.8 | Development build |
+| --- | ---: | ---: |
+| `apk --version` | 148 | 74 |
+| `npm --version` | 1,237 | 626 |
+| Node, 500,000 objects | 1,937 | 882 |
+| Write a 64 MB file | 2,235 | 1,067 |
+| Fill 256 MiB from 4 processes, 4 vCPUs | 5,169 | 942 |
+| `node -e 1` | 283 | 275 |
+
+Resident memory after the command was between 11 MiB less and 23 MiB more. Commands that finish within about 5 ms take as long as before. The option `ram_readahead` was meant for this case, but it had no effect from v0.1.6 to v0.1.8 because of a missing header. It now controls the new code, which is on by default.
+
 ### First command in a fork
 
 A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.

@@ -153,7 +153,7 @@ test("Linux descriptor exchanges stay ordered with writes and failed training", 
 })
 
 test("Linux can seal RAM once while retaining a live independent VM", {skip:!linux || !native}, async () => {
-  for (const bad of [{seedable:1}, {seedable:true, snapshot:"old"},
+  for (const bad of [{seedable:1}, {ramReadahead:1}, {seedable:true, snapshot:"old"},
       {seedable:true,pagePolicy:"huge"}, {seedable:true,sparseRam:true}])
     await assert.rejects(Box.open("alpine",bad), TypeError)
   const cpus = existsSync(new URL("../build/vmlinux-smp", import.meta.url)) ? 2 : 1

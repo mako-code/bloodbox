@@ -281,11 +281,10 @@ static int setup(struct machine *m) {
     int large = page_policy > 0 || (!page_policy && (!m->prefetch || huge_frames >= needed));
     m->huge = m->base < 0 && large;
     if (bb_checkpoint_setup(m) || bb_map_ram(m, large)) return -1;
-#if defined(MADV_POPULATE_WRITE) && defined(PAGEMAP_SCAN)
+#ifdef MADV_POPULATE_WRITE
     const char *readahead = getenv("BLOODBOX_RAM_READAHEAD");
-    m->ram_readahead = readahead && !strcmp(readahead, "1") &&
-        m->prefetch && bb_sampler_ready() && bb_can_scan() && !m->system &&
-        !m->training && !m->tracing && m->size >= 96*MIB;
+    m->ram_readahead = (!readahead || strcmp(readahead, "0")) &&
+        m->prefetch && bb_sampler_ready() && !m->system && !m->training && !m->tracing;
 #endif
     // Accumulate writes in backed slots. If GET_DIRTY_LOG clears the
     // kernel log, maintain the same union in userspace.
