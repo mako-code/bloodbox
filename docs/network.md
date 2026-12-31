@@ -4,6 +4,8 @@
 
 A guest has no network unless the operator names the hosts it may reach. With a list, HTTP and HTTPS to those hosts work through a proxy on the host. Everything else stays closed: other hosts, raw TCP, UDP and DNS. Linux only.
 
+Build the network kernel once with `make link`, and the language images with `make dev-images`.
+
 ```sh
 ./bloodbox run --allow pypi.org --allow files.pythonhosted.org --memory 256 python \
   'python -m pip install --target /tmp/p six && ls /tmp/p'
