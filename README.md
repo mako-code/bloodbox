@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/bloodbox.svg" width="100%" alt="Bloodbox — experimental Linux microVMs for coding agents">
+  <img src="assets/bloodbox.svg" width="100%" alt="Bloodbox, an experimental microVM sandbox written in Blood">
 </h1>
 
 <p align="center">
@@ -12,7 +12,7 @@
   <a href="#license">License</a>
 </p>
 
-**Boot once. Try several fixes in parallel.** Bloodbox lets a coding agent fork a running Linux VM with its shell, open files and in-memory state intact. Each branch can edit code and run tests while the original stays ready for the next idea.
+Bloodbox is an experimental microVM sandbox written in [Blood](https://blood-lang.org/), with a virtual machine monitor in C. It runs Linux guests on KVM and Apple silicon. A running VM can be forked with its shell, open files and memory, and rolled back.
 
 > [!WARNING]
 > **Experimental software.** Bloodbox has no independent security audit. Use trusted images and a trusted operator. Keep it off public networks and out of shared production environments. Treat snapshots as sensitive data. Read the [security notes](SECURITY.md) before running unfamiliar code.
