@@ -75,7 +75,7 @@ For a larger change, each of 12 new 128 MiB VMs per build and image wrote 40,000
 
 The second save could reuse the previous file while it was still in memory. The first and third saves had to write most of the new data and were slightly slower. These development runs are separate from the published comparison above.
 
-After v0.1.11, we tested [filling gaps in copied memory](design.md#memory-and-devices) during the first command after a restore. In two runs of 48 pairs per image, we repeated the three small edits and saves above and timed opening the first snapshot through reading the file with `cat`. On Ubuntu the median went from 64.1 to 38.4 ms and from 63.5 to 40.6 ms. On Alpine it went from 33.1 to 32.7 ms and from 31.2 to 30.6 ms. The two builds alternated on the same nested host. Load affects how often a short command runs long enough to trigger memory preparation.
+For v0.1.12, we tested [filling gaps in copied memory](design.md#memory-and-devices) during the first command after a restore. In two runs of 48 pairs per image, we repeated the three small edits and saves above and timed opening the first snapshot through reading the file with `cat`. On Ubuntu the median went from 64.1 to 38.4 ms and from 63.5 to 40.6 ms. On Alpine it went from 33.1 to 32.7 ms and from 31.2 to 30.6 ms. The two builds alternated on the same nested host. Load affects how often a short command runs long enough to trigger memory preparation.
 
 In a separate test of 28 pairs per workload, the first Python command after a restore took 140 ms instead of 149 ms. Writing 6 MB in Ubuntu took 96 ms instead of 92 ms. These measurements include opening the VM.
 
