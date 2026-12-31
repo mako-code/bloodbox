@@ -78,12 +78,12 @@ void bb_sampler_end(struct machine *m) {
 
 // Released free pages leave holes in huge pages. Quick calls never notice,
 // and an idle VM keeps the memory saved. A longer program would fill those
-// holes with one slow nested fault per 4 KiB page. Rebuild the huge pages
-// once it has run for a moment. This changes no guest byte. It costs up to
-// 14 ms on a nested host, so let a command run for about as long first.
-// The first command of a copied VM faults in its own pages and is slow anyway.
+// holes with one slow nested fault per 4 KiB page. Prepare them once it
+// has run for a moment. The first command after a restore can take over
+// 20 ms just to read a small file on a nested host. Give it time to finish.
 #define MEND_AFTER_US 15000
 #define MEND_FIRST_US 20000
+#define MEND_RESTORE_US 26000
 #define MEND_BLOCKS 16
 // Fill partly used blocks first, or the repair has to replace them.
 #define PARTIAL_AFTER_US 2500
@@ -91,6 +91,10 @@ static long mend_us; // what remains until the repair
 static void arm_mend(long us, long more) {
     mend_us = more;
     mending = !timer_settime(boot_timer, 0, &(struct itimerspec){.it_value = {0, us * 1000}}, NULL);
+}
+
+static int copied_snapshot(const struct machine *m) {
+    return m->origin >= 0 && !m->template_base;
 }
 
 static void mend_ram(struct machine *m) {
@@ -109,7 +113,11 @@ static void mend_ram(struct machine *m) {
             if (!present || present == 512) continue;
             if (!budget-- || bb_interrupted()) return;
             uint8_t *p = m->ram + off + at;
-            if (madvise(p, block, MADV_HUGEPAGE) || madvise(p, block, MADV_COLLAPSE)) continue;
+            // A copied snapshot already has translations for its saved pages.
+            // Replacing them can invalidate the entire guest's translations.
+            if (copied_snapshot(m)) {
+                if (madvise(p, block, MADV_POPULATE_WRITE)) continue;
+            } else if (madvise(p, block, MADV_HUGEPAGE) || madvise(p, block, MADV_COLLAPSE)) continue;
             size_t gpa = off + at;
             bb_prefetch(m, 0, gpa < LOW_RAM ? gpa : gpa + BB_HIGH_RAM - LOW_RAM, block);
         }
@@ -407,7 +415,7 @@ void bb_sampler_begin(struct machine *m, int program, int starts, int quick) {
         if (first) bb_note_growth(m);
         else if (fault_count() != faults) bb_follow_growth(m);
         faults = fault_count();
-        if (first) arm_mend(MEND_FIRST_US, 0);
+        if (first) arm_mend(copied_snapshot(m) ? MEND_RESTORE_US : MEND_FIRST_US, 0);
         else if (m->partial) arm_mend(PARTIAL_AFTER_US, MEND_AFTER_US - PARTIAL_AFTER_US);
         else arm_mend(MEND_AFTER_US, 0);
     }
