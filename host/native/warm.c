@@ -85,8 +85,11 @@ void bb_sampler_end(struct machine *m) {
 #define MEND_FIRST_US 20000
 #define MEND_RESTORE_US 26000
 #define MEND_BLOCKS 16
-// Fill partly used blocks first, or the repair has to replace them.
-#define PARTIAL_AFTER_US 2500
+// Fill partly used blocks before the repair if the guest needs new pages.
+// Even reading a small file can take several ms on a nested host.
+#define PARTIAL_AFTER_US 5000
+#define PARTIAL_FAULTS 8
+static uint64_t mend_faults;
 static long mend_us; // what remains until the repair
 static void arm_mend(long us, long more) {
     mend_us = more;
@@ -354,7 +357,7 @@ static void fill_ram(struct machine *m) {
 void bb_sampler_tick(struct machine *m) {
     boot_tick = 0;
     if (mending && mend_us) {
-        bb_fill_halves(m);
+        if (fault_count() - mend_faults >= PARTIAL_FAULTS) bb_fill_halves(m);
         arm_mend(mend_us, 0);
         return;
     }
@@ -410,11 +413,10 @@ void bb_sampler_begin(struct machine *m, int program, int starts, int quick) {
     if (first) m->torn = 1;
     if (m->torn && m->prefetch && boot_timer_ok && m->base < 0 &&
         m->size <= 4096ull * MIB && !m->code_end && undisturbed && !quick) {
-        static uint64_t faults;
         // Without a fault since then, the guest has not touched a new page.
         if (first) bb_note_growth(m);
-        else if (fault_count() != faults) bb_follow_growth(m);
-        faults = fault_count();
+        else if (fault_count() != mend_faults) bb_follow_growth(m);
+        mend_faults = fault_count();
         if (first) arm_mend(copied_snapshot(m) ? MEND_RESTORE_US : MEND_FIRST_US, 0);
         else if (m->partial) arm_mend(PARTIAL_AFTER_US, MEND_AFTER_US - PARTIAL_AFTER_US);
         else arm_mend(MEND_AFTER_US, 0);

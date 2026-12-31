@@ -30,7 +30,7 @@ The first launch of an image boots a kernel and stores the state right after it.
 
 The cache is in `state/.boot.*`. It is used for images with one disk and up to 512 MiB of memory. A changed kernel, guest or image replaces it, and you can delete it at any time. Partly used memory is prepared in small steps as later commands need it.
 
-The first boot runs `cat`, `sed`, `grep` and `ls` once, so they are already in memory. In Ubuntu, a first loop of five small commands then takes about 19 ms instead of 27, and an idle VM uses 2 MiB more. If an image contains `node` or `python3`, the first boot also starts it once, so its files are already in memory. The first `node -e` then takes about 170 ms instead of 490, and the first `python3 -c` 105 instead of 235. In exchange, an idle Node VM uses about 71 MiB instead of 18, and saving it takes longer.
+The first boot runs `cat`, `sed`, `grep` and `ls` once, so they are already in memory. Loading these tools costs about 2 MiB in an idle Ubuntu VM. The [first coding loop](status.md#first-coding-loop) still needs new pages, so it takes longer than repeating the same commands. If an image contains `node` or `python3`, the first boot also starts it once, so its files are already in memory. The first `node -e` then takes about 170 ms instead of 490, and the first `python3 -c` 105 instead of 235. In exchange, an idle Node VM uses about 71 MiB instead of 18, and saving it takes longer.
 
 | `boot` | Command line | Effect |
 | --- | --- | --- |
