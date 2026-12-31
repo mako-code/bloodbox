@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <poll.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
@@ -14,6 +15,12 @@
 static int channel = -1;
 static int imported = -1;
 static int seed_ram;
+static int awaited; // the source VM is still writing the template
+
+static int sealed(int fd) {
+    int seals = fcntl(fd, F_GET_SEALS);
+    return seals >= 0 && (seals & SEALS) == SEALS;
+}
 
 static int provided(const char *key) {
     const char *s = getenv(key);
@@ -49,14 +56,13 @@ int bb_channel(int *seed) {
             st.st_size < RAM_OFFSET) return -2;
         imported = file;
     } else if (imported >= 0) {
-        int seals = fcntl(imported, F_GET_SEALS);
-        if (seals < 0 || (seals & SEALS) != SEALS) return -2;
+        awaited = getenv("BLOODBOX_TEMPLATE_WAIT") != NULL;
+        if (awaited ? channel < 0 : !sealed(imported)) return -2;
     }
     int plan = provided("BLOODBOX_PLAN_FD");
     if (plan == -2) return -2;
     if (plan >= 0) {
-        int seals = fcntl(plan, F_GET_SEALS);
-        if (seals < 0 || (seals & SEALS) != SEALS || getenv("BLOODBOX_TRACE") ||
+        if (awaited || !sealed(plan) || getenv("BLOODBOX_TRACE") ||
             bb_import_plan(plan, imported)) return -2;
         // close_ambient drops the descriptor before confinement.
     }
@@ -83,11 +89,39 @@ int bb_take_seed_ram(void) {
     return fd;
 }
 
-// A controller-supplied template applies to the initial boot only.
+// One byte without a descriptor says that the template is complete. The end of
+// the channel means that it never will be.
+static int await_template(void) {
+    struct pollfd wait[2] = {{.fd = channel, .events = POLLIN}, {.fd = -1}};
+    while (poll(wait, 2, -1) < 0)
+        if (errno != EINTR) return -1;
+    char ready;
+    struct iovec vec = {&ready, 1};
+    struct msghdr msg = {.msg_iov = &vec, .msg_iovlen = 1};
+    ssize_t n = recvmsg(channel, &msg, MSG_CMSG_CLOEXEC | MSG_DONTWAIT);
+    return n == 1 && ready == 'S' && !(msg.msg_flags & (MSG_CTRUNC | MSG_TRUNC)) &&
+        sealed(imported) ? 0 : -1;
+}
+
+// A controller-supplied template applies to the initial boot only. Returns -1
+// without one. A lost template stays an error, -2, because a start without it
+// would be a fresh VM.
 int bb_take_template(void) {
+    if (awaited && await_template()) {
+        close(imported);
+        imported = -2;
+    }
+    awaited = 0;
     int fd = imported;
-    imported = -1;
+    if (fd >= 0) imported = -1;
     return fd;
+}
+
+// Offer the same template to the next start as well.
+int bb_keep_template(int fd) {
+    int copy = fcntl(fd, F_DUPFD_CLOEXEC, 3);
+    imported = copy < 0 ? -2 : copy;
+    return copy < 0 ? -1 : 0;
 }
 
 // A source descriptor must already be immutable. A destination must be
@@ -130,10 +164,10 @@ int bb_seal(int fd) {
     return fcntl(fd, F_ADD_SEALS, SEALS);
 }
 
-int bb_export(struct machine *m, const struct training *opt) {
+int bb_export(struct machine *m, const struct training *opt, int layered) {
     int fd = bb_received_file('T', 0, NULL);
     if (fd < 0) return -1;
-    int rc = m ? bb_save_template(m, fd, opt) : -1;
+    int rc = m ? bb_save_template(m, fd, opt, layered) : -1;
     if (!rc) rc = bb_seal(fd);
     close(fd);
     return rc;

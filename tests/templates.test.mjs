@@ -62,7 +62,7 @@ test("a write issued after fork stays in the source while the child boots", asyn
   } finally { await vm.close() }
 })
 
-test("a fork that fails leaves no process and no VM", {skip:linux || !native}, async () => {
+test("a fork that fails leaves no process and no VM", {skip:!native}, async () => {
   const vm = await Box.open("alpine", {checkpoints:true})
   const child = vm.fork()
   await new Promise(resolve => setImmediate(resolve))

@@ -296,7 +296,7 @@ int bb_build_profile(struct machine *m, const char *path, const struct training 
         if (trial < 0) return -1;
         if (unlink(unique)) { close(trial); return -1; }
     }
-    int rc = bb_save_template(m, trial, opt);
+    int rc = bb_save_template(m, trial, opt, 0);
     struct pattern plan;
     if (!rc) rc = read_pattern(m->size, trial, HINT_OFFSET, &plan, 0);
     close(trial);

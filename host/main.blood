@@ -44,6 +44,7 @@ struct Request {
     precise: bool = true
     durable: bool = true
     incremental: bool = true
+    layered: bool = false
     track_changes: bool = false
     publish: str = ""
     target_mib: Option<u64> = .None
@@ -704,9 +705,11 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env, std.sys.Fs
     }
     vm.mitigations = guard == "auto"
     vm.lean = policy == "lean"
-    vm.warm_boot = policy != "cold" && args[0] != "doctor" && !vm.system && !vm.docker && !vm.debug &&
+    let saved_boot = policy != "cold" && args[0] != "doctor" && !vm.system && !vm.docker && !vm.debug &&
         vm.kernel.is_empty() && vm.volume.is_empty() && !has_peers(vm) && vm.memory <= 512 &&
-        (std.sys.Env.var("BLOODBOX_PREFETCH") ?? "1") != "0" &&
+        (std.sys.Env.var("BLOODBOX_PREFETCH") ?? "1") != "0"
+    vm.forked = saved_boot && !(std.sys.Env.var("BLOODBOX_TEMPLATE_WAIT") ?? "").is_empty()
+    vm.warm_boot = saved_boot &&
         (std.sys.Env.var("BLOODBOX_SEED_RAM_FD") ?? "").is_empty() &&
         (std.sys.Env.var("BLOODBOX_TEMPLATE_FD") ?? "").is_empty() &&
         (std.sys.Env.var("BLOODBOX_TEMPLATE_FILE_FD") ?? "").is_empty()

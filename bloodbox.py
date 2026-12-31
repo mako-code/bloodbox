@@ -302,6 +302,8 @@ class Box:
                          or volume is not None or link is not None):
             raise ValueError("remember requires a new Linux agent VM without a snapshot, disk or link")
         self.remember = remember
+        # Forks can refer to the saved boot state that this VM started from.
+        self._saved_boot = boot == mitigations == "auto"
         self._lock = threading.RLock()
         self._attempt_active = False
         self._managed_points = []
@@ -413,6 +415,8 @@ class Box:
             descriptors.append(seed_fd)
             key = "BLOODBOX_TEMPLATE_FILE_FD" if storage == "file" else "BLOODBOX_TEMPLATE_FD"
             env[key] = str(seed_fd)
+            if storage == "pending":
+                env["BLOODBOX_TEMPLATE_WAIT"] = "1"
             if _trace is not None:
                 env["BLOODBOX_TRACE"] = "precise" if _trace else "coarse"
             if _plan is not None:
@@ -1670,8 +1674,43 @@ class Box:
                         child.close()
                     raise
             return child
+        if storage in (None, "memory") and self._channel is not None:
+            return self._fork_early()
         with self.template(storage=storage) as seed:
             return seed.branch()
+
+    def _fork_early(self):
+        """The branch starts while the source is still writing the template."""
+        child = self._start_fork()
+        try:
+            child._channel.send(b"S")
+            child.checked("info")
+            return child
+        except BaseException as error:
+            child._kill()
+            if not self._saved_boot or not isinstance(error, (OSError, RuntimeError)):
+                raise
+        # The boot state of the image was replaced in this moment.
+        with self.template() as seed:
+            return seed.branch()
+
+    def _start_fork(self):
+        with self._lock:
+            if self._probing:
+                raise ValueError("template cannot publish state during a pool probe")
+            fd = _memfd("template")
+            with self._template_handle(fd, "pending") as seed:
+                child = seed._branch()
+                try:
+                    self._send_fd_locked(fd, b"T", "template", layered=self._saved_boot)
+                except BaseException:
+                    child._kill()
+                    raise
+                return child
+
+    def _kill(self):
+        self.process.kill()
+        self.close()
 
     @property
     def closed(self):
@@ -1832,6 +1871,8 @@ class Template:
                             volume=self.volume, allow_hosts=self.allow_hosts, observe=self.observe, ram_readahead=self.ram_readahead,
                             restore="shared" if reuse and self.restore_policy == "auto" else self.restore_policy,
                             burst_us=0 if trace is not None else self.burst_us, **options)
+        if self.storage == "pending":
+            return child # the caller completes the template
         try:
             # Confirm successful creation without resuming processes in a
             # captured terminal. System guests receive a VMGenID interrupt.

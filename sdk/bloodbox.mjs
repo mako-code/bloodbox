@@ -190,11 +190,14 @@ function scoped(limits) {
 
 // Capture configuration only. A long-lived template must not retain
 // the source controller, any pending requests or its process handles.
-function opener(Controller, image, options) {
+function branching(image, options) {
   const config = mac ? {checkpoints:true, docker:options.docker} : {...options, snapshot:undefined, seedable:false, remember:false}
   const first = config[systemGuest] ? config.volume : image
-  return seed => Controller.open(first, {...config, burstUs:seed.trace === undefined ? config.burstUs : 0,
-                                          [inherited]:seed})
+  return seed => [first, {...config, burstUs:seed.trace === undefined ? config.burstUs : 0, [inherited]:seed}]
+}
+function opener(Controller, image, options) {
+  const branch = branching(image, options)
+  return seed => Controller.open(...branch(seed))
 }
 
 function frame(op, fields, shared = false) {
@@ -846,6 +849,23 @@ class Controller {
   }
   async fork(options = {}) {
     if (this.#lease) return this.#worker().fork(options)
+    if (!mac && !Object.keys(options).length && !this.#options.volume && this.#templates.available) {
+      // Forks can refer to the saved boot state that this VM started from.
+      const {boot = "auto", mitigations = "auto"} = this.#options, layered = boot === "auto" && mitigations === "auto"
+      const branch = branching(this.image, this.#options)
+      const child = await this[exclusive](call => this.#templates.fork(
+        async (op, fields) => result(op, await call(op, fields)),
+        seed => new this.constructor(...branch(seed)), layered))
+      try {
+        child.#templates.ready()
+        await child.info()
+        return child
+      } catch (error) {
+        await child.abort(error)
+        if (!layered) throw error
+        // The boot state of the image was replaced in this moment.
+      }
+    }
     if (!mac || Object.keys(options).length) {
       const seed = await this.template(options)
       try { return await seed.branch() }

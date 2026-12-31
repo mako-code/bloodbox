@@ -111,6 +111,7 @@ static void destroy(struct machine *m) {
     if (m->vm >= 0) close(m->vm);
     if (m->base >= 0) close(m->base);
     if (m->origin >= 0) close(m->origin);
+    if (m->boot >= 0) close(m->boot);
     if (m->seed_ram) close(m->seed_ram);
     bb_volume_close(m);
     if (m->ram && m->ram != MAP_FAILED) munmap(m->ram, m->size);
@@ -125,6 +126,7 @@ static void destroy(struct machine *m) {
     free(m->dirty);
     free(m->private_blocks);
     free(m->extents);
+    free(m->layer);
     free(m->extra_cpu);
     free(m->system_cmd);
     free(m);
@@ -611,17 +613,18 @@ static uint8_t *map_disk(const char *path, uint64_t bytes, struct bb_file_id *id
 // instead of sharing them when that is only a few MiB. Larger guests, disks
 // and trained working sets keep file-backed copy-on-write. A short trained
 // list is both faster and smaller than a complete copy.
-#define EAGER_LIMIT LATE_MINIMUM
 // Without huge pages the copy costs more, and new memory faults in slowly
 // either way. It pays off for a guest that has only run a shell.
 #define SCARCE_EAGER_LIMIT (20 * MIB)
 // A saved boot of the same kernel, image and shape replaces a cold boot.
-// It must end up as an ordinary fresh machine or not be used at all.
+// It must end up as an ordinary fresh machine or not be used at all. A fork
+// can start in the same way and then add what its source changed.
+enum { FRESH = 1, FORK };
 static int pristine;
 // Increase the recipe when a boot state should contain something else. Launches
 // then replace the states of earlier versions.
 #define BOOT_RECIPE 1
-void bb_pristine(int enabled) { pristine = enabled; }
+void bb_pristine(int kind) { pristine = kind; }
 
 // The largest checkpoint to copy while a command runs. Every copy is private
 // memory, so one VM may take at most an eighth of the free huge pages once it
@@ -635,7 +638,7 @@ static size_t late_limit(unsigned long needed) {
 
 static int eager_restore(struct machine *m, const char *profile) {
     size_t data;
-    if (pristine) return bb_checkpoint_data(m->base, m->size, EAGER_LIMIT, NULL) != SIZE_MAX;
+    if (pristine) return bb_checkpoint_data(m->base, m->size, BB_EAGER_LIMIT, NULL) != SIZE_MAX;
     if (m->base < 0 || m->system || m->drive_count || m->tracing || bb_planned()) return 0;
     const char *opt = getenv("BLOODBOX_RESTORE"), *prefetch = getenv("BLOODBOX_PREFETCH");
     if (opt && !strcmp(opt, "shared")) return 0;
@@ -643,7 +646,7 @@ static int eager_restore(struct machine *m, const char *profile) {
     if (!forced && ((prefetch && !strcmp(prefetch, "0")) || bb_trained(m, m->side ? "" : profile))) return 0;
     unsigned long needed = 16 + m->size / (128 * MIB);
     int scarce = page_policy < 0 || (!page_policy && huge_frames < needed);
-    size_t limit = scarce ? SCARCE_EAGER_LIMIT : EAGER_LIMIT;
+    size_t limit = scarce ? SCARCE_EAGER_LIMIT : BB_EAGER_LIMIT;
     // Decide about a larger copy when a command turns out to take long.
     size_t late = forced || scarce ? 0 : late_limit(needed);
     m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
@@ -678,7 +681,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
             != strlen(kernel))) return -1;
     struct machine *m = calloc(1, sizeof *m);
     if (!m) return -1;
-    m->vm = m->base = m->origin = -1;
+    m->vm = m->base = m->origin = m->boot = -1;
     m->count = count;
     m->engine = engine;
     m->system = system;
@@ -722,7 +725,8 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         m->project = map_disk(project, project_len, &m->files.project, 0);
         if (m->project == MAP_FAILED) goto fail;
     }
-    m->base = bb_take_template();
+    if (pristine != FORK) m->base = bb_take_template();
+    if (m->base < -1) goto fail;
     m->seed_ram = bb_take_seed_ram();
     if (m->seed_ram && (m->base >= 0 || *snap || system || *volume || m->side)) goto fail;
     m->template_base = m->base >= 0;
@@ -759,10 +763,21 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
     if (m->origin >= 0) {
         uint64_t mapped = bb_microseconds();
         if (bb_copy_origin(m)) { rc = -4; goto fail; }
+        if (pristine == FORK) {
+            // Without its template the next start would be a fresh VM. Keep it
+            // until this one has succeeded.
+            int fd = bb_take_template();
+            if (fd < 0 || bb_keep_template(fd)) { close(fd); goto fail; }
+            m->template_base = 1;
+            if (!bb_layered(fd)) { close(fd); rc = -4; goto fail; }
+            if (bb_add_layer(m, fd)) { rc = -4; goto fail; }
+        }
+        if (bb_load_origin(m)) { rc = -4; goto fail; }
+        if (pristine == FORK) close(bb_take_template());
         m->setup_us = mapped - begin;
         m->hint_us = bb_microseconds() - mapped;
-        if (pristine) {
-            close(m->origin);
+        if (pristine == FRESH) {
+            m->boot = m->origin;
             m->origin = -1;
         } else if (m->extents) {
             m->owned = 1;
@@ -851,13 +866,15 @@ int bb_cache_boot(const char *path, int lean) {
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }
     for (size_t i = 0; i < pages; i++) used += map[i] != 0;
     free(map);
-    if (used > EAGER_LIMIT / 4096) return lean ? -1 : -3;
+    if (used > BB_EAGER_LIMIT / 4096) return lean ? -1 : -3;
     const struct training none = {0};
     (void)unlink(path);
     m->recipe = BOOT_RECIPE;
     int rc = bb_save(m, path, &none, 0, "", 0);
     m->recipe = 0;
-    return rc < 0 ? -1 : 0;
+    if (rc < 0) return -1;
+    m->boot = bb_open_file(path);
+    return 0;
 }
 
 // Profile an explicitly requested command on a disposable, private restore.
@@ -872,7 +889,7 @@ int bb_train(struct machine *source, int fd, const struct training *opt) {
     struct machine *trial = calloc(1, sizeof *trial);
     if (!trial) return -1;
     trial->vm = -1;
-    trial->origin = -1;
+    trial->origin = trial->boot = -1;
     trial->base = fcntl(fd, F_DUPFD_CLOEXEC, 3);
     trial->training = trial->reseed = 1;
     trial->size = source->size;
@@ -934,10 +951,10 @@ int bb_snapshot(const char *path, const uint8_t *command, size_t length, uint32_
                 const char *published, int track) {
     const struct training opt = {command, length, timeout, durable, op, precise};
     if (!*path) {
-        if (finish_io()) return bb_export(NULL, &opt);
+        if (finish_io()) return bb_export(NULL, &opt, 0);
         if (!length) find_free_pages();
         // The report ran the guest once more.
-        return bb_export(finish_io() ? NULL : active, &opt);
+        return bb_export(finish_io() ? NULL : active, &opt, incremental);
     }
     if (finish_io()) return -1;
     return bb_save(active, path, &opt, incremental, published, track);

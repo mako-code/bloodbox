@@ -11,7 +11,7 @@ Package {
                         "native/prefetch.c", "native/volume.c", "native/rpc.c", "native/virtio.c",
                         "native/memory.c", "native/reclaim.c", "native/prepare.c", "native/warm.c", "native/console.c", "native/hvc.c", "native/link.c", "native/acpi.c",
                         "native/balloon.c", "native/clock.c", "native/stats.c", "native/port.c",
-                        "native/helpers.c"]
+                        "native/helpers.c", "native/layer.c"]
             libs: ["seccomp", "pthread"]
         }
     }

@@ -1,6 +1,6 @@
 // The optional Node-API bridge supports shared RPC and descriptor transfer.
 // Linux file templates and pipe control need only built-in modules.
-import { closeSync, constants, existsSync, fchmodSync, fstatSync, openSync, unlinkSync } from "node:fs"
+import { closeSync, constants, existsSync, fchmodSync, fstatSync, openSync, unlinkSync, writeSync } from "node:fs"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 import { randomBytes } from "node:crypto"
@@ -179,6 +179,7 @@ export class TemplateChannel {
       if (seed && !mac) {
         env[seed.storage === "file" ? "BLOODBOX_TEMPLATE_FILE_FD" : "BLOODBOX_TEMPLATE_FD"] =
           String(pass(seed.files[0]))
+        if (seed.storage === "pending") env.BLOODBOX_TEMPLATE_WAIT = "1"
         if (seed.trace !== undefined) {
           if (options.prefetch === false) throw new Error("Training requires prefetch")
           env.BLOODBOX_TRACE = seed.trace ? "precise" : "coarse"
@@ -198,6 +199,8 @@ export class TemplateChannel {
   discardSeed() { release(this.#seed) }
   // To a macOS controller that was launched before its template existed.
   give(files) { bridge.give(this.#socket[0], ...files) }
+  // To a Linux controller that inherited a template which is now complete.
+  ready() { writeSync(this.#socket[0], "S") }
   prepareInput(data, limit) {
     if (!this.available || !bridge?.input) throw new Error("Bulk transfers require Linux and make node-templates")
     if (data instanceof Artifact) {
@@ -272,6 +275,22 @@ export class TemplateChannel {
     const files = this.#seed
     this.#seed = []
     return new Template(token, files, "memory", open)
+  }
+
+  // Start a branch on an empty template and fill it at the same time.
+  async fork(send, start, layered) {
+    const files = bridge.memory()
+    let child
+    try {
+      child = start({files, storage:"pending"})
+      bridge.offer(this.#socket[0], files[0])
+      await send("template", {layered})
+      if (!bridge.sealed(files[0])) throw new Error("Unsealed memory template")
+      return child
+    } catch (error) {
+      await child?.abort(error)
+      throw error
+    } finally { release(files) }
   }
 
   async capture(send, open, options, system, hasVolume, capabilities) {
