@@ -104,9 +104,9 @@ These runs were made before the last fixes of this change. Single Alpine and Nod
 
 ### New memory without huge pages
 
-A busy host can run out of free 2 MiB pages. Each new 4 KiB page of a guest then costs a fault, up to 0.1 ms on a nested host. The next version after v0.1.8 [prepares new memory in bulk](design.md) while a command fills it. These are milliseconds from 31 December 2026 on the same nested host, with v0.1.8 and a development build alternating, small pages forced and 512 MiB of guest RAM. Each value is the mean of the medians of two series with 3 VMs per build. Other work was running on the host. Treat them as development measurements.
+A busy host can run out of free 2 MiB pages. Each new 4 KiB page of a guest then costs a fault, up to 0.1 ms on a nested host. Starting with v0.1.9, the VMM [prepares new memory in bulk](design.md) while a command fills it. These are milliseconds from 31 December 2026 on the same nested host, with v0.1.8 and a development build alternating, small pages forced and 512 MiB of guest RAM. Each value is the mean of the medians of two series with 3 VMs per build. Other work was running on the host. Treat them as development measurements.
 
-| Second command in a new VM | v0.1.8 | Development build |
+| Second command in a new VM | v0.1.8 | v0.1.9 development build |
 | --- | ---: | ---: |
 | `apk --version` | 148 | 74 |
 | `npm --version` | 1,237 | 626 |
