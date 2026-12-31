@@ -54,9 +54,9 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Durable snapshots
 
-The development build [reuses unchanged pages from the saved boot state](design.md#copy-on-write-checkpoints). These are median milliseconds on the same nested Linux host on 31 December 2026. Every save waited for the file and directory to reach disk. The two builds used the same boot file and alternated which ran first in 32 pairs of new 64 MiB VMs per image. Each VM changed a one-line file before each save. Restore includes opening the first snapshot and checking the file.
+Starting with v0.1.11, Bloodbox [reuses unchanged pages from the saved boot state](design.md#copy-on-write-checkpoints). We measured the development build before the compiler update, so both versions used Blood 0.0.28. These are median milliseconds on the same nested Linux host on 31 December 2026. Every save waited for the file and directory to reach disk. The two builds used the same boot file and alternated which ran first in 32 pairs of new 64 MiB VMs per image. Each VM changed a one-line file before each save. Restore includes opening the first snapshot and checking the file.
 
-| Operation | Alpine v0.1.10 | Alpine development | Ubuntu v0.1.10 | Ubuntu development |
+| Operation | Alpine v0.1.10 | Alpine v0.1.11 dev | Ubuntu v0.1.10 | Ubuntu v0.1.11 dev |
 | --- | ---: | ---: | ---: | ---: |
 | First save | 34.0 | 34.9 | 50.0 | 32.6 |
 | Second save | 40.8 | 27.2 | 47.0 | 30.4 |
@@ -67,7 +67,7 @@ The third save was faster in all 32 pairs on both images. In v0.1.10 it could re
 
 For a larger change, each of 12 new 128 MiB VMs per build and image wrote 40,000,000 random bytes to a file, verified the length and saved three times without further edits. The builds alternated in groups of three.
 
-| Save after the 40 MB write | Alpine v0.1.10 | Alpine development | Ubuntu v0.1.10 | Ubuntu development |
+| Save after the 40 MB write | Alpine v0.1.10 | Alpine v0.1.11 dev | Ubuntu v0.1.10 | Ubuntu v0.1.11 dev |
 | --- | ---: | ---: | ---: | ---: |
 | First | 56.3 | 60.1 | 65.2 | 68.1 |
 | Second | 35.1 | 24.8 | 33.5 | 27.9 |
