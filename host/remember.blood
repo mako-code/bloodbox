@@ -1,0 +1,201 @@
+namespace bloodbox
+
+// Results of slow commands, kept across VMs. The controller hashes the shape
+// of a fresh VM and then every request that can change it. A marked command
+// that comes up again after the same history loads the saved VM and returns the
+// saved reply. The clock, the network and random numbers are not part of the
+// history, so the client has to ask for this, per VM and per command.
+// Any file error after the start means that there is no saved result. The
+// command then simply runs.
+
+const REMEMBER_AFTER_US: u64 = 1000000 // saving and loading cost a good part of a second
+const ORPHAN_AFTER_NS: i64 = 600000000000
+
+@derive(std.Json)
+struct Remembered {
+    boot: str    // of the host. The files are not synced, so a crash can tear them.
+    nonce: str   // names the snapshot. Writing the record, which is atomic, publishes both.
+    bytes: u64
+    reply: Reply
+}
+
+@derive(Copy)
+enum Effect { Harmless, Repeatable, Unknown }
+
+// What a request does to the history. Anything not listed ends it: input that
+// is not part of the request, live streams and processes, and other states.
+fn effect(op: str) -> Effect {
+    match op {
+        "exec" | "write" | "edit" | "patch" | "apply" | "exec_many" | "run_steps" |
+        "shell" | "python" | "javascript" | "cell_close" => .Repeatable,
+        "read" | "read_many" | "readlink" | "original" | "original_link" | "find" | "search" |
+        "changes" | "info" | "metrics" | "ping" | "trial" | "get" | "jobs" | "processes" | "connections" |
+        "snapshot" | "stage" | "delete" | "template" | "mark" | "unmark" | "savepoint" | "release" |
+        "pause" | "resume" | "prefetch_memory" | "prepare_writes" | "populate_memory" | "trim" => .Harmless,
+        _ => .Unknown
+    }
+}
+
+fn link_history(history: [u8], bytes: [u8]) -> Vec<u8> {
+    let h = std.hash.Blake3.new()
+    h.update(history)
+    h.update(bytes)
+    let next: Vec<u8> = []
+    next.push_bytes(h.finish())
+    next
+}
+
+fn forget_history(mut vm: Session) { vm.history.clear() }
+
+fn follow(mut vm: Session, req: Request) {
+    if vm.history.is_empty() { return }
+    match effect(req.op) {
+        .Harmless => {},
+        .Repeatable => { vm.history = link_history(vm.history, std.json.encode(req)) },
+        .Unknown => forget_history(mut vm)
+    }
+}
+
+// A raw frame carries the operation and all of its input.
+fn follow_frame(mut vm: Session, op: str, frame: [u8]) {
+    if vm.history.is_empty() { return }
+    match effect(op) {
+        .Harmless => {},
+        .Repeatable => { vm.history = link_history(vm.history, frame) },
+        .Unknown => forget_history(mut vm)
+    }
+}
+
+fn step_path(key: str) -> str { "state/.step.$key" }
+
+fn read_record(path: str) -> Option<Remembered> needs { std.sys.Fs } {
+    let read: Option<str> = try std.sys.Fs.read_text(path)
+    let text = read ?? return .None
+    try std.json.decode<Remembered>(text)
+}
+
+fn publish(key: str, entry: Remembered) -> bool needs { std.sys.Fs } {
+    (try std.sys.Fs.write(step_path(key), std.bytes.of_str(std.json.encode(entry)))).is_ok()
+}
+
+fn recall(mut vm: Session, key: str) -> Option<Reply> needs { Kvm, std.sys.Fs } {
+    let entry = read_record(step_path(key)) ?? return .None
+    if entry.boot != vm.host_boot { return .None }
+    // A changed image or kernel makes the snapshot unusable, and the running
+    // VM continues. A new result then replaces this one.
+    if !start_from_path(mut vm, "${step_path(key)}.${entry.nonce}.bb", 0).ok { return .None }
+    let _ = publish(key, entry) // its age decides what to remove first
+    let reply = entry.reply
+    reply.remembered = .Some(true)
+    .Some(reply)
+}
+
+fn keep(mut vm: Session, key: str, reply: Reply) needs { Kvm, std.sys.Fs, std.sys.Random } {
+    if vm.remember_room == 0 { return }
+    let random = (try std.sys.Random.bytes(8)).ok() ?? return
+    let nonce = std.enc.hex_str(random)
+    let path = "${step_path(key)}.$nonce.bb"
+    let code = provide { std.mem.Arena } {
+        Kvm.checkpoint(std.ffi.CStr.from_str(path) ?? c"", "", 1000, 0, 1, 0, 1, c"", 0)
+    }
+    if code < 0 { return }
+    let bytes = provide { std.mem.Arena } { Kvm.stored_bytes(std.ffi.CStr.from_str(path) ?? c"") }
+    vm.remember_room = if bytes < vm.remember_room { vm.remember_room - bytes } else { 0 }
+    let entry = Remembered { boot: vm.host_boot.clone(), nonce: move nonce, bytes: bytes, reply: reply.clone() }
+    if !publish(key, entry) { discard(path) }
+}
+
+fn remembered(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs { Kvm, std.sys.Fs, std.sys.Random } {
+    if req.op != "exec" { return problem("remember applies to exec") }
+    if vm.host_boot.is_empty() { return problem("open the VM with remember to keep results") }
+    // Loading replaces the VM and every mark in it.
+    let usable = vm.running && !vm.paused && !vm.history.is_empty() && Kvm.marked() == 0 &&
+        Kvm.savepoint_depth() == 0 && Kvm.terminal() == 0
+    follow(mut vm, req)
+    let key = std.enc.hex_str(vm.history)
+    if usable {
+        if recall(mut vm, key) is .Some(reply) { return reply }
+    }
+    let start = std.perf.now_ns()
+    let reply = dispatch(mut vm, req, mut buffer)
+    let spent = (std.perf.now_ns() - start) / 1000
+    settle(mut vm, req.op, reply)
+    if usable && reply.ok && !vm.history.is_empty() && spent >= REMEMBER_AFTER_US { keep(mut vm, key, reply) }
+    reply.remembered = .Some(false)
+    reply
+}
+
+// A command that ran out of time stopped at an arbitrary point. A failed group
+// does not tell whether that happened to one of its parts.
+fn settle(mut vm: Session, op: str, reply: Reply) {
+    if reply.timed_out || !vm.running || (!reply.ok && (op == "exec_many" || op == "run_steps" || op == "patch" || op == "apply")) {
+        forget_history(mut vm)
+    }
+}
+
+// Runs before the sandbox closes, which later hides the directory listing.
+fn open_history(mut vm: Session, shape: str, limit_mib: u64) needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError, std.Malformed } {
+    let boot = std.sys.Fs.read_text("/proc/sys/kernel/random/boot_id")?
+    vm.host_boot = boot.trim().clone()
+    vm.remember_room = limit_mib * 1048576
+    vm.history = link_history("bloodbox 1 ${vm.image} ${vm.memory} ${vm.cpus} ${vm.side} ${vm.kernel} ${vm.project} ${vm.mitigations}", shape)
+    prune(vm.host_boot, vm.remember_room)?
+}
+
+struct Kept { record: str, snapshot: str, bytes: u64, used: i64 }
+
+// Remove results of an earlier host boot, files without a record and then the
+// least recently used results until the rest fits.
+fn prune(boot: str, limit: u64) needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError } {
+    let names = std.sys.Fs.list("state")?
+    let kept: Vec<Kept> = []
+    let known = Set.new<str>()
+    for entry in names {
+        if !entry.name.starts_with(".step.") || entry.name.len() != 70 { continue }
+        let path = "state/${entry.name}"
+        // Another controller may have removed it by now.
+        let found = (try std.sys.Fs.stat(path)).ok() ?? continue
+        let used = found.modified.ns
+        if read_record(path) is .Some(found) {
+            if found.boot == boot {
+                let snapshot = "$path.${found.nonce}.bb"
+                let _ = known.insert(snapshot.clone())
+                kept.push(Kept { record: move path, snapshot: move snapshot, bytes: found.bytes, used: used })
+                continue
+            }
+        }
+        discard(path)
+    }
+    let now = std.time.wall_ns()
+    for entry in names {
+        if !entry.name.starts_with(".step.") || entry.name.len() == 70 { continue }
+        let path = "state/${entry.name}"
+        if known.contains(path) { continue }
+        // Another controller may be about to publish a young one.
+        let found = (try std.sys.Fs.stat(path)).ok() ?? continue
+        if now - found.modified.ns > ORPHAN_AFTER_NS { discard(path) }
+    }
+    std.sort.sort_by_key(mut kept, |k| 0 - k.used)
+    let total: u64 = 0
+    for k in kept {
+        total += k.bytes
+        if total > limit {
+            discard(k.record)
+            discard(k.snapshot)
+        }
+    }
+}
+
+fn discard(path: str) needs { std.sys.Fs } { let _ = (try std.sys.Fs.remove(path)).ok() }
+
+test "only known requests keep a history" {
+    let first = link_history("start", "a")
+    assert first.len() == 32
+    assert first == link_history("start", "a")
+    assert first != link_history("start", "b")
+    assert first != link_history("other", "a")
+    assert effect("exec") is .Repeatable
+    assert effect("read") is .Harmless
+    assert effect("put") is .Unknown
+    assert effect("rewind") is .Unknown
+}

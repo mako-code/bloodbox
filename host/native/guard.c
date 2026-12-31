@@ -262,7 +262,8 @@ int bb_guard(unsigned count, int kvm) {
     const int allowed[] = {
         SYS_read, SYS_write, SYS_writev, SYS_pread64, SYS_pwrite64,
         SYS_close, SYS_openat, SYS_newfstatat, SYS_fstat, SYS_fcntl, SYS_lseek,
-        SYS_ftruncate, SYS_fsync, SYS_fdatasync, SYS_renameat2, SYS_unlink,
+        SYS_ftruncate, SYS_fsync, SYS_fdatasync, SYS_renameat2,
+        SYS_renameat, SYS_unlink,
         SYS_mmap, SYS_munmap, SYS_mprotect, SYS_mremap, SYS_madvise,
         SYS_mincore, SYS_brk, SYS_getrandom, SYS_clock_gettime, SYS_timer_settime,
         SYS_rt_sigreturn, SYS_rt_sigprocmask, SYS_futex, SYS_getpid,
@@ -275,6 +276,12 @@ int bb_guard(unsigned count, int kvm) {
             SCMP_A0(SCMP_CMP_EQ, getpid()), SCMP_A2(SCMP_CMP_EQ, SIGUSR1))) return -1;
     for (size_t i = 0; i < sizeof allowed / sizeof allowed[0]; i++)
         if (seccomp_rule_add(filter, SCMP_ACT_ALLOW, allowed[i], 0)) return -1;
+    // Blood's atomic file writes. They never remove a directory, and a file
+    // that replaces another one stays private.
+    if (seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_unlinkat, 1,
+            SCMP_A2(SCMP_CMP_EQ, 0)) ||
+        seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_fchmod, 1,
+            SCMP_A1(SCMP_CMP_EQ, 0600))) return -1;
     if (seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_poll, 1,
             SCMP_A1(SCMP_CMP_EQ, 2))) return -1;
     if (channel >= 0 && seccomp_rule_add(filter, SCMP_ACT_ALLOW, SYS_recvmsg, 2,

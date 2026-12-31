@@ -121,7 +121,7 @@ class Documentation(unittest.TestCase):
             for lineno, source in examples(doc, "python"):
                 with self.subTest(doc=doc, lineno=lineno):
                     if doc == "docs/machines.md" or "Volume.create(" in source or any(
-                            '"' + name + '"' in source for name in ("python", "typescript")):
+                            '"' + name + '"' in source for name in ("node", "python", "typescript")):
                         if not os.environ.get("BLOODBOX_TEST_LARGE"):
                             continue
                     disk = None

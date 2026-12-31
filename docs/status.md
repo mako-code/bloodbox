@@ -71,6 +71,18 @@ The next version also copies checkpoints with 256 MiB to 1 GiB of data while a c
 
 The VM then holds 375 MiB of private memory instead of 91.
 
+### Remembered commands
+
+A development build [kept the result](checkpoints.md#remember-slow-commands) of two commands in a Node VM with 1 GiB: `npm install` of Vitest and TypeScript, then `npm test`. This is the first run and the median of three later VMs, in milliseconds, from 30 December 2026 on the same nested host.
+
+| Step | First VM | Later VMs |
+| --- | ---: | ---: |
+| `npm install` | 11,646 | 37 |
+| `npm test` | 4,730 | 32 |
+| Another `npm test`, not remembered | 1,430 | 2,161 |
+
+The first VM's times include saving 377 and 322 MiB. The next real command is slower in the later VMs. In a second test with 4 vCPUs it took about 0.6 s longer, once per VM. Copying all memory before the command (`restore="copy"`) did not help, and KVM handled fewer than 20 page faults during it. The rest of the delay is outside the VMM, probably in the outer hypervisor of this nested host. It has not been measured on bare metal.
+
 ### First command in a fork
 
 A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.

@@ -21,6 +21,8 @@ export type ImageOptions = {
   allowHosts?: readonly string[]
   /** Host limits for the VM process, in a systemd user scope: host CPUs and MiB. Linux only. */
   limits?: {cpus?: number, memory?: number}
+  /** Keep the results of slow commands for later VMs, up to a limit in MiB (true: 8192). Linux only. */
+  remember?: boolean | number
   ramReadahead?: boolean
   seedable?: boolean
   pageReporting?: boolean
@@ -127,6 +129,8 @@ export type Reply = {
   connected?: boolean
   console_full?: boolean
   timed_out?: boolean
+  /** Whether exec with remember:true returned a saved result. */
+  remembered?: boolean
   reflink?: boolean
   snapshot_method?: "backing" | "previous" | "full" | "tracked" | "kernel"
   tracking?: boolean
@@ -415,7 +419,8 @@ export class Box {
   trial(source: string, options: CellOptions & {language: "shell" | "python" | "javascript"}): Promise<Reply>
   trial(steps: ToolStep[], options: CellOptions & {language: "steps"; stop_on_error?: boolean}): Promise<Reply>
   cellClose(): Promise<Reply>
-  exec(command: string | string[], options?: CommandOptions): Promise<Reply>
+  /** remember: load the saved result of a slow command that ran after the same history. */
+  exec(command: string | string[], options?: CommandOptions & {remember?: boolean}): Promise<Reply>
   execBytes(command: string | string[], options?: Omit<CommandOptions,"base64">): Promise<BinaryReply>
   read(path: string, options?: ReadOptions & {binary?: false}): Promise<string>
   read(path: string, options: ReadOptions & {binary: true}): Promise<Uint8Array>

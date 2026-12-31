@@ -21,6 +21,7 @@ struct MemoryPreparation {
 extern service Kvm {
     fn init(cpus: u32, docker: i32) -> i32 = "bb_init"
     fn disk_size(image: std.ffi.CStr) -> i64 = "bb_disk_size"
+    fn stored_bytes(path: std.ffi.CStr) -> u64 = "bb_stored_bytes"
     fn start(image: std.ffi.CStr, snap: std.ffi.CStr, mib: u32, disk_len: u64,
              project: std.ffi.CStr, project_len: u64, volume: std.ffi.CStr,
              drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
@@ -123,6 +124,10 @@ struct Session {
     lean: bool = false
     mitigations: bool = true
     model_mark: bool = false
+    // Of every request since a fresh boot, empty if unknown. See remember.blood.
+    history: Vec<u8> = []
+    host_boot: str = ""
+    remember_room: u64 = 0
     model_tools: Set<str> = Set.new<str>()
     model_catalog: str = ""
     // One bounded first-use wait for system MCP. No retries of tool calls.

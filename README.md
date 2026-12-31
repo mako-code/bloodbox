@@ -91,6 +91,7 @@ The operator controls VM lifetime and snapshot publication. Tools such as `exec`
 | Install packages without opening the network | [An allowlist of hosts](docs/network.md) |
 | Let the model try fixes in copies of its VM | [MCP forks](docs/agents.md#let-the-model-fork-its-vm) and [patch export](docs/agents.md#get-the-edits-back) |
 | Evaluate many candidates from the same state | [Templates and pools](docs/checkpoints.md#prepare-many-independent-evaluations) or [reusable sessions](docs/checkpoints.md#reusable-sessions) |
+| Skip an install or build that already ran | [Remembered commands](docs/checkpoints.md#remember-slow-commands) |
 | Pause a task and return later | [Durable snapshots](docs/checkpoints.md#durable-snapshots) and [live processes](docs/agents.md#live-processes) |
 | Run a full OS, Docker or connected VMs | [Cloud images](docs/cloud.md), [Docker in a guest](docs/machines.md#run-docker-inside-the-guest) and [private clusters](docs/machines.md#checkpoint-a-private-cluster) |
 

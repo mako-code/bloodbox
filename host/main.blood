@@ -68,6 +68,7 @@ struct Request {
     limit: u64 = 16384
     max_bytes: u64 = 67108864
     offset: u64 = 0
+    remember: bool = false
 }
 
 @derive(std.Json)
@@ -123,6 +124,7 @@ struct Reply {
     @std.Json(omit_empty) snapshot_method: str = ""
     @std.Json(omit_empty) tracking: Option<bool> = .None
     @std.Json(omit_empty) balloon: Option<BalloonInfo> = .None
+    @std.Json(omit_empty) remembered: Option<bool> = .None
     reflink: bool = false
     elapsed_us: u64 = 0
 }
@@ -462,7 +464,7 @@ fn dispatch(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs {
     }
 }
 
-fn handle(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm } {
+fn handle(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm, std.sys.Fs, std.sys.Random } {
     let text = std.text.from_utf8_slice(line) ?? return problem("expected UTF-8")
     let req = std.json.decode<Request>(text) ?? return problem("invalid request JSON")
     let short = line.len() <= 16384 && (req.op == "read" || req.op == "write" || req.op == "ping")
@@ -472,15 +474,23 @@ fn handle(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> Reply needs { Kvm
         return problem("could not quiesce file handoff worker, VM stopped")
     }
     let start = std.perf.now_ns()
-    let response = if req.op == "model" || req.op == "model_tools" { model(mut vm, req, mut buffer) }
-        else { dispatch(mut vm, req, mut buffer) }
+    let response = if req.remember {
+        req.remember = false
+        remembered(mut vm, req, mut buffer)
+    } else {
+        follow(mut vm, req)
+        let reply = if req.op == "model" || req.op == "model_tools" { model(mut vm, req, mut buffer) }
+            else { dispatch(mut vm, req, mut buffer) }
+        settle(mut vm, req.op, reply)
+        reply
+    }
     response.elapsed_us = (std.perf.now_ns() - start) / 1000
     response
 }
 
 // The trusted local client can use the same validated request handler via
 // a shared memory buffer. The public stdio and MCP protocols stay portable.
-fn shared_serve(mut vm: Session, mut buffer: Vec<u8>) needs { Kvm } {
+fn shared_serve(mut vm: Session, mut buffer: Vec<u8>) needs { Kvm, std.sys.Fs, std.sys.Random } {
     let chunk = Vec.filled<u8>(4096, 0)
     let line = std.bytes.Bytes.new()
     loop {
@@ -501,7 +511,9 @@ fn shared_serve(mut vm: Session, mut buffer: Vec<u8>) needs { Kvm } {
         }
         if line.len() > 0 && line.view_of()[0] == 4 {
             let start = std.perf.now_ns()
+            follow_frame(mut vm, "run_steps", line)
             let response = compact_steps(mut vm, line, mut buffer)
+            settle(mut vm, "run_steps", response)
             response.elapsed_us = (std.perf.now_ns() - start) / 1000
             if send_steps(response, line.len() >= 4 && (line.view_of()[3] & 16) != 0) != 0 { return }
         } else if line.len() > 0 && line.view_of()[0] == 3 {
@@ -522,7 +534,7 @@ fn shared_serve(mut vm: Session, mut buffer: Vec<u8>) needs { Kvm } {
     }
 }
 
-fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.sys.Stdio } fails { std.sys.IoError } {
+fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.sys.Stdio, std.sys.Fs, std.sys.Random } fails { std.sys.IoError } {
     if !use_mcp && Kvm.shared() != 0 {
         shared_serve(mut vm, mut buffer)
         return
@@ -568,7 +580,7 @@ fn serve(mut vm: Session, mut buffer: Vec<u8>, use_mcp: bool) needs { Kvm, std.s
     }
 }
 
-fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env, std.sys.Fs, std.sys.Random, std.sys.Clock } fails { std.sys.IoError } {
     if args.len() == 1 && args[0] == "--version" {
         std.sys.Stdio.write_out("bloodbox 0.1.5 linux/x86_64\n")?
         return 0
@@ -721,6 +733,20 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env } fails { s
     }
     let limit = std.num.parse_u64(std.sys.Env.var("BLOODBOX_RUN_TIMEOUT") ?? "0") ?? 86401
     if limit > 86400 { std.sys.Stdio.eprintln("use a run timeout of 0-86400 seconds"); return 2 }
+    let shape = std.sys.Env.var("BLOODBOX_REMEMBER") ?? ""
+    if !shape.is_empty() {
+        let room = std.num.parse_u64(std.sys.Env.var("BLOODBOX_REMEMBER_MIB") ?? "8192") ?? 0
+        if args[0] != "serve" || !name.is_empty() || vm.system || vm.docker || !vm.volume.is_empty() || has_peers(vm) ||
+           room < 1 || room > 1048576 {
+            std.sys.Stdio.eprintln("remember needs a fresh agent VM without extra disks or peers and a limit of 1-1048576 MiB")
+            return 2
+        }
+        let opened: Option<()> = try open_history(mut vm, shape, room)
+        if opened is .None {
+            std.sys.Stdio.eprintln("could not read the saved results in state/")
+            return 1
+        }
+    }
     let status = Kvm.init(vm.cpus, if vm.docker { 1 } else { 0 })
     if status != 0 {
         std.sys.Stdio.eprintln(if status == -3 { "need an unprivileged user, private state/ directory, Landlock and seccomp" }
