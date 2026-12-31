@@ -86,11 +86,37 @@ class MatrixReport(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     report.render(self.root)
 
+    def test_independent_checkpoint_timings(self):
+        legacy = report.render(self.root)
+        self.assertIn("Bloodbox’s default save already includes those flushes.", legacy)
+        path = self.root/"bloodbox-alpine.json"
+        row = json.loads(path.read_bytes())
+
+        def render(**changes):
+            self.run["samples_sha256"][path.name] = save(path, {**row, **changes})
+            save(self.root/"matrix.json", self.run)
+            return report.render(self.root)
+
+        # A separate VM can finish its durable save sooner than the other VM.
+        with self.assertRaisesRegex(RuntimeError, "sync cannot finish before capture"):
+            render(synced_us=[19]*4)
+        text = render(checkpoint_timing="separate", synced_us=[19]*4)
+        self.assertIn("Save with `durable=False`", text)
+        self.assertIn("Restore and Stored use the durable snapshot", text)
+        self.assertNotIn("already includes", text)
+        for field in ("snapshot_us", "synced_us"):
+            for samples in ([1]*3, [0]*4, [float("nan")]*4):
+                with self.subTest(field=field, samples=samples), self.assertRaises(RuntimeError):
+                    render(checkpoint_timing="separate", **{field: samples})
+        with self.assertRaisesRegex(RuntimeError, "unexpected checkpoint timing"):
+            render(checkpoint_timing="unknown")
+
     def test_reject_bad_observations_even_if_rehashed(self):
         path = self.root/"qemu-alpine.json"
         source = json.loads(path.read_bytes())
         for key,value in (("image","ubuntu"),("exec_us",[1]*3),("agent_us",[True]*4),
-                          ("read_us",[float("nan")]*4),("synced_us",[19]*4),("memory_mib",128)):
+                          ("read_us",[float("nan")]*4),("synced_us",[19]*4),("memory_mib",128),
+                          ("checkpoint_timing","separate")):
             with self.subTest(field=key):
                 self.run["samples_sha256"][path.name] = save(path,{**source,key:value})
                 save(self.root/"matrix.json",self.run)

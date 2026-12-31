@@ -52,7 +52,12 @@ def validate(data, tool, boots, calls, *, image=None):
         values = data.get(key, [])
         require(len(values) == count and all(math.isfinite(x) and x > 0 for x in values),
                 f"{tool} missing or invalid {key}")
-    if "synced_us" in data:
+    if "checkpoint_timing" in data:
+        # These durations come from independent first saves, not successive
+        # timestamps in a single capture.
+        require(tool == "bloodbox" and data["checkpoint_timing"] == "separate",
+                "unexpected checkpoint timing mode")
+    elif "synced_us" in data:
         require(all(a >= b for a,b in zip(data["synced_us"],data["snapshot_us"])),
                 "sync cannot finish before capture")
 

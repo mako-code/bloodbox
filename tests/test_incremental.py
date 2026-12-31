@@ -2,6 +2,7 @@
 import hashlib
 import os
 import unittest
+from unittest.mock import patch
 import uuid
 
 from bloodbox import Box, ROOT, Snapshot, ToolError, Volume
@@ -28,6 +29,32 @@ def payload(item):
 def remove(item):
     if path(item).exists():
         item.delete()
+
+
+class CheckpointTimings(unittest.TestCase):
+    def test_benchmark_times_two_first_saves(self):
+        from bench import run
+
+        # Use real saves and restores but a deterministic benchmark clock.
+        saves = []
+
+        class TimedBox(Box):
+            def snapshot(self, name, **options):
+                reply = super().snapshot(name, **options)
+                saves.append((self, options.get("durable")))
+                clock.perf_counter_ns.return_value += 3000 if reply["durable"] else 5000
+                return reply
+
+        with patch.object(run, "Box", TimedBox), patch.object(run, "time") as clock:
+            clock.perf_counter_ns.return_value = 0
+            row = run.bloodbox("alpine", 1, 1)
+        # The default first save and its incremental child precede the unsynced trial.
+        self.assertEqual([mode for _, mode in saves], [None, None, False])
+        self.assertIsNot(saves[0][0], saves[2][0])
+        self.assertEqual(row["checkpoint_timing"], "separate")
+        self.assertEqual(row["snapshot_us"], [5])
+        self.assertEqual(row["synced_us"], [3])
+        self.assertEqual(row["incremental_us"], [3])
 
 
 class RollingSnapshots(unittest.TestCase):
