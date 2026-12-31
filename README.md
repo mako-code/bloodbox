@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img src="assets/bloodbox.svg" width="100%" alt="Bloodbox, an experimental microVM sandbox written in Blood">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" width="440" alt="Bloodbox">
+  </picture>
 </h1>
 
 <p align="center">
