@@ -41,11 +41,11 @@ Prepare a machine once. Then let every attempt start from the same point, and ke
 
 ## Measured, with the raw data
 
-Medians with Alpine on one AMD EPYC 7763 host, 31 December 2026, v0.1.9. Lower is better.
+Medians with Alpine on one AMD EPYC 7763 host, 31 December 2026, v0.1.10. Lower is better.
 
-<ThemeImage name="benchmarks" alt="Median values with Alpine. Launch in milliseconds: Bloodbox 29, Cloud Hypervisor 183, QEMU 243, Firecracker 436, libkrun 446. Idle memory in MiB: 16, 34, 62, 22, 21. Coding loop in milliseconds: 5.6, 5.2, 6.6, 6.6, 7.9." />
+<ThemeImage name="benchmarks" alt="Median values with Alpine. Launch in milliseconds: Bloodbox 25, Cloud Hypervisor 169, QEMU 205, Firecracker 394, libkrun 370. Idle memory in MiB: 16, 34, 62, 22, 21. Coding loop in milliseconds: 4.9, 5.1, 5.8, 6.7, 7.4." />
 
-**Launch does not compare the same work.** Bloodbox starts from a saved boot state, while the others boot a kernel. Without that state, a Bloodbox boot took 96 ms in a short test on the same day. See [all eight VM runtimes](https://github.com/mako-code/bloodbox/blob/main/bench/results/overview.md) and the [method](https://github.com/mako-code/bloodbox/blob/main/bench/README.md).
+**Launch does not compare the same work.** Bloodbox starts from a saved boot state, while the others boot a kernel. Without that state, a Bloodbox boot took 112 ms in a short test on the same day. See [all eight VM runtimes](https://github.com/mako-code/bloodbox/blob/main/bench/results/overview.md) and the [method](https://github.com/mako-code/bloodbox/blob/main/bench/README.md).
 
 <div class="note">
 

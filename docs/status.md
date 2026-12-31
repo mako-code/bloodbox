@@ -18,7 +18,7 @@
 
 31 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
 
-Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair about 6% faster with Alpine, and Bloodbox was faster with Ubuntu. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
+Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. It also finished the warm five-command repair first, but the lead over Cloud Hypervisor is small: 5% with Alpine and 7% with Ubuntu, where each was ahead in two of the four blocks. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
 
 ## What runs
 
@@ -32,24 +32,24 @@ Bloodbox had the lowest median launch time, restore time and idle process memory
 
 The first public release is v0.1.0. Earlier runs record development build identifiers for each backend. Those identifiers are preserved in the benchmark data.
 
-The [comparison of 31 December 2026](../bench/results/overview.md) ran on a single nested AMD EPYC 7763 host. Its [manifest](../bench/results/matrix.json) covers eight VM runtimes and four other isolation models. For each of two images and 12 runtimes it used 20 fresh starts, 20 five-command coding loops and 200 samples per warm operation across four rotating blocks. It tested v0.1.9 against the newest release of each VM runtime on that day, and the distribution package of QEMU. Other virtual machines were running on the host.
+The [comparison of 31 December 2026](../bench/results/overview.md) ran on a single nested AMD EPYC 7763 host. Its [manifest](../bench/results/matrix.json) covers eight VM runtimes and four other isolation models. For each of two images and 12 runtimes it used 20 fresh starts, 20 five-command coding loops and 200 samples per warm operation across four rotating blocks. It tested v0.1.10 against the newest release of each VM runtime on that day, and the distribution package of QEMU. Other virtual machines were running on the host.
 
 All entries below are medians, with Alpine first and Ubuntu second. Images were already present. Launch and live restore run through the first checked shell output. PSS is the measured process tree's proportional share of resident memory. It excludes some host and kernel costs.
 
 | VM | Launch ms | Idle PSS MiB | Five-call repair ms | Live restore ms |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 29.47 / 28.81 | 16.35 / 17.38 | 5.55 / 7.92 | 31.86 / 34.49 |
-| Cloud Hypervisor | 182.52 / 197.33 | 34.43 / 34.44 | 5.22 / 9.17 | 72.35 / 76.76 |
-| QEMU | 242.80 / 266.29 | 61.58 / 61.57 | 6.59 / 9.18 | 103.52 / 102.06 |
-| Firecracker | 435.69 / 446.50 | 21.90 / 22.12 | 6.62 / 8.74 | 50.47 / 65.22 |
-| libkrun | 446.46 / 486.44 | 20.85 / 21.22 | 7.92 / 10.37 | — |
-| BoxLite | 1,447.28 / 1,467.60 | 102.72 / 103.95 | 30.25 / 40.84 | — |
-| microsandbox | 2,115.75 / 2,035.63 | 70.02 / 70.33 | 87.44 / 113.06 | 487.19 / 486.70 |
-| SmolVM | 2,183.09 / 2,312.10 | 108.30 / 109.02 | 12.12 / 21.15 | 568.90 / 878.77 |
+| Bloodbox | 24.55 / 25.73 | 16.49 / 19.30 | 4.85 / 7.36 | 30.03 / 30.81 |
+| Cloud Hypervisor | 168.56 / 174.30 | 34.43 / 34.44 | 5.10 / 7.87 | 61.31 / 63.29 |
+| QEMU | 205.00 / 227.49 | 62.35 / 62.37 | 5.77 / 8.33 | 88.34 / 93.71 |
+| Firecracker | 394.14 / 410.63 | 21.90 / 22.12 | 6.70 / 9.09 | 44.79 / 54.30 |
+| libkrun | 369.98 / 396.38 | 20.85 / 21.23 | 7.42 / 9.58 | — |
+| BoxLite | 1,211.23 / 1,211.34 | 102.72 / 103.88 | 27.36 / 38.08 | — |
+| microsandbox | 1,853.07 / 1,887.91 | 70.00 / 70.30 | 41.42 / 102.45 | 433.80 / 454.81 |
+| SmolVM | 2,005.41 / 2,082.85 | 108.41 / 108.98 | 11.89 / 19.82 | 518.02 / 826.47 |
 
-**Launch does not compare the same work.** Bloodbox copies a saved boot state, and the others boot a kernel. The first launch of an image makes that state and is not in the table. With `boot="cold"`, Bloodbox took 96 ms with Alpine and 117 ms with Ubuntu, the medians of 10 launches in a separate test on the same day.
+**Launch does not compare the same work.** Bloodbox copies a saved boot state, and the others boot a kernel. The first launch of an image makes that state and is not in the table. With `boot="cold"`, Bloodbox took 112 ms with Alpine and 110 ms with Ubuntu, the medians of 10 launches in a separate test on the same day.
 
-Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot in about half the time, while Bloodbox completed the separately timed sync sooner. Firecracker, QEMU, libkrun and Cloud Hypervisor boot our guest kernel, so they also gain from its [`CPUID` handling](design.md#memory-and-devices) with Ubuntu. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
+Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot in about 40% of the time, while Bloodbox completed the separately timed sync sooner. Firecracker, QEMU, libkrun and Cloud Hypervisor boot our guest kernel, so they also gain from its [`CPUID` handling](design.md#memory-and-devices) with Ubuntu. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
 
 ### Earlier development run
 
@@ -62,7 +62,7 @@ The [comparison of 29 December](https://github.com/mako-code/bloodbox/blob/v0.1.
 | Cloud Hypervisor | 163.64 / 177.01 | 0.67 / 1.38 | 5.68 / 13.62 | 0.20 / 0.22 | 61.92 / 65.17 | 79.57 / 80.33 | 34.12 / 34.12 |
 | Firecracker | 398.34 / 410.83 | 0.82 / 1.54 | 6.04 / 13.50 | 0.27 / 0.29 | 45.11 / 55.26 | 80.22 / 80.94 | 21.90 / 22.12 |
 
-The Ubuntu gain comes from [answering `CPUID` in the guest](design.md#memory-and-devices). The other two runtimes booted the guest kernel of v0.1.3 without this change. In Alpine the lead over Cloud Hypervisor is small and v0.1.3 was as fast. The table shows saves that wait for the disk, which is the default in Bloodbox. In a separate run without this wait, a Bloodbox save took 7.7 / 9.6 ms with `durable=False` (30 VMs per image) and a Cloud Hypervisor save about 16 / 17 ms. A host crash can lose such a save. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. These results are from v0.1.9. Later versions [prepare less memory](design.md) for short commands: after four loops a VM takes about 17 MiB with Alpine and 24 MiB with Ubuntu, and the first loop, which the table leaves out, takes about 9 ms and 19 ms instead of 12 and 42. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
+The Ubuntu gain comes from [answering `CPUID` in the guest](design.md#memory-and-devices). The other two runtimes booted the guest kernel of v0.1.3 without this change. In Alpine the lead over Cloud Hypervisor is small and v0.1.3 was as fast. The table shows saves that wait for the disk, which is the default in Bloodbox. In a separate run without this wait, a Bloodbox save took 7.7 / 9.6 ms with `durable=False` (30 VMs per image) and a Cloud Hypervisor save about 16 / 17 ms. A host crash can lose such a save. Idle memory is measured after one command. A Bloodbox VM grows to about 27 MiB with Alpine and 29 MiB with Ubuntu during a coding loop. Bloodbox launches from saved boot state, and the others boot a kernel. A cold Bloodbox boot takes about 80 ms and starts with about 16 MiB. Starting with v0.1.10, the VMM [prepares less memory](design.md) for short commands: after four loops a VM takes about 17 MiB with Alpine and 24 MiB with Ubuntu, and the first loop, which the table leaves out, takes about 9 ms and 19 ms instead of 13 and 42 in v0.1.9. Closing a VM takes about 16 ms, nearly all of it in the host kernel's KVM teardown.
 
 ### First Node and Python command
 

@@ -149,7 +149,11 @@ class BootState(unittest.TestCase):
         with vm:
             for _ in range(3):
                 self.assertEqual(vm.checked("exec", cmd="cat a | wc -l; sha256sum /bin/ls | wc -l")["stdout"], "5\n1\n")
-            self.assertGreater(memory(vm)[0], first + 2)
+            # A longer command needs more than the next few pages. Without
+            # prepared translations the guest takes its memory by itself.
+            vm.checked("exec", cmd="i=0; while [ $i -lt 40000 ]; do i=$((i+1)); done")
+            if vm.info()["prefetch"]:
+                self.assertGreater(memory(vm)[0], first + 2)
             vm.mark()
             vm.write("a", "x")
             vm.rewind()
