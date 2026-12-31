@@ -622,7 +622,7 @@ enum { FRESH = 1, FORK };
 static int pristine;
 // Increase the recipe when a boot state should contain something else. Launches
 // then replace the states of earlier versions.
-#define BOOT_RECIPE 1
+#define BOOT_RECIPE 2
 void bb_pristine(int kind) { pristine = kind; }
 
 // The largest checkpoint to copy while a command runs. Every copy is private
@@ -838,13 +838,15 @@ static int finish_io(void) {
 }
 
 // Publish the state right after boot, before any request of the caller. A
-// shell command loads the shell and the interpreter of the image into the
-// guest's page cache and makes the guest report its free pages, so no later
-// VM repeats these steps. The programs have ended when the state is saved.
-// This is only a cache: a stale file is replaced and a lost race is harmless.
+// shell command loads the shell, the tools that nearly every task uses and the
+// interpreter of the image into the guest's page cache. It also makes the guest
+// report its free pages, so no later VM repeats these steps. The programs have
+// ended when the state is saved. This is only a cache: a stale file is replaced
+// and a lost race is harmless.
 // On -2 the VM has stopped. On -3 the programs need more memory than a launch
 // can copy quickly. The lean form loads the shell alone.
 #define BOOT_WARMUP \
+    "for t in cat sed grep ls; do $t --help; done >/dev/null 2>&1 </dev/null; " \
     "if command -v node; then node -e 0; fi >/dev/null 2>&1 </dev/null; " \
     "if command -v python3; then python3 -c 0; fi >/dev/null 2>&1 </dev/null; :"
 int bb_cache_boot(const char *path, int lean) {

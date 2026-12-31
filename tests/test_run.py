@@ -97,13 +97,13 @@ class BootState(unittest.TestCase):
         self.assertEqual(launch(), first)
         with path.open("r+b") as f:
             f.seek(8)  # the recipe follows the magic number
-            self.assertEqual(f.read(1), b"\x01")
+            self.assertEqual(f.read(1), b"\x02")
             f.seek(8)
             f.write(b"\0")
         launch()
         with path.open("rb") as f:
             f.seek(8)
-            self.assertEqual(f.read(1), b"\x01")
+            self.assertEqual(f.read(1), b"\x02")
 
     def test_saved_boot_has_no_long_runs_of_zeroes(self):
         path = ROOT / "state/.boot.ubuntu.69.1"
@@ -125,7 +125,7 @@ class BootState(unittest.TestCase):
                 at = end
         self.assertLess(longest, 32)
 
-    def test_memory_is_filled_for_the_second_command(self):
+    def test_memory_is_filled_for_later_commands(self):
         def memory(vm):
             rows = Path(f"/proc/{vm.process.pid}/smaps_rollup").read_text().splitlines()
             return [int(line.split()[1]) / 1024 for line in rows if line.startswith(("Anonymous:", "AnonHugePages:"))]
@@ -154,6 +154,18 @@ class BootState(unittest.TestCase):
             vm.write("a", "x")
             vm.rewind()
             self.assertEqual(vm.read("a"), "1\n2\n3\n4\n5\n")
+
+    def test_common_tools_are_loaded(self):
+        sizes = {}
+        for boot, suffix in (("auto", ""), ("lean", "+lean")):
+            path = ROOT / f"state/.boot.ubuntu.71.1{suffix}"
+            path.unlink(missing_ok=True)
+            self.addCleanup(path.unlink, missing_ok=True)
+            with Box("ubuntu", memory=71, boot=boot) as vm:
+                vm.checked("exec", cmd="true")
+            sizes[boot] = path.stat().st_blocks * 512
+        self.assertGreater(sizes["auto"], sizes["lean"] + (1 << 20))
+        self.assertLess(sizes["auto"], sizes["lean"] + (6 << 20))
 
     @unittest.skipUnless((ROOT / "build/python.sqfs").is_file(), "make dev-images")
     def test_interpreter_is_loaded_once(self):
