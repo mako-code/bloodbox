@@ -220,13 +220,16 @@ int bb_volume_publish(struct machine *m, unsigned index, const char *path);
 int bb_load(struct machine *m);
 int bb_recipe(int fd);
 size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
+int bb_cold_source(int fd, const uint8_t *map, size_t pages, size_t limit);
 int bb_copy_origin(struct machine *m);
 int bb_load_origin(struct machine *m);
 void bb_skip_free(const struct machine *m, uint8_t *map);
 void bb_keep_boot(struct machine *m, int fd, const char *name);
 int bb_layer_ready(const struct machine *m);
 int bb_save_layer(struct machine *m, int fd);
-int bb_save_shared(struct machine *m, int fd, size_t limit);
+// A previous-save map has one byte per page: absent, compare, or already equal.
+enum { BB_ABSENT, BB_COMPARE, BB_EQUAL };
+int bb_save_shared(struct machine *m, int fd, int previous, uint8_t **map);
 void bb_open_share(struct machine *m);
 int bb_close_share(struct machine *m);
 int bb_add_layer(struct machine *m, int fd, const char *name);

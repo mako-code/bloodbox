@@ -4,7 +4,7 @@
 // memory with it, and adds the changes afterwards.
 #define _GNU_SOURCE
 #include "machine.h"
-#include <fcntl.h>
+#include <errno.h>
 #include <linux/fs.h>
 #include <stdlib.h>
 #include <string.h>
@@ -68,6 +68,7 @@ struct comparison {
     const struct machine *m;
     uint8_t *used; // in: pages with contents, out: pages to write
     uint64_t *same;
+    const uint64_t *extents; // skip reads of known holes in the boot state
 };
 
 static int compare_block(void *arg, size_t index) {
@@ -81,15 +82,17 @@ static int compare_block(void *arg, size_t index) {
         size_t past = first + STEP < end ? first + STEP : end, i = first;
         while (i < past && !c->used[i]) i++;
         if (i == past) continue;
-        // A mapping of the file would raise SIGBUS after a truncation.
+        // STEP divides a bitmap word. A mapping of the file would raise
+        // SIGBUS after a truncation.
+        int data = !c->extents || ((c->extents[first / 64] >> (first % 64)) & ((1u << STEP) - 1));
         ssize_t n = (past - i) * 4096;
-        if (pread(c->m->boot, boot, n, RAM_OFFSET + i * 4096) != n) return -1;
+        if (data && pread(c->m->boot, boot, n, RAM_OFFSET + i * 4096) != n) return -1;
         const uint8_t *saved = boot;
         for (; i < past; i++, saved += 4096) {
             if (!c->used[i]) continue;
             const uint8_t *page = c->m->ram + i * 4096;
             if (memcmp(page, zero, 4096)) {
-                if (memcmp(page, saved, 4096)) continue;
+                if (!data || memcmp(page, saved, 4096)) continue;
                 c->same[i / 64] |= 1ull << (i % 64);
             }
             c->used[i] = 0;
@@ -98,13 +101,20 @@ static int compare_block(void *arg, size_t index) {
     return 0;
 }
 
+enum { WRITE_RAM = 1, WRITE_ZERO };
+
 static int write_pages(struct machine *m, int fd, const uint8_t *used) {
+    static const uint8_t zero[4096];
     for (size_t i = 0, pages = m->size / 4096; i < pages;) {
-        size_t first = i;
-        while (i < pages && used[i]) i++;
-        if (i == first) { i++; continue; }
+        if (!used[i]) { i++; continue; }
+        size_t first = i++;
+        const uint8_t *from = zero;
+        if (used[first] == WRITE_RAM) {
+            while (i < pages && used[i] == WRITE_RAM) i++;
+            from = m->ram + first * 4096;
+        }
         size_t n = (i - first) * 4096;
-        if (pwrite(fd, m->ram + first * 4096, n, RAM_OFFSET + first * 4096) != (ssize_t)n) return -1;
+        if (pwrite(fd, from, n, RAM_OFFSET + first * 4096) != (ssize_t)n) return -1;
         m->saved_bytes += n;
     }
     return 0;
@@ -119,7 +129,7 @@ int bb_save_layer(struct machine *m, int fd) {
     struct bb_layer *layer = calloc(1, sizeof *layer);
     if (!used || !layer || bb_present(m, used, pages)) goto out;
     bb_skip_free(m, used);
-    struct comparison job = {m, used, layer->same};
+    struct comparison job = {m, used, layer->same, NULL};
     if (bb_spread((m->size + BLOCK - 1) / BLOCK, compare_block, &job)) goto out;
     for (size_t i = 0; i < pages; i++) kept += used[i] || has(layer->same, i);
     if (kept > BB_EAGER_LIMIT / 4096) goto out;
@@ -132,37 +142,66 @@ out:
     return rc;
 }
 
-// A disk needs longer for many small writes than for some more data. Write
-// short runs of equal pages again instead of sharing them.
+// Bridge short gaps between writes. A few extra pages cost less than
+// splitting a write, whether the pages match the boot state or are empty.
 #define SHARED_RUN 32
+// Above this much new data, comparing with a previous save usually costs
+// less than writing the changes since boot again.
+#define BOOT_DELTA (12 * MIB)
 
-// Fill an empty snapshot file with the boot state and write what differs.
-// Returns -1 if the caller should save another way, also if there are more than
-// limit bytes to write.
-int bb_save_shared(struct machine *m, int fd, size_t limit) {
-    size_t pages = m->size / 4096, count = 0;
+// If both the last save and the VM match the same boot page, the VM
+// matches the last save. Avoid faulting its cloned blocks back in from disk.
+// The comparison has already left zero pages out of both used and same.
+static void previous_map(const struct machine *m, int fd, uint8_t *used, const uint64_t *same) {
     struct stat s;
-    int rc = -1;
-    if (m->boot < 0 || !*m->boot_name || pages > LAYER_PAGES || !intact(m->boot, &m->boot_id, &s)) return -1;
+    struct bb_share *prev = malloc(sizeof *prev);
+    int known = prev && pread(fd, prev, sizeof *prev, SHARE_OFFSET) == sizeof *prev &&
+        prev->magic == SHARE_MAGIC && !memcmp(&prev->boot, &m->boot_id, sizeof m->boot_id) &&
+        intact(m->boot, &m->boot_id, &s);
+    for (size_t i = 0; i < m->size / 4096; i++)
+        if (has(same, i)) used[i] = known && has(prev->same, i) ? BB_EQUAL : BB_COMPARE;
+    free(prev);
+}
+
+// Returns 1 for a complete save, 0 to try the previous snapshot (possibly
+// with an already computed page map), or -1 after a failed clone or write.
+int bb_save_shared(struct machine *m, int fd, int previous, uint8_t **map) {
+    size_t pages = m->size / 4096;
+    struct stat s;
+    int rc = 0;
+    if (m->boot < 0 || !*m->boot_name || pages > LAYER_PAGES || !intact(m->boot, &m->boot_id, &s)) return 0;
     uint8_t *used = malloc(pages);
     uint64_t *saved = calloc(pages / 64, sizeof *saved);
     struct bb_share *record = calloc(1, sizeof *record);
     if (!used || !saved || !record || bb_present(m, used, pages)) goto out;
     bb_skip_free(m, used);
-    struct comparison job = {m, used, record->same};
-    if (bb_spread((m->size + BLOCK - 1) / BLOCK, compare_block, &job) ||
-        bb_checkpoint_data(m->boot, m->size, SIZE_MAX, saved) == SIZE_MAX) goto out;
+    struct comparison job = {m, used, record->same, saved};
+    if (bb_checkpoint_data(m->boot, m->size, SIZE_MAX, saved) == SIZE_MAX ||
+        bb_spread((m->size + BLOCK - 1) / BLOCK, compare_block, &job)) goto out;
+    if (previous >= 0) {
+        size_t changed = 0;
+        for (size_t i = 0; i < pages; i++) changed += used[i];
+        // A previous save can itself be a cold clone. Rewriting the changes
+        // is then faster than reading them all to compare.
+        if (changed > BOOT_DELTA / 4096 && !bb_cold_source(previous, used, pages, BOOT_DELTA)) {
+            previous_map(m, previous, used, record->same);
+            *map = used;
+            used = NULL;
+            goto out;
+        }
+    }
     for (size_t i = 0; i < pages;) {
         size_t first = i;
-        while (i < pages && has(record->same, i)) i++;
-        if (i - first < SHARED_RUN) memset(used + first, 1, i - first);
+        while (i < pages && !used[i] &&
+               (has(record->same, i) || (!m->free_known && !has(saved, i)))) i++;
         if (i == pages) break;
-        // An empty page must not keep the contents of the boot state.
-        used[i] |= has(saved, i);
+        if (first && i - first < SHARED_RUN) memset(used + first, WRITE_RAM, i - first);
+        // Clear cloned data under empty pages. After a free-page report,
+        // RAM itself can still contain the guest's discarded bytes.
+        if (!used[i] && has(saved, i)) used[i] = m->free_known ? WRITE_ZERO : WRITE_RAM;
         i++;
     }
-    for (size_t i = 0; i < pages; i++) count += used[i];
-    if (count > limit / 4096) goto out;
+    rc = -1;
     struct file_clone_range region = {
         .src_fd = m->boot, .src_offset = RAM_OFFSET, .src_length = m->size, .dest_offset = RAM_OFFSET
     };
@@ -173,7 +212,7 @@ int bb_save_shared(struct machine *m, int fd, size_t limit) {
     strcpy(record->name, m->boot_name);
     if (write_pages(m, fd, used) ||
         pwrite(fd, record, sizeof *record, SHARE_OFFSET) != sizeof *record) goto out;
-    rc = 0;
+    rc = 1;
 out:
     free(record);
     free(saved);
@@ -190,7 +229,9 @@ void bb_open_share(struct machine *m) {
         !strncmp(r->name, "state/.boot.", 12) && !strchr(r->name + 12, '/')) {
         int fd = bb_open_file(r->name);
         if (fd >= 0 && intact(fd, &r->boot, &s)) {
-            bb_keep_boot(m, fd, r->name);
+            m->boot = fd;
+            m->boot_id = r->boot;
+            strcpy(m->boot_name, r->name);
             m->share = r;
             return;
         }
@@ -222,14 +263,17 @@ int bb_check_layer(const struct machine *m) {
 int bb_read_saved(const struct machine *m, uint8_t *to, size_t offset, size_t bytes) {
     const uint64_t *map = m->layer ? m->layer->same : m->share ? m->share->same : NULL;
     for (size_t past = offset + bytes; offset < past;) {
-        size_t end = map ? offset + 4096 : past;
+        size_t end = map ? (offset / 4096 + 1) * 4096 : past;
         int same = map && has(map, offset / 4096);
         while (end < past && has(map, end / 4096) == same) end += 4096;
         if (end > past) end = past;
-        ssize_t n = end - offset;
-        if (pread(same ? m->boot : m->origin, to, n, RAM_OFFSET + offset) != n) return -1;
-        to += n;
-        offset = end;
+        while (offset < end) {
+            ssize_t n = pread(same ? m->boot : m->origin, to, end - offset, RAM_OFFSET + offset);
+            if (n < 0 && errno == EINTR) continue;
+            if (n <= 0) return -1;
+            to += n;
+            offset += n;
+        }
     }
     return 0;
 }

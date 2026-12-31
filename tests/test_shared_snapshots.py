@@ -1,4 +1,6 @@
 """A durable snapshot shares unchanged pages with the saved boot state, but does not depend on it."""
+import errno
+import fcntl
 import os
 import shutil
 import sys
@@ -16,8 +18,15 @@ class SharedSnapshots(unittest.TestCase):
         name = "shared-" + uuid.uuid4().hex
         reply = vm.snapshot(name, **options)
         self.addCleanup(self.path(vm, name).unlink, missing_ok=True)
-        if not reply["reflink"]:
-            self.skipTest("this file system cannot share blocks")
+        if not reply["reflink"] and method == "boot":
+            # A full save on a file system with reflinks would be a regression.
+            with tempfile.TemporaryFile(dir=ROOT/"state") as dst, self.path(vm, name).open("rb") as src:
+                try:
+                    fcntl.ioctl(dst, getattr(fcntl, "FICLONE", 0x40049409), src.fileno())
+                except OSError as exc:
+                    if exc.errno in (errno.EOPNOTSUPP, errno.ENOTTY, errno.EINVAL):
+                        self.skipTest("this file system cannot share blocks")
+                    raise
         self.assertEqual(reply["snapshot_method"], method)
         return name, reply
 
@@ -58,6 +67,22 @@ class SharedSnapshots(unittest.TestCase):
             self.assertLess(first["ram_written_bytes"], 8 << 20)
             _, second = self.save(vm)
             self.assertLess(second["ram_written_bytes"], (1 << 20) + first["ram_written_bytes"])
+
+    def test_a_save_after_a_free_page_report_matches_a_full_save(self):
+        vm, _ = self.boot(98)
+        with vm:
+            output(vm, "head -c 19000000 /dev/urandom >/tmp/discard && rm /tmp/discard")
+            # The template asks the guest which pages it has freed. Some
+            # still contain old data where the boot file also has a page.
+            with vm.template():
+                pass
+            shared, _ = self.save(vm)
+            full, _ = self.save(vm, "full", incremental=False)
+            with self.path(vm, shared).open("rb") as a, self.path(vm, full).open("rb") as b:
+                a.seek(RAM_OFFSET)
+                b.seek(RAM_OFFSET)
+                for block in range(vm.memory):
+                    self.assertTrue(a.read(1 << 20) == b.read(1 << 20), f"RAM differs at MiB {block}")
 
     def test_it_needs_nothing_of_the_boot_state(self):
         vm, boot = self.boot(83)
@@ -100,7 +125,8 @@ class SharedSnapshots(unittest.TestCase):
         with vm:
             digest = output(vm, FILL % 100000 + DIGEST)
             name, _ = self.save(vm)
-            data = self.path(vm, name).read_bytes()[:RAM_OFFSET]
+            with self.path(vm, name).open("rb") as snapshot:
+                data = snapshot.read(RAM_OFFSET)
             at = data.index(b"state/.boot.")
             for wrong in (b"state/.boot./../x\0", b"/etc/passwd\0", b"x" * 256):
                 with open(self.path(vm, name), "r+b") as file:
@@ -143,6 +169,22 @@ class SharedSnapshots(unittest.TestCase):
             name, reply = self.save(vm, "previous")
             self.assertLess(reply["ram_written_bytes"], 4 << 20)
             self.check(vm, name, digest)
+
+    def test_edits_between_large_saves_survive_without_either_source(self):
+        # Above 96 MiB the previous-save path also checks page residency.
+        vm, boot = self.boot(127)
+        with vm:
+            before = output(vm, FILL % 40000000 + 'test "$(wc -c </tmp/keep/a)" -eq 40000000 && ' + DIGEST)
+            first, _ = self.save(vm)
+            after = output(vm, "dd if=/dev/zero of=/tmp/keep/a bs=4096 seek=100 count=32 conv=notrunc && "
+                               "echo changed >/tmp/keep/b && " + DIGEST)
+            self.assertNotEqual(before, after)
+            second, reply = self.save(vm, "previous")
+            self.assertLess(reply["ram_written_bytes"], 4 << 20)
+        boot.unlink()
+        self.check(vm, first, before)
+        self.path(vm, first).unlink()
+        self.check(vm, second, after)
 
     def test_a_save_without_waiting_writes_its_own_pages(self):
         vm, _ = self.boot(84)

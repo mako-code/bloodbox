@@ -763,10 +763,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
     if (m->origin >= 0) {
         uint64_t mapped = bb_microseconds();
         if (!pristine) bb_open_share(m);
-        int copy = bb_copy_origin(m);
-        // The snapshot itself holds every page.
-        if (m->share && (bb_close_share(m) || copy)) copy = bb_copy_origin(m);
-        if (copy) { rc = -4; goto fail; }
+        if (bb_copy_origin(m)) { rc = -4; goto fail; }
         if (pristine == FORK) {
             // Without its template the next start would be a fresh VM. Keep it
             // until this one has succeeded.
