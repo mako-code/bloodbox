@@ -1667,14 +1667,17 @@ static uint64_t meminfo(const char *b, size_t n, const char *key)
     return v;
 }
 /* Free pages reach the host through free page reporting; clean cache has to be freed first. */
-static void do_trim(uint64_t keep)
+static void do_trim(uint64_t keep, int saved)
 {
+    static uint64_t base; /* what came with the snapshot. Its VMs share these pages, so dropping them returns nothing */
     char b[2048];
     long fd = sys(N_openat, AT_FDCWD, "/proc/meminfo", O_CLOEXEC), n = sys(N_read, fd, b, sizeof b - 1);
     sys(N_close, fd);
     b[n > 0 ? n : 0] = 0;
     uint64_t cached = n > 0 ? meminfo(b, (size_t)n, "\nCached:") - meminfo(b, (size_t)n, "\nShmem:") : 0;
-    if (cached > keep) {
+    if (saved) base = cached;
+    else if (cached > (keep ? keep + base : 0)) {
+        base = 0; /* read again, they are private */
         sys(N_sync);
         put_file("/proc/sys/vm/drop_caches", "1");
         put_file("/proc/sys/vm/compact_memory", "1");
@@ -2072,7 +2075,7 @@ __attribute__((used, noreturn)) void agent_main(void)
         case BB_STREAM: do_stream(p, q.len, q.a, q.b, q.c); break;
         case BB_DISCONNECT: do_disconnect(q.c); break;
         case BB_CONNECTIONS: do_connections(); break;
-        case BB_TRIM: do_trim(q.a); break;
+        case BB_TRIM: do_trim(q.a, q.b); break;
         case BB_READ: do_read(p, q.a, q.b); break;
         case BB_READ_MANY: do_read_many(p, q.len, q.a, q.b); break;
         case BB_WRITE:

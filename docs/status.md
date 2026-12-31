@@ -138,6 +138,18 @@ These are medians in milliseconds from 31 December 2026, through the Python SDK,
 | New Python VM and first `python3 -c` | 19.7 | 20.9 |
 | New Node VM and first `node -e` | 33.2 | 34.3 |
 
+After 0.1.6, `bloodbox snapshot` on macOS also starts the image's `node` and `python3` once, so that their files are already in memory. These are medians in milliseconds of 30 runs per build, in random order on the same Mac. Snapshots have to be created again to benefit, and cold starts do not change.
+
+| Prepared snapshot | 0.1.6 | Development build |
+| --- | ---: | ---: |
+| First `node -e` | 23.7 | 14.6 |
+| First `python3 -c` | 9.5 | 8.1 |
+| Fork of an unused Node VM and `true` | 15.6 | 20.1 |
+| First `node -e` in that fork | 29.2 | 21.8 |
+| Fork of an unused Python VM and `true` | 15.4 | 16.5 |
+
+An idle Node VM uses 10.0 MiB instead of 7.9, and 21.9 instead of 107.8 after three Node commands. The Node snapshot takes 57 MiB more on disk.
+
 ## Verification
 
 The [Linux checks](testing.md#start-with-the-small-suite) covered a fresh checkout and a build with the optional guest profiles installed. The suites overlap. The base build booted Alpine and Ubuntu without any prebuilt local assets.
