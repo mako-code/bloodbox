@@ -203,6 +203,8 @@ static enum density density(const uint8_t *map, size_t at, size_t n) {
     return !used ? EMPTY : used < 128 ? THIN : FULL;
 }
 
+#define AHEAD_FIRST 64 // pages
+
 // The threads of bb_spread fill one block each.
 struct filling {
     struct machine *m;
@@ -295,29 +297,80 @@ out:
     return rc;
 }
 
+// Look at one block. Return its resident pages that were missing last time.
+static int new_pages(const struct machine *m, struct growth *g, uint64_t *now, uint64_t *added) {
+    uint8_t map[BLOCK / 4096];
+    if (mincore(m->ram + g->block * BLOCK, BLOCK, map)) return -1;
+    uint64_t any = 0;
+    for (unsigned i = 0; i < 8; i++) {
+        now[i] = 0;
+        for (unsigned j = 0; j < 64; j++) now[i] |= (uint64_t)(map[i * 64 + j] & 1) << j;
+        any |= added[i] = now[i] & ~g->seen[i];
+    }
+    return any != 0;
+}
+
+void bb_note_growth(struct machine *m) {
+    uint64_t added[8];
+    for (unsigned i = 0; i < m->thins; i++) {
+        m->thin[i].ahead = AHEAD_FIRST;
+        if (new_pages(m, &m->thin[i], m->thin[i].seen, added) < 0) { m->thins = 0; return; }
+    }
+}
+
+static int has(const uint64_t *bits, unsigned i) { return bits[i / 64] >> (i % 64) & 1; }
+
+// A copied VM has small pages in blocks with little data. The guest takes new
+// memory from the free pages in them, mostly in ascending order, and pays a
+// nested fault for each. Before a command, prepare the pages that follow those
+// it has added since the last one, and more of them if it needs that again.
+void bb_follow_growth(struct machine *m) {
+#ifdef MADV_POPULATE_WRITE
+    for (unsigned i = 0; i < m->thins; i++) {
+        struct growth *g = &m->thin[i];
+        uint64_t now[8], added[8];
+        int grown = new_pages(m, g, now, added);
+        if (grown < 0) { m->thins = 0; return; }
+        size_t off = g->block * BLOCK, gpa = off < LOW_RAM ? off : off + BB_HIGH_RAM - LOW_RAM;
+        for (unsigned at = 1; grown && at < BLOCK / 4096; at++) {
+            if (!has(added, at - 1) || has(now, at)) continue;
+            unsigned end = at;
+            while (end < BLOCK / 4096 && end < at + g->ahead && !has(now, end)) end++;
+            if (madvise(m->ram + off + at * 4096, (end - at) * 4096, MADV_POPULATE_WRITE)) return;
+            bb_prefetch(m, 0, gpa + at * 4096, (end - at) * 4096);
+            for (unsigned j = at; j < end; j++) now[j / 64] |= 1ull << (j % 64);
+            at = end;
+        }
+        if (grown && g->ahead < BLOCK / 4096) g->ahead *= 2;
+        memcpy(g->seen, now, sizeof now);
+    }
+#else
+    m->thins = 0;
+#endif
+}
+
 #ifdef MADV_POPULATE_WRITE
 static int half_block(void *arg, size_t index) {
     const struct filling *f = arg;
     const size_t part = BLOCK / 8;
-    return madvise(f->m->ram + f->m->half[index / 8] * BLOCK + index % 8 * part, part, MADV_POPULATE_WRITE);
-}
-
-// Many VMs run one command and then wait, so a restore leaves blocks that are
-// less than half full in small pages and maps only those with data. Short
-// commands would fault in the rest one page at a time. Add it at once when a
-// second command arrives. Never replace a mapped page here: a nested host
-// then drops its translations of the entire guest.
-void bb_fill_halves(struct machine *m) {
-    unsigned n = m->halves;
-    m->halves = 0;
-    struct filling fill = {m, NULL, NULL};
-    if (bb_spread(n * 8, half_block, &fill)) return;
-    for (unsigned i = 0; i < n; i++) {
-        size_t off = m->half[i] * BLOCK;
-        bb_prefetch(m, 0, off < LOW_RAM ? off : off + BB_HIGH_RAM - LOW_RAM, BLOCK);
-    }
+    const struct growth *g = &f->m->thin[index / 8];
+    return g->half ? madvise(f->m->ram + g->block * BLOCK + index % 8 * part, part, MADV_POPULATE_WRITE) : 0;
 }
 #endif
+
+// A longer command needs more than the next few pages. Never replace a mapped
+// page here: a nested host then drops its translations of the entire guest.
+void bb_fill_halves(struct machine *m) {
+    m->partial = 0;
+#ifdef MADV_POPULATE_WRITE
+    struct filling fill = {m, NULL, NULL};
+    if (bb_spread(m->thins * 8, half_block, &fill)) return;
+    for (unsigned i = 0; i < m->thins; i++) {
+        size_t off = m->thin[i].block * BLOCK;
+        if (m->thin[i].half) bb_prefetch(m, 0, off < LOW_RAM ? off : off + BB_HIGH_RAM - LOW_RAM, BLOCK);
+    }
+#endif
+}
 
 static int restore_block(void *arg, size_t index) {
     static const uint8_t zero[4096];

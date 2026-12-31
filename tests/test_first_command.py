@@ -10,6 +10,11 @@ FILL = ("dd if=/dev/zero bs=1M count=6 2>/dev/null | tr '\\0' x >/dev/shm/f; "
 EXPECTED = hashlib.sha256(b"x" * (6 << 20)).hexdigest()
 
 
+def rss(vm):
+    with open(f"/proc/{vm.process.pid}/smaps_rollup") as file:
+        return next(int(line.split()[1]) for line in file if line.startswith("Rss:"))
+
+
 def huge(vm):
     with open(f"/proc/{vm.process.pid}/smaps_rollup") as file:
         return next(int(line.split()[1]) for line in file if line.startswith("AnonHugePages:"))
@@ -30,6 +35,24 @@ class FirstCommand(unittest.TestCase):
                 self.assertLessEqual(huge(vm), before)  # quick commands allocate nothing
                 self.check(vm)
                 self.assertGreater(huge(vm), before)
+
+    def test_short_commands_prepare_only_what_follows(self):
+        with Box("alpine", page_policy="huge") as vm:
+            if not vm.info()["prefetch"]:
+                self.skipTest("KVM cannot prepare translations")
+            vm.exec("printf keep >kept")
+            before = rss(vm)
+            for i in range(20):
+                self.assertEqual(vm.exec(f"echo $(({i} + 1)) | cat")["stdout"], f"{i + 1}\n")
+            # Windows of 256 KiB in the few blocks that grow, not whole blocks.
+            self.assertLess(rss(vm) - before, 4096)
+            with vm.fork() as copy:
+                self.assertEqual(copy.exec("cat kept")["stdout"], "keep")
+                self.check(copy)
+            vm.mark()
+            self.check(vm)
+            vm.rewind()
+            self.assertEqual(vm.exec("cat kept; ls /dev/shm")["stdout"], "keep")
 
     def test_checkpoints_of_a_repaired_vm_are_exact(self):
         with Box("alpine", memory=128, page_policy="huge") as vm:

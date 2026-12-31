@@ -83,6 +83,15 @@ struct bb_drive {
 
 // A stack belongs to the controller, never to a transferred VM image.
 #define BB_SAVEPOINTS 16
+// A partly used 2 MiB block, its resident pages at the last look, and how
+// many pages to prepare when it grows again.
+#define MAX_THINS 32
+struct growth {
+    uint16_t block, ahead;
+    int half; // holds enough data to fill the rest for a longer command
+    uint64_t seen[8];
+};
+
 struct machine {
     uint64_t instance; // local creation number, never copied into checkpoints
     struct ram_span region[6];
@@ -127,9 +136,9 @@ struct machine {
     uint32_t late_us; // when to replace shared RAM by a copy, 0 for never
     size_t warmed;
     uint64_t *extents; // saved pages of a checkpoint with late_us
-#define MAX_HALVES 16
-    unsigned halves; // partly saved blocks that bb_call fills later
-    uint16_t half[MAX_HALVES];
+    unsigned thins; // blocks in small pages, which bb_follow_growth fills
+    struct growth thin[MAX_THINS];
+    int partial; // some of them hold enough data to fill the rest
     int owned; // RAM was replaced by a copy, and origin and extents describe it
     struct ram_run *blank; // free pages that the template left out
     unsigned blanks;
@@ -232,6 +241,8 @@ uint8_t *bb_aligned_ram(size_t bytes, int fd);
 int bb_map_ram(struct machine *m, int large);
 int bb_own_ram(struct machine *m);
 int bb_restore_owned(struct machine *m);
+void bb_note_growth(struct machine *m);
+void bb_follow_growth(struct machine *m);
 void bb_fill_halves(struct machine *m);
 int bb_find_blanks(struct machine *m);
 const uint64_t *bb_free_map(const struct machine *m);
