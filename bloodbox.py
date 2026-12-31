@@ -61,7 +61,7 @@ class Attempt:
 def _launch():
     """The bloodbox command of an installed checkout."""
     launcher = ROOT / "bloodbox"
-    if not (ROOT / "build").is_dir() or not launcher.is_file():
+    if not (ROOT / ("macos/build" if DARWIN else "build")).is_dir() or not launcher.is_file():
         sys.exit("bloodbox: install from a prepared checkout with pip install -e, after make")
     os.execv(launcher, [str(launcher), *sys.argv[1:]])
 
@@ -151,6 +151,8 @@ def _uses_cells(op, args):
 def _mac_request(op, args):
     if op in ("pause", "resume"):
         raise NotImplementedError(f"{op} requires the Linux backend")
+    if args.get("remember"):
+        raise NotImplementedError("remember requires the Linux backend")
     if op in ("read", "write") and args.pop("base64", False):
         args["encoding"] = "base64"
     if op == "edit" and "data" in args:

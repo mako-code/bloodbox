@@ -2,6 +2,11 @@
 set -eu
 root=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 if [[ $OSTYPE == darwin* ]]; then
+    case ${1:-} in
+        pack|direct|kernel|system|volume|cluster|tune|doctor|mcp)
+            echo "bloodbox: $1 requires Linux" >&2
+            exit 2 ;;
+    esac
     exec "$root/macos/build/bloodbox" "$@"
 fi
 limited=()

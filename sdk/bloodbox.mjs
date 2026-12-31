@@ -214,6 +214,7 @@ function frame(op, fields, shared = false) {
   if (mac) {
     if (["pause","resume"].includes(op))
       throw new TypeError(`${op} requires the Linux backend`)
+    if (args.remember) throw new TypeError("remember requires the Linux backend")
     if ((!cellOps.has(op) && !["exec","exec_many","run_steps","trial"].includes(op) && args.capture && args.capture !== "head") ||
         args.durable === false || args.incremental != null || args.warmup != null)
       throw new TypeError("Unsupported option on macOS")

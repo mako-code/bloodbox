@@ -84,7 +84,17 @@ class Portable(unittest.TestCase):
             for operation in (vm.pause, vm.resume, vm.diff, vm.export_changes):
                 with self.subTest(operation=operation.__name__), self.assertRaises(NotImplementedError):
                     operation()
+            with self.assertRaisesRegex(NotImplementedError, "remember"):
+                vm.exec("true", remember=True)
             self.assertEqual(vm.exec("echo alive")["stdout"], "alive\n")
+
+    @unittest.skipUnless(sys.platform == "darwin", "requires native macOS")
+    def test_linux_commands_say_so(self):
+        for command in ("mcp", "doctor"):
+            with self.subTest(command=command):
+                p = subprocess.run([ROOT/"bloodbox", command, "alpine"], capture_output=True, text=True, timeout=5)
+                self.assertEqual((p.stdout, p.returncode), ("", 2), p)
+                self.assertIn("requires Linux", p.stderr)
 
     def test_ordered_exec_many(self):
         for image in ("alpine", "ubuntu"):
