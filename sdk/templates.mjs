@@ -278,13 +278,13 @@ export class TemplateChannel {
   }
 
   // Start a branch on an empty template and fill it at the same time.
-  async fork(send, start, layered) {
+  async fork(send, start) {
     const files = bridge.memory()
     let child
     try {
       child = start({files, storage:"pending"})
       bridge.offer(this.#socket[0], files[0])
-      await send("template", {layered})
+      await send("template", {layered:true})
       if (!bridge.sealed(files[0])) throw new Error("Unsealed memory template")
       return child
     } catch (error) {

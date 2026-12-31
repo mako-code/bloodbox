@@ -1475,6 +1475,14 @@ static int save_ram(struct machine *m, int fd, int incremental, int *inherited) 
     return cloned ? RAM_BACKING : RAM_FULL;
 }
 
+static int can_layer(const struct machine *m) {
+    return !extra_bytes(m) && bb_layer_ready(m);
+}
+
+int bb_can_layer(void) {
+    return bb_active() && can_layer(bb_active());
+}
+
 static int write_image(struct machine *m, int fd, int incremental, const struct training *opt, int layered) {
     struct checkpoint s;
     memset(&s, 0, header_size(m));
@@ -1485,7 +1493,7 @@ static int write_image(struct machine *m, int fd, int incremental, const struct 
     m->saved_bytes = 0;
     if (extra_bytes(m)) memset(m->extra_cpu, 0, extra_bytes(m));
     if (state(m, &s, 0)) return -1;
-    if (layered && !extra_bytes(m)) {
+    if (layered && can_layer(m)) {
         int rc = bb_save_layer(m, fd);
         if (rc < 0) return -1;
         if (rc) {

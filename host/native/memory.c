@@ -344,6 +344,7 @@ static int restore_block(void *arg, size_t index) {
 // New memory in the sparse regions is cleared, or released if it is large.
 #define KEPT_BYTES (64 * MIB)
 int bb_restore_owned(struct machine *m) {
+    if (bb_check_layer(m)) return -1;
     size_t pages = m->size / 4096;
     uint8_t *map = malloc(pages);
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }

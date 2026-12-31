@@ -1,11 +1,15 @@
 """A fork takes the pages that its source never changed from the saved boot state."""
+import fcntl
 import glob
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
-from bloodbox import Box, ROOT
+from bloodbox import Box, ROOT, _memfd
 
 RAM_OFFSET = 262144
 FILL = "mkdir -p /tmp/keep; head -c %d /dev/urandom >/tmp/keep/a; seq 40000 >/tmp/keep/b; "
@@ -110,14 +114,70 @@ class Layers(unittest.TestCase):
                 Box("alpine", memory=87).close()  # publishes another boot state
 
     def test_a_fork_with_the_wrong_boot_state_starts_again(self):
-        with Box("alpine", memory=87, boot="lean") as vm:
+        path = ROOT/"state/.boot.alpine.86.1"
+        Box("alpine", memory=86).close()
+        with Box("alpine", memory=86) as vm, tempfile.TemporaryDirectory(dir=ROOT/"state") as folder:
+            digest = output(vm, FILL % 100000 + DIGEST)
+            # The source still finds its own file intact and with a name.
+            os.link(path, folder + "/kept")
+            for replacement in (True, False):
+                if replacement:
+                    shutil.copyfile(path, folder + "/other")
+                    os.replace(folder + "/other", path)
+                else:
+                    path.unlink()
+                self.assertTrue(vm.info()["layers"])
+                with vm.fork() as child:
+                    self.assertGreater(template_mib(child), 10)
+                    self.assertEqual(output(child, DIGEST), digest)
+
+    def test_a_damaged_boot_state_does_not_harm_the_source(self):
+        path = ROOT/"state/.boot.alpine.85.1"
+        Box("alpine", memory=85).close()
+        with Box("alpine", memory=85) as vm:
             digest = output(vm, FILL % 100000 + DIGEST)
             with vm.fork() as child:
-                self.assertEqual(output(child, DIGEST), digest)
-            vm._saved_boot = True  # as if the file changed during the fork
+                self.assertLess(template_mib(child), 6)
+                os.truncate(path, 1 << 20)
+                self.assertFalse(vm.info()["layers"])
+                with self.assertRaises((OSError, RuntimeError)):
+                    child.rewind() # never with wrong memory
+            path.unlink()
             with vm.fork() as child:
-                self.assertEqual(output(child, DIGEST), digest)
                 self.assertGreater(template_mib(child), 10)
+                self.assertEqual(output(child, DIGEST), digest)
+
+    def test_extents_wider_than_the_written_pages(self):
+        # Shared memory with huge pages reports whole 2 MiB blocks as written.
+        with Box("alpine") as vm:
+            digest = output(vm, FILL % 100000 + DIGEST)
+            narrow, wide = _memfd("template"), _memfd("template")
+            with vm._template_handle(narrow, "pending"), vm._template_handle(wide, "pending") as seed:
+                vm._send_fd_locked(narrow, b"T", "template", layered=True)
+                size = os.fstat(narrow).st_size
+                for at in range(0, size, 1 << 20):
+                    os.pwrite(wide, os.pread(narrow, 1 << 20, at), at)
+                fcntl.fcntl(wide, fcntl.F_ADD_SEALS, fcntl.fcntl(narrow, fcntl.F_GET_SEALS))
+                with seed._branch() as child:
+                    child._channel.send(b"S")
+                    self.same_ram(vm, child)
+                    output(child, "rm -r /tmp/keep")
+                    child.rewind()
+                    self.assertEqual(output(child, DIGEST), digest)
+
+    def test_zeroes_need_no_complete_template(self):
+        with Box("alpine", memory=256) as vm:
+            output(vm, "head -c 120000000 /dev/zero >/tmp/zeroes")
+            with vm.fork() as child:
+                self.assertLess(template_mib(child), 6)
+                self.assertEqual(output(child, "tr -d '\\000' </tmp/zeroes | wc -c; wc -c </tmp/zeroes"), "0\n120000000\n")
+
+    def test_forks_that_cannot_use_layers(self):
+        for options in (dict(boot="cold"), dict(boot="lean"), dict(restore="shared"), dict(mitigations="off")):
+            with self.subTest(**options), Box("alpine", **options) as vm:
+                output(vm, "echo x >x")
+                with patch.object(vm, "_fork_early", side_effect=AssertionError), vm.fork() as child:
+                    self.assertEqual(output(child, "cat x"), "x\n")
 
     def test_a_failed_fork_leaves_no_process(self):
         before = controllers()

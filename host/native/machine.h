@@ -92,6 +92,7 @@ struct machine {
     int seed_ram; // positive only while preparing a sealable RAM image
     int origin; // checkpoint already copied into anonymous RAM, or -1
     int boot; // the saved boot state that this VM started from, or -1
+    struct bb_file_id boot_id;
     struct bb_layer *layer; // which pages origin leaves to boot, or NULL
     struct bb_drive drive[BB_VIRT_DEVICES];
     unsigned drive_count;
@@ -210,8 +211,11 @@ size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
 int bb_copy_origin(struct machine *m);
 int bb_load_origin(struct machine *m);
 void bb_skip_free(const struct machine *m, uint8_t *map);
+void bb_keep_boot(struct machine *m, int fd);
+int bb_layer_ready(const struct machine *m);
 int bb_save_layer(struct machine *m, int fd);
 int bb_add_layer(struct machine *m, int fd);
+int bb_check_layer(const struct machine *m);
 int bb_read_saved(const struct machine *m, uint8_t *to, size_t offset, size_t bytes);
 int bb_layered(int fd);
 int bb_checkpoint_setup(struct machine *m);

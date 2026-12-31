@@ -117,6 +117,14 @@ int bb_take_template(void) {
     return fd;
 }
 
+// Whether the template for the next start depends on a boot state.
+int bb_waiting_layer(void) {
+    int fd = bb_take_template();
+    if (fd < 0) return 0;
+    imported = fd;
+    return bb_layered(fd);
+}
+
 // Offer the same template to the next start as well.
 int bb_keep_template(int fd) {
     int copy = fcntl(fd, F_DUPFD_CLOEXEC, 3);

@@ -442,7 +442,7 @@ fn dispatch(mut vm: Session, req: Request, mut buffer: Vec<u8>) -> Reply needs {
                 readahead_kib: Kvm.readahead_kib(), readahead_scans: Kvm.readahead_scans(),
                 observed_pages: Kvm.observed(), shared_kernel_kib: Kvm.shared_code(),
                 volume: vm.volume.clone(), tuned: Kvm.tuned() != 0, page_policy: move policy,
-                prefetch: Kvm.prefetch() != 0, sparse_mib: Kvm.sparse_mib(), private_disk: Kvm.private_disk() != 0,
+                prefetch: Kvm.prefetch() != 0, layers: Kvm.can_layer() != 0, sparse_mib: Kvm.sparse_mib(), private_disk: Kvm.private_disk() != 0,
                 setup_us: Kvm.setup_us(), hint_us: Kvm.hint_us(), burst_us: Kvm.burst_us()
             }) }
         },
@@ -762,7 +762,12 @@ fn run(args: Vec<str>) -> u8 needs { Kvm, std.sys.Stdio, std.sys.Env, std.sys.Fs
     let result = if cluster == "1" {
         start_from_path(mut vm, "state/cluster.${name}/node-${side}.bb", 0)
     } else { boot(mut vm, name) }
-    if !result.ok { std.sys.Stdio.eprintln(result.error); return 1 }
+    if !result.ok {
+        // The SDK then makes a complete template, so this is not a problem yet.
+        if result.code == WRONG_BOOT_STATE { return WRONG_BOOT_STATE.to_u8() }
+        std.sys.Stdio.eprintln(result.error)
+        return 1
+    }
     if system_mcp && Kvm.port_mode() != 2 {
         std.sys.Stdio.eprintln("a system MCP session requires the guest service port")
         return 1

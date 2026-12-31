@@ -777,7 +777,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
         m->setup_us = mapped - begin;
         m->hint_us = bb_microseconds() - mapped;
         if (pristine == FRESH) {
-            m->boot = m->origin;
+            bb_keep_boot(m, m->origin);
             m->origin = -1;
         } else if (m->extents) {
             m->owned = 1;
@@ -873,7 +873,7 @@ int bb_cache_boot(const char *path, int lean) {
     int rc = bb_save(m, path, &none, 0, "", 0);
     m->recipe = 0;
     if (rc < 0) return -1;
-    m->boot = bb_open_file(path);
+    bb_keep_boot(m, bb_open_file(path));
     return 0;
 }
 

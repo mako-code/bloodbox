@@ -6,7 +6,6 @@
 #include "machine.h"
 #include <stdlib.h>
 #include <string.h>
-#include <sys/mman.h>
 #include <unistd.h>
 
 #define BLOCK (2 * MIB)
@@ -23,24 +22,61 @@ static int has(const uint64_t *bits, size_t page) {
     return bits[page / 64] >> (page % 64) & 1;
 }
 
+// Somebody could still truncate or edit the file of a boot state in place.
+static int intact(int fd, const struct bb_file_id *id, struct stat *s) {
+    if (fstat(fd, s)) return 0;
+    struct bb_file_id now = bb_id(s);
+    return !memcmp(&now, id, sizeof now);
+}
+
+// Keep the boot state that this VM started from. Without it, forks get
+// complete templates.
+void bb_keep_boot(struct machine *m, int fd) {
+    struct stat s;
+    if (fd >= 0 && fstat(fd, &s)) { close(fd); fd = -1; }
+    m->boot = fd;
+    if (fd >= 0) m->boot_id = bb_id(&s);
+}
+
+// Whether a fork of this VM could start from its boot state.
+int bb_layer_ready(const struct machine *m) {
+    const char *restore = getenv("BLOODBOX_RESTORE");
+    struct stat s;
+    // Without a name, the branch could not open the same boot state.
+    return m->boot >= 0 && intact(m->boot, &m->boot_id, &s) && s.st_nlink &&
+        (!restore || !strcmp(restore, "auto")) && m->size / 4096 <= LAYER_PAGES;
+}
+
 struct comparison {
     const struct machine *m;
-    const uint8_t *boot;
     uint8_t *used; // in: pages with contents, out: pages to write
     uint64_t *same;
 };
 
 static int compare_block(void *arg, size_t index) {
+    enum { STEP = 4 }; // helper threads have small stacks
     static const uint8_t zero[4096];
     const struct comparison *c = arg;
+    uint8_t boot[STEP * 4096];
     size_t end = (index + 1) * BLOCK / 4096;
     if (end > c->m->size / 4096) end = c->m->size / 4096;
-    for (size_t i = index * BLOCK / 4096; i < end; i++) {
-        if (!c->used[i]) continue;
-        const uint8_t *page = c->m->ram + i * 4096;
-        if (!memcmp(page, c->boot + i * 4096, 4096)) c->same[i / 64] |= 1ull << (i % 64);
-        else if (memcmp(page, zero, 4096)) continue;
-        c->used[i] = 0;
+    for (size_t first = index * BLOCK / 4096; first < end; first += STEP) {
+        size_t past = first + STEP < end ? first + STEP : end, i = first;
+        while (i < past && !c->used[i]) i++;
+        if (i == past) continue;
+        // A mapping of the file would raise SIGBUS after a truncation.
+        ssize_t n = (past - i) * 4096;
+        if (pread(c->m->boot, boot, n, RAM_OFFSET + i * 4096) != n) return -1;
+        const uint8_t *saved = boot;
+        for (; i < past; i++, saved += 4096) {
+            if (!c->used[i]) continue;
+            const uint8_t *page = c->m->ram + i * 4096;
+            if (memcmp(page, zero, 4096)) {
+                if (memcmp(page, saved, 4096)) continue;
+                c->same[i / 64] |= 1ull << (i % 64);
+            }
+            c->used[i] = 0;
+        }
     }
     return 0;
 }
@@ -57,34 +93,32 @@ static int write_pages(struct machine *m, int fd, const uint8_t *used) {
     return 0;
 }
 
-// Returns 1 if the empty file now holds the layer, 0 if this VM needs a
-// complete template and -1 after a failed write.
+// For a VM that is ready. Returns 1 if the empty file now holds the layer, 0
+// if a complete template is better and -1 after a failed write.
 int bb_save_layer(struct machine *m, int fd) {
-    const char *restore = getenv("BLOODBOX_RESTORE");
-    struct stat s;
-    // Without a name, the branch could not open the same boot state.
-    if (m->boot < 0 || fstat(m->boot, &s) || !s.st_nlink ||
-        (restore && strcmp(restore, "auto")) || m->size > sizeof ((struct bb_layer *)0)->same * 8 * 4096)
-        return 0;
     size_t pages = m->size / 4096, kept = 0;
     int rc = 0;
     uint8_t *used = malloc(pages);
     struct bb_layer *layer = calloc(1, sizeof *layer);
-    uint8_t *boot = mmap(NULL, m->size, PROT_READ, MAP_PRIVATE, m->boot, RAM_OFFSET);
-    if (!used || !layer || boot == MAP_FAILED || bb_present(m, used, pages)) goto out;
+    if (!used || !layer || bb_present(m, used, pages)) goto out;
     bb_skip_free(m, used);
-    struct comparison job = {m, boot, used, layer->same};
+    struct comparison job = {m, used, layer->same};
     if (bb_spread((m->size + BLOCK - 1) / BLOCK, compare_block, &job)) goto out;
     for (size_t i = 0; i < pages; i++) kept += used[i] || has(layer->same, i);
     if (kept > BB_EAGER_LIMIT / 4096) goto out;
-    layer->boot = bb_id(&s);
+    layer->boot = m->boot_id;
     rc = ftruncate(fd, RAM_OFFSET + m->size) || write_pages(m, fd, used) ||
          pwrite(fd, layer, sizeof *layer, HINT_OFFSET) != sizeof *layer ? -1 : 1;
 out:
-    if (boot != MAP_FAILED) munmap(boot, m->size);
     free(layer);
     free(used);
     return rc;
+}
+
+// A rewind needs the boot state as well.
+int bb_check_layer(const struct machine *m) {
+    struct stat s;
+    return !m->layer || intact(m->boot, &m->layer->boot, &s) ? 0 : -1;
 }
 
 // Read one run of saved pages, each from the file that holds it.
@@ -107,17 +141,18 @@ int bb_add_layer(struct machine *m, int fd) {
     struct stat s;
     size_t pages = m->size / 4096;
     struct bb_layer *layer = m->layer = malloc(sizeof *layer);
-    m->boot = m->origin;
+    bb_keep_boot(m, m->origin);
     m->origin = fd;
     m->extents = calloc(pages / 64, sizeof *m->extents);
     uint64_t *saved = calloc(pages / 64, sizeof *saved);
     int rc = -1;
-    if (!layer || !m->extents || !saved || pages > LAYER_PAGES || fstat(m->boot, &s) ||
+    if (!layer || !m->extents || !saved || pages > LAYER_PAGES ||
         pread(fd, layer, sizeof *layer, HINT_OFFSET) != sizeof *layer) goto out;
-    struct bb_file_id id = bb_id(&s);
-    if (memcmp(&id, &layer->boot, sizeof id) ||
+    if (!intact(m->boot, &layer->boot, &s) ||
         bb_checkpoint_data(fd, m->size, SIZE_MAX, m->extents) == SIZE_MAX ||
         bb_checkpoint_data(m->boot, m->size, SIZE_MAX, saved) == SIZE_MAX) goto out;
+    // With huge pages, an extent can reach beyond the written pages.
+    for (size_t i = 0; i < pages / 64; i++) m->extents[i] &= ~layer->same[i];
     for (size_t i = 0; i < pages;) {
         size_t first = i;
         while (i < pages && has(m->extents, i)) i++;

@@ -1,7 +1,8 @@
 import {strict as assert} from "node:assert"
-import {existsSync, readlinkSync, readdirSync} from "node:fs"
+import {copyFileSync, existsSync, linkSync, readlinkSync, readdirSync, renameSync, rmSync} from "node:fs"
 import {test} from "node:test"
 import {spawnSync} from "node:child_process"
+import {fileURLToPath} from "node:url"
 import {Box, Template, ToolError} from "../sdk/bloodbox.mjs"
 
 const linux = process.platform === "linux"
@@ -60,6 +61,36 @@ test("a write issued after fork stays in the source while the child boots", asyn
       assert.equal(await branch.read("token"),"first")
     } finally { await branch.close() }
   } finally { await vm.close() }
+})
+
+test("a second attempt to fork does not see later writes", {skip:!linux || !native}, async () => {
+  const path = fileURLToPath(new URL("../state/.boot.alpine.84.1", import.meta.url)), kept = path + ".kept"
+  await (await Box.open("alpine", {memory:84})).close()
+  for (const transport of ["pipe", "shared"]) {
+    const vm = await Box.open("alpine", {memory:84, transport})
+    try {
+      await vm.write("n","before")
+      // The source still finds its own file, but the branch finds another one.
+      linkSync(path, kept)
+      copyFileSync(path, path + ".other")
+      renameSync(path + ".other", path)
+      assert.equal((await vm.info()).layers, true)
+      const forks = [vm.fork(), vm.fork()]
+      const later = [vm.write("n","after"), vm.exec("cat n")]
+      const last = vm.fork()
+      for (const child of await Promise.all(forks)) {
+        assert.equal(await child.read("n"),"before")
+        await child.close()
+      }
+      assert.equal((await later[1]).stdout,"after")
+      const child = await last
+      assert.equal(await child.read("n"),"after")
+      await child.close()
+    } finally {
+      rmSync(kept, {force:true})
+      await vm.close()
+    }
+  }
 })
 
 test("a fork that fails leaves no process and no VM", {skip:!native}, async () => {

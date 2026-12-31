@@ -81,6 +81,9 @@ def _memfd(purpose):
         raise
 
 
+_WRONG_BOOT_STATE = 3  # see host/machine.blood
+
+
 def _wait_controller(process, timeout_ms):
     """Wait for exit without rounding short KVM teardowns up to a polling interval."""
     if process.poll() is not None:
@@ -302,8 +305,8 @@ class Box:
                          or volume is not None or link is not None):
             raise ValueError("remember requires a new Linux agent VM without a snapshot, disk or link")
         self.remember = remember
-        # Forks can refer to the saved boot state that this VM started from.
-        self._saved_boot = boot == mitigations == "auto"
+        # A fork has no such options and so starts from the default boot state.
+        self._default_boot = boot == mitigations == "auto"
         self._lock = threading.RLock()
         self._attempt_active = False
         self._managed_points = []
@@ -1674,25 +1677,27 @@ class Box:
                         child.close()
                     raise
             return child
-        if storage in (None, "memory") and self._channel is not None:
+        if (storage in (None, "memory") and self._channel is not None and self._default_boot
+                and self.info().get("layers")):
             return self._fork_early()
         with self.template(storage=storage) as seed:
             return seed.branch()
 
     def _fork_early(self):
-        """The branch starts while the source is still writing the template."""
+        """The branch loads the boot state while this VM is still writing its changes."""
         child = self._start_fork()
         try:
             child._channel.send(b"S")
             child.checked("info")
             return child
         except BaseException as error:
+            wrong = isinstance(error, (OSError, RuntimeError)) and child._exit_status() == _WRONG_BOOT_STATE
             child._kill()
-            if not self._saved_boot or not isinstance(error, (OSError, RuntimeError)):
+            if not wrong:
                 raise
-        # The boot state of the image was replaced in this moment.
-        with self.template() as seed:
-            return seed.branch()
+            # The boot state of the image was replaced in this moment.
+            with self.template() as seed:
+                return seed.branch()
 
     def _start_fork(self):
         with self._lock:
@@ -1702,11 +1707,19 @@ class Box:
             with self._template_handle(fd, "pending") as seed:
                 child = seed._branch()
                 try:
-                    self._send_fd_locked(fd, b"T", "template", layered=self._saved_boot)
+                    self._send_fd_locked(fd, b"T", "template", layered=True)
                 except BaseException:
                     child._kill()
                     raise
                 return child
+
+    def _exit_status(self):
+        """The status of a controller that has closed its channels."""
+        try:
+            _wait_controller(self.process, 2000)
+        except subprocess.TimeoutExpired:
+            pass
+        return self.process.poll()
 
     def _kill(self):
         self.process.kill()

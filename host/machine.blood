@@ -27,6 +27,8 @@ extern service Kvm {
              drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
              system: i32, direct: i32, cycle: i32, hvc: i32, port: i32) -> i32 = "bb_start"
     fn pristine(kind: i32) = "bb_pristine"
+    fn waiting_layer() -> i32 = "bb_waiting_layer"
+    fn can_layer() -> i32 = "bb_can_layer"
     fn cache_boot(path: std.ffi.CStr, lean: i32) -> i32 = "bb_cache_boot"
     fn stop() = "bb_stop"
     fn watch_mcp() = "bb_watch_mcp"
@@ -197,6 +199,9 @@ fn profile_path(vm: Session) -> str {
     "state/${vm.image}.${vm.memory}.${vm.cpus}.bbh"
 }
 
+// The exit status after a fork whose changes belong to another boot state.
+const WRONG_BOOT_STATE: i32 = 3
+
 fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
     if vm.forked {
         // Load what both VMs started from. The template then needs to hold only
@@ -207,6 +212,9 @@ fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
         let loaded = start_from_path(mut vm, path, 0)
         Kvm.pristine(0)
         if loaded.ok { return loaded }
+        if Kvm.waiting_layer() != 0 {
+            return Reply { ok: false, code: WRONG_BOOT_STATE, error: "the saved boot state of this image has changed" }
+        }
     }
     if !name.is_empty() || !vm.warm_boot { return start_machine(mut vm, name, 0) }
     // Memory holds a small guest's complete boot state. Load it instead of
