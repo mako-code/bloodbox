@@ -4,8 +4,11 @@
 // memory with it, and adds the changes afterwards.
 #define _GNU_SOURCE
 #include "machine.h"
+#include <fcntl.h>
+#include <linux/fs.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
 #include <unistd.h>
 
 #define BLOCK (2 * MIB)
@@ -17,6 +20,18 @@ struct bb_layer {
     uint64_t same[LAYER_PAGES / 64]; // pages to take from the boot state
 };
 _Static_assert(sizeof(struct bb_layer) <= RAM_OFFSET - HINT_OFFSET, "layer record overflow");
+
+// A snapshot file is complete, but shares disk space with the boot state. This
+// record tells the next launch which pages are the same there, because those are
+// probably still in the page cache.
+#define SHARE_MAGIC 0x3172616873786262ull
+struct bb_share {
+    uint64_t magic;
+    struct bb_file_id boot;
+    char name[256];
+    uint64_t same[LAYER_PAGES / 64];
+};
+_Static_assert(sizeof(struct bb_share) <= HINT_OFFSET - SHARE_OFFSET, "share record overflow");
 
 static int has(const uint64_t *bits, size_t page) {
     return bits[page / 64] >> (page % 64) & 1;
@@ -31,8 +46,10 @@ static int intact(int fd, const struct bb_file_id *id, struct stat *s) {
 
 // Keep the boot state that this VM started from. Without it, forks get
 // complete templates.
-void bb_keep_boot(struct machine *m, int fd) {
+void bb_keep_boot(struct machine *m, int fd, const char *name) {
     struct stat s;
+    if (strlen(name) >= sizeof m->boot_name) name = "";
+    strcpy(m->boot_name, name);
     if (fd >= 0 && fstat(fd, &s)) { close(fd); fd = -1; }
     m->boot = fd;
     if (fd >= 0) m->boot_id = bb_id(&s);
@@ -115,6 +132,86 @@ out:
     return rc;
 }
 
+// A disk needs longer for many small writes than for some more data. Write
+// short runs of equal pages again instead of sharing them.
+#define SHARED_RUN 32
+
+// Fill an empty snapshot file with the boot state and write what differs.
+// Returns -1 if the caller should save another way, also if there are more than
+// limit bytes to write.
+int bb_save_shared(struct machine *m, int fd, size_t limit) {
+    size_t pages = m->size / 4096, count = 0;
+    struct stat s;
+    int rc = -1;
+    if (m->boot < 0 || !*m->boot_name || pages > LAYER_PAGES || !intact(m->boot, &m->boot_id, &s)) return -1;
+    uint8_t *used = malloc(pages);
+    uint64_t *saved = calloc(pages / 64, sizeof *saved);
+    struct bb_share *record = calloc(1, sizeof *record);
+    if (!used || !saved || !record || bb_present(m, used, pages)) goto out;
+    bb_skip_free(m, used);
+    struct comparison job = {m, used, record->same};
+    if (bb_spread((m->size + BLOCK - 1) / BLOCK, compare_block, &job) ||
+        bb_checkpoint_data(m->boot, m->size, SIZE_MAX, saved) == SIZE_MAX) goto out;
+    for (size_t i = 0; i < pages;) {
+        size_t first = i;
+        while (i < pages && has(record->same, i)) i++;
+        if (i - first < SHARED_RUN) memset(used + first, 1, i - first);
+        if (i == pages) break;
+        // An empty page must not keep the contents of the boot state.
+        used[i] |= has(saved, i);
+        i++;
+    }
+    for (size_t i = 0; i < pages; i++) count += used[i];
+    if (count > limit / 4096) goto out;
+    struct file_clone_range region = {
+        .src_fd = m->boot, .src_offset = RAM_OFFSET, .src_length = m->size, .dest_offset = RAM_OFFSET
+    };
+    if (ftruncate(fd, RAM_OFFSET + m->size) || ioctl(fd, FICLONERANGE, &region) ||
+        !intact(m->boot, &m->boot_id, &s)) goto out;
+    record->magic = SHARE_MAGIC;
+    record->boot = m->boot_id;
+    strcpy(record->name, m->boot_name);
+    if (write_pages(m, fd, used) ||
+        pwrite(fd, record, sizeof *record, SHARE_OFFSET) != sizeof *record) goto out;
+    rc = 0;
+out:
+    free(record);
+    free(saved);
+    free(used);
+    return rc;
+}
+
+// Before copying a snapshot, look for the boot state that it shares pages with.
+void bb_open_share(struct machine *m) {
+    struct stat s;
+    struct bb_share *r = malloc(sizeof *r);
+    if (r && m->size / 4096 <= LAYER_PAGES && pread(m->origin, r, sizeof *r, SHARE_OFFSET) == sizeof *r &&
+        r->magic == SHARE_MAGIC && memchr(r->name, 0, sizeof r->name) &&
+        !strncmp(r->name, "state/.boot.", 12) && !strchr(r->name + 12, '/')) {
+        int fd = bb_open_file(r->name);
+        if (fd >= 0 && intact(fd, &r->boot, &s)) {
+            bb_keep_boot(m, fd, r->name);
+            m->share = r;
+            return;
+        }
+        if (fd >= 0) close(fd);
+    }
+    free(r);
+}
+
+// The VM keeps the boot state for its own saves and forks. Returns -1 if the
+// file changed during the copy.
+int bb_close_share(struct machine *m) {
+    struct stat s;
+    if (!m->share) return 0;
+    free(m->share);
+    m->share = NULL;
+    if (intact(m->boot, &m->boot_id, &s)) return 0;
+    close(m->boot);
+    m->boot = -1;
+    return -1;
+}
+
 // A rewind needs the boot state as well.
 int bb_check_layer(const struct machine *m) {
     struct stat s;
@@ -123,10 +220,12 @@ int bb_check_layer(const struct machine *m) {
 
 // Read one run of saved pages, each from the file that holds it.
 int bb_read_saved(const struct machine *m, uint8_t *to, size_t offset, size_t bytes) {
+    const uint64_t *map = m->layer ? m->layer->same : m->share ? m->share->same : NULL;
     for (size_t past = offset + bytes; offset < past;) {
-        size_t end = m->layer ? offset + 4096 : past;
-        int same = m->layer && has(m->layer->same, offset / 4096);
-        while (end < past && has(m->layer->same, end / 4096) == same) end += 4096;
+        size_t end = map ? offset + 4096 : past;
+        int same = map && has(map, offset / 4096);
+        while (end < past && has(map, end / 4096) == same) end += 4096;
+        if (end > past) end = past;
         ssize_t n = end - offset;
         if (pread(same ? m->boot : m->origin, to, n, RAM_OFFSET + offset) != n) return -1;
         to += n;
@@ -137,11 +236,11 @@ int bb_read_saved(const struct machine *m, uint8_t *to, size_t offset, size_t by
 
 // Turn a copied boot state into the source VM. Every page is the same as in
 // the boot state, or in the template, or zero.
-int bb_add_layer(struct machine *m, int fd) {
+int bb_add_layer(struct machine *m, int fd, const char *name) {
     struct stat s;
     size_t pages = m->size / 4096;
     struct bb_layer *layer = m->layer = malloc(sizeof *layer);
-    bb_keep_boot(m, m->origin);
+    bb_keep_boot(m, m->origin, name);
     m->origin = fd;
     m->extents = calloc(pages / 64, sizeof *m->extents);
     uint64_t *saved = calloc(pages / 64, sizeof *saved);

@@ -133,7 +133,7 @@ export type Reply = {
   /** Whether exec with remember:true returned a saved result. */
   remembered?: boolean
   reflink?: boolean
-  snapshot_method?: "backing" | "previous" | "full" | "tracked" | "kernel"
+  snapshot_method?: "backing" | "previous" | "full" | "tracked" | "kernel" | "boot"
   tracking?: boolean
   balloon?: BalloonInfo
   ram_written_bytes?: number

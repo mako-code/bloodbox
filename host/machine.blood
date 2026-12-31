@@ -433,7 +433,7 @@ fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
             vm.paused = false
         }
         let method = match code {
-            4 => "kernel", 3 => "tracked", 2 => "previous", 1 => "backing", _ => "full"
+            5 => "boot", 4 => "kernel", 3 => "tracked", 2 => "previous", 1 => "backing", _ => "full"
         }
         Reply { ok: true, reflink: code > 0, durable: .Some(req.durable),
                 snapshot_method: move method, ram_written_bytes: .Some(written),

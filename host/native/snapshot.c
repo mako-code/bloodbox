@@ -70,7 +70,7 @@ static size_t header_size(const struct machine *m) {
     unsigned count = m->count < CPU_PREFIX ? m->count : CPU_PREFIX;
     return offsetof(struct checkpoint, cpu) + count * sizeof(struct cpu_state);
 }
-_Static_assert(sizeof(struct checkpoint) <= HINT_OFFSET, "snapshot header overflow");
+_Static_assert(sizeof(struct checkpoint) <= SHARE_OFFSET, "snapshot header overflow");
 
 static size_t extra_bytes(const struct machine *m) {
     return m->count > CPU_PREFIX ? (m->count - CPU_PREFIX) * sizeof(struct cpu_state) : 0;
@@ -378,12 +378,7 @@ static int fill_block(void *arg, size_t index) {
     int more;
     while ((more = next_extent(m, pos, &start, &past)) > 0 && start < end) {
         if (past > end) past = end;
-        for (size_t at = start; at < past;) {
-            ssize_t n = pread(m->origin, m->ram + at, past - at, RAM_OFFSET + at);
-            if (n < 0 && errno == EINTR) continue;
-            if (n <= 0) return -1;
-            at += n;
-        }
+        if (bb_read_saved(m, m->ram + start, start, past - start)) return -1;
         pos = RAM_OFFSET + past;
     }
     return more < 0 ? -1 : 0;
@@ -1265,7 +1260,7 @@ int bb_reset(struct machine *m) {
 // write-protecting its memory between checkpoints. Only reuse ranges of
 // the last successful save from this machine. Reopen by name so deleting
 // that file never leaves its allocation pinned by the live VM.
-enum { RAM_FULL, RAM_BACKING, RAM_PREVIOUS, RAM_TRACKED, RAM_CODE };
+enum { RAM_FULL, RAM_BACKING, RAM_PREVIOUS, RAM_TRACKED, RAM_CODE, RAM_BOOT };
 
 // Tracking every write, including writes to sparse RAM, is useful when a
 // large VM takes frequent checkpoints with little work between them. Keep
@@ -1446,7 +1441,15 @@ out:
     return rc;
 }
 
-static int save_ram(struct machine *m, int fd, int incremental, int *inherited) {
+static int save_ram(struct machine *m, int fd, int incremental, int durable, int *inherited) {
+    // Sharing takes longer than writing to the page cache, and only pays when
+    // the save waits for the disk. An earlier save can be the better source
+    // for a VM that has changed a lot since its boot.
+    if (incremental && durable && m->base < 0 && !m->rolling) {
+        if (!bb_save_shared(m, fd, *m->previous ? 16 * MIB : SIZE_MAX)) return RAM_BOOT;
+        if (ftruncate(fd, 0)) return -1;
+        m->saved_bytes = 0;
+    }
     if (incremental && *m->previous) {
         int src = bb_open_file(m->previous);
         if (src >= 0) {
@@ -1505,7 +1508,7 @@ static int write_image(struct machine *m, int fd, int incremental, const struct 
     }
     int inherited = 0;
     int method = m->seed_ram && fd == m->seed_ram ? RAM_FULL :
-                 save_ram(m, fd, incremental, opt->length ? NULL : &inherited);
+                 save_ram(m, fd, incremental, opt->durable, opt->length ? NULL : &inherited);
     if (method < 0 || inherited < 0 || ftruncate(fd, RAM_OFFSET + m->size) || bb_volume_copy(m, fd) ||
         (extra_bytes(m) && pwrite(fd, m->extra_cpu, extra_bytes(m), bb_image_size(m)) != (ssize_t)extra_bytes(m)) ||
         pwrite(fd, &s, header_size(m), 0) != (ssize_t)header_size(m)) return -1;
