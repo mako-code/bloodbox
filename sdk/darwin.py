@@ -4,8 +4,12 @@ import fcntl
 import os
 import socket
 import stat
+import threading
 
 from bloodbox import Box, Template
+
+
+SPARE_SECONDS = 30
 
 
 def _copy(fd):
@@ -26,6 +30,50 @@ def give(channel, seed):
         except OSError:
             return False
         return True
+
+
+class Spare:
+    """The process for the next fork of a VM, waiting for its template.
+
+    Starting a process takes most of a fork, above all on a Mac that was idle.
+    It has no guest yet, and ends after a while without a fork.
+    """
+
+    def __init__(self):
+        self._held = []  # at most one, and whoever pops it owns it
+
+    def start(self, vm):
+        if self._held:
+            return
+        home = os.environ.get("BLOODBOX_HOME")
+        try:
+            box = Box(vm.image, checkpoints=True, docker=vm.docker, _mac_seed=())
+        except OSError:
+            return  # the next fork starts its own, or tells why not
+        # The timer must not keep a forgotten VM alive.
+        timer = threading.Timer(SPARE_SECONDS, self.close)
+        timer.daemon = True
+        self._held.append((box, timer, home))
+        try:
+            timer.start()
+        except RuntimeError:  # no more threads
+            self.close()
+
+    def take(self):
+        try:
+            box, timer, home = self._held.pop()
+        except IndexError:
+            return None
+        timer.cancel()
+        if not box.closed and home == os.environ.get("BLOODBOX_HOME"):
+            return box
+        box._kill()
+        return None
+
+    def close(self):
+        box = self.take()
+        if box is not None:
+            box._kill()  # it has no state to lose
 
 
 class AppleTemplate(Template):

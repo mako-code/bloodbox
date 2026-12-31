@@ -321,6 +321,7 @@ class Box:
         self._loopback_checked = not DARWIN
         self._jobs_checked = not DARWIN
         self._forks_checked = False
+        self._spare = None
         self._channel = self._mac_templates = remote = None
         if transport == "auto":
             shared = (sys.platform == "linux" and len(os.sched_getaffinity(0)) > 1
@@ -485,19 +486,25 @@ class Box:
                 os.close(rpc_fd)
             if remote is not None:
                 remote.close()
-        if DARWIN and (snapshot is not None or _mac_seed is not None):
-            try:
-                if _mac_seed is not None:
-                    from sdk.darwin import give
-                    if not give(self._mac_templates, _mac_seed):
-                        self.process.stdin.close()
-                        raise RuntimeError(f"bloodbox disconnected (status {self.process.wait()})")
-                config = self.info()
-                self.cpus, self.memory = config["cpus"], config["mem_mib"]
-                self._forks_checked = config.get("templates") is True
-            except BaseException:
-                self.close()
-                raise
+        # With an empty seed the process waits for _restored().
+        if DARWIN and (snapshot is not None or _mac_seed):
+            self._restored(_mac_seed)
+
+    def _restored(self, seed, meanwhile=None):
+        try:
+            if seed is not None:
+                from sdk.darwin import give
+                if not give(self._mac_templates, seed):
+                    self.process.stdin.close()
+                    raise RuntimeError(f"bloodbox disconnected (status {self.process.wait()})")
+            if meanwhile is not None:
+                meanwhile()
+            config = self.info()
+            self.cpus, self.memory = config["cpus"], config["mem_mib"]
+            self._forks_checked = config.get("templates") is True
+        except BaseException:
+            self.close()
+            raise
 
     @staticmethod
     def _line(op, args):
@@ -1662,8 +1669,22 @@ class Box:
                 if self.checkpoints and not self._forks_checked:
                     self._forks_checked = self.info().get("templates") is True
                 if self._forks_checked:
-                    # The branch starts while its template is being written.
-                    return Box(self.image, checkpoints=True, docker=self.docker, _mac_seed=self.template)
+                    from sdk.darwin import Spare
+                    self._spare = self._spare or Spare()
+                    # The first branch starts while its template is being written, the next ones have started already.
+                    prepare_next = lambda: self._spare.start(self)
+                    child = self._spare.take()
+                    if child is not None:
+                        try:
+                            child._restored(self.template, prepare_next)
+                            return child
+                        except (OSError, RuntimeError):
+                            # That process had just ended, unless this VM has a problem.
+                            if self.closed:
+                                raise
+                    child = Box(self.image, checkpoints=True, docker=self.docker, _mac_seed=())
+                    child._restored(self.template, prepare_next)
+                    return child
                 if storage == "file":
                     raise NotImplementedError("this controller does not support private templates")
                 self.snapshot(name)
@@ -1751,6 +1772,8 @@ class Box:
                 self.process.stdin.close()
             except BrokenPipeError:
                 pass
+            if self._spare is not None:
+                self._spare.close()
             try:
                 _wait_controller(self.process, 2000)
             except subprocess.TimeoutExpired:

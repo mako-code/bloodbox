@@ -179,7 +179,17 @@ Forks are also faster in v0.1.7: the new process starts while the state of its p
 | Eight forks at once | 117 | 47 |
 | Launch from a prepared snapshot and `true` | 9.5 | 6.6 |
 
-The two Alpine rows have 120 runs with a pause of 10 ms before each. The other rows have no pause, and their VMs had run a command before. Without that, each fork loads the shell from the disk itself. After a second without work a fork takes longer: 17.6 ms instead of 30.9 in 11 runs. Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before. The causes of both are not known.
+The two Alpine rows have 120 runs with a pause of 10 ms before each. The other rows have no pause, and their VMs had run a command before. Without that, each fork loads the shell from the disk itself. After a second without work a fork takes longer: 17.6 ms instead of 30.9 in 11 runs. Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before.
+
+Most of the time after a pause goes into starting the VMM process, before its own code runs. Hypervisor.framework loads about 650 system libraries, and macOS starts a process on slower cores when the Mac was idle. Builds after v0.1.7 therefore start the process for the next fork in advance. These are medians in milliseconds of a fork and `true` from a VM that had run a command, 60 per build in random order:
+
+| Pause before the fork | v0.1.7 | Next build |
+|---|---:|---:|
+| 10 ms | 11.7 | 8.0 |
+| 100 ms | 17.6 | 11.7 |
+| 1 s | 17.8 | 12.1 |
+
+The first fork of a VM, and one after more than 30 s without a fork, take as long as before. In 8,280 later forks with timestamps, the 7 stalls of 25 ms or more were in the creation or removal of a file by macOS. Why they were more frequent before is not known.
 
 ## Verification
 

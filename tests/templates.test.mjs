@@ -93,6 +93,27 @@ test("a second attempt to fork does not see later writes", {skip:!linux || !nati
   }
 })
 
+test("the process for the next fork has started, and ends with its source", {skip:linux || !native}, async () => {
+  const pids = () => spawnSync("pgrep", ["-P", String(process.pid), "bloodbox"]).stdout.toString().split("\n").filter(Boolean).map(Number)
+  const vm = await Box.open("alpine", {checkpoints:true})
+  const next = known => pids().filter(pid => !known.includes(pid))
+  try {
+    const first = await vm.fork()
+    const [spare, ...more] = next([vm.pid, first.pid])
+    assert.deepEqual(more, [])
+    await vm.write("token","later")
+    const second = await vm.fork()
+    assert.equal(second.pid, spare)
+    assert.equal(await second.read("token"),"later")
+    const [idle] = next([vm.pid, first.pid, second.pid])
+    process.kill(idle, "SIGKILL") // and nobody has noticed yet
+    const third = await vm.fork()
+    assert.equal(await third.read("token"),"later")
+    await Promise.all([first, second, third].map(c => c.close()))
+  } finally { await vm.close() }
+  assert.deepEqual(pids(), [])
+})
+
 test("a fork that fails leaves no process and no VM", {skip:!native}, async () => {
   const vm = await Box.open("alpine", {checkpoints:true})
   const child = vm.fork()

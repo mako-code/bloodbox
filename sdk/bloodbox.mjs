@@ -41,6 +41,7 @@ const mac = process.platform === "darwin"
 const maxFrame = 1 << 20
 const maxPending = 256
 const wrongBootState = 3 // see host/machine.blood
+const spareTime = 30000
 const namePattern = /^[A-Za-z0-9_-]{1,48}$/
 const identifier = value => {
   if (typeof value !== "string" || !namePattern.test(value)) throw new TypeError("Invalid bloodbox name")
@@ -537,6 +538,7 @@ class Controller {
   #loopbackChecked = !mac
   #jobsChecked = !mac
   #savepointsChecked = !mac
+  #spare
   async [hasSavepoints](submit) {
     if (!this.#savepointsChecked) {
       const info = result("info", await submit(frame("info", {})))
@@ -619,6 +621,7 @@ class Controller {
   get pid() { return this.#lease ? this.#lease.worker?.pid : this.#proc.pid }
   get transport() { return this.#lease?.transport ?? (this.#templates.mailbox ? "shared" : "pipe") }
   #fail(error) {
+    this.#endSpare()
     this.#templates.close()
     this.#failure ??= error
     for (const job of this.#pending.splice(0)) {
@@ -853,6 +856,27 @@ class Controller {
       async (op, fields) => result(op, await call(op, fields)),
       opener(this.constructor, this.image, this.#options)))
   }
+  #waitingBranch() {
+    return new this.constructor(this.image, {checkpoints:true, docker:this.#options.docker, [inherited]:{}})
+  }
+  // Starting a process takes most of a fork, above all on a Mac that was idle.
+  // So one without a guest waits for the next, and ends after a while without a fork.
+  #startSpare() {
+    if (this.closed || this.#spare) return
+    try {
+      const vm = this.#waitingBranch()
+      this.#spare = {vm, home:process.env.BLOODBOX_HOME, timer:setTimeout(() => this.#endSpare(), spareTime).unref()}
+    } catch {} // the next fork starts its own, or tells why not
+  }
+  #takeSpare() {
+    const spare = this.#spare
+    this.#spare = undefined
+    clearTimeout(spare?.timer)
+    if (!spare || spare.vm.closed) return
+    if (spare.home === process.env.BLOODBOX_HOME) return spare.vm
+    spare.vm.abort()
+  }
+  async #endSpare() { await this.#takeSpare()?.abort() } // it has no state to lose
   // The branch loads the boot state while this VM is still writing its changes.
   async #forkEarly() {
     const branch = branching(this.image, this.#options)
@@ -904,13 +928,27 @@ class Controller {
       if (this.#templates.available) {
         const info = result("info", await call("info"))
         if (info.templates === true) {
-          // The branch starts while its template is being written.
-          const child = new this.constructor(this.image, {checkpoints:true, docker:this.#options.docker, [inherited]:{}})
+          // The first branch starts while its template is being written, the next ones have started already.
+          const spare = this.#takeSpare()
+          let child = spare ?? this.#waitingBranch()
           try {
             const seed = await this.#capture(call, options, info)
-            // A controller that has ended tells how with its next reply.
-            try { child.#templates.give(seed[inherited]) } catch {} finally { seed.close() }
-            await child.info()
+            const start = () => {
+              // A controller that has ended tells how with its next reply.
+              try { child.#templates.give(seed[inherited]) } catch {}
+              return child.info()
+            }
+            try {
+              const ready = start()
+              this.#startSpare()
+              try { await ready } catch (error) {
+                if (!spare || this.closed) throw error
+                // The waiting process had just ended.
+                await child.abort(error)
+                child = this.#waitingBranch()
+                await start()
+              }
+            } finally { seed.close() }
             return child
           } catch (error) {
             await child.abort(error)
@@ -935,9 +973,10 @@ class Controller {
   async abort(reason = new Error("bloodbox aborted")) {
     if (this.#lease) return this.#lease.worker?.abort(reason)
     this.#closing = true
+    const spare = this.#endSpare()
     this.#fail(reason)
     if (this.#proc.exitCode === null && this.#proc.signalCode === null) this.#proc.kill("SIGKILL")
-    await this.#exited
+    await Promise.all([this.#exited, spare])
   }
   async close() {
     if (this.#lease) return this.#lease.worker?.close()
@@ -947,6 +986,7 @@ class Controller {
       await Promise.allSettled(this.#forks)
       if (this.#templates.mailbox) this.#templates.mailbox.end()
       else this.#proc.stdin.end()
+      await this.#endSpare()
     }
     await this.#exited
   }

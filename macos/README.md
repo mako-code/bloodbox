@@ -326,7 +326,7 @@ The controller creates a Unix datagram socket pair, passes one end to `serve --c
     branch = subprocess.Popen([BB, "serve", "--checkpoints", "--from-template", ",".join(map(str, fds)), "alpine"], stdin=PIPE, stdout=PIPE, pass_fds=fds)
 
 A branch can also be started before its template exists. With `--from-template -` it waits for the descriptors on its own socket in `BLOODBOX_TEMPLATE_CHAN_FD`, in a message like the one above: `socket.send_fds(mine, [b"T"], fds)`. Send it before any request.
-If the socket or stdin is closed instead, or the controller ends in any other way, the process ends too. `fork()` in the SDKs works like this, so the process starts while the template is written, and nothing waits for a next fork.
+If the socket or stdin is closed instead, or the controller ends in any other way, the process ends too, up to 4 s later if only the socket was closed. `fork()` in the SDKs works like this: the process of the first fork starts while the template is written. After each fork, one process without a guest waits for the next fork of the same VM. It takes about 3 MiB, does not count towards the limit of VMs, and ends with the source or after 30 s without a fork.
 
 * A template has everything that a snapshot has, including live processes with what is in their pipes. The source goes on, and may end or be deleted, and the descriptors may be closed once the branches have started. Branches get
   fresh entropy and the current time, share unmodified memory and disk blocks, and can make templates themselves if they get a socket.
