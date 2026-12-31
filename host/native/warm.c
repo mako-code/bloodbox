@@ -79,10 +79,10 @@ void bb_sampler_end(struct machine *m) {
 // Released free pages leave holes in huge pages. Quick calls never notice,
 // and an idle VM keeps the memory saved. A longer program would fill those
 // holes with one slow nested fault per 4 KiB page. Rebuild the huge pages
-// once it has run for a moment. This changes no guest byte. It costs several
-// milliseconds on a nested host, so a short command should end before it.
+// once it has run for a moment. This changes no guest byte. It costs up to
+// 14 ms on a nested host, so let a command run for about as long first.
 // The first command of a copied VM faults in its own pages and is slow anyway.
-#define MEND_AFTER_US 4500
+#define MEND_AFTER_US 15000
 #define MEND_FIRST_US 20000
 #define MEND_BLOCKS 16
 // Fill partly used blocks first, or the repair has to replace them.
