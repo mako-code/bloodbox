@@ -76,8 +76,12 @@ class Remember(unittest.TestCase):
             self.assertFalse(self.run_slow(other)[0])
             other.close()
         self.assertFalse(self.run_slow(self.prepared(), env={"A": "1"})[0])
-        self.assertFalse(self.run_slow(self.prepared(allow_hosts=["example.com"]))[0])
         self.assertTrue(self.run_slow(self.prepared())[0])
+
+    @unittest.skipUnless((ROOT / "build/vmlinux-link").exists(), "make link")
+    def test_a_network_is_a_different_history(self):
+        self.assertFalse(self.run_slow(self.prepared())[0])
+        self.assertFalse(self.run_slow(self.prepared(allow_hosts=["example.com"]))[0])
 
     def test_unknown_states_are_not_kept(self):
         vm = self.box()

@@ -309,6 +309,7 @@ fn start_from_path(mut vm: Session, path: str, cycle: i32) -> Reply needs { Kvm 
                   else if !vm.kernel.is_empty() { "cannot load stock kernel and initrd, run make compat or import a kernel" }
                   else if vm.docker { "cannot load Docker guest kernel or initrd, run make containers" }
                   else if vm.direct { "cannot load direct guest kernel or initrd, run make direct" }
+                  else if vm.side > 0 { "cannot load network kernel or initrd, run make link" }
                   else if !vm.volume.is_empty() { "cannot load storage kernel or initrd, run make storage" }
                   else if vm.cpus > 1 { "cannot load SMP kernel or initrd, run make smp" }
                   else { "cannot load build/vmlinux or build/initrd" },

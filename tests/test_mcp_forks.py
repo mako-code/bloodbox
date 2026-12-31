@@ -172,6 +172,7 @@ class ForkTools(unittest.TestCase):
         c.process.stdin.close()
         c.process.stdout.close()
 
+    @unittest.skipUnless((ROOT / "build/vmlinux-link").exists(), "run make link")
     def test_network_rules_apply_to_copies(self):
         with Client("--forks", "1", "--allow", "example.com") as c:
             c.tool("fork")
