@@ -138,9 +138,9 @@ These are medians in milliseconds from 31 December 2026, through the Python SDK,
 | New Python VM and first `python3 -c` | 19.7 | 20.9 |
 | New Node VM and first `node -e` | 33.2 | 34.3 |
 
-After 0.1.6, `bloodbox snapshot` on macOS also starts the image's `node` and `python3` once, so that their files are already in memory. These are medians in milliseconds of 30 runs per build, in random order on the same Mac. Snapshots have to be created again to benefit, and cold starts do not change.
+Starting with v0.1.7, `bloodbox snapshot` on macOS also starts the image's `node` and `python3` once, so that their files are already in memory. These are medians in milliseconds of 30 runs per build, in random order on the same Mac. Snapshots have to be created again to benefit, and cold starts do not change.
 
-| Prepared snapshot | 0.1.6 | Development build |
+| Prepared snapshot | v0.1.6 | v0.1.7 development build |
 | --- | ---: | ---: |
 | First `node -e` | 23.7 | 14.6 |
 | First `python3 -c` | 9.5 | 8.1 |
@@ -150,9 +150,9 @@ After 0.1.6, `bloodbox snapshot` on macOS also starts the image's `node` and `py
 
 An idle Node VM uses 10.0 MiB instead of 7.9, and 21.9 instead of 107.8 after three Node commands. The Node snapshot takes 57 MiB more on disk.
 
-Forks then became faster: the new process starts while the state of its parent is still being written, and the compiled sandbox rules and a smaller interrupt state are reused. These are medians in milliseconds of 40 runs per build, in random order on the same Mac. "Before" already contains the change above.
+Forks are also faster in v0.1.7: the new process starts while the state of its parent is still being written, and the compiled sandbox rules and a smaller interrupt state are reused. These are medians in milliseconds of 40 runs per build, in random order on the same Mac. "Before" already contains the change above.
 
-| Step | Before | Development build |
+| Step | Before | v0.1.7 development build |
 | --- | ---: | ---: |
 | Fork of an Alpine VM that has run a command, and `true` | 16.2 | 6.5 |
 | Fork of an Alpine VM that never ran one, and `true` | 18.6 | 12.1 |
