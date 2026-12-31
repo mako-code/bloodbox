@@ -1538,6 +1538,12 @@ static int cmd_snapshot(const char *image)
     static const char warm_docker[] = "docker run --rm alpine cat /etc/passwd && printf 'FROM alpine\nRUN true\n' | docker build -q - && docker builder prune -af && docker image prune -af --filter label=none && docker ps -a && sync";
     for (int i = 0; i < 2; i++) need(call_shell(opt.docker && i ? warm_docker : warm, 60000, 4096, &r, &o));
     if (r.code) fatal("warm-up failed with code %d: %s", r.code, (char *)o + r.out_len);
+    /* Start the interpreters of the image once, so that their files are in memory too. One that fails or hangs does not prevent the snapshot. */
+    static const char lang[] = "exec >/dev/null 2>&1; command -v node || command -v python3 || exit; command -v node && node -e 0; command -v python3 && python3 -c 0; sync";
+    if (!opt.docker) {
+        need(call_shell(lang, 10000, 4096, &r, &o));
+        if (!r.code) need(call(BB_TRIM, 0, 1, 0, NULL, 0, 60000, &r, NULL));
+    }
     /* The guest reports its free pages about 2 s after they were freed. Waiting keeps boot leftovers out of
      * the snapshot and spares every restored VM that work. It also leaves no request in flight. */
     usleep(2600000);

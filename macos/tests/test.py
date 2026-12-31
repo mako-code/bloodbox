@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """End-to-end tests against real VMs. Run with: python3 -I tests/test.py"""
-import base64, concurrent.futures as cf, hashlib, json, os, pathlib, signal, subprocess, sys, threading, time
+import base64, concurrent.futures as cf, contextlib, gzip, hashlib, io, json, os, pathlib, signal, subprocess, sys, tarfile, threading, time
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
 BB = str(TOP / "build/bloodbox")
@@ -12,8 +12,8 @@ def run(image, script, *opts, **kw):
     return subprocess.run([BB, "run", *opts, image, script], capture_output=True, timeout=60, **kw)
 
 class Serve:
-    def __init__(self, image, *opts):
-        self.p = subprocess.Popen([BB, "serve", *opts, image], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    def __init__(self, image, *opts, env=None):
+        self.p = subprocess.Popen([BB, "serve", *opts, image], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     def raw(self, line):
         self.p.stdin.write(line + b"\n"); self.p.stdin.flush()
         return json.loads(self.p.stdout.readline())
@@ -664,22 +664,58 @@ def disposable_by_default_persistent_on_request():
         eq(run("alpine", "cat crash", "--disk", str(d)).stdout, b"safe\n")
     finally: d.unlink(missing_ok=True)
 
-@test
-def smp_and_restore():
-    r = run("alpine", "nproc; for i in 1 2 3 4; do (i=0; while [ $i -lt 100000 ]; do i=$((i+1)); done; echo done) & done; wait", "--cpus", "4")
-    eq(r.stdout, b"4\n" + b"done\n" * 4)
-    # an SMP template goes to a private home so the default ones are untouched
-    h = TOP / f"build/tmp/home-{os.getpid()}"; h.mkdir()
+@contextlib.contextmanager
+def private_home(*names):
+    """Snapshots made here leave the default ones untouched."""
+    h = TOP / f"build/tmp/home-{os.getpid()}-{threading.get_ident()}"; h.mkdir()
     try:
-        for f in ("Image", "initramfs.cpio", "images"): (h / f).symlink_to(TOP / "build" / f)
-        env = {**os.environ, "BLOODBOX_HOME": str(h)}
-        r = subprocess.run([BB, "snapshot", "--cpus", "4", "--mem", "512", "alpine"], env=env, capture_output=True); eq(r.returncode, 0)
-        for _ in range(3):
-            r = run("alpine", "nproc; for i in 1 2 3 4; do (sleep 0.05; echo done) & done; wait", "--snapshot", env=env); eq(r.stdout, b"4\n" + b"done\n" * 4)
+        for f in ("Image", "initramfs.cpio", *names): (h / f).symlink_to(TOP / "build" / f)
+        yield h, {**os.environ, "BLOODBOX_HOME": str(h)}
     finally:
         for x in sorted(h.rglob("*"), reverse=True):
             x.rmdir() if x.is_dir() and not x.is_symlink() else x.unlink()
         h.rmdir()
+
+@test
+def smp_and_restore():
+    r = run("alpine", "nproc; for i in 1 2 3 4; do (i=0; while [ $i -lt 100000 ]; do i=$((i+1)); done; echo done) & done; wait", "--cpus", "4")
+    eq(r.stdout, b"4\n" + b"done\n" * 4)
+    with private_home("images") as (_, env):
+        r = subprocess.run([BB, "snapshot", "--cpus", "4", "--mem", "512", "alpine"], env=env, capture_output=True); eq(r.returncode, 0)
+        for _ in range(3):
+            r = run("alpine", "nproc; for i in 1 2 3 4; do (sleep 0.05; echo done) & done; wait", "--snapshot", env=env); eq(r.stdout, b"4\n" + b"done\n" * 4)
+
+def interpreter_in_snapshot(image, cmd, name):
+    if not (TOP / f"build/images/{image}.img").exists(): print(f"skip {name}: make dev-images"); return
+    with private_home("images") as (_, env):
+        eq(subprocess.run([BB, "snapshot", image], env=env, capture_output=True).returncode, 0)
+        def exits(s): n = s("info")["vm_exits"]; eq(s.sh(cmd)["stdout"], "1\n"); return s("info")["vm_exits"] - n
+        seen = set()
+        for idle in (0, 1.5): # the idle trim leaves what all VMs share
+            with Serve(image, "--snapshot", env=env) as s:
+                eq(s.sh("ls -A . /tmp")["stdout"], ".:\n\n/tmp:\n"); eq(s.sh("cat /proc/[0-9]*/comm | grep -E '^(node|python)'")["stdout"], "")
+                seen.add(s.sh("head -c 16 /dev/urandom | od -An -tx1")["stdout"]); time.sleep(idle)
+                n = exits(s); assert n < 60, n # reading the files takes over 100
+                eq(s("trim")["ok"], True); n = exits(s); assert n > 60, n # asked for, it drops everything
+        eq(len(seen), 2)
+
+@test
+def node_in_snapshot(): interpreter_in_snapshot("node", "node -e 'console.log(1)'", "node_in_snapshot")
+@test
+def python_in_snapshot(): interpreter_in_snapshot("python", "python3 -c 'print(1)'", "python_in_snapshot")
+
+@test
+def unusable_interpreters_do_not_prevent_a_snapshot():
+    with private_home("builder.cpio") as (h, env):
+        (h / "images").mkdir(); img, tar = h / "images/fake.img", h / "fake.tar"
+        tar.write_bytes(gzip.decompress(next((TOP / ".cache/dl").glob("alpine-minirootfs-*.tar.gz")).read_bytes()))
+        with tarfile.open(tar, "a") as t:
+            for name, body in (("node", b"#!/bin/sh\nsleep 1000 &\nexit 3\n"), ("python3", b"#!/bin/sh\nsleep 1000\n")): # one fails, one hangs
+                f = tarfile.TarInfo(f"./usr/bin/{name}"); f.size, f.mode = len(body), 0o755; t.addfile(f, io.BytesIO(body))
+        subprocess.run([TOP / ".cache/tools/bin/mke2fs", "-q", "-F", "-t", "ext4", "-b", "4096", img, "256m"], check=True)
+        subprocess.run([BB, "_build", img, tar], env=env, check=True, capture_output=True)
+        eq(subprocess.run([BB, "snapshot", "fake"], env=env, capture_output=True, timeout=30).returncode, 0)
+        eq(run("fake", "pidof sleep; command -v node; ls -A /tmp", "--snapshot", env=env).stdout, b"/usr/bin/node\n")
 
 @test
 def timers_after_restore():

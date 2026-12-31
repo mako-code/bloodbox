@@ -15,7 +15,7 @@ enum {
     BB_EDIT,  /* payload: path, old, new. a=path length, b=old length, c=1 replace all */
     BB_INFO,  /* reply payload: text */
     BB_SEED,  /* payload: entropy. a=unix seconds, b=nanoseconds. After boot or restore. Reply value: BB_CAN_... */
-    BB_TRIM,  /* drop the page cache if it exceeds a KiB, so that free memory can be returned */
+    BB_TRIM,  /* drop the page cache if it exceeds a KiB, so that free memory can be returned. b=1 only notes what is cached now. Later calls with a>0 do not count that much */
     BB_READ_MANY, /* payload: a paths, NUL terminated. b=limit per file. Reply: a struct bb_file and its data per path */
     BB_EXEC_MANY, /* payload: per step a struct bb_exec, strings, stdin. a=timeout ms for all, b=limit per stream, c=BB_STOP | capture << 1 | steps << 8 */
     BB_SYNC,  /* flush the root filesystem; c=1 also remounts read-only */
