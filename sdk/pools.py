@@ -125,6 +125,7 @@ class Pool:
                     self._submit()
 
     def close(self):
+        """Stop preparing VMs. One in use stays valid until its block ends."""
         with self._condition:
             if self._closed:
                 return

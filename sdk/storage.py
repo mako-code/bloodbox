@@ -192,6 +192,7 @@ class Volume(_Item):
 
     @property
     def filename(self):
+        """The name of the file in state/."""
         return f"volume.{self.name}.ext4"
 
     @classmethod
@@ -260,6 +261,7 @@ class Volume(_Item):
 
     @classmethod
     def list(cls):
+        """List all volumes."""
         return [cls(m[1]) for p in sorted(_storage().iterdir())
                 if (m := re.fullmatch(rf"volume\.({NAME})\.ext4", p.name))]
 
@@ -302,6 +304,7 @@ class Snapshot(_Item):
 
     @property
     def filename(self):
+        """The name of the file in state/, which also encodes the configuration."""
         profile = f"+{self.cpus}" if self.cpus != 1 else ""
         if self.docker:
             profile += "+docker"
@@ -321,6 +324,7 @@ class Snapshot(_Item):
 
     @classmethod
     def list(cls, image=None):
+        """List saved VMs, optionally of one image."""
         items = []
         for p in sorted(_storage().iterdir()):
             m = SNAPSHOT.fullmatch(p.name)

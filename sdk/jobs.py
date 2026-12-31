@@ -70,9 +70,11 @@ class Response:
 
     @property
     def text(self):
+        """The body, decoded as UTF-8."""
         return self.body.decode("utf-8")
 
     def json(self):
+        """Decode the body as JSON."""
         return json.loads(self.body)
 
 

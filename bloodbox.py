@@ -55,6 +55,7 @@ class Attempt:
         self._commit = False
 
     def commit(self):
+        """Keep the changes if the block ends without an exception."""
         self._commit = True
 
 
@@ -734,6 +735,7 @@ class Box:
         return replies
 
     def checked(self, op, **args):
+        """Send one request like call(), and raise ToolError if it fails."""
         result = self.call(op, **args)
         if not result["ok"]:
             raise ToolError(op, result)
@@ -990,6 +992,7 @@ class Box:
         return self.checked("term_close")
 
     def write(self, path, data):
+        """Replace a file with text or bytes. The directory must exist."""
         if isinstance(data, bytes):
             if not DARWIN:
                 result = self._file_bytes("write", data, path=path)
@@ -1052,6 +1055,7 @@ class Box:
         return result
 
     def read(self, path, *, offset=0, limit=262144, binary=False):
+        """Read a file from offset to its end. Raise ToolError instead of returning a part of it."""
         if binary and not DARWIN:
             result = self._file_bytes("read", path=path, offset=offset, limit=limit)
         else:
@@ -1099,6 +1103,7 @@ class Box:
         return data
 
     def edit(self, path, old, new):
+        """Replace old with new in a text file. The old text must occur exactly once."""
         return self.checked("edit", path=path, old=old, data=new)
 
     def patch(self, edits, *, check="", dry_run=False, timeout_ms=10000, limit=16384,
@@ -1251,6 +1256,7 @@ class Box:
         return self.checked("save_volume", name=name)
 
     def restore(self, name):
+        """Replace the VM with a named snapshot of the same configuration."""
         return self.checked("restore", name=name)
 
     def info(self):
@@ -1264,9 +1270,11 @@ class Box:
         return json.loads(self.checked("metrics")["stdout"])
 
     def pause(self):
+        """Stop the virtual CPUs until resume()."""
         return self.checked("pause")
 
     def resume(self):
+        """Continue after pause()."""
         return self.checked("resume")
 
     def park(self, name, *, warmup=None, warmup_op="exec", precise=True, timeout_ms=10000, durable=True, incremental=True):
@@ -1274,12 +1282,15 @@ class Box:
         return self._save("park", name, warmup, timeout_ms, durable, warmup_op, precise, incremental)
 
     def boot(self):
+        """Start a new VM with the same settings after stop()."""
         return self.checked("boot")
 
     def stop(self):
+        """Discard the VM and keep this session open for boot() or restore()."""
         return self.checked("stop")
 
     def delete(self, name):
+        """Delete a named snapshot of this configuration."""
         return self.checked("delete", name=name)
 
     def snapshots(self):
@@ -1750,9 +1761,11 @@ class Box:
 
     @property
     def closed(self):
+        """Whether the session has ended."""
         return self.process.stdin.closed or self.process.poll() is not None
 
     def close(self):
+        """End the VM and discard everything that was not saved."""
         if self._runner is not None:
             try:
                 self._runner.close()
@@ -1997,6 +2010,7 @@ class Template:
         return Pool(self, size, warmup, probe)
 
     def close(self):
+        """Prevent new branches. Existing ones continue."""
         with self._lock:
             self._file.close()
             if self._plan is not None:

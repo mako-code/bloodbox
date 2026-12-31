@@ -30,10 +30,12 @@ class Cluster:
 
     @property
     def size(self):
+        """The number of members this cluster was created for."""
         return self._wire.size
 
     @property
     def names(self):
+        """The names of the members in the order of their addresses."""
         with self._lock:
             return tuple(self._nodes)
 
@@ -47,6 +49,7 @@ class Cluster:
             return self._nodes[name]
 
     def address(self, name):
+        """Return the address of a member in the private network."""
         return f"10.77.0.{self[name].link_side}"
 
     def add(self, name, image="alpine", **options):
@@ -281,6 +284,7 @@ class Cluster:
                     raise
 
     def close(self):
+        """End all members."""
         with self._lock:
             if self._closed:
                 return
@@ -309,10 +313,12 @@ class ClusterTemplate:
 
     @property
     def names(self):
+        """The names of the members."""
         return tuple(self._seeds)
 
     @property
     def queued_packets(self):
+        """The number of packets captured in the network."""
         return self._packets.packets
 
     @property
@@ -385,6 +391,7 @@ class ClusterTemplate:
                 raise
 
     def close(self):
+        """Prevent new branches. Existing ones continue."""
         with self._lock:
             if self._resources is not None:
                 self._resources.close()

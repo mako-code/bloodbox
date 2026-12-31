@@ -13,7 +13,7 @@ A checkpoint can contain plaintext credentials, private files, running services,
 
 ## What to expose to an agent
 
-- Give the agent the smallest [MCP tool set](docs/agents.md#model-context-protocol) its task needs. A shell, interpreter or edit check can run arbitrary guest code.
+- Give the agent the smallest [MCP tool set](docs/mcp.md#choose-the-tools) its task needs. A shell, interpreter or edit check can run arbitrary guest code.
 - Keep host lifecycle operations, snapshot publication, storage imports and the full system console under operator control. The optional Docker socket grants root-equivalent access inside its guest.
 - Review generated patches and files before applying them to a host. Treat terminal output, logs, filenames and service responses as untrusted.
 

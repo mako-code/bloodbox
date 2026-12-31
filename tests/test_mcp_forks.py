@@ -113,6 +113,17 @@ class ForkTools(unittest.TestCase):
             self.assertEqual(c.tool("exec", cmd="echo ok", vm=1)["stdout"], "ok\n")
             self.assertFalse({slow, queued} & set(c.replies))
 
+    def test_guest_options(self):
+        for options in (("--memory", "128"), ("--memory", "128", "--forks", "1")):
+            with self.subTest(options=options), Client(*options) as c:
+                total = c.tool("exec", cmd="awk '/MemTotal/ {print $2}' /proc/meminfo")["stdout"]
+                self.assertGreater(int(total), 96 << 10)
+        for command in ("mcp", "serve"):
+            refused = subprocess.run([str(ROOT / "bloodbox"), command, "--memry", "128", "alpine"],
+                                     stdin=subprocess.DEVNULL, capture_output=True, timeout=20)
+            self.assertEqual(refused.returncode, 2)
+            self.assertIn(b"invalid option --memry", refused.stderr)
+
     def test_protocol_and_tool_selection(self):
         with Client("--forks", "1", tools="read,exec") as c:
             names = [tool["name"] for tool in c.wait(c.send("tools/list"))["result"]["tools"]]

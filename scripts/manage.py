@@ -17,7 +17,7 @@ from bloodbox import Box, Cluster, ClusterSnapshot, Profile, Snapshot, System, V
 
 
 def configure():
-    parser = argparse.ArgumentParser(prog="bloodbox", description="Local agent microVMs",
+    parser = argparse.ArgumentParser(prog="bloodbox", description="Experimental microVM sandbox",
         epilog="""Use bloodbox run IMAGE 'command', serve IMAGE [SNAPSHOT], mcp IMAGE [SNAPSHOT] [--tools NAME,...],
 doctor IMAGE, or pack NAME REPO [REV] for the VM, controller and workspace commands.
 Use direct IMAGE to build an optional read-only EROFS image named IMAGE-dax.""")

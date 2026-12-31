@@ -1,14 +1,17 @@
-"""Run the actual SDK and CLI snippets against local fixtures, never fixed user names."""
+"""Check links, the README and the pages whose examples need special fixtures. test_guide runs the rest."""
 import json
 import os
 import re
 import shlex
-import shutil
 import subprocess
+import sys
 import unittest
 from uuid import uuid4
 
-from bloodbox import ROOT, Snapshot, Volume, __version__
+from bloodbox import ROOT, Snapshot, __version__
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import docs  # noqa: E402
 
 
 def examples(doc, language):
@@ -23,16 +26,28 @@ def cli(*args, stdin=None, cwd=ROOT):
 
 
 class Documentation(unittest.TestCase):
+    def test_generated_parts(self):
+        check = subprocess.run([sys.executable, ROOT / "scripts/docs.py", "--check"], stdout=subprocess.PIPE, text=True)
+        self.assertEqual((check.returncode, check.stdout), (0, ""))
+
     def test_links(self):
+        anchors = {}
         for doc in (*sorted(ROOT.glob("*.md")), *sorted((ROOT / "bench").glob("*.md")),
                     ROOT / "macos/README.md", ROOT / "macos/bench/results/README.md",
                     *sorted((ROOT / "docs").glob("*.md")), *sorted((ROOT / "bench/results").glob("*.md"))):
-            source = doc.read_text()
-            targets = re.findall(r"\[[^\]]+\]\(([^)#]+)", source)
-            targets.extend(re.findall(r'(?:src|href)="([^"#]+)', source))
+            source = re.sub(r"^```.*?^```$", "", doc.read_text(), flags=re.M | re.S)
+            targets = re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", source)
+            targets.extend(re.findall(r'(?:src|srcset|href)="([^"]+)', source))
             for target in targets:
-                if "://" not in target:
-                    self.assertTrue((doc.parent / target).exists(), (doc, target))
+                if "://" in target:
+                    continue
+                path, _, fragment = target.partition("#")
+                path = (doc.parent / path).resolve() if path else doc.resolve()
+                self.assertTrue(path.exists(), (doc, target))
+                if fragment and path.suffix == ".md":
+                    if path not in anchors:
+                        anchors[path] = {link for *_, link in docs.headings(path.read_text())}
+                    self.assertIn(fragment, anchors[path], (doc, target))
 
     def test_readme_mcp(self):
         (_, source), = examples("README.md", "json")
@@ -72,7 +87,9 @@ class Documentation(unittest.TestCase):
 
     def test_cli_sessions(self):
         seen = set()
-        for _, source in examples("docs/agents.md", "sh"):
+        sessions = [source for doc in ("docs/protocol.md", "docs/mcp.md")
+                    for _, source in examples(doc, "sh") if "<<'JSON'" in source]
+        for source in sessions:
             start, _, data = source.partition(" <<'JSON'\n")
             command = shlex.split(start)
             self.assertIn(command, [["./bloodbox", x, "alpine"] for x in ("serve", "mcp")])
@@ -97,44 +114,32 @@ class Documentation(unittest.TestCase):
         self.assertEqual(seen, {"serve", "mcp"})
 
     def test_snapshot_cli(self):
-        names = {key: "doc-" + uuid4().hex for key in ("saved", "another")}
-        (_, source), = examples("docs/checkpoints.md", "sh")
+        saved, another = names = ["doc-" + uuid4().hex for _ in range(2)]
+
+        def snapshot(*args):
+            return cli(ROOT / "bloodbox", "snapshot", *args)
         try:
-            for line in source.splitlines():
-                args = [names.get(arg, arg) for arg in shlex.split(line)]
-                self.assertEqual(args[:2], ["./bloodbox", "snapshot"])
-                response = cli(*args)
-                if args[2] == "run":
-                    self.assertIn("hello", response)
-                if args[2] == "list":
-                    for name in names.values():
-                        self.assertIn(name, response)
-            self.assertFalse(any(s.name in names.values() for s in Snapshot.list(image="alpine")))
+            snapshot("create", "alpine", saved, "--setup", "printf hello >greeting")
+            snapshot("verify", "alpine", saved)
+            self.assertIn("hello", snapshot("run", "alpine", saved, "cat greeting"))
+            snapshot("clone", "alpine", saved, another, "--setup", "printf world >greeting")
+            self.assertIn("+world", snapshot("diff", "alpine", another))
+            listed = snapshot("list", "--image", "alpine")
+            for name in names:
+                self.assertIn(name, listed)
+                snapshot("delete", "alpine", name)
+            self.assertFalse(any(s.name in names for s in Snapshot.list(image="alpine")))
         finally:
             for s in Snapshot.list(image="alpine"):
-                if s.name in names.values():
+                if s.name in names:
                     s.delete()
 
-    def test_python(self):
-        count = 0
-        for doc in ("README.md", "docs/agents.md", "docs/checkpoints.md", "docs/machines.md"):
-            for lineno, source in examples(doc, "python"):
-                with self.subTest(doc=doc, lineno=lineno):
-                    if doc == "docs/machines.md" or "Volume.create(" in source or any(
-                            '"' + name + '"' in source for name in ("node", "python", "typescript")):
-                        if not os.environ.get("BLOODBOX_TEST_LARGE"):
-                            continue
-                    disk = None
-                    if '"ubuntu-root"' in source:
-                        disk = Volume.import_raw("doc-" + uuid4().hex, ROOT / "build/systems/ubuntu.ext4")
-                        source = source.replace('"ubuntu-root"', repr(disk.name))
-                    try:
-                        exec(compile("\n" * (lineno - 1) + source, doc, "exec"), {})
-                        count += 1
-                    finally:
-                        if disk is not None:
-                            disk.delete()
-        self.assertGreaterEqual(count, 9)
+    def test_readme_python(self):
+        snippets = list(examples("README.md", "python"))
+        self.assertTrue(snippets)
+        for lineno, source in snippets:
+            with self.subTest(lineno=lineno):
+                exec(compile("\n" * (lineno - 1) + source, "README.md", "exec"), {})
 
     @unittest.skipUnless(os.environ.get("BLOODBOX_TEST_LARGE"), "requires cloud images")
     def test_cloud_service(self):
@@ -147,13 +152,3 @@ class Documentation(unittest.TestCase):
                     self.skipTest("run make cloud-images to provision " + profile)
                 script = source.replace(line, f'profile = "{profile}"')
                 exec(compile("\n" * (lineno - 1) + script, doc, "exec"), {})
-
-    def test_javascript(self):
-        for doc in ("docs/agents.md", "docs/checkpoints.md"):
-            snippets = list(examples(doc, "js"))
-            self.assertTrue(snippets, doc)
-            for line, source in snippets:
-                for program, args in (("node", ["--input-type=module", "-"]), ("bun", ["-"])):
-                    if shutil.which(program):
-                        with self.subTest(runtime=program, doc=doc, line=line):
-                            cli(program, *args, stdin=source)

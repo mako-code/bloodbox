@@ -67,6 +67,7 @@ class Outcome:
 
     @property
     def ok(self):
+        """Whether every reply succeeded."""
         return all(r["ok"] for r in self.replies)
 
 
@@ -219,6 +220,7 @@ class Rollouts:
         return self._ordered(self.run, commands, options)
 
     def map(self, commands, **options):
+        """Evaluate a list of commands and return the results in order."""
         return list(self.imap(commands, **options))
 
     def plans(self, batches, **options):
@@ -235,6 +237,7 @@ class Rollouts:
             self._gate.notify_all()
 
     def close(self):
+        """End all workers."""
         with self._close_lock:
             if self._closed:
                 return

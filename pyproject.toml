@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bloodbox"
-description = "Local microVMs for coding agents"
+description = "Experimental microVM sandbox written in Blood"
 readme = "README.md"
 requires-python = ">=3.11"
 dynamic = ["version"]

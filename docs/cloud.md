@@ -1,12 +1,18 @@
 # Cloud disks on Linux
 
-[← Bloodbox](../README.md) · [Images](#two-pinned-images) · [First boot](#first-boot-with-nocloud) · [Guest service](#install-the-guest-service) · [Cloning](#clone-a-running-system) · [Disk exchange](#disk-exchange)
+<!-- toc -->
+- [Two pinned images](#two-pinned-images)
+- [First boot with NoCloud](#first-boot-with-nocloud)
+- [Install the guest service](#install-the-guest-service)
+- [Clone a running system](#clone-a-running-system)
+- [Disk exchange](#disk-exchange)
+<!-- /toc -->
 
 A `System` can boot Debian or Ubuntu with the distribution's own kernel, initramfs, partition table, systemd and cloud-init. There is no host mount of the root disk. The guest sees private write layers on Virtio MMIO block devices. It has a serial port, ACPI shutdown, a VM generation ID and only loopback networking by default.
 
 ## Two pinned images
 
-On a Linux KVM host with the [build dependencies](machines.md#build-profiles), install `genisoimage` for NoCloud seeds. The optional independent disk format tests use `qemu-img` from `qemu-utils`. Neither tool runs a VM.
+On a Linux KVM host with the [build dependencies](installation.md#optional-features), install `genisoimage` for NoCloud seeds. The optional independent disk format tests use `qemu-img` from `qemu-utils`. Neither tool runs a VM.
 
 ```sh
 sudo apt-get install -y genisoimage qemu-utils
@@ -63,7 +69,7 @@ Cloud images normally have a login prompt. `system run` and `vm.shell` require t
 
 ## Install the guest service
 
-Use `Volume.agent_seed` to prepare a private NoCloud drive for [ordinary agent calls](machines.md#unprivileged-system-tools) under systemd. The guest runs a setup script as root on **first boot**. It creates a locked `bb-agent` account, installs the static binary and enables the service. Start it with `port="agent"`. An existing account, UID or GID 55000 can prevent installation. A previously initialized cloud volume may skip the setup script. Start from the original disk with a fresh seed and a unique instance ID.
+Use `Volume.agent_seed` to prepare a private NoCloud drive for [ordinary agent calls](systems.md#run-commands) under systemd. The guest runs a setup script as root on **first boot**. It creates a locked `bb-agent` account, installs the static binary and enables the service. Start it with `port="agent"`. An existing account, UID or GID 55000 can prevent installation. A previously initialized cloud volume may skip the setup script. Start from the original disk with a fresh seed and a unique instance ID.
 
 ```python
 from contextlib import ExitStack
@@ -101,7 +107,7 @@ Before using a live checkpoint, check the guest's VM generation ID driver. The s
 
 For your own Ubuntu image install the matching `linux-modules-extra` package or provision the matching driver and load it on every boot. After any kernel change verify the new driver. The tests check both the new host generation ID and a guest kernel reseed notification. They also check independent random UUIDs and the expected Linux boot ID. A reboot must change the boot ID. A live clone retains it. Plan application identity and credential rotation separately.
 
-The default COM1 console carries a login prompt on an ordinary image. Select `console="hvc0"` for a [Virtio console](machines.md#console-io) and point the guest service at `/dev/hvc0`. The kernel can use a local virtual terminal while it loads the Virtio MMIO driver from its initramfs. The [two template modes](checkpoints.md#prepare-many-independent-evaluations) preserve pending device I/O along with CPU state, RAM and private disks.
+The default COM1 console carries a login prompt on an ordinary image. Select `console="hvc0"` for a [Virtio console](systems.md#use-the-console) and point the guest service at `/dev/hvc0`. The kernel can use a local virtual terminal while it loads the Virtio MMIO driver from its initramfs. The [two template modes](forks.md#templates) preserve pending device I/O along with CPU state, RAM and private disks.
 
 ## Disk exchange
 
@@ -117,4 +123,12 @@ The default COM1 console carries a login prompt on an ordinary image. Select `co
 
 The [codec](../sdk/qcow2.py) handles standalone [QCOW2 v2 and v3](https://www.qemu.org/docs/master/interop/qcow2.html), holes, explicit zeroes, extended L2 tables and deflate clusters. Zstandard decoding needs Python 3.14 or newer. It rejects backing files, external data, encryption, dirty or corrupt flags and unknown incompatible features. It checks the metadata it uses and bounds decompression per cluster. It is not a general filesystem checker. A small input can expand to the full virtual size. Budget disk space accordingly.
 
-Export writes a standalone v3 disk with 64 KiB data clusters and 16-bit refcounts. On suitable filesystems the codec clones aligned extents. Other filesystems copy in bounded chunks. A disk-only export requires a clean shutdown or application-consistent flush. For a live VM use a [checkpoint](checkpoints.md) instead.
+Export writes a standalone v3 disk with 64 KiB data clusters and 16-bit refcounts. On suitable filesystems the codec clones aligned extents. Other filesystems copy in bounded chunks. A disk-only export requires a clean shutdown or application-consistent flush. For a live VM use a [checkpoint](snapshots.md) instead.
+
+<!-- nav -->
+
+---
+
+← [Full operating systems](systems.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Cookbook](cookbook.md) →
+
+<!-- /nav -->

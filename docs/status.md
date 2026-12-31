@@ -1,5 +1,21 @@
 # Bloodbox engineering report
 
+<!-- toc -->
+- [What runs](#what-runs)
+- [Linux measurements](#linux-measurements)
+  - [Earlier development run](#earlier-development-run)
+  - [First Node and Python command](#first-node-and-python-command)
+  - [Restore a large snapshot](#restore-a-large-snapshot)
+  - [Remembered commands](#remembered-commands)
+  - [Forks that transfer only changes](#forks-that-transfer-only-changes)
+  - [New memory without huge pages](#new-memory-without-huge-pages)
+  - [First command in a fork](#first-command-in-a-fork)
+  - [Apple silicon](#apple-silicon)
+- [Verification](#verification)
+  - [Workload results](#workload-results)
+- [Limits and next tests](#limits-and-next-tests)
+<!-- /toc -->
+
 31 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
 
 Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair about 6% faster with Alpine, and Bloodbox was faster with Ubuntu. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
@@ -7,9 +23,9 @@ Bloodbox had the lowest median launch time, restore time and idle process memory
 ## What runs
 
 - The [Blood controller](../host/main.blood) handles Linux sessions, protocol validation, tool dispatch, edits and the [41-tool MCP catalog](../host/mcp.blood). The [native VMM](../host/native/kvm.c) drives KVM and our virtual devices. The [compact Linux guest](../guest/init.c) runs a static PID 1. Competing runtimes are used for benchmarking.
-- [Linux profiles](machines.md) cover Alpine, Ubuntu, OCI filesystems, full root disks, multiple drives, private Ethernet and in-guest Docker. [Cloud images](cloud.md) include Ubuntu and Debian. The operator can give a full OS guest the command and file service without handing the agent the system console.
-- [Agent clients](agents.md) include Python, asyncio, Node, Bun and TypeScript. Agents can group edits, test and roll back changes, use persistent interpreters, control jobs and PTYs, exchange binary files and query language servers. Linux can pass a sealed file between VMs without materializing another client-side copy.
-- [Checkpoints](checkpoints.md) include memory and devices, disk state, live processes and pending I/O. There are durable snapshots, in-memory marks, 16 nested savepoints, copy-on-write branches, disposable trials and reusable workers. An operator can also clone an isolated group of connected guests.
+- [Images](images.md) cover Alpine, Ubuntu and OCI filesystems. There are also [full systems](systems.md) with several drives, [private networks](clusters.md) and [Docker in the guest](docker.md). [Cloud images](cloud.md) include Ubuntu and Debian. The operator can give a full OS guest the command and file service without handing the agent the system console.
+- Clients exist for [Python](vms.md), [asyncio](asyncio.md), [Node, Bun and TypeScript](javascript.md) and [MCP](mcp.md). Agents can group edits, test and roll back changes, use persistent interpreters, control jobs and PTYs, exchange binary files and query language servers. Linux can pass a sealed file between VMs without materializing another client-side copy.
+- [Snapshots](snapshots.md), [forks](forks.md) and [rollbacks](rollback.md) include memory and devices, disk state, live processes and pending I/O. There are durable snapshots, in-memory marks, 16 nested savepoints, copy-on-write branches, disposable trials and reusable workers. An operator can also clone an isolated group of connected guests.
 - The [native Mac implementation](../macos/README.md) has separate arm64 guest kernels, an optional Docker profile, jobs, interpreter cells, terminals, guest TCP, snapshots, templates and savepoints. Rebuild prepared images after upgrading to enable jobs. Native grouped workspace mutations remain outside this version. Some Linux features still lack Mac equivalents.
 
 ## Linux measurements
@@ -37,7 +53,7 @@ Dashes indicate no comparable sample. The [measurement notes](../bench/README.md
 
 ### Earlier development run
 
-The [comparison of 29 December](https://github.com/mako-code/bloodbox/blob/v0.1.9/bench/results/overview.md) predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.4 with v0.1.3 and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
+The [comparison of 29 December](https://github.com/mako-code/bloodbox/blob/v0.1.9/bench/results/overview.md) predates [cached startup](performance.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.4 with v0.1.3 and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +66,7 @@ The Ubuntu gain comes from [answering `CPUID` in the guest](design.md#memory-and
 
 ### First Node and Python command
 
-Starting with v0.1.5, the saved boot state contains the image's [loaded interpreter](checkpoints.md#cached-startup) and the Python image has a [compiled standard library](testing.md#python-startup). These are medians in milliseconds from 30 December 2026 on the same nested host. The Node rows compare v0.1.4 with a development build of v0.1.5 in alternating processes, with 12 VMs each. The Python rows compare the official image with the new one on that build, with 10 VMs each. Treat them as development measurements.
+Starting with v0.1.5, the saved boot state contains the image's [loaded interpreter](performance.md#cached-startup) and the Python image has a [compiled standard library](testing.md#python-startup). These are medians in milliseconds from 30 December 2026 on the same nested host. The Node rows compare v0.1.4 with a development build of v0.1.5 in alternating processes, with 12 VMs each. The Python rows compare the official image with the new one on that build, with 10 VMs each. Treat them as development measurements.
 
 | Command | Before | v0.1.5 development build |
 | --- | ---: | ---: |
@@ -75,7 +91,7 @@ The VM then holds 375 MiB of private memory instead of 91.
 
 ### Remembered commands
 
-A development build [kept the result](checkpoints.md#remember-slow-commands) of two commands in a Node VM with 1 GiB: `npm install` of Vitest and TypeScript, then `npm test`. This is the first run and the median of three later VMs, in milliseconds, from 30 December 2026 on the same nested host.
+A development build [kept the result](remember.md) of two commands in a Node VM with 1 GiB: `npm install` of Vitest and TypeScript, then `npm test`. This is the first run and the median of three later VMs, in milliseconds, from 30 December 2026 on the same nested host.
 
 | Step | First VM | Later VMs |
 | --- | ---: | ---: |
@@ -219,7 +235,7 @@ The [Linux checks](testing.md#start-with-the-small-suite) covered a fresh checko
 | Default | 256 passed, 174 skipped | 64 passed, 14 skipped | 64 passed, 14 skipped |
 | Extended | 428 passed, 2 skipped | 79 passed | 79 passed |
 
-Both builds passed the Blood tests, lint, C syntax checks and TypeScript checks. The two remaining Python tests require native macOS. The [Linux quick start](../README.md#start-a-vm), Python fork and MCP examples ran against real guests. Both Linux comparison reports matched their saved samples.
+Both builds passed the Blood tests, lint, C syntax checks and TypeScript checks. The two remaining Python tests require native macOS. The [Linux quick start](quickstart.md), Python fork and MCP examples ran against real guests. Both Linux comparison reports matched their saved samples.
 
 ### Workload results
 
@@ -234,3 +250,11 @@ Both builds passed the Blood tests, lint, C syntax checks and TypeScript checks.
 Use vetted images with a trusted operator. The VMM has no independent security audit. Keep tenants separated at host level and read the [trust boundaries](design.md#trust-boundaries). RAM, disk and live connections in a checkpoint may contain secrets. Guest rollback cannot undo an effect on an external system.
 
 Before publishing performance claims, rerun the [matrix](../bench/README.md) on the final binaries, add independent bare-metal hosts and rerun the [developer workloads](../bench/results/developer.md). Prioritize warm process creation and GCC tail latency. The [mount experiment](../bench/history/development/exec-mounts.json) showed mixed results. The [bulk upload prototype](../bench/history/development/bulk-focused.json) remains separate from the integrated runtime. The [disk hint experiment](../bench/history/development/volume-hints.json) was replaced by the version described above.
+
+<!-- nav -->
+
+---
+
+← [How Bloodbox executes a tool](design.md) &nbsp;·&nbsp; [All pages](README.md) &nbsp;·&nbsp; [Verification on real machines](testing.md) →
+
+<!-- /nav -->

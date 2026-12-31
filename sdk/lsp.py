@@ -126,6 +126,7 @@ class LanguageServer:
     @classmethod
     def start(cls, vm, command, *, cwd="", env=None, slot=0, initialization_options=None,
               capabilities=None, timeout_ms=DEFAULT_TIMEOUT, max_bytes=MAX_BYTES):
+        """Start and initialize a server. Box.lsp() calls this."""
         deadline(timeout_ms)
         if capabilities is not None and not isinstance(capabilities, dict):
             raise TypeError("use a capabilities object")
@@ -271,9 +272,11 @@ class LanguageServer:
                 return reply["result"]
 
     def request(self, method, params=None, *, timeout_ms=DEFAULT_TIMEOUT):
+        """Send a request and return its result."""
         return self._send(method, params, timeout_ms, True)
 
     def notify(self, method, params=None, *, timeout_ms=DEFAULT_TIMEOUT):
+        """Send a notification, which has no reply."""
         self._send(method, params, timeout_ms, False)
 
     def wait_for(self, method, *, timeout_ms=DEFAULT_TIMEOUT):
@@ -298,6 +301,7 @@ class LanguageServer:
             return result.get("params")
 
     def open_document(self, path, language_id, *, text=None, version=1, **options):
+        """Open a document. Without text, its file is read from the workspace."""
         where = uri(_path(path))
         if not isinstance(language_id, str) or not language_id or type(version) is not int:
             raise ValueError("use a language ID and integer version")
@@ -318,6 +322,7 @@ class LanguageServer:
             "contentChanges": [{"text": text}]}, **options)
 
     def close_document(self, path, **options):
+        """Close an open document."""
         self.notify("textDocument/didClose", {"textDocument": {"uri": uri(_path(path))}}, **options)
 
     def _at(self, method, path, line, character, *, context=None, **options):
@@ -327,22 +332,28 @@ class LanguageServer:
         return self.request("textDocument/" + method, params, **options)
 
     def hover(self, path, line, character, **options):
+        """Describe the symbol at a position."""
         return self._at("hover", path, line, character, **options)
 
     def definition(self, path, line, character, **options):
+        """Find where the symbol at a position is defined."""
         return self._at("definition", path, line, character, **options)
 
     def references(self, path, line, character, *, include_declaration=True, **options):
+        """Find the uses of the symbol at a position."""
         return self._at("references", path, line, character,
                         context=dict(includeDeclaration=include_declaration), **options)
 
     def completion(self, path, line, character, **options):
+        """List completions at a position."""
         return self._at("completion", path, line, character, **options)
 
     def symbols(self, path, **options):
+        """List the symbols of a document."""
         return self.request("textDocument/documentSymbol", {"textDocument": {"uri": uri(_path(path))}}, **options)
 
     def diagnostics(self, path, **options):
+        """Return errors and warnings of a document."""
         return self.request("textDocument/diagnostic", {"textDocument": {"uri": uri(_path(path))}}, **options)
 
     def shutdown(self, *, timeout_ms=DEFAULT_TIMEOUT):
@@ -354,6 +365,7 @@ class LanguageServer:
                 return self.process.communicate(timeout_ms=timeout_ms, max_bytes=self.max_bytes)
 
     def close(self):
+        """End the server and its process tree."""
         self.process.close()
 
     def __enter__(self):

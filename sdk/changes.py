@@ -16,6 +16,7 @@ class Version:
 
     @property
     def git_mode(self):
+        """The file mode in Git's notation."""
         if self.kind == "symlink":
             return "120000"
         return "100755" if self.mode & 0o100 else "100644"
@@ -29,6 +30,7 @@ class FileChange:
 
     @property
     def action(self):
+        """What happened to the path, such as added or modified."""
         if self.original is None:
             return "added"
         if self.current is None:
@@ -36,6 +38,7 @@ class FileChange:
         return "modified" if self.original.kind == self.current.kind else "replaced"
 
     def reverse(self):
+        """Return the change that undoes this one."""
         return FileChange(self.path, self.current, self.original)
 
 
@@ -45,6 +48,7 @@ class ChangeSet:
     files: tuple[FileChange, ...]
 
     def reverse(self):
+        """Return the change set that undoes this one."""
         return ChangeSet(tuple(change.reverse() for change in self.files))
 
     def diff(self, *, context=3, object_format="sha1"):

@@ -221,6 +221,7 @@ class ClusterSnapshot:
 
     @classmethod
     def list(cls):
+        """List all saved clusters."""
         with _inventory():
             return [cls(m[1]) for path in sorted(_storage().iterdir())
                     if (m := re.fullmatch(rf"cluster\.({NAME})", path.name))
@@ -262,6 +263,7 @@ class ClusterSnapshot:
         return nodes, _read_network(path / _FRAMES, len(rows), meta["network_sha256"])
 
     def info(self):
+        """Return the members, sizes and network of the saved cluster."""
         with _inventory():
             nodes, network = self._load()
             sizes = [item.lstat() for item in self._path().iterdir()]

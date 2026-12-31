@@ -22,6 +22,17 @@ limit() {
         exit 2
     fi
 }
+machine() {
+    # The size and contents of a VM, for every command that starts one.
+    case $1 in
+        --memory) export BLOODBOX_MEMORY_MIB=$2 ;;
+        --cpus) export BLOODBOX_CPUS=$2 ;;
+        --workspace) export BLOODBOX_WORKSPACE=$2 ;;
+        --volume) export BLOODBOX_VOLUME=$2 ;;
+        --kernel) export BLOODBOX_KERNEL=$2 ;;
+        *) return 1 ;;
+    esac
+}
 if [[ ${1:-} == pack ]]; then
     shift
     exec "$root/scripts/workspace.sh" "$@"
@@ -78,12 +89,7 @@ EOF
         esac
         [[ $# -ge 2 && -n $2 ]] || usage
         case $1 in
-            --memory) export BLOODBOX_MEMORY_MIB=$2 ;;
-            --cpus) export BLOODBOX_CPUS=$2 ;;
             --timeout) export BLOODBOX_RUN_TIMEOUT=$2 ;;
-            --workspace) export BLOODBOX_WORKSPACE=$2 ;;
-            --volume) export BLOODBOX_VOLUME=$2 ;;
-            --kernel) export BLOODBOX_KERNEL=$2 ;;
             --cwd) export BLOODBOX_RUN_CWD=$2 ;;
             --allow) network+=(--allow "$2") ;;
             --limit-cpus|--limit-memory) limit "$1" "$2" ;;
@@ -93,7 +99,7 @@ EOF
             --env)
                 [[ $2 == [!=]*=* && $2 != *$'\n'* ]] || usage
                 extra+=${extra:+$'\n'}$2 ;;
-            *) usage ;;
+            *) machine "$1" "$2" || usage ;;
         esac
         shift 2
     done
@@ -128,19 +134,30 @@ EOF
     [[ $status != 0 ]] || status=1
     exit "$status"
 fi
-# Network options of an MCP session come first, before the image name.
+# Options of a session come first, before the image name.
+if [[ ${1:-} == serve ]]; then
+    shift
+    while [[ ${1:-} == --* ]]; do
+        [[ $# -ge 2 ]] && machine "$1" "$2" || { echo "bloodbox serve: invalid option $1" >&2; exit 2; }
+        shift 2
+    done
+    set -- serve "$@"
+fi
 if [[ ${1:-} == mcp ]]; then
     shift
     network=()
     front=()
     caps=()
-    while [[ ${1:-} == --allow || ${1:-} == --network-log || ${1:-} == --forks ||
-          ${1:-} == --patch || ${1:-} == --limit-cpus || ${1:-} == --limit-memory ]]; do
+    while [[ ${1:-} == --* ]]; do
         [[ $# -ge 2 && -n $2 ]] || { echo "bloodbox mcp: $1 requires a value" >&2; exit 2; }
-        if [[ $1 == --forks ]]; then front+=("--forks=$2")
-        elif [[ $1 == --limit-* ]]; then limit "$1" "$2"; caps+=("$1=$2")
-        elif [[ $1 == --patch ]]; then front+=(--patch "$(realpath -m -- "$2")")
-        elif [[ $1 == --allow ]]; then network+=(--allow "$2"); else network+=(--log "$(realpath -m -- "$2")"); fi
+        case $1 in
+            --forks) front+=("--forks=$2") ;;
+            --patch) front+=(--patch "$(realpath -m -- "$2")") ;;
+            --limit-cpus|--limit-memory) limit "$1" "$2"; caps+=("$1=$2") ;;
+            --allow) network+=(--allow "$2") ;;
+            --network-log) network+=(--log "$(realpath -m -- "$2")") ;;
+            *) machine "$1" "$2" || { echo "bloodbox mcp: invalid option $1" >&2; exit 2; } ;;
+        esac
         shift 2
     done
     cd "$root"

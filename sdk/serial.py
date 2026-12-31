@@ -31,6 +31,8 @@ class Halt(NamedTuple):
 
 
 class Serial:
+    """The console, the binary port and the power control of a System."""
+
     def wait_agent(self, *, timeout_ms=120000, poll_ms=50, max_bytes=1 << 20):
         """Run until the optional service opens its port and completes the handshake.
 

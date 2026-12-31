@@ -72,6 +72,7 @@ class Connection:
 
     @classmethod
     def connect(cls, vm, port, timeout_ms):
+        """Open a connection. Box.connect() calls this."""
         if type(port) is not int or not 1 <= port <= 65535:
             raise ValueError("use a guest port from 1 to 65535")
         deadline(timeout_ms)
@@ -142,9 +143,11 @@ class Connection:
         return bytes(out)
 
     def shutdown_write(self):
+        """Close the sending side and keep reading."""
         return self.io(wait_ms=0, receive=False, shutdown=True)
 
     def close(self):
+        """Close the connection in the guest."""
         # Idempotent in the guest. The handle can become live again if
         # its VM rewinds to a point where the same connection was open.
         if not self.vm.closed:
