@@ -1,6 +1,6 @@
 # Bloodbox engineering report
 
-30 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
+31 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
 
 Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair faster on both distributions. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
 
@@ -121,6 +121,22 @@ Later rounds take about as long as before. A rewound Alpine fork now keeps 18 Mi
 [Developer tasks](../bench/results/developer.md) matched the executable digest across runtimes and verified actual output. The direct-access Bloodbox profile delivered the first Python, Node and GCC results in 143, 311 and 314 ms respectively. The ordinary profile often ran faster after startup. Cloud Hypervisor led the warm Node task, and Firecracker led warm GCC and used less memory for that workload. The GCC direct-access first-task p95 was 1,191 ms, so the median understates slow launches.
 
 [Node](../bench/history/development/js-channel-node.json) and [Bun](../bench/history/development/js-channel-bun.json) also ran a separate four-round transport experiment. In Node, opt-in shared memory with 128 µs of client polling and 64 µs of guest polling gave a 6 µs median ping and 15 µs median read. A ping checks the channel, whereas a fresh shell has to run another process. Ping p95 rose from 260 to 299 µs versus pipes. The default uses pipes. See the [reproduction commands](testing.md).
+
+### Apple silicon
+
+Version 0.1.6 was built and tested on an M5 Max with macOS 27.3, on mains power. All macOS tests pass, and so do the shared Python and Node tests that do not need Linux. One test of background jobs failed now and then because of a race in the test itself, which has since been fixed. Bun was not installed.
+
+These are medians in milliseconds from 31 December 2026, through the Python SDK, with 50 samples (500 for the call in a running VM). The whole run was repeated once. This is hardware without an outer hypervisor, so do not compare the values with the Linux tables on this page.
+
+| Step | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| New Alpine VM and `true` | 10.7 | 11.6 |
+| `true` in a running VM | 0.124 | 0.126 |
+| Fork and `true` | 14.9 | 15.5 |
+| Restore in place and `true` | 2.8 | 2.9 |
+| New VM from a snapshot and `true` | 8.9 | 9.7 |
+| New Python VM and first `python3 -c` | 19.7 | 20.9 |
+| New Node VM and first `node -e` | 33.2 | 34.3 |
 
 ## Verification
 

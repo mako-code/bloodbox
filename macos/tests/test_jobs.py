@@ -128,7 +128,7 @@ def whole_trees(vm):
     """The end of the program is the end of the job, and takes everything with it that it has started, however that hides. Other jobs and commands are not touched."""
     vm.start("sleep 1000", 2); vm.sh("until pidof sleep; do :; done"); base = vm.users(); hide = "(setsid sleep 1000 &) ; (setsid sh -c 'trap \"\" TERM HUP; while :; do sleep 0.01; echo x; done' &) ; nohup sleep 1000 >/dev/null 2>&1 & "
     vm.start(hide + "sleep 0.05; exit 5"); r = vm.wait(); eq(r["code"], 5); eq(vm.users(), base); n = vm.poll()["stdout_total_bytes"]; time.sleep(0.05); eq(vm.poll()["stdout_total_bytes"], n); vm.stop()
-    vm.start(hide + "wait; sleep 1000"); vm.sh("sleep 0.1"); assert vm.users() > base + 4; t = time.monotonic(); eq(vm.stop()["code"], 137); assert time.monotonic() - t < 2; eq(vm.users(), base)
+    vm.start(hide + "wait; sleep 1000"); vm.sh("sleep 0.1"); assert any(vm.users() > base + 4 for _ in range(50)); t = time.monotonic(); eq(vm.stop()["code"], 137); assert time.monotonic() - t < 2; eq(vm.users(), base)
     vm.start("for i in $(seq 60); do sleep 1000 & done; sleep 1000", 3); vm.sh("until [ $(pidof sleep | wc -w) -ge 62 ]; do sleep 0.01; done"); vm.stop(3); eq(vm.users(), base)
     r = vm.ok("exec", cmd="(setsid sleep 1000 &); sleep 1000", timeout_ms=200); eq((r["code"], r["timed_out"]), (124, True)); eq(vm.users(), base); eq(vm.jobs()[0]["running"], True) # a command that is ended does not end jobs
     vm.sh("kill -9 $(pidof sleep)"); eq(vm.wait(2)["code"], 137); vm.stop(2); eq((vm.users(), vm.threads()), (0, 1))

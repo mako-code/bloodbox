@@ -98,3 +98,11 @@ for (const image of ["alpine", "ubuntu"]) {
     } finally { await vm.close() }
   })
 }
+
+test("Linux-only options are refused on macOS", {skip:process.platform !== "darwin"}, async () => {
+  const vm = await Box.open("alpine")
+  try {
+    await assert.rejects(async () => vm.exec("true", {remember:true}), /remember requires the Linux backend/)
+    assert.equal((await vm.exec("echo alive")).stdout, "alive\n")
+  } finally { await vm.close() }
+})
