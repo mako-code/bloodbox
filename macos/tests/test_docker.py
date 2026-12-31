@@ -46,7 +46,7 @@ def vms(*kinds): # --snapshot: the prepared one, with 1 vCPU
     return add
 READY, COLD1, COLD4 = ["--snapshot"], ["--cpus", "1"], ["--cpus", "4", "--mem", "2048"]
 LAYERS = "docker image inspect -f '{{.RootFS.Layers}}' app"
-TICK = "docker run -d --name tick alpine sh -c 'i=0; while :; do i=$((i+1)); echo $i >/n; sleep 0.01; done' >/dev/null"
+TICK = "docker run -d --name tick alpine sh -c 'i=0; while :; do i=$((i+1)); echo $i >/m; mv /m /n; sleep 0.01; done' >/dev/null"
 WEB = r"""nc -lk -p 80 -e sh -c 'while read l && [ ${#l} -gt 1 ]; do :; done; printf "HTTP/1.0 200 OK\r\n\r\n"; cat /name'"""
 
 

@@ -274,6 +274,40 @@ class Portable(unittest.TestCase):
             with vm.fork() as child:
                 self.assertEqual(child.read("token"), "kept")
 
+    @unittest.skipUnless(sys.platform == "darwin", "a process waits for the next fork on macOS")
+    def test_next_fork_has_started(self):
+        started = []
+
+        def start(*args, _real=subprocess.Popen, **options):
+            started.append(_real(*args, **options))
+            return started[-1]
+
+        with patch("bloodbox.subprocess.Popen", start), Box(checkpoints=True) as vm:
+            self.assertEqual(len(started), 1)
+            for turn in range(3):
+                vm.write("turn", str(turn))
+                with vm.fork() as child:
+                    self.assertIs(child.process, started[turn + 1])
+                    self.assertEqual(child.read("turn"), str(turn))
+                self.assertEqual(len(started), turn + 3)
+                self.assertIsNone(started[-1].poll())
+            started[-1].kill()
+            started[-1].wait()
+            with vm.fork() as child:
+                self.assertIs(child.process, started[-2])
+                self.assertEqual(child.read("turn"), "2")
+            with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, BLOODBOX_HOME=home):
+                stale = started[-1]
+                with vm.fork() as child:
+                    self.assertIsNot(child.process, stale)
+                    self.assertEqual(child.read("turn"), "2")
+                self.assertEqual(stale.wait(10), 0)
+            with patch("sdk.darwin.SPARE_SECONDS", .01), vm.fork():
+                self.assertEqual(started[-1].wait(10), 0)
+            with vm.fork() as child:
+                self.assertEqual(child.read("turn"), "2")
+        self.assertTrue(all(p.returncode is not None for p in started))
+
     @unittest.skipUnless(sys.platform == "darwin", "the native controller closes what it inherits")
     def test_nothing_is_inherited(self):
         with tempfile.NamedTemporaryFile() as secret, Box(checkpoints=True) as vm:

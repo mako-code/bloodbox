@@ -252,13 +252,14 @@ void broker_start(const char *home, const char *image, int controller, const int
     chan = s[0];
 }
 /* The files of a template from the controller: how many, or -1 when it has ended or changed its mind. It sends no request before them, so
- * that anything on stdin alone is its end. That the other side of the socket is gone does not wake who waits already, so look again at times. */
+ * that anything on stdin alone is its end. That the other side of the socket is gone does not wake who waits already, so look again at times,
+ * less and less often: the wait for a next fork may be long. */
 int ck_receive(int controller, int fd[CK_FDS])
 {
     struct pollfd p[2] = {{controller, POLLIN, 0}, {0, POLLIN, 0}};
     char tag = 0;
     int n;
-    for (int r = 0; r <= 0; ) if ((r = poll(p, 2, 500)) < 0 && errno != EINTR) return -1;
+    for (int r = 0, ms = 500; r <= 0; ms = ms < 60000 ? 2 * ms : ms) if ((r = poll(p, 2, ms)) < 0 && errno != EINTR) return -1;
     if (!p[0].revents) return -1;
     if (recv_msg(controller, &tag, 1, fd, &n) && tag == 'T') return n;
     return tag || n ? 0 : -1;
