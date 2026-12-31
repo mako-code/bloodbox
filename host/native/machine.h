@@ -91,6 +91,9 @@ struct machine {
     int vm, base;
     int seed_ram; // positive only while preparing a sealable RAM image
     int origin; // checkpoint already copied into anonymous RAM, or -1
+    int boot; // the saved boot state that this VM started from, or -1
+    struct bb_file_id boot_id;
+    struct bb_layer *layer; // which pages origin leaves to boot, or NULL
     struct bb_drive drive[BB_VIRT_DEVICES];
     unsigned drive_count;
     unsigned count;
@@ -206,6 +209,15 @@ int bb_load(struct machine *m);
 int bb_recipe(int fd);
 size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
 int bb_copy_origin(struct machine *m);
+int bb_load_origin(struct machine *m);
+void bb_skip_free(const struct machine *m, uint8_t *map);
+void bb_keep_boot(struct machine *m, int fd);
+int bb_layer_ready(const struct machine *m);
+int bb_save_layer(struct machine *m, int fd);
+int bb_add_layer(struct machine *m, int fd);
+int bb_check_layer(const struct machine *m);
+int bb_read_saved(const struct machine *m, uint8_t *to, size_t offset, size_t bytes);
+int bb_layered(int fd);
 int bb_checkpoint_setup(struct machine *m);
 int bb_embedded_volume(struct machine *m);
 int bb_mark(struct machine *m, int internal);
@@ -230,16 +242,17 @@ int bb_tracking(struct machine *m, int enabled);
 int bb_channel(int *seed);
 int bb_rpc_open(void);
 int bb_take_template(void);
+int bb_keep_template(int fd);
 int bb_take_seed_ram(void);
 int bb_seal_live_ram(struct machine *m);
-int bb_export(struct machine *m, const struct training *opt);
+int bb_export(struct machine *m, const struct training *opt, int layered);
 int bb_received_file(char opcode, int sealed, uint64_t *size);
 int bb_seal(int fd);
 int bb_call(uint32_t op, const uint8_t *arg, size_t arg_len,
             const uint8_t *data, size_t size, uint32_t ms, uint32_t limit,
             uint64_t offset, struct result *res, uint8_t *out, size_t capacity);
 void bb_stop(void);
-int bb_save_template(struct machine *m, int fd, const struct training *opt);
+int bb_save_template(struct machine *m, int fd, const struct training *opt, int layered);
 int bb_train(struct machine *m, int fd, const struct training *opt);
 int bb_collect_dirty(struct machine *m);
 int bb_record_hints(struct machine *m, int fd);
@@ -269,6 +282,8 @@ static inline uint64_t bb_microseconds(void) {
 // Mapping a smaller one in bulk is about as fast and saves memory.
 #define LATE_LIMIT (1024 * MIB)
 #define LATE_MINIMUM (96 * MIB)
+// The largest checkpoint to copy into huge pages before a VM starts.
+#define BB_EAGER_LIMIT LATE_MINIMUM
 uint32_t bb_late_copy(size_t bytes);
 void bb_sampler_init(void);
 int bb_sampler_ready(void);

@@ -112,7 +112,7 @@ int bb_prefetch_memory(uint32_t limit_mib, uint32_t workers, int writable, int r
                        struct memory_preparation *done) {
     struct machine *m = bb_active();
     // Copied RAM has the same layout. Its checkpoint still names the extents.
-    int file = !m ? -1 : m->base >= 0 ? m->base : m->origin;
+    int file = !m ? -1 : m->base >= 0 ? m->base : m->layer ? m->boot : m->origin;
     if (file < 0 || !limit_mib || limit_mib > MAX_MIB ||
         !workers || workers > MAX_CPUS) return -1;
     if (!m->prefetch || m->tracing) return -2;

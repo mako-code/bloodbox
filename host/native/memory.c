@@ -330,7 +330,7 @@ static int restore_block(void *arg, size_t index) {
         while (i < end && m->extents[i/64] >> (i%64) & 1) i++;
         if (i > first) {
             size_t n = (i - first) * 4096;
-            if (pread(m->origin, m->ram + off, n, RAM_OFFSET + off) != (ssize_t)n) return -1;
+            if (bb_read_saved(m, m->ram + off, off, n)) return -1;
             continue;
         }
         if (f->map[i] && memcmp(m->ram + off, zero, 4096)) memset(m->ram + off, 0, 4096);
@@ -344,6 +344,7 @@ static int restore_block(void *arg, size_t index) {
 // New memory in the sparse regions is cleared, or released if it is large.
 #define KEPT_BYTES (64 * MIB)
 int bb_restore_owned(struct machine *m) {
+    if (bb_check_layer(m)) return -1;
     size_t pages = m->size / 4096;
     uint8_t *map = malloc(pages);
     if (!map || bb_present(m, map, pages)) { free(map); return -1; }

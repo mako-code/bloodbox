@@ -219,6 +219,8 @@ export type VMInfo = {
   tx_packets?: number
   dropped_packets?: number
   sparse_mib?: number
+  /** Whether a fork can start from the saved boot state and add only the changes. */
+  layers?: boolean
   page_policy?: "none" | "small" | "huge" | "cow"
 }
 export type PatchOptions = Pick<CommandOptions, "timeout_ms" | "limit" | "capture" | "signal"> & {

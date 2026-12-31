@@ -4,6 +4,7 @@ import { spawn } from "node:child_process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import { resolve } from "node:path"
+import { setTimeout as sleep } from "node:timers/promises"
 import { guestRequest } from "./guest-http.mjs"
 import { createInterface } from "node:readline"
 import { TemplateChannel, inherited, finishTrace } from "./templates.mjs"
@@ -39,6 +40,7 @@ const root = fileURLToPath(new URL("../", import.meta.url))
 const mac = process.platform === "darwin"
 const maxFrame = 1 << 20
 const maxPending = 256
+const wrongBootState = 3 // see host/machine.blood
 const namePattern = /^[A-Za-z0-9_-]{1,48}$/
 const identifier = value => {
   if (typeof value !== "string" || !namePattern.test(value)) throw new TypeError("Invalid bloodbox name")
@@ -190,11 +192,14 @@ function scoped(limits) {
 
 // Capture configuration only. A long-lived template must not retain
 // the source controller, any pending requests or its process handles.
-function opener(Controller, image, options) {
+function branching(image, options) {
   const config = mac ? {checkpoints:true, docker:options.docker} : {...options, snapshot:undefined, seedable:false, remember:false}
   const first = config[systemGuest] ? config.volume : image
-  return seed => Controller.open(first, {...config, burstUs:seed.trace === undefined ? config.burstUs : 0,
-                                          [inherited]:seed})
+  return seed => [first, {...config, burstUs:seed.trace === undefined ? config.burstUs : 0, [inherited]:seed}]
+}
+function opener(Controller, image, options) {
+  const branch = branching(image, options)
+  return seed => Controller.open(...branch(seed))
 }
 
 function frame(op, fields, shared = false) {
@@ -545,6 +550,7 @@ class Controller {
   #exited
   #failure
   #barrier
+  #forks = new Set()
   #waiting = 0
   constructor(image = "alpine", options = {}) {
     this.image = image
@@ -649,11 +655,13 @@ class Controller {
   }
   // Multi-step operations own the wire through their cleanup. Other calls
   // may still pipeline when no serial session, batch or job wave is active.
-  async [exclusive](fn) {
-    if (this.#lease) return this.#worker()[exclusive](fn)
+  async [exclusive](fn, {overlap = false} = {}) {
+    if (this.#lease) return this.#worker()[exclusive](fn, {overlap})
     this.#check()
     this.#waiting++
+    const forks = overlap ? [] : [...this.#forks]
     const start = async () => {
+      if (forks.length) await Promise.allSettled(forks)
       // If the previous caller filled the pipe, let those responses drain
       // before a new operation needs several queue entries at once.
       if (this.#pending.length) result("info", await this.#submit(frame("info", {})))
@@ -739,6 +747,7 @@ class Controller {
       if (packet.checkCells) await this[checkCells](submit)
       return submit(packet)
     })
+    if (this.#forks.size) return this[exclusive]((_, submit) => submit(packet))
     if (!this.#barrier) return this.#submit(packet)
     this.#waiting++
     try { await this.#barrier } finally { this.#waiting-- }
@@ -844,8 +853,46 @@ class Controller {
       async (op, fields) => result(op, await call(op, fields)),
       opener(this.constructor, this.image, this.#options)))
   }
+  // The branch loads the boot state while this VM is still writing its changes.
+  async #forkEarly() {
+    const branch = branching(this.image, this.#options)
+    let call, seed
+    const child = await this[exclusive](async submit => {
+      call = submit
+      if (!result("info", await call("info")).layers) seed = await this.#capture(call, {})
+      else return this.#templates.fork(async (op, fields) => result(op, await call(op, fields)),
+        pending => new this.constructor(...branch(pending)))
+    }, {overlap:true})
+    if (child) {
+      try {
+        child.#templates.ready()
+        await child.info()
+        return child
+      } catch (error) {
+        // Its channels close shortly before it has ended.
+        await Promise.race([child.#exited, sleep(2000, undefined, {ref:false})])
+        const status = child.#proc.exitCode
+        await child.abort(error)
+        if (status !== wrongBootState) throw error
+        // The boot state of the image was replaced in this moment.
+        seed = await this.#capture(call, {})
+      }
+    }
+    try { return await seed.branch() }
+    finally { seed.close() }
+  }
   async fork(options = {}) {
     if (this.#lease) return this.#worker().fork(options)
+    const {boot = "auto", mitigations = "auto", volume} = this.#options
+    if (!mac && !Object.keys(options).length && !volume && this.#templates.available &&
+        boot === "auto" && mitigations === "auto") {
+      // Other forks may overlap with this one. Later calls wait for it,
+      // because a second attempt still needs the state from before them.
+      const forked = this.#forkEarly(), done = () => this.#forks.delete(forked)
+      this.#forks.add(forked)
+      forked.then(done, done)
+      return forked
+    }
     if (!mac || Object.keys(options).length) {
       const seed = await this.template(options)
       try { return await seed.branch() }
@@ -897,6 +944,7 @@ class Controller {
     if (!this.#closing) {
       this.#closing = true
       await this.#barrier
+      await Promise.allSettled(this.#forks)
       if (this.#templates.mailbox) this.#templates.mailbox.end()
       else this.#proc.stdin.end()
     }

@@ -33,6 +33,10 @@ struct cpu_state {
     } msrs;
     uint32_t xsave[4096];
 };
+#define FORMAT "BLOOD006"
+// The template of a fork that depends on a boot state, see layer.c. No other
+// reader accepts it.
+#define LAYER_FORMAT "BLOODLAY"
 // BLOOD006 stores at most eight register sets in its fixed prefix. Place
 // additional vCPUs after all RAM and disk extents. Small guests keep both
 // their old layout and a short header, with no reservation for unused cores.
@@ -255,7 +259,7 @@ int bb_embedded_volume(struct machine *m) {
     size_t n = m->drive_count > 1 ? sizeof s : offsetof(struct checkpoint, cpu);
     if (fstat(m->base, &f) || !S_ISREG(f.st_mode) || f.st_uid != geteuid() ||
         (f.st_mode & 0077) || pread(m->base, &s, n, 0) != (ssize_t)n ||
-        memcmp(s.magic, "BLOOD006", 8) || s.ram != m->size ||
+        memcmp(s.magic, FORMAT, 8) || s.ram != m->size ||
         s.files.volume.size < 32 * MIB || s.files.volume.size > BB_MAX_VOLUME ||
         s.files.volume.size % MIB || !compatible(m, s.compat)) return -1;
     m->files.volume = s.files.volume;
@@ -266,6 +270,11 @@ int bb_embedded_volume(struct machine *m) {
         m->drive[i].size = bytes;
     }
     return f.st_size == checkpoint_bytes(m) ? 0 : -1;
+}
+
+int bb_layered(int fd) {
+    char magic[8];
+    return pread(fd, magic, sizeof magic, 0) == sizeof magic && !memcmp(magic, LAYER_FORMAT, sizeof magic);
 }
 
 int bb_recipe(int fd) {
@@ -282,7 +291,7 @@ int bb_load(struct machine *m) {
     if (fstat(m->base, &f) || !S_ISREG(f.st_mode) || f.st_uid != geteuid() ||
         (f.st_mode & 0077) || f.st_size != checkpoint_bytes(m) ||
         pread(m->base, &s, header_size(m), 0) != (ssize_t)header_size(m) ||
-        memcmp(s.magic, "BLOOD006", 8) || s.ram != m->size ||
+        memcmp(s.magic, m->layer ? LAYER_FORMAT : FORMAT, 8) || s.ram != m->size ||
         memcmp(&s.files, &m->files, sizeof s.files)) return -1;
     size_t n = extra_bytes(m);
     if (n && pread(m->base, m->extra_cpu, n, bb_image_size(m)) != (ssize_t)n) return -1;
@@ -403,7 +412,11 @@ int bb_copy_origin(struct machine *m) {
         }
         pos = RAM_OFFSET + past;
     }
-    if (more < 0) return -1;
+    return more < 0 ? -1 : 0;
+}
+
+// Load the vCPUs and devices that belong to copied RAM.
+int bb_load_origin(struct machine *m) {
     m->base = m->origin;
     int rc = bb_load(m);
     m->base = -1;
@@ -678,6 +691,17 @@ static void skip_zero_runs(const struct machine *m, unsigned char *map, size_t s
     }
 }
 
+// Leave out pages that the guest freed. It can expect nothing of their
+// contents. The destination must be a new, empty template.
+void bb_skip_free(const struct machine *m, uint8_t *map) {
+    if (!m->free_known) return;
+    const uint64_t *bits = bb_free_map(m);
+    for (size_t i = 0; i < m->size / 4096; i++) {
+        size_t pfn = i < LOW_RAM / 4096 ? i : i + (BB_HIGH_RAM - LOW_RAM) / 4096;
+        if (bits[pfn / 64] >> (pfn % 64) & 1) map[i] = 0;
+    }
+}
+
 // Use the same coalesced runs for persistent checkpoints and local undo.
 static int copy_pages(struct machine *m, enum page_copy op, int fd, int delta) {
     size_t pages = m->size / 4096;
@@ -698,15 +722,7 @@ static int copy_pages(struct machine *m, enum page_copy op, int fd, int delta) {
     if (occupied(m, resident, pages)) {
         rc = copy_run(m, op, fd, 0, pages);
     } else {
-        // Leave out pages that the guest freed. It can expect nothing of
-        // their contents. The destination is a new, empty template.
-        if (op == SAVE_TO_FILE && m->free_known) {
-            const uint64_t *bits = bb_free_map(m);
-            for (size_t i = 0; i < pages; i++) {
-                size_t pfn = i < LOW_RAM / 4096 ? i : i + (BB_HIGH_RAM - LOW_RAM) / 4096;
-                if (bits[pfn / 64] >> (pfn % 64) & 1) resident[i] = 0;
-            }
-        }
+        if (op == SAVE_TO_FILE) bb_skip_free(m, resident);
         // Zeroes in a file cost space, and time in every later copied restore.
         if (m->base < 0 && (op == SAVE_TO_FILE || (op == SAVE_TO_MARK && m->size >= 96*MIB)))
             skip_zero_runs(m, resident, 0, pages);
@@ -1228,10 +1244,7 @@ int bb_reset(struct machine *m) {
         bb_end_series(m);
         m->previous[0] = 0;
         if (bb_restore_owned(m)) return -1;
-        m->base = m->origin;
-        int rc = bb_load(m);
-        m->base = -1;
-        if (rc) return -1;
+        if (bb_load_origin(m)) return -1;
     } else if (m->origin >= 0) {
         if (share_origin(m)) return -1;
     } else {
@@ -1462,16 +1475,32 @@ static int save_ram(struct machine *m, int fd, int incremental, int *inherited) 
     return cloned ? RAM_BACKING : RAM_FULL;
 }
 
-static int write_image(struct machine *m, int fd, int incremental, const struct training *opt) {
+static int can_layer(const struct machine *m) {
+    return !extra_bytes(m) && bb_layer_ready(m);
+}
+
+int bb_can_layer(void) {
+    return bb_active() && can_layer(bb_active());
+}
+
+static int write_image(struct machine *m, int fd, int incremental, const struct training *opt, int layered) {
     struct checkpoint s;
     memset(&s, 0, header_size(m));
-    memcpy(s.magic, "BLOOD006", 8);
+    memcpy(s.magic, FORMAT, 8);
     s.recipe = m->recipe;
     s.ram = m->size;
     s.files = m->files;
     m->saved_bytes = 0;
     if (extra_bytes(m)) memset(m->extra_cpu, 0, extra_bytes(m));
     if (state(m, &s, 0)) return -1;
+    if (layered && can_layer(m)) {
+        int rc = bb_save_layer(m, fd);
+        if (rc < 0) return -1;
+        if (rc) {
+            memcpy(s.magic, LAYER_FORMAT, 8);
+            return pwrite(fd, &s, header_size(m), 0) == (ssize_t)header_size(m) ? RAM_FULL : -1;
+        }
+    }
     int inherited = 0;
     int method = m->seed_ram && fd == m->seed_ram ? RAM_FULL :
                  save_ram(m, fd, incremental, opt->length ? NULL : &inherited);
@@ -1485,8 +1514,8 @@ static int write_image(struct machine *m, int fd, int incremental, const struct 
     return rc ? rc : method;
 }
 
-int bb_save_template(struct machine *m, int fd, const struct training *opt) {
-    return write_image(m, fd, 0, opt);
+int bb_save_template(struct machine *m, int fd, const struct training *opt, int layered) {
+    return write_image(m, fd, 0, opt, layered);
 }
 
 // All vCPUs are stopped at an I/O boundary. No writable shared mapping
@@ -1496,7 +1525,7 @@ int bb_seal_live_ram(struct machine *m) {
     const struct training opt = {0};
     int fd = m->seed_ram;
     bb_end_series(m);
-    if (write_image(m, fd, 0, &opt) != RAM_FULL) return -1;
+    if (write_image(m, fd, 0, &opt, 0) != RAM_FULL) return -1;
     if (mmap(m->ram, m->size, PROT_READ | PROT_WRITE,
              MAP_PRIVATE | MAP_FIXED, fd, RAM_OFFSET) != m->ram ||
         bb_seal(fd)) return -2;
@@ -1522,7 +1551,7 @@ int bb_save(struct machine *m, const char *path, const struct training *opt, int
     char tmp[] = "state/.building-XXXXXX";
     int fd = mkstemp(tmp);
     if (fd < 0) return -2;
-    int rc = write_image(m, fd, incremental, opt);
+    int rc = write_image(m, fd, incremental, opt, 0);
     int ok = rc >= 0 && (!opt->durable || !fdatasync(fd));
     struct stat saved;
     const char *reference = opt->durable ? path : published;

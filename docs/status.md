@@ -83,6 +83,23 @@ A development build [kept the result](checkpoints.md#remember-slow-commands) of 
 
 The first VM's times include saving 377 and 322 MiB. The next real command is slower in the later VMs. In a second test with 4 vCPUs it took about 0.6 s longer, once per VM. Copying all memory before the command (`restore="copy"`) did not help, and KVM handled fewer than 20 page faults during it. The rest of the delay is outside the VMM, probably in the outer hypervisor of this nested host. It has not been measured on bare metal.
 
+### Forks that transfer only changes
+
+After v0.1.7, `vm.fork()` on Linux [transfers only the pages that differ](design.md) from the saved boot state. These are medians in milliseconds from 31 December 2026 on the same nested host, with v0.1.7 and a development build alternating. Each has 40 forks per build, 10 for the last column, of a new VM that has run `true`. Other virtual machines were running on the host. Treat them as development measurements.
+
+| Image | Fork | Fork and `true` | Eight forks at once |
+| --- | ---: | ---: | ---: |
+| Alpine, v0.1.7 | 27.2 | 40.8 | 118 |
+| Alpine | 12.6 | 26.1 | 49 |
+| Ubuntu, v0.1.7 | 31.9 | 46.3 | 150 |
+| Ubuntu | 13.7 | 28.0 | 48 |
+| Python, v0.1.7 | 36.7 | 50.9 | 184 |
+| Python | 13.5 | 28.0 | 63 |
+| Node, v0.1.7 | 73.7 | 90.0 | 428 |
+| Node | 18.0 | 33.7 | 97 |
+
+The template that every live fork keeps for its rewinds holds 0.4 to 0.7 MiB instead of 14 to 56. The gain shrinks as the source changes more memory: after a Node program had changed 41 MiB, fork and `true` took 94 ms instead of 109. Launches did not change. With small pages forced, a Node fork is copied at the start instead of shared. Fork and `true` then took 52 ms instead of 125, and a rewind 5.1 instead of 1.4.
+
 ### First command in a fork
 
 A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.

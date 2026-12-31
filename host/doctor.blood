@@ -47,6 +47,8 @@ struct Info {
     launch_hint_kib: u32 = 0
     page_policy: str = ""
     prefetch: bool = false
+    // A fork can start from the saved boot state and add only the changes.
+    layers: bool = false
 }
 
 fn diagnose(mut vm: Session, mut buffer: Vec<u8>) -> Reply needs { Kvm } {

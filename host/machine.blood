@@ -26,7 +26,9 @@ extern service Kvm {
              project: std.ffi.CStr, project_len: u64, volume: std.ffi.CStr,
              drives: std.ffi.CStr, boot: std.ffi.CStr, profile: std.ffi.CStr, kernel: std.ffi.CStr,
              system: i32, direct: i32, cycle: i32, hvc: i32, port: i32) -> i32 = "bb_start"
-    fn pristine(enabled: i32) = "bb_pristine"
+    fn pristine(kind: i32) = "bb_pristine"
+    fn waiting_layer() -> i32 = "bb_waiting_layer"
+    fn can_layer() -> i32 = "bb_can_layer"
     fn cache_boot(path: std.ffi.CStr, lean: i32) -> i32 = "bb_cache_boot"
     fn stop() = "bb_stop"
     fn watch_mcp() = "bb_watch_mcp"
@@ -121,6 +123,8 @@ struct Session {
     paused: bool = false
     initialized: bool = false
     warm_boot: bool = false
+    // The source of this fork is still writing the template of the first boot.
+    forked: bool = false
     lean: bool = false
     mitigations: bool = true
     model_mark: bool = false
@@ -195,7 +199,23 @@ fn profile_path(vm: Session) -> str {
     "state/${vm.image}.${vm.memory}.${vm.cpus}.bbh"
 }
 
+// The exit status after a fork whose changes belong to another boot state.
+const WRONG_BOOT_STATE: i32 = 3
+
 fn boot(mut vm: Session, name: str) -> Reply needs { Kvm } {
+    if vm.forked {
+        // Load what both VMs started from. The template then needs to hold only
+        // the changes. A complete template is loaded as usual instead.
+        vm.forked = false
+        let path = boot_path(vm)
+        Kvm.pristine(2)
+        let loaded = start_from_path(mut vm, path, 0)
+        Kvm.pristine(0)
+        if loaded.ok { return loaded }
+        if Kvm.waiting_layer() != 0 {
+            return Reply { ok: false, code: WRONG_BOOT_STATE, error: "the saved boot state of this image has changed" }
+        }
+    }
     if !name.is_empty() || !vm.warm_boot { return start_machine(mut vm, name, 0) }
     // Memory holds a small guest's complete boot state. Load it instead of
     // running the same kernel startup again. The checkpoint header binds it
@@ -371,7 +391,7 @@ fn checkpoint(mut vm: Session, req: Request) -> Reply needs { Kvm } {
     }
     if req.op == "template" {
         // Consume the controller descriptor on both success and failure.
-        let rc = Kvm.checkpoint(c"", req.warmup, ms, 0, op, precise, 0, c"", 0)
+        let rc = Kvm.checkpoint(c"", req.warmup, ms, 0, op, precise, if req.layered { 1 } else { 0 }, c"", 0)
         if rc <= -5 { return problem(warmup_problem(rc)) }
         if rc != 0 { return problem("cannot export memory template to controller") }
         return Reply { ok: true }
