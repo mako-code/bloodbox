@@ -154,14 +154,15 @@ Forks then became faster: the new process starts while the state of its parent i
 
 | Step | Before | Development build |
 | --- | ---: | ---: |
-| Fork of an Alpine VM and `true` | 15.0 | 6.6 |
+| Fork of an Alpine VM that has run a command, and `true` | 16.2 | 6.5 |
+| Fork of an Alpine VM that never ran one, and `true` | 18.6 | 12.1 |
 | Fork of a Node VM and `true` | 19.2 | 9.4 |
 | Fork of a Node VM and first `node -e` | 40.8 | 23.0 |
 | Ten forks in a row | 152 | 63 |
 | Eight forks at once | 117 | 47 |
 | Launch from a prepared snapshot and `true` | 9.5 | 6.6 |
 
-Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before. The cause is not known.
+The two Alpine rows have 120 runs with a pause of 10 ms before each. The other rows have no pause, and their VMs had run a command before. Without that, each fork loads the shell from the disk itself. After a second without work a fork takes longer: 17.6 ms instead of 30.9 in 11 runs. Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before. The causes of both are not known.
 
 ## Verification
 
