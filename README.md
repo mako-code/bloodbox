@@ -97,18 +97,18 @@ The operator controls VM lifetime and snapshot publication. Tools such as `exec`
 
 ## Measurements
 
-In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPYC 7763 host, Bloodbox had the lowest median launch time and idle process memory. Cloud Hypervisor finished the warm five-command coding loop faster on both images.
+In a [comparison of eight VM runtimes](bench/results/overview.md) on one AMD EPYC 7763 host, Bloodbox had the lowest median launch time, restore time and idle process memory. Cloud Hypervisor finished the warm five-command coding loop about 6% faster with Alpine.
 
 | Median | Alpine | Ubuntu |
 | --- | ---: | ---: |
-| Launch | **74.52 ms** | **81.64 ms** |
-| Live restore | 32.26 ms | 36.15 ms |
-| Idle PSS | 15.27 MiB | 16.21 MiB |
-| Warm coding loop | 5.44 ms | 14.18 ms |
+| Launch | **29.47 ms** | **28.81 ms** |
+| Live restore | **31.86 ms** | **34.49 ms** |
+| Idle PSS | **16.35 MiB** | **17.38 MiB** |
+| Warm coding loop | 5.55 ms | **7.92 ms** |
 
 Launch and restore end at the first verified shell output. PSS measures the resident memory attributed to the VM processes.
 
-The 29 December 2026 run used local images and 20 launches per runtime and image. It predates cached startup, LZ4 images and the latest SDK changes. A 30 December run of a v0.1.4 development build against Cloud Hypervisor and Firecracker measured launches of 25.4 and 24.9 ms, coding loops of 5.3 and 7.6 ms and an idle PSS of 16.2 and 17.5 MiB. [Its figures](docs/status.md#current-tree) are not part of the table. Guest kernels, networking and durability settings vary between runtimes.
+The run of 31 December 2026 used v0.1.9, local images and 20 launches per runtime and image. Bold values were the lowest of the eight. Bloodbox launches from a saved boot state, while the others boot a kernel. Without that state, a Bloodbox boot took 96 ms with Alpine and 117 ms with Ubuntu in a short test on the same day. Guest kernels, networking and durability settings vary between runtimes.
 
 [Method and raw data](bench/README.md) · [Python, Node and GCC](bench/results/developer.md) · [M5 Max results](macos/bench/results/README.md) · [Engineering report](docs/status.md)
 

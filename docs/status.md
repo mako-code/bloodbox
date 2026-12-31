@@ -2,7 +2,7 @@
 
 31 December 2026 · x86-64 Linux on KVM and Apple silicon on Hypervisor.framework
 
-Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair faster on both distributions. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
+Bloodbox had the lowest median launch time, restore time and idle process memory among the comparable VMs in our Alpine and Ubuntu tests. Cloud Hypervisor finished the warm five-command repair about 6% faster with Alpine, and Bloodbox was faster with Ubuntu. The evidence supports a fast experimental runtime for local coding agents. It does not establish a world ranking or production readiness for hostile tenants.
 
 ## What runs
 
@@ -16,26 +16,28 @@ Bloodbox had the lowest median launch time, restore time and idle process memory
 
 The first public release is v0.1.0. Earlier runs record development build identifiers for each backend. Those identifiers are preserved in the benchmark data.
 
-The [December 29 comparison](../bench/results/overview.md) ran on a single nested AMD EPYC 7763 host. Its [manifest](../bench/results/matrix.json) covers eight VM runtimes and four other isolation models. For each of two images and 12 runtimes it used 20 fresh starts, 20 five-command coding loops and 200 samples per warm operation across four rotating blocks. This comparison predates later SDK and savepoint changes. Its historical manifest has artifact hashes but lacks the newer output digests.
+The [comparison of 31 December 2026](../bench/results/overview.md) ran on a single nested AMD EPYC 7763 host. Its [manifest](../bench/results/matrix.json) covers eight VM runtimes and four other isolation models. For each of two images and 12 runtimes it used 20 fresh starts, 20 five-command coding loops and 200 samples per warm operation across four rotating blocks. It tested v0.1.9 against the newest release of each VM runtime on that day, and the distribution package of QEMU. Other virtual machines were running on the host.
 
 All entries below are medians, with Alpine first and Ubuntu second. Images were already present. Launch and live restore run through the first checked shell output. PSS is the measured process tree's proportional share of resident memory. It excludes some host and kernel costs.
 
 | VM | Launch ms | Idle PSS MiB | Five-call repair ms | Live restore ms |
 | --- | ---: | ---: | ---: | ---: |
-| Bloodbox | 74.52 / 81.64 | 15.27 / 16.21 | 5.44 / 14.18 | 32.26 / 36.15 |
-| Cloud Hypervisor | 152.89 / 167.95 | 34.05 / 34.06 | 5.21 / 12.33 | 56.27 / 62.16 |
-| QEMU | 181.01 / 208.84 | 65.51 / 65.54 | 6.07 / 14.82 | 81.59 / 86.55 |
-| libkrun | 382.12 / 389.81 | 20.88 / 21.24 | 8.21 / 15.19 | — |
-| Firecracker | 419.70 / 453.68 | 21.94 / 22.16 | 6.76 / 16.18 | 48.55 / 58.85 |
-| BoxLite | 1,231.52 / 1,273.26 | 102.09 / 103.38 | 26.62 / 35.46 | — |
-| microsandbox | 2,084.28 / 2,033.12 | 69.97 / 70.16 | 87.35 / 105.45 | 488.98 / 483.03 |
-| SmolVM | 2,117.24 / 2,143.80 | 108.18 / 108.85 | 11.59 / 21.62 | 570.49 / 896.05 |
+| Bloodbox | 29.47 / 28.81 | 16.35 / 17.38 | 5.55 / 7.92 | 31.86 / 34.49 |
+| Cloud Hypervisor | 182.52 / 197.33 | 34.43 / 34.44 | 5.22 / 9.17 | 72.35 / 76.76 |
+| QEMU | 242.80 / 266.29 | 61.58 / 61.57 | 6.59 / 9.18 | 103.52 / 102.06 |
+| Firecracker | 435.69 / 446.50 | 21.90 / 22.12 | 6.62 / 8.74 | 50.47 / 65.22 |
+| libkrun | 446.46 / 486.44 | 20.85 / 21.22 | 7.92 / 10.37 | — |
+| BoxLite | 1,447.28 / 1,467.60 | 102.72 / 103.95 | 30.25 / 40.84 | — |
+| microsandbox | 2,115.75 / 2,035.63 | 70.02 / 70.33 | 87.44 / 113.06 | 487.19 / 486.70 |
+| SmolVM | 2,183.09 / 2,312.10 | 108.30 / 109.02 | 12.12 / 21.15 | 568.90 / 878.77 |
 
-Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot faster, while Bloodbox completed the separately timed sync sooner. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
+**Launch does not compare the same work.** Bloodbox copies a saved boot state, and the others boot a kernel. The first launch of an image makes that state and is not in the table. With `boot="cold"`, Bloodbox took 96 ms with Alpine and 117 ms with Ubuntu, the medians of 10 launches in a separate test on the same day.
 
-### Current tree
+Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot in about half the time, while Bloodbox completed the separately timed sync sooner. Firecracker, QEMU, libkrun and Cloud Hypervisor boot our guest kernel, so they also gain from its [`CPUID` handling](design.md#memory-and-devices) with Ubuntu. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
 
-The table above predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.4 with v0.1.3 and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
+### Earlier development run
+
+The [comparison of 29 December](https://github.com/mako-code/bloodbox/blob/v0.1.9/bench/results/overview.md) predates [cached startup](checkpoints.md#cached-startup). A run on 30 December 2026 compared a development build of v0.1.4 with v0.1.3 and the two closest VM runtimes on the same host. It used four interleaved blocks with 20 launches and 200 calls each. Other virtual machines were running on the host. Values are Alpine / Ubuntu medians in milliseconds and MiB. The raw files stay in a local directory, so treat this as a development measurement.
 
 | Runtime | Launch | Shell | Coding loop | File read | Live restore | Synced save | Idle PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

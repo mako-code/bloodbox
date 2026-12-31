@@ -104,8 +104,8 @@ def artifacts(images, tools):
             files.extend(str(p.relative_to(ROOT / "build")) for p in sorted(folder.rglob("*"))
                          if p.is_file())
     if "smolvm" in tools:
-        prefix = "../.tools/smolvm/smolvm-1.46.2-linux-x86_64/"
-        files += ["../bench/smolvm.sh", "../.tools/smolvm/release.tar.gz"]
+        prefix = "../.tools/smolvm/smolvm-1.47.1-linux-x86_64/"
+        files += ["../bench/smolvm.sh", prefix.rstrip("/") + ".tar.gz"]
         files.extend(prefix + f for f in ("smolvm", "smolvm-bin", "lib/libkrun.so", "lib/libkrunfw.so"))
         files.extend(f"agent-images/{i}.tar" for i in images)
     files += ["../bench/" + f for f in ("run.py", "matrix.py", "firecracker_bench.py",

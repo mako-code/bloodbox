@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "bench"))
 from workload import STEPS, replay
 
 IMAGES = ROOT / "build/agent-images"
-SMOL = ROOT / ".tools/smolvm/smolvm-1.46.2-linux-x86_64/smolvm"
+SMOL = ROOT / ".tools/smolvm/smolvm-1.47.1-linux-x86_64/smolvm"
 READY = "printf ready"
 EDIT = "printf bloodbox >/tmp/agent.txt && cat /tmp/agent.txt"
 BOOT = "cat /proc/sys/kernel/random/boot_id"
@@ -111,7 +111,7 @@ async def boxlite_bench(args, result):
                 await box.start()
 
                 async def shell(command):
-                    out = await box.exec_sync("/bin/sh", ["-c", command], timeout_secs=15)
+                    out = await box.exec("/bin/sh", ["-c", command], timeout_secs=15, sync=True)
                     require(out.exit_code == 0 and not out.error_message and not out.stderr
                             and not out.stdout_truncated and not out.stderr_truncated, out)
                     return out.stdout
