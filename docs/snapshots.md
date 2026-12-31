@@ -144,17 +144,20 @@ A saved snapshot does not include [network permission](network.md#forks-and-roll
 
 ## How saves stay small
 
-Every snapshot can be opened on its own, but creating one can reuse data from earlier ones. The reply says in `snapshot_method` what happened:
+A snapshot can share disk space with the [saved boot state](performance.md#cached-startup) even on the first save. You can still open the snapshot if the boot state or an earlier snapshot is deleted. The `snapshot_method` field in the reply tells you how Bloodbox saved the memory.
 
 | Method | Meaning |
 | --- | --- |
 | `full` | All memory was written, without empty areas |
 | `kernel` | Unchanged kernel code was reused |
+| `boot` | Long runs of unchanged memory share disk blocks with the saved boot state |
 | `backing` | The snapshot the VM was opened from was cloned, and only changes were written |
 | `previous` | The last save was reused where its pages were equal |
 | `tracked` | The last save was cloned and only tracked changes were written |
 
-`ram_written_bytes` counts the memory written, and `reflink` tells whether the file system could clone. `track_changes=True` records changes for the next save, which speeds that up but can slow the work in between. `incremental=False` writes everything again.
+`ram_written_bytes` counts the memory written, and `reflink` tells whether the file system could clone. On Linux, `boot` is available for durable saves of VMs with up to 512 MiB of RAM on file systems that support reflinks. If much has changed since boot, a later save can reuse the previous snapshot instead.
+
+`track_changes=True` records changes for the next save, which speeds that up but can slow the work in between. `incremental=False` writes everything again.
 
 ## Snapshot commands
 

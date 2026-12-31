@@ -127,6 +127,7 @@ static void destroy(struct machine *m) {
     free(m->private_blocks);
     free(m->extents);
     free(m->layer);
+    free(m->share);
     free(m->extra_cpu);
     free(m->system_cmd);
     free(m);
@@ -761,6 +762,7 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
     if (setup(m)) { rc = -3; goto fail; }
     if (m->origin >= 0) {
         uint64_t mapped = bb_microseconds();
+        if (!pristine) bb_open_share(m);
         if (bb_copy_origin(m)) { rc = -4; goto fail; }
         if (pristine == FORK) {
             // Without its template the next start would be a fresh VM. Keep it
@@ -769,14 +771,14 @@ int bb_start(const char *image, const char *snap, uint32_t mib, uint64_t disk_le
             if (fd < 0 || bb_keep_template(fd)) { close(fd); goto fail; }
             m->template_base = 1;
             if (!bb_layered(fd)) { close(fd); rc = -4; goto fail; }
-            if (bb_add_layer(m, fd)) { rc = -4; goto fail; }
+            if (bb_add_layer(m, fd, snap)) { rc = -4; goto fail; }
         }
         if (bb_load_origin(m)) { rc = -4; goto fail; }
         if (pristine == FORK) close(bb_take_template());
         m->setup_us = mapped - begin;
         m->hint_us = bb_microseconds() - mapped;
         if (pristine == FRESH) {
-            bb_keep_boot(m, m->origin);
+            bb_keep_boot(m, m->origin, snap);
             m->origin = -1;
         } else if (m->extents) {
             m->owned = 1;
@@ -874,7 +876,7 @@ int bb_cache_boot(const char *path, int lean) {
     int rc = bb_save(m, path, &none, 0, "", 0);
     m->recipe = 0;
     if (rc < 0) return -1;
-    bb_keep_boot(m, bb_open_file(path));
+    bb_keep_boot(m, bb_open_file(path), path);
     return 0;
 }
 

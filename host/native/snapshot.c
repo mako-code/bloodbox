@@ -70,7 +70,7 @@ static size_t header_size(const struct machine *m) {
     unsigned count = m->count < CPU_PREFIX ? m->count : CPU_PREFIX;
     return offsetof(struct checkpoint, cpu) + count * sizeof(struct cpu_state);
 }
-_Static_assert(sizeof(struct checkpoint) <= HINT_OFFSET, "snapshot header overflow");
+_Static_assert(sizeof(struct checkpoint) <= SHARE_OFFSET, "snapshot header overflow");
 
 static size_t extra_bytes(const struct machine *m) {
     return m->count > CPU_PREFIX ? (m->count - CPU_PREFIX) * sizeof(struct cpu_state) : 0;
@@ -378,12 +378,7 @@ static int fill_block(void *arg, size_t index) {
     int more;
     while ((more = next_extent(m, pos, &start, &past)) > 0 && start < end) {
         if (past > end) past = end;
-        for (size_t at = start; at < past;) {
-            ssize_t n = pread(m->origin, m->ram + at, past - at, RAM_OFFSET + at);
-            if (n < 0 && errno == EINTR) continue;
-            if (n <= 0) return -1;
-            at += n;
-        }
+        if (bb_read_saved(m, m->ram + start, start, past - start)) return -1;
         pos = RAM_OFFSET + past;
     }
     return more < 0 ? -1 : 0;
@@ -396,7 +391,12 @@ int bb_copy_origin(struct machine *m) {
     off_t pos = RAM_OFFSET;
     int more = 0;
     if (m->huge) thin_blocks(m, thin);
-    if (bb_spread((m->size + block - 1) / block, fill_block, m)) return -1;
+    size_t blocks = (m->size + block - 1) / block;
+    int rc = bb_spread(blocks, fill_block, m);
+    // The snapshot holds every page. If the boot state changed or a read
+    // failed, repeat the copy from the snapshot alone before mapping it.
+    if (m->share && (bb_close_share(m) || rc)) rc = bb_spread(blocks, fill_block, m);
+    if (rc) return -1;
     while ((more = next_extent(m, pos, &start, &past)) > 0) {
         // The copy above already allocated these windows. In a thin block,
         // or without huge pages, only the copied pages exist. Map no others.
@@ -1265,7 +1265,7 @@ int bb_reset(struct machine *m) {
 // write-protecting its memory between checkpoints. Only reuse ranges of
 // the last successful save from this machine. Reopen by name so deleting
 // that file never leaves its allocation pinned by the live VM.
-enum { RAM_FULL, RAM_BACKING, RAM_PREVIOUS, RAM_TRACKED, RAM_CODE };
+enum { RAM_FULL, RAM_BACKING, RAM_PREVIOUS, RAM_TRACKED, RAM_CODE, RAM_BOOT };
 
 // Tracking every write, including writes to sparse RAM, is useful when a
 // large VM takes frequent checkpoints with little work between them. Keep
@@ -1334,29 +1334,43 @@ static int write_map(struct machine *m, int fd, const unsigned char *map, size_t
     return 0;
 }
 
-// An exact comparison against a cold, large reflink can cost a complete
-// disk read. Fall back to the sparse full writer when more than 32 MiB
-// would fault. Residency is only a cost estimate, never an equality test.
-static int cold_source(uint8_t *base, const unsigned char *map, size_t pages) {
+// An exact comparison against a cold reflink can cost a complete disk read.
+// Residency is only a cost estimate, never an equality test.
+int bb_cold_source(int fd, const uint8_t *map, size_t pages, size_t limit) {
+    uint8_t *base = mmap(NULL, pages * 4096, PROT_READ, MAP_PRIVATE, fd, RAM_OFFSET);
+    if (base == MAP_FAILED) return 1;
     size_t cold = 0;
     uint8_t cache[8192];
     for (size_t i = 0; i < pages;) {
-        while (i < pages && !map[i]) i++;
+        while (i < pages && map[i] != BB_COMPARE) i++;
         size_t first = i;
-        while (i < pages && map[i] && i - first < sizeof cache) i++;
+        while (i < pages && map[i] == BB_COMPARE && i - first < sizeof cache) i++;
         if (i == first || mincore(base + first*4096, (i - first)*4096, cache)) break;
         for (size_t j = 0; j < i - first; j++) cold += !(cache[j] & 1);
-        if (cold > 8192) return 1;
+        if (cold > limit / 4096) break;
     }
-    return 0;
+    munmap(base, pages * 4096);
+    return cold > limit / 4096;
 }
 
-static int reuse_ram(struct machine *m, int fd, int src) {
+static int same_previous(struct machine *m, int src) {
     struct stat s;
-    if (fstat(src,&s) || !S_ISREG(s.st_mode) || s.st_uid != geteuid() ||
-        s.st_mode & 0077 || s.st_size != checkpoint_bytes(m)) return -1;
+    if (fstat(src, &s) || !S_ISREG(s.st_mode) || s.st_uid != geteuid() ||
+        s.st_mode & 0077 || s.st_size != checkpoint_bytes(m)) return 0;
     struct bb_file_id id = bb_id(&s);
-    if (memcmp(&m->saved_file, &id, sizeof id)) return -1;
+    return !memcmp(&m->saved_file, &id, sizeof id);
+}
+
+static int open_previous(struct machine *m) {
+    if (!*m->previous) return -1;
+    int src = bb_open_file(m->previous);
+    if (src < 0 || same_previous(m, src)) return src;
+    close(src);
+    return -1;
+}
+
+// Takes ownership of the optional map from bb_save_shared.
+static int reuse_ram(struct machine *m, int fd, int src, uint8_t *map) {
     size_t pages = m->size / 4096;
     if (m->rolling) {
         if (gather_series(m) || clone_ram(src, fd, 0, pages)) return -1;
@@ -1368,12 +1382,16 @@ static int reuse_ram(struct machine *m, int fd, int src) {
         }
         return RAM_TRACKED;
     }
-    unsigned char *map = malloc(pages);
-    if (!map) return -1;
     int rc = -1;
-    uint8_t *base = mmap(NULL, m->size, PROT_READ, MAP_PRIVATE, src, RAM_OFFSET);
-    if (base == MAP_FAILED || occupied(m, map, pages)) goto out;
-    if (m->base < 0 && m->size >= 96*MIB && cold_source(base, map, pages)) goto out;
+    uint8_t *base = MAP_FAILED;
+    if (!map) {
+        map = malloc(pages);
+        if (!map || occupied(m, map, pages)) goto out;
+        if (m->base < 0) bb_skip_free(m, map);
+        if (m->base < 0 && m->size >= 96*MIB && bb_cold_source(src, map, pages, 32*MIB)) goto out;
+    }
+    base = mmap(NULL, m->size, PROT_READ, MAP_PRIVATE, src, RAM_OFFSET);
+    if (base == MAP_FAILED) goto out;
     // On descendants, non-sparse dirty logs are cumulative since boot.
     // Clean pages are identical in both checkpoints. Never pull those
     // pages into the live VM just to compare them. Anonymous slots are
@@ -1396,7 +1414,8 @@ static int reuse_ram(struct machine *m, int fd, int src) {
         if (++ranges > 4096 || clone_ram(src, fd, first, i)) goto out;
         for (size_t j = first; j < i; j++) {
             size_t off = j*4096;
-            if ((m->base >= 0 && !(m->dirty[j/64] & (1ull << (j%64)))) ||
+            if (map[j] == BB_EQUAL ||
+                (m->base >= 0 && !(m->dirty[j/64] & (1ull << (j%64)))) ||
                 !memcmp(m->ram + off, base + off, 4096)) map[j] = 0;
         }
     }
@@ -1418,6 +1437,7 @@ static int reuse_code(struct machine *m, int fd) {
     uint8_t *code = mmap(NULL, bytes, PROT_READ, MAP_PRIVATE, src, 0);
     int rc = -1;
     if (!map || code == MAP_FAILED || bb_present(m, map, pages)) goto out;
+    bb_skip_free(m, map);
     size_t same = 0;
     for (size_t i = 0; i < bytes; i += 4096) {
         size_t j = (start+i)/4096;
@@ -1446,19 +1466,32 @@ out:
     return rc;
 }
 
-static int save_ram(struct machine *m, int fd, int incremental, int *inherited) {
-    if (incremental && *m->previous) {
-        int src = bb_open_file(m->previous);
+static int save_ram(struct machine *m, int fd, int incremental, int durable, int *inherited) {
+    // Sharing takes longer than writing to the page cache, and only pays when
+    // the save waits for the disk. An earlier save can be the better source
+    // for a VM that has changed a lot since its boot.
+    if (incremental) {
+        int src = open_previous(m);
+        uint8_t *map = NULL;
+        int rc = 0;
+        if (durable && m->base < 0 && !m->rolling) {
+            rc = bb_save_shared(m, fd, src, &map);
+            if (rc > 0) rc = RAM_BOOT;
+        }
         if (src >= 0) {
-            int rc = reuse_ram(m, fd, src);
+            if (!rc) {
+                rc = reuse_ram(m, fd, src, map);
+                // Some cloned pages were equal by construction. Check that the
+                // source of those pages was still the same after the clone.
+                if (rc > 0 && !same_previous(m, src)) rc = -1;
+            }
             if (rc > 0 && inherited) *inherited = bb_inherit_hints(m, src, fd);
             close(src);
-            if (rc > 0) return rc;
-            // A partial clone may already have populated some extents.
-            // Restart from an empty file before the ordinary save.
-            if (ftruncate(fd, 0)) return -1;
-            m->saved_bytes = 0;
         }
+        if (rc > 0) return rc;
+        // A partial clone may already have populated some extents.
+        if (rc < 0 && ftruncate(fd, 0)) return -1;
+        m->saved_bytes = 0;
     }
     int cloned = 0;
     if (incremental && m->base >= 0) {
@@ -1505,7 +1538,7 @@ static int write_image(struct machine *m, int fd, int incremental, const struct 
     }
     int inherited = 0;
     int method = m->seed_ram && fd == m->seed_ram ? RAM_FULL :
-                 save_ram(m, fd, incremental, opt->length ? NULL : &inherited);
+                 save_ram(m, fd, incremental, opt->durable, opt->length ? NULL : &inherited);
     if (method < 0 || inherited < 0 || ftruncate(fd, RAM_OFFSET + m->size) || bb_volume_copy(m, fd) ||
         (extra_bytes(m) && pwrite(fd, m->extra_cpu, extra_bytes(m), bb_image_size(m)) != (ssize_t)extra_bytes(m)) ||
         pwrite(fd, &s, header_size(m), 0) != (ssize_t)header_size(m)) return -1;

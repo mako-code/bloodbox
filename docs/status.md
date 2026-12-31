@@ -3,6 +3,7 @@
 <!-- toc -->
 - [What runs](#what-runs)
 - [Linux measurements](#linux-measurements)
+  - [Durable snapshots](#durable-snapshots)
   - [Earlier development run](#earlier-development-run)
   - [First Node and Python command](#first-node-and-python-command)
   - [Restore a large snapshot](#restore-a-large-snapshot)
@@ -50,6 +51,29 @@ All entries below are medians, with Alpine first and Ubuntu second. Images were 
 **Launch does not compare the same work.** Bloodbox copies a saved boot state, and the others boot a kernel. The first launch of an image makes that state and is not in the table. With `boot="cold"`, Bloodbox took 112 ms with Alpine and 110 ms with Ubuntu, the medians of 10 launches in a separate test on the same day.
 
 Dashes indicate no comparable sample. The [measurement notes](../bench/README.md) explain differences in guest kernels, packaging, networking, SDKs and durability. In particular, microsandbox included NIC initialization and used its own cached images. Cloud Hypervisor acknowledged a snapshot in about 40% of the time, while Bloodbox completed the separately timed sync sooner. Firecracker, QEMU, libkrun and Cloud Hypervisor boot our guest kernel, so they also gain from its [`CPUID` handling](design.md#memory-and-devices) with Ubuntu. Several process isolation tools started faster than a VM. The stock Zeroboot comparison could not load the VM state on this machine. A separate [compatibility experiment](../bench/results/branch.json) used a modified build.
+
+### Durable snapshots
+
+The development build [reuses unchanged pages from the saved boot state](design.md#copy-on-write-checkpoints). These are median milliseconds on the same nested Linux host on 31 December 2026. Every save waited for the file and directory to reach disk. The two builds used the same boot file and alternated which ran first in 32 pairs of new 64 MiB VMs per image. Each VM changed a one-line file before each save. Restore includes opening the first snapshot and checking the file.
+
+| Operation | Alpine v0.1.10 | Alpine development | Ubuntu v0.1.10 | Ubuntu development |
+| --- | ---: | ---: | ---: | ---: |
+| First save | 34.0 | 34.9 | 50.0 | 32.6 |
+| Second save | 40.8 | 27.2 | 47.0 | 30.4 |
+| Third save | 114.5 | 30.7 | 139.5 | 31.2 |
+| Restore and read | 29.1 | 28.0 | 34.1 | 32.4 |
+
+The third save was faster in all 32 pairs on both images. In v0.1.10 it could read most of the second snapshot from disk just to compare pages. Using the cached boot file can write more data but avoid those reads. The first Alpine save varied with disk load. The development build was faster in 21 of 32 pairs, with a slightly higher median. In two separate runs of 12 and 16 VMs per build, the medians went from 40 to 32 ms and from 39 to 48 ms respectively.
+
+For a larger change, each of 12 new 128 MiB VMs per build and image wrote 40,000,000 random bytes to a file, verified the length and saved three times without further edits. The builds alternated in groups of three.
+
+| Save after the 40 MB write | Alpine v0.1.10 | Alpine development | Ubuntu v0.1.10 | Ubuntu development |
+| --- | ---: | ---: | ---: | ---: |
+| First | 56.3 | 60.1 | 65.2 | 68.1 |
+| Second | 35.1 | 24.8 | 33.5 | 27.9 |
+| Third | 58.9 | 60.9 | 62.5 | 63.7 |
+
+The second save could reuse the previous file while it was still in memory. The first and third saves had to write most of the new data and were slightly slower. These development runs are separate from the published comparison above.
 
 ### Earlier development run
 
