@@ -57,7 +57,9 @@ done""")
                             self.assertTrue(r[k+"_truncated"])
                         vm.cell_close()
                     self.assertEqual(other.communicate(b"alive").stdout, b"alive")
-                self.assertTrue(vm.exec("! pidof yes")["ok"])
+                # A killed process stays a zombie until init collects it a moment later.
+                alive = 'for p in $(pidof yes); do grep -q "^State:.Z" /proc/$p/status || [ ! -d /proc/$p ] || echo $p; done'
+                self.assertEqual(vm.exec(alive)["stdout"], "")
 
     def test_state_and_boundaries(self):
         for image in ("alpine", "ubuntu"):
