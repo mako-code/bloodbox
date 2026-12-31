@@ -85,7 +85,7 @@ The first VM's times include saving 377 and 322 MiB. The next real command is sl
 
 ### Forks that transfer only changes
 
-After v0.1.7, `vm.fork()` on Linux [transfers only the pages that differ](design.md) from the saved boot state. These are medians in milliseconds from 31 December 2026 on the same nested host, with v0.1.7 and a development build alternating. Each has 40 forks per build, 10 for the last column, of a new VM that has run `true`. Other virtual machines were running on the host. Treat them as development measurements.
+Starting with v0.1.8, `vm.fork()` on Linux [transfers only the pages that differ](design.md) from the saved boot state. These are medians in milliseconds from 31 December 2026 on the same nested host, with v0.1.7 and a development build alternating. Each has 40 forks per build, 10 for the last column, of a new VM that has run `true`. Other virtual machines were running on the host. Treat them as development measurements.
 
 | Image | Fork | Fork and `true` | Eight forks at once |
 | --- | ---: | ---: | ---: |
@@ -99,6 +99,8 @@ After v0.1.7, `vm.fork()` on Linux [transfers only the pages that differ](design
 | Node | 18.0 | 33.7 | 97 |
 
 The template that every live fork keeps for its rewinds holds 0.4 to 0.7 MiB instead of 14 to 56. The gain shrinks as the source changes more memory: after a Node program had changed 41 MiB, fork and `true` took 94 ms instead of 109. Launches did not change. With small pages forced, a Node fork is copied at the start instead of shared. Fork and `true` then took 52 ms instead of 125, and a rewind 5.1 instead of 1.4.
+
+These runs were made before the last fixes of this change. Single Alpine and Node forks took as long afterwards. On a host whose KVM cannot prefault memory, a Python fork took 13 ms instead of 45 and an Alpine fork 13 instead of 53. That was measured with a build that ignored the feature.
 
 ### First command in a fork
 
@@ -181,9 +183,9 @@ Forks are also faster in v0.1.7: the new process starts while the state of its p
 
 The two Alpine rows have 120 runs with a pause of 10 ms before each. The other rows have no pause, and their VMs had run a command before. Without that, each fork loads the shell from the disk itself. After a second without work a fork takes longer: 17.6 ms instead of 30.9 in 11 runs. Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before.
 
-Most of the time after a pause goes into starting the VMM process, before its own code runs. Hypervisor.framework loads about 650 system libraries, and macOS starts a process on slower cores when the Mac was idle. Builds after v0.1.7 therefore start the process for the next fork in advance. These are medians in milliseconds of a fork and `true` from a VM that had run a command, 60 per build in random order:
+Most of the time after a pause goes into starting the VMM process, before its own code runs. Hypervisor.framework loads about 650 system libraries, and macOS starts a process on slower cores when the Mac was idle. Starting with v0.1.8, the SDKs therefore start the process for the next fork in advance. These are medians in milliseconds of a fork and `true` from a VM that had run a command, 60 per build in random order:
 
-| Pause before the fork | v0.1.7 | Next build |
+| Pause before the fork | v0.1.7 | v0.1.8 development build |
 |---|---:|---:|
 | 10 ms | 11.7 | 8.0 |
 | 100 ms | 17.6 | 11.7 |
