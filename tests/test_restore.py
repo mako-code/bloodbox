@@ -1,4 +1,5 @@
 """Copied and shared restores have the same contents, undo and lineage."""
+import hashlib
 import sys
 import unittest
 from uuid import uuid4
@@ -8,6 +9,27 @@ from bloodbox import Box, ToolError
 
 @unittest.skipUnless(sys.platform == "linux", "Linux restore policy")
 class RestorePolicy(unittest.TestCase):
+    def test_large_first_write_after_copy_and_rewind(self):
+        name = "restore-" + uuid4().hex
+        size = 12 * 1024 * 1024
+        digest = hashlib.sha256(b"x" * size).hexdigest()
+        with Box("ubuntu", memory=128) as source:
+            source.write("original", "saved")
+            source.snapshot(name)
+            try:
+                with Box("ubuntu", memory=128, snapshot=name, restore="copy") as vm:
+                    # The first command fills holes in the copied RAM. Check
+                    # both the new data and the pages that were already there.
+                    cmd = f"head -c {size} /dev/zero | tr '\\000' x >large && sha256sum large"
+                    self.assertEqual(vm.checked("exec", cmd=cmd)["stdout"].split()[0], digest)
+                    self.assertEqual(vm.read("original"), "saved")
+                    vm.write("original", "changed")
+                    vm.rewind()
+                    self.assertEqual(vm.read("original"), "saved")
+                    self.assertTrue(vm.exec("test ! -e large")["ok"])
+            finally:
+                source.delete(name)
+
     def test_policies_are_equivalent(self):
         for policy in ("copy", "shared", "auto"):
             for image, memory, cpus in (("alpine", 64, 1), ("ubuntu", 160, 1)):
