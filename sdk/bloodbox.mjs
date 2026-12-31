@@ -857,9 +857,18 @@ class Controller {
       if (this.#templates.available) {
         const info = result("info", await call("info"))
         if (info.templates === true) {
-          const seed = await this.#capture(call, options, info)
-          try { return await seed.branch() }
-          finally { seed.close() }
+          // The branch starts while its template is being written.
+          const child = new this.constructor(this.image, {checkpoints:true, docker:this.#options.docker, [inherited]:{}})
+          try {
+            const seed = await this.#capture(call, options, info)
+            // A controller that has ended tells how with its next reply.
+            try { child.#templates.give(seed[inherited]) } catch {} finally { seed.close() }
+            await child.info()
+            return child
+          } catch (error) {
+            await child.abort(error)
+            throw error
+          }
         }
       }
       // Older native Mac controllers support a short-lived named checkpoint.

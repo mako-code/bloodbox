@@ -13,6 +13,21 @@ def _copy(fd):
     return fcntl.fcntl(fd, fcntl.F_DUPFD_CLOEXEC, 3)
 
 
+def give(channel, seed):
+    """Send the files of a template, or of the one that seed() makes, to a starting controller.
+
+    Returns whether that is still there.
+    """
+    with ExitStack() as held:
+        if callable(seed):
+            seed = [file.fileno() for file in held.enter_context(seed())._parts]
+        try:
+            socket.send_fds(channel, [b"T"], seed)
+        except OSError:
+            return False
+        return True
+
+
 class AppleTemplate(Template):
     """Own only read-only files. Branches borrow duplicates until startup."""
 

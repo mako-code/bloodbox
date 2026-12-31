@@ -45,6 +45,7 @@ export class Template {
     cleanup.register(this, plan, this)
   }
   get storage() { return this.#storage }
+  get [inherited]() { return this.#record.files }
   get trainedPages() { return this.#plan?.pages ?? 0 }
   get closed() { return !this.#record }
   async branch() { return this.#start(false) }
@@ -183,7 +184,7 @@ export class TemplateChannel {
           env.BLOODBOX_TRACE = seed.trace ? "precise" : "coarse"
         } else if (seed.plan !== undefined) env.BLOODBOX_PLAN_FD = String(pass(seed.plan))
       }
-      return start(stdio, seed && mac ? seed.files.map(pass) : null)
+      return start(stdio, seed && mac ? seed.files?.map(pass) ?? ["-"] : null)
     } catch (error) {
       this.close()
       throw error
@@ -195,6 +196,8 @@ export class TemplateChannel {
   }
 
   discardSeed() { release(this.#seed) }
+  // To a macOS controller that was launched before its template existed.
+  give(files) { bridge.give(this.#socket[0], ...files) }
   prepareInput(data, limit) {
     if (!this.available || !bridge?.input) throw new Error("Bulk transfers require Linux and make node-templates")
     if (data instanceof Artifact) {

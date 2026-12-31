@@ -1,6 +1,7 @@
 import {strict as assert} from "node:assert"
 import {existsSync, readlinkSync, readdirSync} from "node:fs"
 import {test} from "node:test"
+import {spawnSync} from "node:child_process"
 import {Box, Template, ToolError} from "../sdk/bloodbox.mjs"
 
 const linux = process.platform === "linux"
@@ -59,6 +60,16 @@ test("a write issued after fork stays in the source while the child boots", asyn
       assert.equal(await branch.read("token"),"first")
     } finally { await branch.close() }
   } finally { await vm.close() }
+})
+
+test("a fork that fails leaves no process and no VM", {skip:linux || !native}, async () => {
+  const vm = await Box.open("alpine", {checkpoints:true})
+  const child = vm.fork()
+  await new Promise(resolve => setImmediate(resolve))
+  process.kill(vm.pid, "SIGKILL")
+  await assert.rejects(child)
+  await vm.close()
+  assert.equal(spawnSync("pgrep", ["-P", String(process.pid), "bloodbox"]).stdout.toString(), "")
 })
 
 test("Linux descriptor exchanges stay ordered with writes and failed training", {skip:!linux}, async () => {

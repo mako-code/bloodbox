@@ -1,6 +1,7 @@
 """Public Python API and launcher, tested on both real hypervisors."""
 import base64
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -245,6 +246,45 @@ class Portable(unittest.TestCase):
             branch.rewind()
             with branch.fork() as nested, nested.attach_process(handle) as saved:
                 self.assertEqual(saved.communicate(b"other").stdout, b"keep\nother")
+
+    @unittest.skipUnless(sys.platform == "darwin", "the branch starts before its template on macOS")
+    def test_failed_fork(self):
+        started = []
+
+        def start(*args, _real=subprocess.Popen, **options):
+            started.append(_real(*args, **options))
+            return started[-1]
+
+        with Box(checkpoints=True) as vm:
+            vm.write("token", "kept")
+            real = vm.template
+
+            def late():
+                started[-1].kill()
+                started[-1].wait()
+                return real()
+
+            with patch("bloodbox.subprocess.Popen", start):
+                with patch.object(vm, "template", side_effect=ZeroDivisionError), self.assertRaises(ZeroDivisionError):
+                    vm.fork()
+                with patch.object(vm, "template", late), self.assertRaisesRegex(RuntimeError, "status -9"):
+                    vm.fork()
+            # 125: the socket was closed before the controller looked at it.
+            self.assertIn(started[0].returncode, (0, 125))
+            self.assertEqual(started[1].returncode, -9)
+            with vm.fork() as child:
+                self.assertEqual(child.read("token"), "kept")
+
+    @unittest.skipUnless(sys.platform == "darwin", "the native controller closes what it inherits")
+    def test_nothing_is_inherited(self):
+        with tempfile.NamedTemporaryFile() as secret, Box(checkpoints=True) as vm:
+            os.set_inheritable(secret.fileno(), True)
+            with vm.fork() as child:
+                controller = str(child.process.pid)
+                helper = subprocess.run(["pgrep", "-P", controller], capture_output=True, text=True, check=True).stdout.strip()
+                files = subprocess.run(["lsof", "-p", controller + "," + helper], capture_output=True, text=True).stdout
+                self.assertIn("alpine.img", files)
+                self.assertNotIn(os.path.basename(secret.name), files)
 
     def test_attempt(self):
         with Box(checkpoints=True) as box:

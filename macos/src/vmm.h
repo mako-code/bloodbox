@@ -37,6 +37,7 @@ struct vm_config {
     bool durable;   /* honour guest flushes; pointless for disposable disks */
     bool console;
     bool lockdown;  /* sandbox this process; off only while writing a snapshot */
+    const char *sandbox; /* file that keeps the compiled sandbox, or NULL */
 };
 
 struct vm {
@@ -56,7 +57,7 @@ extern struct vm vm;
 void vm_boot(const struct vm_config *c);
 /* A paused VM kept in this process: device and CPU state, and RAM shared copy-on-write with the running VM. */
 struct cow_map;
-struct vm_image { bool level; void *state, *rest, *raw; size_t len; uint8_t *ram; uint64_t mem, window; uint8_t *from_file; struct cow_map *disk; };
+struct vm_image { bool level; void *state, *raw; size_t len; uint8_t *ram; uint64_t mem, window; uint8_t *from_file; struct cow_map *disk; };
 void vm_restore(const struct vm_config *c, int state_fd, int ram_fd, const int *disk_files, int n, size_t extra); /* extra: bytes at the end of the state file that are not ours */
 void vm_rewind(const struct vm_config *c, struct vm_image *m); /* a level is used up by this, and only the newest one is possible */
 const char *vm_check(int state_fd); /* NULL when the state can be restored here, else why not */
@@ -126,6 +127,7 @@ int ck_scratch(const char *home); /* an empty file without a name, or -1 */
 int ck_open(const char *home, const char *image, const char *name, int fd[CK_FDS], int *n); /* state, ram, base disk, block files */
 int ck_delete(const char *home, const char *image, const char *name);
 void broker_start(const char *home, const char *image, int controller, const int *not_ours, int n); /* controller: a socket for templates, or -1 */
+int ck_receive(int controller, int fd[CK_FDS]);
 int broker_call(uint32_t op, const char *name, const int *in, int nin, int *out, int *nout);
 
 /* fdt.c */

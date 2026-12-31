@@ -20,7 +20,7 @@ static napi_value error(napi_env env, const char *why) {
 }
 
 static int arguments(napi_env env, napi_callback_info info, int *out, size_t count) {
-    napi_value args[2];
+    napi_value args[8];
     size_t n = count;
     if (napi_get_cb_info(env, info, &n, args, NULL, NULL) != napi_ok || n != count) return -1;
     for (size_t i = 0; i < count; i++) {
@@ -180,6 +180,30 @@ static napi_value take(napi_env env, napi_callback_info info) {
     }
     return descriptors(env, files, used, valid && used == (unsigned)args[1]);
 }
+// The reverse of take: channel, files...
+static napi_value give(napi_env env, napi_callback_info info) {
+    int args[8];
+    size_t n = 8;
+    if (napi_get_cb_info(env, info, &n, NULL, NULL, NULL) != napi_ok || n < 4 || n > 8 ||
+        arguments(env, info, args, n)) return error(env, "Expected channel and 3-7 files");
+    size_t bytes = (n - 1) * sizeof(int);
+    char tag = 'T';
+    struct iovec vec = {&tag, 1};
+    union { struct cmsghdr align; char data[CMSG_SPACE(7*sizeof(int))]; } buf = {0};
+    struct msghdr msg = { .msg_iov = &vec, .msg_iovlen = 1,
+                          .msg_control = buf.data, .msg_controllen = CMSG_SPACE(bytes) };
+    struct cmsghdr *c = CMSG_FIRSTHDR(&msg);
+    c->cmsg_level = SOL_SOCKET;
+    c->cmsg_type = SCM_RIGHTS;
+    c->cmsg_len = CMSG_LEN(bytes);
+    memcpy(CMSG_DATA(c), &args[1], bytes);
+    ssize_t sent;
+    do { sent = sendmsg(args[0], &msg, MSG_DONTWAIT); } while (sent < 0 && errno == EINTR);
+    if (sent != 1) return error(env, "Cannot deliver template descriptors");
+    napi_value value;
+    napi_get_undefined(env, &value);
+    return value;
+}
 #endif
 
 #define METHOD(fn) { .utf8name = #fn, .method = fn, .attributes = napi_default }
@@ -191,7 +215,7 @@ NAPI_MODULE_INIT() {
         METHOD(input), METHOD(offerInput), METHOD(offerOutput),
         METHOD(channel), METHOD(disconnect), METHOD(end), METHOD(post), METHOD(receive)
 #elif defined(__APPLE__)
-        METHOD(take)
+        METHOD(take), METHOD(give)
 #endif
     };
     if (napi_define_properties(env, exports, sizeof methods/sizeof *methods, methods) != napi_ok)

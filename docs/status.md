@@ -150,6 +150,19 @@ After 0.1.6, `bloodbox snapshot` on macOS also starts the image's `node` and `py
 
 An idle Node VM uses 10.0 MiB instead of 7.9, and 21.9 instead of 107.8 after three Node commands. The Node snapshot takes 57 MiB more on disk.
 
+Forks then became faster: the new process starts while the state of its parent is still being written, and the compiled sandbox rules and a smaller interrupt state are reused. These are medians in milliseconds of 40 runs per build, in random order on the same Mac. "Before" already contains the change above.
+
+| Step | Before | Development build |
+| --- | ---: | ---: |
+| Fork of an Alpine VM and `true` | 15.0 | 6.6 |
+| Fork of a Node VM and `true` | 19.2 | 9.4 |
+| Fork of a Node VM and first `node -e` | 40.8 | 23.0 |
+| Ten forks in a row | 152 | 63 |
+| Eight forks at once | 117 | 47 |
+| Launch from a prepared snapshot and `true` | 9.5 | 6.6 |
+
+Some forks still stall for 25 ms or more: 76 of 1,200 with the new build and 64 of 1,200 before. The cause is not known.
+
 ## Verification
 
 The [Linux checks](testing.md#start-with-the-small-suite) covered a fresh checkout and a build with the optional guest profiles installed. The suites overlap. The base build booted Alpine and Ubuntu without any prebuilt local assets.

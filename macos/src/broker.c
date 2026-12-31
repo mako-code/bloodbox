@@ -12,6 +12,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <poll.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -149,6 +150,7 @@ static __attribute__((noreturn)) void serve(int s, const char *home, const char 
     char dir[PATH_MAX], tmp[PATH_MAX] = "", p[PATH_MAX], q[PATH_MAX];
     struct msg m;
     int in[CK_FDS], nin, out[CK_FDS], nout, keep[CK_FDS], nkeep = 0; /* keep: the template being made, in the order of files[] */
+    int late[CK_FDS], nlate = 0; /* what the VMM writes to. macOS takes milliseconds for the last close of a file that was just written, so that one is here, after the template is sent */
     sweep(home);
     snprintf(dir, sizeof dir, "%s/checkpoints", home); mkdir(dir, 0700);
     snprintf(dir, sizeof dir, "%s/checkpoints/%s", home, image); mkdir(dir, 0700);
@@ -200,7 +202,7 @@ static __attribute__((noreturn)) void serve(int s, const char *home, const char 
             break;
         case CK_TEMPLATE: { /* in: as for CK_CREATE. out: state, ram and the clones to write or, if there is nothing to clone, an empty block file to write and the same to read */
             if (controller < 0) { e = ENOTSUP; break; }
-            if (nin < 1 || nin > 1 + COW_FILES || nkeep) { e = EINVAL; break; }
+            if (nin < 1 || nin > 1 + COW_FILES || nkeep || nlate) { e = EINVAL; break; }
             for (int i = 0; i < (nin == 1 ? 3 : 2) && !e; i++) {
                 int ro;
                 if ((out[nout] = scratch(home, -1, &ro)) < 0) { e = errno; break; }
@@ -214,7 +216,7 @@ static __attribute__((noreturn)) void serve(int s, const char *home, const char 
             if (e) while (nkeep) close(keep[--nkeep]);
             break;
         }
-        case CK_SEND: /* the VMM has closed what it could write to; nobody can change the files any more */
+        case CK_SEND: /* the VMM has closed what it could write to, and late is never written: nobody changes the files any more */
             if (nkeep < 4) { e = EINVAL; break; }
             if (!send_msg(controller, "T", 1, keep, nkeep, MSG_DONTWAIT)) e = errno ? errno : EIO;
             while (nkeep) close(keep[--nkeep]);
@@ -225,7 +227,8 @@ static __attribute__((noreturn)) void serve(int s, const char *home, const char 
         }
         for (int i = 0; i < nin; i++) close(in[i]);
         bool ok = send_msg(s, &e, sizeof e, out, e ? 0 : nout, 0);
-        for (int i = 0; i < nout; i++) close(out[i]);
+        for (int i = 0; i < nout; i++) if (m.op == CK_TEMPLATE && !e) late[nlate++] = out[i]; else close(out[i]);
+        if (m.op == CK_SEND || m.op == CK_ABORT) while (nlate) close(late[--nlate]);
         if (!ok) break;
     }
     if (*tmp) remove_dir(tmp);
@@ -246,8 +249,19 @@ void broker_start(const char *home, const char *image, int controller, const int
         serve(s[1], home, image, controller);
     }
     close(s[1]);
-    if (controller >= 0) close(controller);
     chan = s[0];
+}
+/* The files of a template from the controller: how many, or -1 when it has ended or changed its mind. It sends no request before them, so
+ * that anything on stdin alone is its end. That the other side of the socket is gone does not wake who waits already, so look again at times. */
+int ck_receive(int controller, int fd[CK_FDS])
+{
+    struct pollfd p[2] = {{controller, POLLIN, 0}, {0, POLLIN, 0}};
+    char tag = 0;
+    int n;
+    for (int r = 0; r <= 0; ) if ((r = poll(p, 2, 500)) < 0 && errno != EINTR) return -1;
+    if (!p[0].revents) return -1;
+    if (recv_msg(controller, &tag, 1, fd, &n) && tag == 'T') return n;
+    return tag || n ? 0 : -1;
 }
 /* Returns 0 or an errno. *nout: descriptors that out has room for, then the number received. */
 int broker_call(uint32_t op, const char *name, const int *in, int nin, int *out, int *nout)

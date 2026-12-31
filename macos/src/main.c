@@ -46,7 +46,7 @@ uint64_t now_ns(void) { return clock_gettime_nsec_np(CLOCK_UPTIME_RAW); }
 
 static char home[PATH_MAX];
 static uint64_t t_start, t_vm, t_ready;
-static struct { uint64_t mem; int cpus; long timeout; long limit; const char *disk; const char *from; bool snapshot, stats, console, checkpoints, docker; int template[CK_FDS], ntemplate, controller; bool templates; } opt = {.mem = 256, .cpus = 1, .timeout = -1, .limit = -1, .controller = -1};
+static struct { uint64_t mem; int cpus; long timeout; long limit; const char *disk; const char *from; bool snapshot, stats, console, checkpoints, docker; int template[CK_FDS], ntemplate, controller; bool templates, receive; } opt = {.mem = 256, .cpus = 1, .timeout = -1, .limit = -1, .controller = -1};
 
 /* Upper bound: macOS charges a guest page twice once both the guest and this process have touched it. */
 static uint64_t footprint(void)
@@ -158,7 +158,6 @@ static void close_inherited(void)
         for (int i = 0; i < n; i++) if (f[i].proc_fd > 2 && !wanted(f[i].proc_fd)) close(f[i].proc_fd);
     } while (n == 512);
 }
-static bool from_template; /* also after opt.ntemplate has gone back to 0 */
 static uint64_t can; /* what the agent now in the VM offers; one from an older checkpoint may offer less */
 static bool tty; /* a terminal is open in the VM. Told by the agent after every start and restore, so it is right for any checkpoint */
 static void seed(void)
@@ -212,6 +211,7 @@ static bool seal_of(const int *fd, int n, struct seal *t) /* the state file itse
     }
     return true;
 }
+static bool from_template; /* also after opt.ntemplate has gone back to 0 */
 static void check_template(void)
 {
     struct seal want, got;
@@ -226,6 +226,7 @@ static void check_template(void)
         !seal_of(opt.template, opt.ntemplate, &want) || memcmp(&got, &want, sizeof got)) fatal("--from-template: these are not the files of one template, complete and in order");
     const char *why = vm_check(opt.template[0]);
     if (why) fatal("--from-template: %s", why);
+    from_template = true;
 }
 
 static char *cmdline(const char *more)
@@ -237,7 +238,7 @@ static char *cmdline(const char *more)
 static void start(const char *image)
 {
     struct vm_config c = {.kernel = path(opt.docker ? "Image.docker" : "Image"), .initrd = path("initramfs.cpio"), .mem = opt.mem << 20, .cpus = opt.cpus,
-        .disk_fd = {-1, -1}, .durable = opt.disk != NULL, .lockdown = true, .console = opt.console,
+        .disk_fd = {-1, -1}, .durable = opt.disk != NULL, .lockdown = true, .sandbox = path("sandbox"), .console = opt.console,
         .cmdline = cmdline(opt.disk ? "" : SCRATCH)};
     profile_ok(image);
     if (opt.snapshot) {
@@ -1461,7 +1462,14 @@ static int cmd_serve(const char *image)
     char *in = malloc(65536);
     size_t cap = 65536, len = 0, scan = 0;
     bool overlong = false, trimmed = false;
+    if (*home == '/' && !opt.disk) chdir("/"); /* do not keep the directory of our caller in use */
     if (opt.checkpoints) broker_start(home, image, opt.controller, opt.template, opt.ntemplate); /* before anything worth protecting is in memory */
+    if (opt.receive) { /* the template may still be in the making */
+        if ((opt.ntemplate = ck_receive(opt.controller, opt.template)) < 0) return 0;
+        if (opt.ntemplate < 3) fatal("--from-template -: these are not the files of a template");
+        check_template();
+    }
+    if (opt.controller >= 0) close(opt.controller); /* from here on only the helper has it */
     start(image);
     if (opt.from) snprintf(restored, sizeof restored, "%s", opt.from);
     for (;;) {
@@ -1627,7 +1635,8 @@ static __attribute__((noreturn)) void usage(int code)
           "  --checkpoints    serve: allow savepoint, mark, rewind, snapshot, restore and delete\n"
           "  --from NAME      start an independent branch of a snapshot made by serve\n"
           "  --from-template FD,FD,...  serve: start from a template, given as the descriptors that\n"
-          "                   {\"op\":\"template\"} sent to the socket in BLOODBOX_TEMPLATE_CHAN_FD\n"
+          "                   {\"op\":\"template\"} sent to the socket in BLOODBOX_TEMPLATE_CHAN_FD.\n"
+          "                   With - they come through that socket, in a message like the one they were sent in\n"
           "  --docker         run a Docker engine in the VM. Goes with the image docker only, whose\n"
           "                   commands can become root in the guest\n"
           "  --mem MIB        guest memory ceiling (default 256, with --docker 1024)\n"
@@ -1707,23 +1716,24 @@ int main(int argc, char **argv)
         else if (!strcmp(a, "--timeout")) { opt.timeout = numopt(v, 1, 86400000, a); i++; }
         else if (!strcmp(a, "--limit")) { opt.limit = numopt(v, 0, BB_MAX_PAYLOAD / 2, a); i++; }
         else if (!strcmp(a, "--from")) { if (!v || !ck_name_ok(v)) usage(2); opt.from = v; i++; }
-        else if (!strcmp(a, "--from-template")) { if (!v || opt.ntemplate) usage(2); template_list(v); i++; }
+        else if (!strcmp(a, "--from-template")) { if (!v || opt.ntemplate || opt.receive) usage(2); if (strcmp(v, "-")) template_list(v); else opt.receive = true; i++; }
         else if (!strcmp(a, "--disk")) { if (!v) usage(2); opt.disk = v; i++; }
         else usage(2);
     }
-    if (opt.snapshot + !!opt.from + !!opt.ntemplate > 1 || ((opt.snapshot || opt.from || opt.ntemplate) && (sized || opt.disk || opt.console))) fatal("a snapshot fixes memory, CPUs and disk; only one of --snapshot, --from and --from-template can be used, and it cannot be combined with --mem, --cpus, --disk or --console");
+    if (opt.snapshot + !!opt.from + (opt.ntemplate || opt.receive) > 1 || ((opt.snapshot || opt.from || opt.ntemplate || opt.receive) && (sized || opt.disk || opt.console))) fatal("a snapshot fixes memory, CPUs and disk; only one of --snapshot, --from and --from-template can be used, and it cannot be combined with --mem, --cpus, --disk or --console");
     if (opt.docker && strcmp(argv[1], "serve") && strcmp(argv[1], "run") && strcmp(argv[1], "snapshot")) fatal("--docker is for serve, run and snapshot");
     if (opt.docker && !mem) opt.mem = 1024;
     if (opt.docker && opt.mem < 256) fatal("--docker needs --mem 256 or more");
     if (opt.checkpoints && (opt.disk || strcmp(argv[1], "serve"))) fatal("--checkpoints is for serve with a disposable disk, not --disk");
-    if (opt.ntemplate && strcmp(argv[1], "serve")) fatal("--from-template is for serve");
+    if ((opt.ntemplate || opt.receive) && strcmp(argv[1], "serve")) fatal("--from-template is for serve");
     const char *socket_fd = getenv("BLOODBOX_TEMPLATE_CHAN_FD");
     if (socket_fd && (!strcmp(argv[1], "serve") || !strcmp(argv[1], "run"))) {
         if (!opt.checkpoints) fatal("BLOODBOX_TEMPLATE_CHAN_FD needs serve --checkpoints");
         controller_socket(socket_fd);
     }
+    if (opt.receive && !opt.templates) fatal("--from-template - needs a socket in BLOODBOX_TEMPLATE_CHAN_FD");
     close_inherited();
-    if ((from_template = opt.ntemplate)) check_template();
+    if (opt.ntemplate) check_template();
     int left = argc - i;
     char *d;
     mkdir(d = path("tmp"), 0700); free(d);
