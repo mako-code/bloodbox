@@ -59,6 +59,18 @@ Starting with v0.1.5, the saved boot state contains the image's [loaded interpre
 
 An idle Node VM uses 80 MiB instead of 18, and 82 instead of 108 after its first Node command.
 
+### Restore a large snapshot
+
+The next version also copies checkpoints with 256 MiB to 1 GiB of data while a command runs, if the host has plenty of free huge pages. The test restores a Node project after `npm install` with 370 MiB of saved data, 4 vCPUs and a network. These are medians in milliseconds from 30 December 2026 on the same nested host, with 4 alternating restores per build. Both builds had the smaller read-ahead of images. Treat them as development measurements.
+
+| Step | Before | Development build |
+| --- | ---: | ---: |
+| First `npm test` after the restore | 3,903 | 1,131 |
+| Second `npm test` | 1,555 | 828 |
+| Rewind | 26 | 22 |
+
+The VM then holds 375 MiB of private memory instead of 91.
+
 ### First command in a fork
 
 A fork starts without the page mappings of its parent, and each missing page costs a fault. That is expensive on a nested host. Starting with v0.1.2, forks leave out memory that the guest has freed and map the rest in bulk when a command runs longer than 15 ms. The disk driver also requests its ranges again after a savepoint, rollback or fork. These are medians in milliseconds from 30 December 2026 on the same nested host, with v0.1.1 and a development build of v0.1.2 alternating. Each had 4 to 16 forks. Treat them as development measurements.

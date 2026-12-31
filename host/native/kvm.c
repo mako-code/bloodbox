@@ -617,6 +617,16 @@ static int pristine;
 #define BOOT_RECIPE 1
 void bb_pristine(int enabled) { pristine = enabled; }
 
+// The largest checkpoint to copy while a command runs. Every copy is private
+// memory, so one VM may take at most an eighth of the free huge pages once it
+// needs more than the first 256 MiB. Many large forks then share again.
+static size_t late_limit(unsigned long needed) {
+    const size_t blocks = huge_frames > needed ? huge_frames - needed : 0, first = 256 * MIB / (2 * MIB);
+    if (blocks < first) return 0;
+    if (blocks / 8 <= first) return 256 * MIB;
+    return blocks / 8 < LATE_LIMIT / (2 * MIB) ? blocks / 8 * 2 * MIB : LATE_LIMIT;
+}
+
 static int eager_restore(struct machine *m, const char *profile) {
     size_t data;
     if (pristine) return bb_checkpoint_data(m->base, m->size, EAGER_LIMIT, NULL) != SIZE_MAX;
@@ -629,9 +639,9 @@ static int eager_restore(struct machine *m, const char *profile) {
     int scarce = page_policy < 0 || (!page_policy && huge_frames < needed);
     size_t limit = scarce ? SCARCE_EAGER_LIMIT : EAGER_LIMIT;
     // Decide about a larger copy when a command turns out to take long.
-    int late = !forced && !scarce && huge_frames >= needed + LATE_LIMIT / (2 * MIB);
+    size_t late = forced || scarce ? 0 : late_limit(needed);
     m->extents = calloc(m->size / (64 * 4096), sizeof *m->extents);
-    data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? LATE_LIMIT : limit, m->extents);
+    data = bb_checkpoint_data(m->base, m->size, forced ? SIZE_MAX : late ? late : limit, m->extents);
     if (late && m->extents && data != SIZE_MAX && data > limit) {
         if (data >= LATE_MINIMUM) m->late_us = bb_late_copy(data);
         return 0;
