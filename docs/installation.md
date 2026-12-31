@@ -127,7 +127,7 @@ Fetch the new version and build it:
 
 ```sh
 git fetch --tags
-git checkout v0.1.9
+git checkout v0.1.10
 make
 ```
 
