@@ -63,7 +63,7 @@ int bb_save_layer(struct machine *m, int fd) {
     const char *restore = getenv("BLOODBOX_RESTORE");
     struct stat s;
     // Without a name, the branch could not open the same boot state.
-    if (m->boot < 0 || fstat(m->boot, &s) || !s.st_nlink || !m->prefetch ||
+    if (m->boot < 0 || fstat(m->boot, &s) || !s.st_nlink ||
         (restore && strcmp(restore, "auto")) || m->size > sizeof ((struct bb_layer *)0)->same * 8 * 4096)
         return 0;
     size_t pages = m->size / 4096, kept = 0;
