@@ -319,7 +319,7 @@ fn mcp(mut vm: Session, line: [u8], mut buffer: Vec<u8>) -> str needs { Kvm } {
     }
     if method == "initialize" {
         vm.initialized = true
-        return rpc_result(id, r#"{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"bloodbox","version":"0.1.13"}}"#)
+        return rpc_result(id, r#"{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"bloodbox","version":"0.1.14"}}"#)
     }
     if method == "ping" { return rpc_result(id, "{}") }
     if !vm.initialized { return rpc_error(id, -32002, "Initialize first") }

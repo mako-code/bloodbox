@@ -22,7 +22,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define VERSION "0.1.13"
+#define VERSION "0.1.14"
 #define CMDLINE "quiet panic=-1 rcupdate.rcu_expedited=1 random.trust_bootloader=on page_reporting.page_reporting_order=9"
 #define SCRATCH " bb.scratch" /* the disk does not outlive the VM, see boot() in the agent */
 #define LOG " earlycon=pl011,mmio32,0x09000000 keep_bootcon loglevel=8 ignore_loglevel"

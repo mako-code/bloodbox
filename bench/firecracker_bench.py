@@ -36,6 +36,7 @@ RELEASES = {VERSION: SHA256,
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / ".tools/fc"
 BUILD = ROOT / "build/fc"
+CH_BINARY = ROOT / ".tools/ch/v55.0"
 PORT = 5000  # must match firecracker_init.c
 READY = "printf ready"
 EDIT = "printf bloodbox > /tmp/agent.txt && cat /tmp/agent.txt"
@@ -277,7 +278,7 @@ def main():
     if args.runtime == "qemu":
         runtime, binary = Qemu, "qemu-system-x86_64"
     elif args.runtime == "cloud-hypervisor":
-        runtime, binary = CloudHypervisor, ROOT / ".tools/ch/v55.0"
+        runtime, binary = CloudHypervisor, CH_BINARY
     elif args.runtime == "libkrun":
         runtime, binary = Libkrun, ROOT / "build/bb-krun"
     else:

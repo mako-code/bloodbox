@@ -1,6 +1,6 @@
 {
   "name": "bloodbox",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "Experimental microVM sandbox written in Blood. Install from a prepared checkout.",
   "private": true,
   "type": "module",
