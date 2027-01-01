@@ -139,9 +139,12 @@ class Remember(unittest.TestCase):
             self.run_slow(self.box(), f"sleep 1.1; head -c 8000000 /dev/urandom >{name}")
         records = {p: json.loads(p.read_text())["bytes"] for p in self.files() if len(p.name) == 70}
         self.assertEqual(len(records), 3)
-        size = max(records.values()) / (1 << 20)
+        # Sparse checkpoints can differ enough that 2.5 times the largest
+        # fits all three. Set the limit just below their combined size.
+        limit = (sum(records.values()) - 1) // (1 << 20)
+        self.assertGreaterEqual(min(records.values()), 1 << 20)  # any two still fit
         self.assertTrue(self.run_slow(self.box(), "sleep 1.1; head -c 8000000 /dev/urandom >a")[0])
-        self.box(remember=int(size * 2.5)).info()
+        self.box(remember=limit).info()
         self.assertEqual(len(self.files()), 4)
         self.assertTrue(self.run_slow(self.box(), "sleep 1.1; head -c 8000000 /dev/urandom >a")[0])
         self.assertFalse(self.run_slow(self.box(), "sleep 1.1; head -c 8000000 /dev/urandom >b")[0])
