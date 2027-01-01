@@ -3,7 +3,7 @@ import hashlib
 import sys
 import unittest
 
-from bloodbox import Box
+from bloodbox import Box, ROOT
 
 FILL = ("dd if=/dev/zero bs=1M count=6 2>/dev/null | tr '\\0' x >/dev/shm/f; "
         "i=0; while [ $i -lt 40000 ]; do i=$((i+1)); done; sha256sum </dev/shm/f")
@@ -67,6 +67,27 @@ class FirstCommand(unittest.TestCase):
                         self.assertEqual(vm.checked("exec", cmd=cmd)["stdout"], expected)
                     self.check(vm)
                     self.assertEqual(vm.checked("exec", cmd="sh /tmp/total.sh 7 3")["stdout"], "10\n")
+
+    def test_prepared_boot_pages_are_private(self):
+        # Leave a partial 2 MiB block at the end of RAM.
+        path = ROOT / "state/.boot.ubuntu.73.1"
+        path.unlink(missing_ok=True)
+        self.addCleanup(path.unlink, missing_ok=True)
+        with Box("ubuntu", memory=73) as prepare:
+            prepare.checked("exec", cmd="true")
+
+        def boot_state():
+            with path.open("rb") as f:
+                return path.stat().st_blocks, hashlib.file_digest(f, "sha256").digest()
+
+        saved = boot_state()
+        with Box("ubuntu", memory=73, page_policy="huge") as vm:
+            self.check(vm)
+            with Box("ubuntu", memory=73, page_policy="huge") as other:
+                other.checked("exec", cmd="test ! -e /dev/shm/f")
+                other.checked("exec", cmd="echo other >/dev/shm/f")
+                self.assertIn(EXPECTED, vm.checked("exec", cmd="sha256sum /dev/shm/f")["stdout"])
+        self.assertEqual(boot_state(), saved)
 
     def test_checkpoints_of_a_repaired_vm_are_exact(self):
         with Box("alpine", memory=128, page_policy="huge") as vm:

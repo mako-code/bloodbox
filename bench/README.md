@@ -88,6 +88,15 @@ Run `python3 bench/launch.py --first-loop --modes auto --rounds 40 --baseline pr
 
 In `bench/results/first-loop.json`, `first_us` covers launch through `printf ready`. Then `first_loop_us` and `warm_us` time the first and second [five-command repairs](workload.py). The benchmark checks each result and records PSS after readiness and after each loop. The [runtime comparison](results/overview.md) skips the first loop when measuring warm calls.
 
+To interleave Cloud Hypervisor on the same host, run the following commands. Add `--baseline previous/bloodbox` to include an earlier Bloodbox build in each round.
+
+```sh
+make all build/vmlinux-pci .tools/ch/v55.0
+python3 bench/launch.py --first-loop --cloud-hypervisor --rounds 40 --output build/first-loop-ch.json
+```
+
+Both runtimes use one vCPU, 64 MiB, the same SquashFS image and the same ten checked shell commands after `printf ready`. Bloodbox selects pages automatically, copies its saved boot state and uses the Python SDK. Cloud Hypervisor uses its default memory settings, boots the PCI kernel and runs the [comparison agent](firecracker_init.c) over vsock. Compare the loop times separately from launch. Each PSS reading covers the VMM process alone.
+
 ## Mixed requests
 
 `python3 bench/steps.py --rounds 128 --compare-encoding --stock` checks file updates, a six-step repair and a resident shell workflow. With shared transport, it compares individual calls, host `batch`, `run_steps` and the same grouped request with compact frames disabled. Use `--mode direct` or `--mode atomic` to isolate the cost of rollback and `--transport pipe` without `--compare-encoding` for JSON Lines. Each case changes the files, validates the outputs, varies call order and records elapsed time, CPU and vCPU I/O exits. An individual atomic attempt uses the public mark. The guest group takes its own internal mark. Other exits can still occur during a command.

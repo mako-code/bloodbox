@@ -141,7 +141,7 @@ struct machine {
     uint64_t *extents; // saved pages of a checkpoint with late_us
     unsigned thins; // blocks in small pages, which bb_follow_growth fills
     struct growth thin[MAX_THINS];
-    int partial; // some of them hold enough data to fill the rest
+    unsigned partial_faults; // faults before filling partly used blocks, 0 to skip
     int owned; // RAM was replaced by a copy, and origin and extents describe it
     struct ram_run *blank; // free pages that the template left out
     unsigned blanks;
@@ -221,7 +221,7 @@ int bb_load(struct machine *m);
 int bb_recipe(int fd);
 size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents);
 int bb_cold_source(int fd, const uint8_t *map, size_t pages, size_t limit);
-int bb_copy_origin(struct machine *m);
+int bb_copy_origin(struct machine *m, int fresh);
 int bb_load_origin(struct machine *m);
 void bb_skip_free(const struct machine *m, uint8_t *map);
 void bb_keep_boot(struct machine *m, int fd, const char *name);

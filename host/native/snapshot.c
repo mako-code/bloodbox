@@ -325,6 +325,8 @@ size_t bb_checkpoint_data(int fd, size_t ram, size_t limit, uint64_t *extents) {
 // is filled with small pages once a later command has run for a moment.
 #define DENSE MIB
 #define SPARSE (MIB / 2)
+#define PARTIAL_FAULTS 8
+#define BOOT_FAULTS 2
 
 static int next_extent(const struct machine *m, off_t pos, size_t *start, size_t *past) {
     off_t end = RAM_OFFSET + m->size;
@@ -338,9 +340,9 @@ static int next_extent(const struct machine *m, off_t pos, size_t *start, size_t
     return 1;
 }
 
-static void thin_blocks(struct machine *m, uint64_t *thin) {
+static size_t thin_blocks(struct machine *m, uint64_t *thin) {
     const size_t block = 2 * MIB;
-    size_t start, past, current = SIZE_MAX, used = 0;
+    size_t start, past, current = SIZE_MAX, used = 0, total = 0;
     off_t pos = RAM_OFFSET;
     for (;;) {
         int more = next_extent(m, pos, &start, &past) > 0;
@@ -353,17 +355,18 @@ static void thin_blocks(struct machine *m, uint64_t *thin) {
                     thin[current / 64] |= 1ull << (current % 64);
                     if (m->thins < MAX_THINS)
                         m->thin[m->thins++] = (struct growth){.block = current, .half = used >= SPARSE};
-                    m->partial |= used >= SPARSE;
+                    if (used >= SPARSE) m->partial_faults = PARTIAL_FAULTS;
                     m->torn = 2;
                 }
                 current = index;
                 used = 0;
             }
-            if (!more) return;
+            if (!more) return total;
             size_t stop = (index + 1) * block < past ? (index + 1) * block : past;
             used += stop - at;
             at = stop;
         } while (at < past);
+        total += past - start;
         pos = RAM_OFFSET + past;
     }
 }
@@ -384,13 +387,41 @@ static int fill_block(void *arg, size_t index) {
     return more < 0 ? -1 : 0;
 }
 
-int bb_copy_origin(struct machine *m) {
+// Linux splits aligned groups of pages and can reuse either end of a gap.
+// Round out to 32 pages within one full thin block, after copying the saved
+// data. Only the private mapping grows, never the checkpoint read.
+static void boot_window(struct machine *m, size_t *first, size_t *n, size_t *budget) {
+#ifdef MADV_POPULATE_WRITE
+    const size_t window = 32 * 4096;
+    size_t back = *first % window, ahead = -(*first + *n) % window;
+    size_t extra = back + ahead;
+    if (!extra || extra > *budget) return;
+    // Even a failed request can populate some pages.
+    *budget -= extra;
+    if (madvise(m->ram + *first - back, *n + extra, MADV_POPULATE_WRITE)) return;
+    // A large write can now use many pages before the first fault. Keep
+    // the early fill reachable even when most of that growth is invisible.
+    if (m->partial_faults) m->partial_faults = BOOT_FAULTS;
+    *first -= back;
+    *n += extra;
+#else
+    (void)m; (void)first; (void)n; (void)budget;
+#endif
+}
+
+int bb_copy_origin(struct machine *m, int fresh) {
     const size_t block = 2 * MIB;
     uint64_t thin[MAX_MIB / 2 / 64 + 1] = {0};
     size_t mapped = 0, start, past;
     off_t pos = RAM_OFFSET;
     int more = 0;
-    if (m->huge) thin_blocks(m, thin);
+    // On a nearly full boot the guest soon reclaims old pages. Preparing
+    // holes there costs more than it saves. Skip those boots and restores.
+    size_t budget = 0;
+    if (m->huge) {
+        size_t data = thin_blocks(m, thin);
+        if (fresh && m->prefetch && data < m->size / 2) budget = MIB / 2;
+    }
     size_t blocks = (m->size + block - 1) / block;
     int rc = bb_spread(blocks, fill_block, m);
     // The snapshot holds every page. If the boot state changed or a read
@@ -398,18 +429,21 @@ int bb_copy_origin(struct machine *m) {
     if (m->share && (bb_close_share(m) || rc)) rc = bb_spread(blocks, fill_block, m);
     if (rc) return -1;
     while ((more = next_extent(m, pos, &start, &past)) > 0) {
-        // The copy above already allocated these windows. In a thin block,
-        // or without huge pages, only the copied pages exist. Map no others.
+        // Map whole huge pages once and the individual extents elsewhere.
         for (size_t at = start & ~(block-1); at < past; at += block) {
             size_t first = at, n = m->size - at < block ? m->size - at : block;
             if (!m->huge || thin[at / block / 64] & (1ull << (at / block % 64))) {
+                // A rounded window can include part or all of the next extent.
+                size_t last = past < at + block ? past : at + block;
                 if (first < start) first = start;
-                n = (past < at + block ? past : at + block) - first;
+                if (first < mapped) first = mapped;
+                if (first >= last) continue;
+                n = last - first;
+                if (at && budget) boot_window(m, &first, &n, &budget);
             } else if (at < mapped) {
                 continue;
-            } else {
-                mapped = at + n;
             }
+            mapped = first + n;
             bb_prefetch(m, 0, first < LOW_RAM ? first : first + BB_HIGH_RAM - LOW_RAM, n);
         }
         pos = RAM_OFFSET + past;

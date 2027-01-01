@@ -68,6 +68,19 @@ On 31 December 2026 we ran two sets of 40 pairs per image on the nested Linux ho
 
 The [smaller initial allocation and page fault check](design.md#memory-and-devices) helped most when short commands would otherwise fill several MiB of guest RAM. The first loop was faster in 49 of 80 pairs on each image. Host load matters. In the second Ubuntu run most VMs had already reached 27 MiB by the time they printed `ready`, so the change saved little. The two builds still use the same timer for that first command.
 
+On 1 January 2027 we repeated the [first-loop benchmark](../bench/README.md#first-coding-loop) with Cloud Hypervisor v55.0 in each round. These are medians over two runs of 40 rounds per image on the same host. Each runtime had one vCPU, 64 MiB and the same filesystem and shell commands. Bloodbox copied a cached boot and used the Python SDK. Cloud Hypervisor booted the PCI kernel and used a vsock agent. Launch ends at `printf ready`. PSS covers just the VMM process.
+
+| Guest and runtime | Launch ms | First loop ms | Second loop ms | Idle PSS MiB | PSS after first loop MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Alpine v0.1.13 | 24.94 | 8.46 | 5.42 | 16.56 | 16.89 |
+| Alpine v0.1.14 | 25.37 | 7.76 | 5.26 | 17.01 | 17.16 |
+| Alpine Cloud Hypervisor | 165.95 | 6.52 | 5.39 | 34.05 | 34.05 |
+| Ubuntu v0.1.13 | 26.20 | 14.55 | 7.85 | 19.39 | 19.75 |
+| Ubuntu v0.1.14 | 27.03 | 13.43 | 7.77 | 19.69 | 19.89 |
+| Ubuntu Cloud Hypervisor | 177.39 | 15.45 | 7.85 | 34.06 | 34.06 |
+
+With [up to 512 KiB of extra pages prepared around saved ranges](design.md#memory-and-devices), v0.1.14 finished the first loop sooner than v0.1.13 in 64 of 80 Alpine rounds and 60 of 80 Ubuntu rounds. Cloud Hypervisor was faster on Alpine and Bloodbox was faster on Ubuntu. The extra preparation added 0.43 ms and 0.83 ms to median launch and under 0.5 MiB to idle PSS. We also added launch and first-loop time for each VM. The median fell from 33.94 to 33.14 ms on Alpine and from 41.11 to 40.83 ms on Ubuntu.
+
 ### Durable snapshots
 
 Starting with v0.1.11, Bloodbox [reuses unchanged pages from the saved boot state](design.md#copy-on-write-checkpoints). We measured the development build before the compiler update, so both versions used Blood 0.0.28. These are median milliseconds on the same nested Linux host on 31 December 2026. Every save waited for the file and directory to reach disk. The two builds used the same boot file and alternated which ran first in 32 pairs of new 64 MiB VMs per image. Each VM changed a one-line file before each save. Restore includes opening the first snapshot and checking the file.

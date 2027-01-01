@@ -361,7 +361,7 @@ static int half_block(void *arg, size_t index) {
 // A longer command needs more than the next few pages. Never replace a mapped
 // page here: a nested host then drops its translations of the entire guest.
 void bb_fill_halves(struct machine *m) {
-    m->partial = 0;
+    m->partial_faults = 0;
 #ifdef MADV_POPULATE_WRITE
     struct filling fill = {m, NULL, NULL};
     if (bb_spread(m->thins * 8, half_block, &fill)) return;

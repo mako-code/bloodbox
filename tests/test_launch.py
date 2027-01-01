@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 from bloodbox import ROOT
 
@@ -12,6 +12,25 @@ with patch.object(sys, "path", [str(ROOT / "bench"), *sys.path]):
 
 
 class FirstLoop(unittest.TestCase):
+    def test_cloud_hypervisor_uses_two_checked_loops_after_boot(self):
+        with (
+            patch.object(launch.fc, "CloudHypervisor") as cloud,
+            patch.object(launch, "time") as clock,
+            patch.object(launch, "allocator", return_value={}),
+            patch.object(launch, "pss", side_effect=[11, 12, 13]),
+        ):
+            vm = cloud.return_value
+            vm.boot.return_value = 100
+            clock.perf_counter_ns.side_effect = [0, 20000, 30000, 40000]
+            row = launch.cloud_attempt("initrd", "ubuntu", 3, 1)
+        cloud.assert_called_once_with(launch.fc.CH_BINARY, "initrd", ROOT/"build/ubuntu.sqfs", 64)
+        self.assertEqual(vm.method_calls, [call.boot()] + [
+            call.check(b"x", cmd, expected.encode()) for cmd, expected in launch.STEPS
+        ] * 2 + [call.close()])
+        self.assertEqual((row["seq"], row["order"]), (3, 1))
+        self.assertEqual((row["first_us"], row["first_loop_us"], row["warm_us"]), (100, 20, 10))
+        self.assertEqual((row["first_pss_kib"], row["first_loop_pss_kib"], row["final_pss_kib"]), (11, 12, 13))
+
     def test_ready_then_two_complete_loops(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
